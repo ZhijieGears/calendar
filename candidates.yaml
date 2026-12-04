@@ -111,7 +111,7 @@ functions:
         - {own: true, lang: go, cases: 52/52, ns: [30744, 30256], cpu: [47466, 45916], alloc: [20547, 20547], mem: [320264, 322560], chosen: true, uses: [teambition/rrule-go v1.8.2], note: 自己读内容行与时间，在当地时间里用 rrule-go 展开，再按 RFC 5545 补上它不做的}
         - {name: teambition/rrule-go, project: https://github.com/teambition/rrule-go, version: v1.8.2, lang: go, license: MIT, cases: 47/52, ns: [31074, 31487], cpu: [46469, 45939], alloc: [18759, 18759], mem: [51872, 49968], why: 直接用时读不了 VALUE=DATE，出现两次的当地时刻取第二次，DTSTART 不在规则上时不算；所以只用它的展开}
         - {name: stephens2424/rrule, project: https://github.com/stephens2424/rrule, version: v1.2.0, lang: go, license: BSD-3-Clause, cases: 36/52, ns: [31732, 32968], cpu: [48961, 50694], alloc: [22592, 22622], mem: [36792, 34328], why: RFC 5545 的例子里 BYMONTHDAY 取负数、BYSETPOS、BYDAY 与 BYMONTHDAY 同用等 16 个算错}
-        - {name: rrule（Rust）, project: https://github.com/fmeringdal/rust-rrule, lang: rust, license: Apache-2.0 OR MIT, why: launchpad 在进程内调，Rust 要经 cgo；Go 里已有全对的做法，不另试}
+        - {name: rrule（Rust）, project: https://github.com/fmeringdal/rust-rrule, version: 0.14.0, lang: rust, license: Apache-2.0 OR MIT, why: launchpad 在进程内调，Rust 要经 cgo；Go 里已有全对的做法，不另试}
     - part: 班次日历
       status: 进行中
       note: 一个循环的班次代码按锚定日排到每一天；几个班组是锚定日不同的几个值。这是取模的算术，没有库值得比
