@@ -72,14 +72,14 @@
 
 `bench/footprint/own` 调遍每个操作和三种语言，单次试跑比基线多约 325 KiB；只用中文时约 145 KiB。
 
-量到的结果（gearbench v0.4.0，提交 69182e6，性能电源模式，两轮；量的时候另一个会话的程序占着 4.1–4.6 个核，机器有负载，两轮之间的差别以内都算波动；原始输出在 [`bench/results/2026-12-04-69182e6/`](bench/results/2026-12-04-69182e6/)）：
+量到的结果（gearbench v0.4.0，性能电源模式，每次两轮）。两次测量时另一个会话的程序都在占用核：第一次 4.1–4.6 个，第二次 2.1 与 4.4 个，机器有负载，两轮之间的差别以内都算波动。
 
-- 达到：五种历法每个值 0.24–0.40 µs，自然周期、财务期、按月与年加减、工作日、班次日历 0.16–0.58 µs，分配都在 1 KiB 以内；节气一次给 24 个日期，4.3–4.4 µs、2.3 KiB。
-- 那时没达到、之后改了、要重新量的：
-  - 相对时间那时每个值 2.8–3.0 µs。之后去掉了热路径上的正则替换与每次新建的表，并让每个正则先查它必需的字（例如“点”或“时”、星期几的名字），不含这些字的输入不跑这个正则；必需字由测试守着（`ops/lazy_regexp_test.go`）。同一台有负载的机器上，新旧两版交替跑三次，约 3.2 µs 对 1.8 µs。
-  - 常驻内存那时比基线多约 313 KiB，没有超过新的目标。
-  - iCalendar 那时每段约 104 µs、vCard 约 52–55 µs，都是整段读成 jCal、jCard 再写回。之后发现每次转义都重建一个 `strings.Replacer`，改成包级变量后单次试跑约 42 µs 与 17 µs。
-- 不按单个值算的：重复规则展开每组规则约 30 µs（一组展开出几十个日期）。
+- 提交 69182e6 量了全部部分（原始输出在 [`bench/results/2026-12-04-69182e6/`](bench/results/2026-12-04-69182e6/)）：五种历法每个值 0.24–0.40 µs；自然周期、财务期、按月与年加减、工作日、班次日历 0.16–0.58 µs；分配都在 1 KiB 以内。节气一次给 24 个日期，4.3–4.4 µs、2.3 KiB。
+- 提交 4dd3257 重新量了相对时间、iCalendar、vCard 与常驻内存（原始输出在 [`bench/results/2026-12-04-4dd3257/`](bench/results/2026-12-04-4dd3257/)），三项改动之后的结果：
+  - 相对时间每个值 1.37–1.40 µs、328 B，达到目标（69182e6 时是 2.8–3.0 µs）。原因是热路径上不再做正则替换，也不再每次新建表；每个正则先查它必需的字（例如“点”或“时”、星期几的名字），输入里没有就不跑这个正则。必需字由测试守着（`ops/lazy_regexp_test.go`）。
+  - 常驻内存比基线多 330–337 KB（约 323–329 KiB），在 384 KiB 以内。`bench/footprint/own` 调遍每个操作和三种语言，所以这是最多的情况。
+  - iCalendar 与 vCard 不按单个值算：每个值是整段 iCalendar 或 vCard，要读成 jCal、jCard 再写回。iCalendar 每段 46–60 µs、约 31 KiB，vCard 16–18 µs、约 10 KiB（69182e6 时是 104 µs 与 52–55 µs，之后转义不再每次重建 `strings.Replacer`）。
+- 重复规则展开也不按单个值算：每组规则约 30 µs，一组展开出几十个日期。
 
 对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），常驻内存由 `bench/footprint/` 里每个候选单独的程序量；用 devkit 的 `gearbench <部分名>…` 量（每轮把每个候选跑 5 次取中位数，连跑两轮，量完把读数写进 `candidates.yaml`；用法与 `bench/` 的约定见 devkit 的 README）。
 
@@ -97,7 +97,7 @@
 - 按月与年加减：用自己的代码；标准库的 `time.AddDate` 会溢出到下个月，`dromara/carbon` 不能月末对月末。
 - 工作日：用自己的代码，约 0.29 µs；`rickar/cal` 也全对，逐日判断，约 10 µs，慢约 35 倍。
 - 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`），耗时与直接调它相当（约 30 对 31 µs，在波动以内）；`stephens2424/rrule` 在 52 个用例上错 16 个。
-- iCalendar 与 vCard：自己写；没有做 jCal、jCard 的 Go 库，读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子。这几个库只读进自己的模型再写回，量到的比自己的快 2–4 倍；自己的还要生成与读 jCal、jCard。
+- iCalendar 与 vCard：自己写；没有做 jCal、jCard 的 Go 库，读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子。这几个库只读进自己的模型再写回，量到的仍比自己的快：iCalendar 上 `emersion/go-ical` 快 2.6–3.1 倍、`arran4/golang-ical` 快 1.6–1.9 倍，vCard 上 `emersion/go-vcard` 快 1.7–1.9 倍；自己的还要生成并读回 jCal、jCard。
 - 相对时间：自己写；`olebedev/when` 读中文时崩溃，`markusmobius/go-dateparser` 三种语言都读不了大部分用例（约 100 µs，常驻多约 4 MiB），另外两个库只有英语。
 
 ## 版本

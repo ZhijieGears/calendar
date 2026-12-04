@@ -6,7 +6,7 @@ functions:
       note: iCalendar 与 jCal 互转；属性与参数保持原来的顺序，值按 RFC 5545 的默认类型或 VALUE 换成 jCal 的形式，值不合它的类型时照 RFC 7265 第 5.1 节记为 unknown、保留原文；RFC 5545 第 3 节印出的每个内容行都能读、写回、再读不变。比较时各候选读进自己的模型再写回，比留下了什么
       refs: [{title: RFC 5545, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: RFC 7265 jCal, url: https://www.rfc-editor.org/rfc/rfc7265}, {title: RFC 6868, url: https://www.rfc-editor.org/rfc/rfc6868}, {title: icalendar 7.3.2（算 jCal 用例的参照）, url: https://pypi.org/project/icalendar/}]
       candidates:
-        - {own: true, lang: go, cases: 13/13, ns: [45799, 60017], cpu: [66387, 84360], alloc: [31715, 31771], mem: [336992, 330376], chosen: true, note: 没有做 jCal 的 Go 库，内容行、值的类型与 jCal 都自己写；读数量在 69182e6 上，那时每次转义都重建 strings.Replacer，改掉以后要重新量}
+        - {own: true, lang: go, cases: 13/13, ns: [45799, 60017], cpu: [66387, 84360], alloc: [31715, 31771], mem: [336992, 330376], chosen: true, note: 没有做 jCal 的 Go 库，内容行、值的类型与 jCal 都自己写}
         - {name: arran4/golang-ical, project: https://github.com/arran4/golang-ical, version: v0.3.8, lang: go, license: Apache-2.0, cases: 10/13, ns: [29118, 32269], cpu: [43563, 49590], alloc: [23484, 23496], mem: [60608, 59792], why: 写回时把 CATEGORIES 等多值属性的逗号转义成一个值，给参数值加反斜杠（DELEGATED-TO 的 mailto\:），REQUEST-STATUS 的分号也被转义；没有 jCal}
         - {name: emersion/go-ical, project: https://github.com/emersion/go-ical, version: v0.0.0-20261112170022-46c5b53a1723, lang: go, license: MIT, cases: 10/13, ns: [17369, 19644], cpu: [31795, 34741], alloc: [18293, 18292], mem: [59672, 53760], why: RFC 5545 第 4 节的 VFREEBUSY 例子写不回去（编码时报错）；没有 jCal}
         - {name: apognu/gocal, project: https://github.com/apognu/gocal, version: v0.9.1, lang: go, license: MIT, why: 只把 VEVENT 读成自己的事件结构，没有通用的组件与属性，也不能写回}
@@ -15,7 +15,7 @@ functions:
       note: vCard 与 jCard 互转；分组变成 group 参数，version 排第一，结构化的值（N、ADR、ORG、GENDER、CLIENTPIDMAP）变成数组，值不合它的类型时照 RFC 7095 第 5.1 节记为 unknown、保留原文；RFC 6350 第 5、6 节印出的内容行除第 5.4 节一个印错的都能读、写回、再读不变
       refs: [{title: RFC 6350, url: https://www.rfc-editor.org/rfc/rfc6350}, {title: RFC 7095 jCard, url: https://www.rfc-editor.org/rfc/rfc7095}]
       candidates:
-        - {own: true, lang: go, cases: 12/12, ns: [16349, 18446], cpu: [23347, 26576], alloc: [10619, 10620], mem: [336992, 330376], chosen: true, note: 与 iCalendar 共用内容行的读写；读数量在 69182e6 上，那时每次转义都重建 strings.Replacer，改掉以后要重新量}
+        - {own: true, lang: go, cases: 12/12, ns: [16349, 18446], cpu: [23347, 26576], alloc: [10619, 10620], mem: [336992, 330376], chosen: true, note: 与 iCalendar 共用内容行的读写}
         - {name: emersion/go-vcard, project: https://github.com/emersion/go-vcard, version: v0.1.0, lang: go, license: MIT, cases: 9/12, ns: [9451, 9636], cpu: [16584, 16973], alloc: [9513, 9513], mem: [32016, 33776], why: 写回时把 N、ADR、NICKNAME、CATEGORIES 里分隔多个值的逗号转义成一个值，GEO 的 URI 里的逗号也被转义；没有 jCard}
         - {name: mapaiva/vcard-go, project: https://github.com/mapaiva/vcard-go, version: v1.2.0, lang: go, license: MIT, why: 读进固定的几个字段，别的属性与参数丢掉}
   各国与地区的公共假日、调休与工作日计算:
