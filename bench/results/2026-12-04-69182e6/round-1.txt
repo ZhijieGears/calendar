@@ -1,0 +1,234 @@
+# power profile: performance (was balanced)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 69182e6; 2026-12-04T22:59:09Z
+# parts: 农历, 节气, 伊斯兰历（乌姆库拉）, 伊斯兰历（表格历）, 希伯来历, 波斯历, 自然周期, 财务期, 按月与年加减, 工作日, 重复规则展开, 班次日历, iCalendar, vCard, 相对时间; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/农历/c0-12          	     676	        64.52 B/value	         5.030 allocs/value	       408.4 cpu-ns/value	       360.9 ns/value
+BenchmarkCheck/农历/c0-12          	     634	        64.52 B/value	         5.030 allocs/value	       434.7 cpu-ns/value	       388.4 ns/value
+BenchmarkCheck/农历/c0-12          	     691	        64.52 B/value	         5.030 allocs/value	       402.0 cpu-ns/value	       354.7 ns/value
+BenchmarkCheck/农历/c0-12          	     565	        64.52 B/value	         5.030 allocs/value	       462.9 cpu-ns/value	       415.7 ns/value
+BenchmarkCheck/农历/c0-12          	     508	        64.52 B/value	         5.030 allocs/value	       468.1 cpu-ns/value	       420.7 ns/value
+BenchmarkCheck/农历/c1-12          	       4	      9515 B/value	       243.9 allocs/value	     60643 cpu-ns/value	     53434 ns/value
+BenchmarkCheck/农历/c1-12          	       4	      9515 B/value	       243.9 allocs/value	     57881 cpu-ns/value	     50895 ns/value
+BenchmarkCheck/农历/c1-12          	       4	      9515 B/value	       243.9 allocs/value	     57822 cpu-ns/value	     50791 ns/value
+BenchmarkCheck/农历/c1-12          	       4	      9515 B/value	       243.9 allocs/value	     57784 cpu-ns/value	     50724 ns/value
+BenchmarkCheck/农历/c1-12          	       5	      9515 B/value	       243.9 allocs/value	     58132 cpu-ns/value	     51010 ns/value
+BenchmarkCheck/农历/c2-12          	     368	        96.05 B/value	         5.000 allocs/value	       736.9 cpu-ns/value	       667.6 ns/value
+BenchmarkCheck/农历/c2-12          	     404	        96.05 B/value	         5.000 allocs/value	       660.2 cpu-ns/value	       589.7 ns/value
+BenchmarkCheck/农历/c2-12          	     423	        96.05 B/value	         5.000 allocs/value	       700.6 cpu-ns/value	       630.2 ns/value
+BenchmarkCheck/农历/c2-12          	     373	        96.05 B/value	         5.000 allocs/value	       744.8 cpu-ns/value	       671.1 ns/value
+BenchmarkCheck/农历/c2-12          	     399	        96.05 B/value	         5.000 allocs/value	       685.5 cpu-ns/value	       615.7 ns/value
+BenchmarkCheck/农历/c3-12          	     164	        48.03 B/value	         4.000 allocs/value	      1495 cpu-ns/value	      1457 ns/value
+BenchmarkCheck/农历/c3-12          	     177	        48.02 B/value	         4.000 allocs/value	      1388 cpu-ns/value	      1351 ns/value
+BenchmarkCheck/农历/c3-12          	     164	        48.03 B/value	         4.000 allocs/value	      1519 cpu-ns/value	      1479 ns/value
+BenchmarkCheck/农历/c3-12          	     170	        48.02 B/value	         4.000 allocs/value	      1539 cpu-ns/value	      1504 ns/value
+BenchmarkCheck/农历/c3-12          	     160	        48.02 B/value	         4.000 allocs/value	      1473 cpu-ns/value	      1441 ns/value
+BenchmarkCheck/节气/c0-12          	    1395	      2336 B/value	        27.00 allocs/value	      6178 cpu-ns/value	      4488 ns/value
+BenchmarkCheck/节气/c0-12          	    1266	      2336 B/value	        27.00 allocs/value	      5852 cpu-ns/value	      4151 ns/value
+BenchmarkCheck/节气/c0-12          	    1342	      2336 B/value	        27.00 allocs/value	      6170 cpu-ns/value	      4443 ns/value
+BenchmarkCheck/节气/c0-12          	    1375	      2336 B/value	        27.00 allocs/value	      5884 cpu-ns/value	      4212 ns/value
+BenchmarkCheck/节气/c0-12          	    1339	      2336 B/value	        27.00 allocs/value	      6169 cpu-ns/value	      4504 ns/value
+BenchmarkCheck/节气/c1-12          	       8	     33968 B/value	       912.0 allocs/value	    779009 cpu-ns/value	    753392 ns/value
+BenchmarkCheck/节气/c1-12          	       7	     33969 B/value	       912.0 allocs/value	    749682 cpu-ns/value	    723791 ns/value
+BenchmarkCheck/节气/c1-12          	       8	     33968 B/value	       912.0 allocs/value	    799182 cpu-ns/value	    772376 ns/value
+BenchmarkCheck/节气/c1-12          	       7	     33969 B/value	       912.0 allocs/value	    766162 cpu-ns/value	    736807 ns/value
+BenchmarkCheck/节气/c1-12          	       7	     33968 B/value	       912.0 allocs/value	    807170 cpu-ns/value	    780723 ns/value
+BenchmarkCheck/节气/c2-12          	     381	      1804 B/value	        53.94 allocs/value	     16527 cpu-ns/value	     15236 ns/value
+BenchmarkCheck/节气/c2-12          	     445	      1804 B/value	        53.94 allocs/value	     15973 cpu-ns/value	     14598 ns/value
+BenchmarkCheck/节气/c2-12          	     421	      1804 B/value	        53.94 allocs/value	     16599 cpu-ns/value	     15322 ns/value
+BenchmarkCheck/节气/c2-12          	     391	      1804 B/value	        53.94 allocs/value	     15587 cpu-ns/value	     14248 ns/value
+BenchmarkCheck/节气/c2-12          	     343	      1804 B/value	        53.94 allocs/value	     17246 cpu-ns/value	     15893 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c0-12                          	    1036	        40.02 B/value	         3.000 allocs/value	       344.5 cpu-ns/value	       315.8 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c0-12                          	    1039	        40.02 B/value	         3.000 allocs/value	       355.8 cpu-ns/value	       326.3 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c0-12                          	    1081	        40.02 B/value	         3.000 allocs/value	       341.8 cpu-ns/value	       313.0 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c0-12                          	     942	        40.02 B/value	         3.000 allocs/value	       338.8 cpu-ns/value	       310.8 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c0-12                          	    1033	        40.02 B/value	         3.000 allocs/value	       377.8 cpu-ns/value	       350.2 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c1-12                          	     336	        48.03 B/value	         4.000 allocs/value	       976.4 cpu-ns/value	       944.2 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c1-12                          	     338	        48.02 B/value	         4.000 allocs/value	      1016 cpu-ns/value	       978.5 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c1-12                          	     356	        48.03 B/value	         4.000 allocs/value	      1056 cpu-ns/value	      1019 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c1-12                          	     332	        48.03 B/value	         4.000 allocs/value	      1182 cpu-ns/value	      1146 ns/value
+BenchmarkCheck/伊斯兰历（乌姆库拉）/c1-12                          	     321	        48.03 B/value	         4.000 allocs/value	      1014 cpu-ns/value	       977.1 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c0-12                           	 1728831	        34.69 B/value	         2.667 allocs/value	       255.0 cpu-ns/value	       229.4 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c0-12                           	 1717168	        34.69 B/value	         2.667 allocs/value	       266.9 cpu-ns/value	       240.2 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c0-12                           	 1827805	        34.69 B/value	         2.667 allocs/value	       268.1 cpu-ns/value	       239.9 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c0-12                           	 1756496	        34.69 B/value	         2.667 allocs/value	       268.9 cpu-ns/value	       242.6 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c0-12                           	 1812374	        34.69 B/value	         2.667 allocs/value	       247.5 cpu-ns/value	       220.9 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c1-12                           	  793010	        42.69 B/value	         3.667 allocs/value	       537.0 cpu-ns/value	       502.1 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c1-12                           	  696975	        42.69 B/value	         3.667 allocs/value	       545.0 cpu-ns/value	       511.7 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c1-12                           	  866013	        42.69 B/value	         3.667 allocs/value	       510.6 cpu-ns/value	       477.2 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c1-12                           	  776652	        42.69 B/value	         3.667 allocs/value	       538.0 cpu-ns/value	       505.5 ns/value
+BenchmarkCheck/伊斯兰历（表格历）/c1-12                           	  909439	        42.69 B/value	         3.667 allocs/value	       572.4 cpu-ns/value	       547.8 ns/value
+BenchmarkCheck/希伯来历/c0-12                                	     360	        40.02 B/value	         3.000 allocs/value	       406.9 cpu-ns/value	       384.7 ns/value
+BenchmarkCheck/希伯来历/c0-12                                	     456	        40.02 B/value	         3.000 allocs/value	       386.8 cpu-ns/value	       357.6 ns/value
+BenchmarkCheck/希伯来历/c0-12                                	     348	        40.02 B/value	         3.000 allocs/value	       445.6 cpu-ns/value	       417.1 ns/value
+BenchmarkCheck/希伯来历/c0-12                                	     357	        40.02 B/value	         3.000 allocs/value	       425.5 cpu-ns/value	       397.7 ns/value
+BenchmarkCheck/希伯来历/c0-12                                	     411	        40.02 B/value	         3.000 allocs/value	       422.0 cpu-ns/value	       393.4 ns/value
+BenchmarkCheck/希伯来历/c1-12                                	     100	        95.88 B/value	         4.981 allocs/value	      1504 cpu-ns/value	      1434 ns/value
+BenchmarkCheck/希伯来历/c1-12                                	     103	        95.88 B/value	         4.981 allocs/value	      1435 cpu-ns/value	      1364 ns/value
+BenchmarkCheck/希伯来历/c1-12                                	      63	        95.88 B/value	         4.981 allocs/value	      2126 cpu-ns/value	      2052 ns/value
+BenchmarkCheck/希伯来历/c1-12                                	      90	        95.88 B/value	         4.981 allocs/value	      1497 cpu-ns/value	      1430 ns/value
+BenchmarkCheck/希伯来历/c1-12                                	     106	        95.88 B/value	         4.981 allocs/value	      1501 cpu-ns/value	      1431 ns/value
+BenchmarkCheck/波斯历/c0-12                                 	    7748	        40.02 B/value	         3.000 allocs/value	       316.9 cpu-ns/value	       286.6 ns/value
+BenchmarkCheck/波斯历/c0-12                                 	    7408	        40.02 B/value	         3.000 allocs/value	       324.7 cpu-ns/value	       294.7 ns/value
+BenchmarkCheck/波斯历/c0-12                                 	    6747	        40.02 B/value	         3.000 allocs/value	       354.7 cpu-ns/value	       324.7 ns/value
+BenchmarkCheck/波斯历/c0-12                                 	    6057	        40.02 B/value	         3.000 allocs/value	       329.5 cpu-ns/value	       299.9 ns/value
+BenchmarkCheck/波斯历/c0-12                                 	    8114	        40.02 B/value	         3.000 allocs/value	       332.9 cpu-ns/value	       303.8 ns/value
+BenchmarkCheck/波斯历/c1-12                                 	    3768	        48.03 B/value	         4.000 allocs/value	       493.3 cpu-ns/value	       457.8 ns/value
+BenchmarkCheck/波斯历/c1-12                                 	    5415	        48.03 B/value	         4.000 allocs/value	       447.4 cpu-ns/value	       412.3 ns/value
+BenchmarkCheck/波斯历/c1-12                                 	    4756	        48.03 B/value	         4.000 allocs/value	       452.7 cpu-ns/value	       417.9 ns/value
+BenchmarkCheck/波斯历/c1-12                                 	    4288	        48.03 B/value	         4.000 allocs/value	       479.4 cpu-ns/value	       455.5 ns/value
+BenchmarkCheck/波斯历/c1-12                                 	    5332	        48.03 B/value	         4.000 allocs/value	       449.1 cpu-ns/value	       414.5 ns/value
+BenchmarkCheck/波斯历/c2-12                                 	    4922	        48.03 B/value	         4.000 allocs/value	       449.4 cpu-ns/value	       413.6 ns/value
+BenchmarkCheck/波斯历/c2-12                                 	    4912	        48.03 B/value	         4.000 allocs/value	       456.4 cpu-ns/value	       419.8 ns/value
+BenchmarkCheck/波斯历/c2-12                                 	    4902	        48.03 B/value	         4.000 allocs/value	       447.7 cpu-ns/value	       412.7 ns/value
+BenchmarkCheck/波斯历/c2-12                                 	    5118	        48.03 B/value	         4.000 allocs/value	       482.2 cpu-ns/value	       445.6 ns/value
+BenchmarkCheck/波斯历/c2-12                                 	    5553	        48.03 B/value	         4.000 allocs/value	       497.3 cpu-ns/value	       461.6 ns/value
+BenchmarkCheck/波斯历/c3-12                                 	    5545	        48.03 B/value	         4.000 allocs/value	       455.3 cpu-ns/value	       419.1 ns/value
+BenchmarkCheck/波斯历/c3-12                                 	    5324	        48.03 B/value	         4.000 allocs/value	       440.1 cpu-ns/value	       405.4 ns/value
+BenchmarkCheck/波斯历/c3-12                                 	    5014	        48.03 B/value	         4.000 allocs/value	       445.1 cpu-ns/value	       410.2 ns/value
+BenchmarkCheck/波斯历/c3-12                                 	    5757	        48.03 B/value	         4.000 allocs/value	       449.4 cpu-ns/value	       416.0 ns/value
+BenchmarkCheck/波斯历/c3-12                                 	    5043	        48.03 B/value	         4.000 allocs/value	       465.6 cpu-ns/value	       431.5 ns/value
+BenchmarkCheck/波斯历/c4-12                                 	    1526	       136.1 B/value	         8.000 allocs/value	      1646 cpu-ns/value	      1540 ns/value
+BenchmarkCheck/波斯历/c4-12                                 	    1425	       136.1 B/value	         8.000 allocs/value	      1611 cpu-ns/value	      1510 ns/value
+BenchmarkCheck/波斯历/c4-12                                 	    1299	       136.1 B/value	         8.000 allocs/value	      1521 cpu-ns/value	      1420 ns/value
+BenchmarkCheck/波斯历/c4-12                                 	    1197	       136.1 B/value	         8.000 allocs/value	      1778 cpu-ns/value	      1676 ns/value
+BenchmarkCheck/波斯历/c4-12                                 	    1444	       136.1 B/value	         8.000 allocs/value	      1585 cpu-ns/value	      1493 ns/value
+BenchmarkCheck/自然周期/c0-12                                	  209631	        77.86 B/value	         4.818 allocs/value	       582.0 cpu-ns/value	       525.0 ns/value
+BenchmarkCheck/自然周期/c0-12                                	  213454	        77.86 B/value	         4.818 allocs/value	       554.0 cpu-ns/value	       499.0 ns/value
+BenchmarkCheck/自然周期/c0-12                                	  231157	        77.86 B/value	         4.818 allocs/value	       527.4 cpu-ns/value	       469.6 ns/value
+BenchmarkCheck/自然周期/c0-12                                	  266166	        77.86 B/value	         4.818 allocs/value	       569.8 cpu-ns/value	       510.8 ns/value
+BenchmarkCheck/自然周期/c0-12                                	  188360	        77.86 B/value	         4.818 allocs/value	       612.3 cpu-ns/value	       553.0 ns/value
+BenchmarkCheck/自然周期/c1-12                                	  143160	       123.0 B/value	         5.546 allocs/value	       792.1 cpu-ns/value	       697.9 ns/value
+BenchmarkCheck/自然周期/c1-12                                	  177432	       123.0 B/value	         5.546 allocs/value	       776.4 cpu-ns/value	       682.6 ns/value
+BenchmarkCheck/自然周期/c1-12                                	  156302	       123.0 B/value	         5.546 allocs/value	       731.0 cpu-ns/value	       638.3 ns/value
+BenchmarkCheck/自然周期/c1-12                                	  160095	       123.0 B/value	         5.546 allocs/value	       761.3 cpu-ns/value	       668.8 ns/value
+BenchmarkCheck/自然周期/c1-12                                	  157527	       123.0 B/value	         5.546 allocs/value	       833.5 cpu-ns/value	       741.8 ns/value
+BenchmarkCheck/财务期/c0-12                                 	  208010	        92.86 B/value	         5.800 allocs/value	       633.7 cpu-ns/value	       564.6 ns/value
+BenchmarkCheck/财务期/c0-12                                 	  287096	        92.86 B/value	         5.800 allocs/value	       596.8 cpu-ns/value	       528.6 ns/value
+BenchmarkCheck/财务期/c0-12                                 	  170998	        92.85 B/value	         5.800 allocs/value	       650.2 cpu-ns/value	       585.3 ns/value
+BenchmarkCheck/财务期/c0-12                                 	  190509	        92.85 B/value	         5.800 allocs/value	       631.8 cpu-ns/value	       564.1 ns/value
+BenchmarkCheck/财务期/c0-12                                 	  229984	        92.86 B/value	         5.800 allocs/value	       619.1 cpu-ns/value	       549.4 ns/value
+BenchmarkCheck/按月与年加减/c0-12                              	  890871	        16.00 B/value	         1.000 allocs/value	       175.4 cpu-ns/value	       162.7 ns/value
+BenchmarkCheck/按月与年加减/c0-12                              	  951915	        16.00 B/value	         1.000 allocs/value	       169.3 cpu-ns/value	       156.7 ns/value
+BenchmarkCheck/按月与年加减/c0-12                              	 1000000	        16.00 B/value	         1.000 allocs/value	       182.0 cpu-ns/value	       170.1 ns/value
+BenchmarkCheck/按月与年加减/c0-12                              	  928549	        16.00 B/value	         1.000 allocs/value	       172.3 cpu-ns/value	       160.3 ns/value
+BenchmarkCheck/按月与年加减/c0-12                              	  885325	        16.00 B/value	         1.000 allocs/value	       178.4 cpu-ns/value	       167.1 ns/value
+BenchmarkCheck/按月与年加减/c1-12                              	  226335	       336.0 B/value	         5.000 allocs/value	       937.7 cpu-ns/value	       692.5 ns/value
+BenchmarkCheck/按月与年加减/c1-12                              	  215068	       336.0 B/value	         5.000 allocs/value	       919.1 cpu-ns/value	       680.6 ns/value
+BenchmarkCheck/按月与年加减/c1-12                              	  209449	       336.0 B/value	         5.000 allocs/value	       934.3 cpu-ns/value	       689.9 ns/value
+BenchmarkCheck/按月与年加减/c1-12                              	  188696	       336.0 B/value	         5.000 allocs/value	       923.7 cpu-ns/value	       680.1 ns/value
+BenchmarkCheck/按月与年加减/c1-12                              	  206625	       336.0 B/value	         5.000 allocs/value	       890.5 cpu-ns/value	       652.7 ns/value
+BenchmarkCheck/按月与年加减/c2-12                              	  648163	        16.00 B/value	         1.000 allocs/value	       223.5 cpu-ns/value	       212.5 ns/value
+BenchmarkCheck/按月与年加减/c2-12                              	  718898	        16.00 B/value	         1.000 allocs/value	       219.0 cpu-ns/value	       207.3 ns/value
+BenchmarkCheck/按月与年加减/c2-12                              	  691275	        16.00 B/value	         1.000 allocs/value	       235.9 cpu-ns/value	       223.7 ns/value
+BenchmarkCheck/按月与年加减/c2-12                              	  735409	        16.00 B/value	         1.000 allocs/value	       212.4 cpu-ns/value	       200.6 ns/value
+BenchmarkCheck/按月与年加减/c2-12                              	  682300	        16.00 B/value	         1.000 allocs/value	       237.2 cpu-ns/value	       225.5 ns/value
+BenchmarkCheck/工作日/c0-12                                 	  316359	        16.00 B/value	         1.000 allocs/value	       316.0 cpu-ns/value	       303.8 ns/value
+BenchmarkCheck/工作日/c0-12                                 	  328810	        16.00 B/value	         1.000 allocs/value	       293.7 cpu-ns/value	       281.7 ns/value
+BenchmarkCheck/工作日/c0-12                                 	  311212	        16.00 B/value	         1.000 allocs/value	       299.1 cpu-ns/value	       287.9 ns/value
+BenchmarkCheck/工作日/c0-12                                 	  294843	        16.00 B/value	         1.000 allocs/value	       341.2 cpu-ns/value	       330.6 ns/value
+BenchmarkCheck/工作日/c0-12                                 	  300122	        16.00 B/value	         1.000 allocs/value	       324.3 cpu-ns/value	       314.0 ns/value
+BenchmarkCheck/工作日/c1-12                                 	   10000	       976.0 B/value	        61.00 allocs/value	     10957 cpu-ns/value	     10249 ns/value
+BenchmarkCheck/工作日/c1-12                                 	    9390	       976.0 B/value	        61.00 allocs/value	     10777 cpu-ns/value	     10069 ns/value
+BenchmarkCheck/工作日/c1-12                                 	    9201	       976.0 B/value	        61.00 allocs/value	     10862 cpu-ns/value	     10112 ns/value
+BenchmarkCheck/工作日/c1-12                                 	    8364	       976.0 B/value	        61.00 allocs/value	     11670 cpu-ns/value	     10945 ns/value
+BenchmarkCheck/工作日/c1-12                                 	    9534	       976.0 B/value	        61.00 allocs/value	     10592 cpu-ns/value	      9861 ns/value
+BenchmarkCheck/重复规则展开/c0-12                              	     734	     20547 B/value	       106.3 allocs/value	     48294 cpu-ns/value	     31960 ns/value
+BenchmarkCheck/重复规则展开/c0-12                              	     703	     20547 B/value	       106.3 allocs/value	     49452 cpu-ns/value	     33154 ns/value
+BenchmarkCheck/重复规则展开/c0-12                              	     708	     20547 B/value	       106.3 allocs/value	     47346 cpu-ns/value	     30533 ns/value
+BenchmarkCheck/重复规则展开/c0-12                              	     801	     20547 B/value	       106.3 allocs/value	     47466 cpu-ns/value	     30744 ns/value
+BenchmarkCheck/重复规则展开/c0-12                              	     837	     20547 B/value	       106.3 allocs/value	     46305 cpu-ns/value	     28931 ns/value
+BenchmarkCheck/重复规则展开/c1-12                              	     751	     18759 B/value	        96.95 allocs/value	     46258 cpu-ns/value	     31015 ns/value
+BenchmarkCheck/重复规则展开/c1-12                              	     789	     18759 B/value	        96.95 allocs/value	     46469 cpu-ns/value	     30734 ns/value
+BenchmarkCheck/重复规则展开/c1-12                              	     795	     18759 B/value	        96.95 allocs/value	     46620 cpu-ns/value	     31518 ns/value
+BenchmarkCheck/重复规则展开/c1-12                              	     744	     18759 B/value	        96.95 allocs/value	     48787 cpu-ns/value	     33340 ns/value
+BenchmarkCheck/重复规则展开/c1-12                              	     723	     18759 B/value	        96.95 allocs/value	     46379 cpu-ns/value	     31074 ns/value
+BenchmarkCheck/重复规则展开/c2-12                              	     764	     22589 B/value	       157.0 allocs/value	     50777 cpu-ns/value	     32890 ns/value
+BenchmarkCheck/重复规则展开/c2-12                              	     697	     22644 B/value	       157.0 allocs/value	     50488 cpu-ns/value	     32099 ns/value
+BenchmarkCheck/重复规则展开/c2-12                              	     723	     22592 B/value	       157.0 allocs/value	     47376 cpu-ns/value	     29893 ns/value
+BenchmarkCheck/重复规则展开/c2-12                              	     770	     22576 B/value	       157.0 allocs/value	     47421 cpu-ns/value	     30215 ns/value
+BenchmarkCheck/重复规则展开/c2-12                              	     769	     22596 B/value	       157.0 allocs/value	     48961 cpu-ns/value	     31732 ns/value
+BenchmarkCheck/班次日历/c0-12                                	 1222215	       124.0 B/value	         2.000 allocs/value	       338.2 cpu-ns/value	       242.9 ns/value
+BenchmarkCheck/班次日历/c0-12                                	 1216207	       124.0 B/value	         2.000 allocs/value	       338.9 cpu-ns/value	       244.4 ns/value
+BenchmarkCheck/班次日历/c0-12                                	 1000000	       124.0 B/value	         2.000 allocs/value	       348.1 cpu-ns/value	       257.6 ns/value
+BenchmarkCheck/班次日历/c0-12                                	 1300359	       124.0 B/value	         2.000 allocs/value	       323.3 cpu-ns/value	       230.9 ns/value
+BenchmarkCheck/班次日历/c0-12                                	 1258621	       124.0 B/value	         2.000 allocs/value	       324.5 cpu-ns/value	       236.7 ns/value
+BenchmarkCheck/iCalendar/c0-12                           	     988	     92038 B/value	       690.1 allocs/value	    169871 cpu-ns/value	     94411 ns/value
+BenchmarkCheck/iCalendar/c0-12                           	    1012	     92095 B/value	       690.1 allocs/value	    182369 cpu-ns/value	    103244 ns/value
+BenchmarkCheck/iCalendar/c0-12                           	     901	     92172 B/value	       690.2 allocs/value	    183328 cpu-ns/value	    104045 ns/value
+BenchmarkCheck/iCalendar/c0-12                           	     783	     91832 B/value	       690.0 allocs/value	    186855 cpu-ns/value	    111553 ns/value
+BenchmarkCheck/iCalendar/c0-12                           	     914	     92029 B/value	       690.1 allocs/value	    188576 cpu-ns/value	    110794 ns/value
+BenchmarkCheck/iCalendar/c1-12                           	    1947	     23468 B/value	       383.2 allocs/value	     65961 cpu-ns/value	     45430 ns/value
+BenchmarkCheck/iCalendar/c1-12                           	    2121	     23509 B/value	       383.2 allocs/value	     65446 cpu-ns/value	     44742 ns/value
+BenchmarkCheck/iCalendar/c1-12                           	    2097	     23480 B/value	       383.2 allocs/value	     65997 cpu-ns/value	     45799 ns/value
+BenchmarkCheck/iCalendar/c1-12                           	    1932	     23443 B/value	       383.1 allocs/value	     67613 cpu-ns/value	     46527 ns/value
+BenchmarkCheck/iCalendar/c1-12                           	    2040	     23469 B/value	       383.2 allocs/value	     64774 cpu-ns/value	     44465 ns/value
+BenchmarkCheck/iCalendar/c2-12                           	    3594	     18291 B/value	       197.4 allocs/value	     43192 cpu-ns/value	     26460 ns/value
+BenchmarkCheck/iCalendar/c2-12                           	    3766	     18291 B/value	       197.4 allocs/value	     41961 cpu-ns/value	     25396 ns/value
+BenchmarkCheck/iCalendar/c2-12                           	    3369	     18290 B/value	       197.4 allocs/value	     42242 cpu-ns/value	     25521 ns/value
+BenchmarkCheck/iCalendar/c2-12                           	    4154	     18291 B/value	       197.4 allocs/value	     43323 cpu-ns/value	     26632 ns/value
+BenchmarkCheck/iCalendar/c2-12                           	    3782	     18291 B/value	       197.4 allocs/value	     42229 cpu-ns/value	     25296 ns/value
+BenchmarkCheck/vCard/c0-12                               	    2026	     65478 B/value	       314.4 allocs/value	    106709 cpu-ns/value	     51747 ns/value
+BenchmarkCheck/vCard/c0-12                               	    1606	     65467 B/value	       314.3 allocs/value	    107088 cpu-ns/value	     55864 ns/value
+BenchmarkCheck/vCard/c0-12                               	    1785	     65475 B/value	       314.4 allocs/value	    100121 cpu-ns/value	     48907 ns/value
+BenchmarkCheck/vCard/c0-12                               	    1992	     65483 B/value	       314.4 allocs/value	    102887 cpu-ns/value	     50121 ns/value
+BenchmarkCheck/vCard/c0-12                               	    1746	     65463 B/value	       314.3 allocs/value	    109025 cpu-ns/value	     56770 ns/value
+BenchmarkCheck/vCard/c1-12                               	    8670	      9513 B/value	       113.6 allocs/value	     19587 cpu-ns/value	     11591 ns/value
+BenchmarkCheck/vCard/c1-12                               	    6927	      9513 B/value	       113.6 allocs/value	     20294 cpu-ns/value	     12142 ns/value
+BenchmarkCheck/vCard/c1-12                               	   10000	      9513 B/value	       113.6 allocs/value	     20117 cpu-ns/value	     12054 ns/value
+BenchmarkCheck/vCard/c1-12                               	    8780	      9513 B/value	       113.6 allocs/value	     20437 cpu-ns/value	     12251 ns/value
+BenchmarkCheck/vCard/c1-12                               	    9205	      9513 B/value	       113.6 allocs/value	     20260 cpu-ns/value	     12202 ns/value
+BenchmarkCheck/相对时间/c0-12                                	    4730	       366.0 B/value	        10.21 allocs/value	      3211 cpu-ns/value	      2930 ns/value
+BenchmarkCheck/相对时间/c0-12                                	    4784	       367.1 B/value	        10.21 allocs/value	      3093 cpu-ns/value	      2801 ns/value
+BenchmarkCheck/相对时间/c0-12                                	    5331	       366.7 B/value	        10.21 allocs/value	      2920 cpu-ns/value	      2647 ns/value
+BenchmarkCheck/相对时间/c0-12                                	    6020	       365.8 B/value	        10.21 allocs/value	      3274 cpu-ns/value	      2998 ns/value
+BenchmarkCheck/相对时间/c0-12                                	    5259	       365.2 B/value	        10.21 allocs/value	      3049 cpu-ns/value	      2770 ns/value
+BenchmarkCheck/相对时间/c1-12                                	    1702	       737.8 B/value	        12.35 allocs/value	      8345 cpu-ns/value	      7776 ns/value
+BenchmarkCheck/相对时间/c1-12                                	    1608	       739.8 B/value	        12.36 allocs/value	      8505 cpu-ns/value	      7902 ns/value
+BenchmarkCheck/相对时间/c1-12                                	    1581	       735.2 B/value	        12.35 allocs/value	      8735 cpu-ns/value	      8127 ns/value
+BenchmarkCheck/相对时间/c1-12                                	    1548	       735.9 B/value	        12.36 allocs/value	      8670 cpu-ns/value	      8073 ns/value
+BenchmarkCheck/相对时间/c1-12                                	    1807	       746.3 B/value	        12.37 allocs/value	      8527 cpu-ns/value	      8116 ns/value
+BenchmarkCheck/相对时间/c2-12                                	     153	      5869 B/value	        97.74 allocs/value	     98334 cpu-ns/value	     93682 ns/value
+BenchmarkCheck/相对时间/c2-12                                	     145	      5074 B/value	        94.44 allocs/value	    101359 cpu-ns/value	     97546 ns/value
+BenchmarkCheck/相对时间/c2-12                                	     153	      5250 B/value	        94.67 allocs/value	     99054 cpu-ns/value	     94702 ns/value
+BenchmarkCheck/相对时间/c2-12                                	     141	      5155 B/value	        94.60 allocs/value	    103581 cpu-ns/value	     99531 ns/value
+BenchmarkCheck/相对时间/c2-12                                	     152	      5072 B/value	        94.32 allocs/value	     99626 cpu-ns/value	     96084 ns/value
+BenchmarkCheck/相对时间/c3-12                                	   12117	      1219 B/value	        11.41 allocs/value	      2137 cpu-ns/value	      1248 ns/value
+BenchmarkCheck/相对时间/c3-12                                	   12104	      1219 B/value	        11.41 allocs/value	      2070 cpu-ns/value	      1178 ns/value
+BenchmarkCheck/相对时间/c3-12                                	   12936	      1219 B/value	        11.41 allocs/value	      2009 cpu-ns/value	      1132 ns/value
+BenchmarkCheck/相对时间/c3-12                                	   12216	      1219 B/value	        11.41 allocs/value	      2083 cpu-ns/value	      1178 ns/value
+BenchmarkCheck/相对时间/c3-12                                	   10000	      1219 B/value	        11.41 allocs/value	      2172 cpu-ns/value	      1272 ns/value
+BenchmarkCheck/相对时间/c4-12                                	     938	      9540 B/value	       189.2 allocs/value	     22879 cpu-ns/value	     15560 ns/value
+BenchmarkCheck/相对时间/c4-12                                	     873	      9542 B/value	       189.2 allocs/value	     22467 cpu-ns/value	     15002 ns/value
+BenchmarkCheck/相对时间/c4-12                                	     968	      9549 B/value	       189.2 allocs/value	     22196 cpu-ns/value	     14940 ns/value
+BenchmarkCheck/相对时间/c4-12                                	    1060	      9539 B/value	       189.2 allocs/value	     22373 cpu-ns/value	     15132 ns/value
+BenchmarkCheck/相对时间/c4-12                                	     991	      9541 B/value	       189.2 allocs/value	     21580 cpu-ns/value	     14387 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	241.154s
+footprint baseline heap_bytes 786624
+footprint own heap_bytes 1106888
+footprint lunar-go heap_bytes 836056
+footprint carbon-lunar heap_bytes 801488
+footprint lofanmi heap_bytes 795608
+footprint go-hijri heap_bytes 786624
+footprint carbon-hebrew heap_bytes 786640
+footprint go-jalaali heap_bytes 787008
+footprint go-persian-calendar heap_bytes 786624
+footprint mshafiee-jalali heap_bytes 786624
+footprint carbon-persian heap_bytes 792472
+footprint now heap_bytes 801592
+footprint carbon heap_bytes 810704
+footprint rickar-cal heap_bytes 786624
+footprint rrule-go heap_bytes 838496
+footprint stephens-rrule heap_bytes 823416
+footprint golang-ical heap_bytes 843376
+footprint go-ical heap_bytes 843832
+footprint go-vcard heap_bytes 824936
+footprint when heap_bytes 1373032
+footprint go-dateparser heap_bytes 4938712
+footprint go-naturaldate heap_bytes 810624
+footprint go-anytime heap_bytes 895408
+# other programs used 4.60 cores during the round (limit 12.00)
