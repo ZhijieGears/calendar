@@ -42,21 +42,21 @@ functions:
     - part: 伊斯兰历（乌姆库拉）
       status: 进行中
       note: 沙特的乌姆库拉历，1356–1500 AH（1937-03-14 至 2077-11-16）；1364 AH 八月只有 28 天，照表
-      refs: [{title: R.H. van Gent, The Umm al-Qura Calendar of Saudi Arabia, url: https://webspace.science.uu.nl/~gent0113/islam/ummalqura.htm}]
+      refs: [{title: "R.H. van Gent, The Umm al-Qura Calendar of Saudi Arabia", url: https://webspace.science.uu.nl/~gent0113/islam/ummalqura.htm}]
       candidates:
         - {own: true, lang: go, cases: 3488/3488, ns: [316, 285], cpu: [344, 314], alloc: [40, 40], mem: [320264, 322560], chosen: true, note: 每年 12 个字母记月长}
         - {name: hablullah/go-hijri umm al-qura, project: https://github.com/hablullah/go-hijri, version: v1.0.2, lang: go, license: MIT, cases: 3488/3488, ns: [978, 905], cpu: [1016, 940], alloc: [48, 48], mem: [0, 0], why: 全部用例通过，慢约 3 倍}
     - part: 伊斯兰历（表格历）
       status: 进行中
       note: 30 年里第 2、5、7、10、13、16、18、21、24、26、29 年闰，纪元 622 年 7 月 16 日（儒略历，星期五）；与 convertdate 2.5.1 在 0001–9999 年每 37 天一个、共 98704 个日期上一致
-      refs: [{title: E.M. Reingold, N. Dershowitz, Calendrical Calculations 第 4 版（2018）第 7 章, url: https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/}, {title: convertdate 2.5.1（参照实现）, url: https://pypi.org/project/convertdate/}]
+      refs: [{title: "E.M. Reingold, N. Dershowitz, Calendrical Calculations 第 4 版（2018）第 7 章", url: https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/}, {title: convertdate 2.5.1（参照实现）, url: https://pypi.org/project/convertdate/}]
       candidates:
         - {own: true, lang: go, cases: 3/3, ns: [240, 220], cpu: [267, 246], alloc: [35, 35], mem: [320264, 322560], chosen: true}
         - {name: hablullah/go-hijri, project: https://github.com/hablullah/go-hijri, version: v1.0.2, lang: go, license: MIT, cases: 2/3, ns: [506, 492], cpu: [538, 526], alloc: [43, 43], mem: [0, 0], why: 纪元差 3 天，伊斯兰历元年元旦落在 622-07-16（公历）}
     - part: 希伯来历
       status: 进行中
       note: 按算术规则，0001-01-01 至 9999-12-31；与 Hebcal 1900–2100 年的主要节日（8039 天）一致，也与 convertdate 2.5.1 在每 37 天一个、共 98704 个日期上一致
-      refs: [{title: E.M. Reingold, N. Dershowitz, Calendrical Calculations 第 4 版（2018）第 8 章, url: https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/}, {title: Hebcal（CC BY 4.0）, url: https://www.hebcal.com}]
+      refs: [{title: "E.M. Reingold, N. Dershowitz, Calendrical Calculations 第 4 版（2018）第 8 章", url: https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/}, {title: Hebcal（CC BY 4.0）, url: https://www.hebcal.com}]
       candidates:
         - {own: true, lang: go, cases: 8044/8044, ns: [393, 350], cpu: [422, 378], alloc: [40, 40], mem: [320264, 322560], chosen: true}
         - {name: dromara/carbon hebrew, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, cases: 8042/8044, ns: [1431, 1311], cpu: [1501, 1381], alloc: [96, 96], mem: [16, 0], why: 0001-01-01 与 9999-12-31 换算错}
@@ -123,7 +123,7 @@ functions:
     - part: 相对时间
       status: 进行中
       note: 中文、西班牙语、英语；参照时刻与时区由调用方给，结果是含两端的一段日子或一个时刻。比较时只比每段的开头（库只给一个时刻）。读法写在契约里，每种读法的依据见 refs：周从周一开始（ISO 8601、GB/T 7408）；el próximo、que viene 是今天以后的第一个（RAE próximo 1.b“inmediatamente posterior”，venir 1.c“el mes que viene”），pasado 是今天以前的最后一个（RAE pasado）；a principios、a mediados、a finales de 照 RAE；月初、月中、月底按上旬、中旬、下旬算（汉典：旬是十日，下旬是“每月二十一日到月底的日子”，月底是“一个月的最后几天”）；by 含当天（Cambridge“not later than; at or before”），before 不含（Cambridge“earlier than”），para 照 RAE para。两处没有权威的读法，是这里定的：英语 next Wednesday 没有通行的读法（Brians, Common Errors in English Usage“next, this”），取下一周的周三，与 next week 一致；“X前”词典没有说含不含 X，取含 X（截止日当天还算），与 by、para 一致
-      refs: [{title: ISO 8601-1:2019（周从周一开始）}, {title: GB/T 7408.1-2023 日期和时间 信息交换表示法}, {title: 中华人民共和国民法典 第二百零二条}, {title: Código Civil 第 5 条, url: "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"}, {title: RAE DLE próximo, url: https://dle.rae.es/próximo}, {title: RAE DLE venir（el mes que viene）, url: https://dle.rae.es/venir}, {title: RAE DLE pasado, url: https://dle.rae.es/pasado}, {title: RAE DLE principio（a principios）, url: https://dle.rae.es/principio}, {title: RAE DLE mediado（a mediados）, url: https://dle.rae.es/mediado}, {title: RAE DLE final（a finales de）, url: https://dle.rae.es/final}, {title: RAE DLE para, url: https://dle.rae.es/para}, {title: 汉典 旬, url: https://www.zdic.net/hans/旬}, {title: 汉典 下旬, url: https://www.zdic.net/hans/下旬}, {title: 汉典 月底, url: https://www.zdic.net/hans/月底}, {title: Cambridge Dictionary by（NOT LATER THAN）, url: https://dictionary.cambridge.org/dictionary/english/by}, {title: Cambridge Dictionary before, url: https://dictionary.cambridge.org/dictionary/english/before}, {title: Cambridge Grammar next, url: https://dictionary.cambridge.org/grammar/british-grammar/next}, {title: Paul Brians, Common Errors in English Usage：next, this, url: https://brians.wsu.edu/2016/05/19/next-this/}]
+      refs: [{title: ISO 8601-1:2019（周从周一开始）}, {title: GB/T 7408.1-2023 日期和时间 信息交换表示法}, {title: 中华人民共和国民法典 第二百零二条}, {title: Código Civil 第 5 条, url: "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"}, {title: RAE DLE próximo, url: https://dle.rae.es/próximo}, {title: RAE DLE venir（el mes que viene）, url: https://dle.rae.es/venir}, {title: RAE DLE pasado, url: https://dle.rae.es/pasado}, {title: RAE DLE principio（a principios）, url: https://dle.rae.es/principio}, {title: RAE DLE mediado（a mediados）, url: https://dle.rae.es/mediado}, {title: RAE DLE final（a finales de）, url: https://dle.rae.es/final}, {title: RAE DLE para, url: https://dle.rae.es/para}, {title: 汉典 旬, url: https://www.zdic.net/hans/旬}, {title: 汉典 下旬, url: https://www.zdic.net/hans/下旬}, {title: 汉典 月底, url: https://www.zdic.net/hans/月底}, {title: Cambridge Dictionary by（NOT LATER THAN）, url: https://dictionary.cambridge.org/dictionary/english/by}, {title: Cambridge Dictionary before, url: https://dictionary.cambridge.org/dictionary/english/before}, {title: Cambridge Grammar next, url: https://dictionary.cambridge.org/grammar/british-grammar/next}, {title: "Paul Brians, Common Errors in English Usage：next, this", url: https://brians.wsu.edu/2016/05/19/next-this/}]
       candidates:
         - {own: true, lang: go, cases: 83/83, ns: [2801, 3048], cpu: [3093, 3331], alloc: [366, 366], mem: [320264, 322560], chosen: true}
         - {name: olebedev/when, project: https://github.com/olebedev/when, version: v1.1.0, lang: go, license: Apache-2.0, cases: 18/83, ns: [8073, 9117], cpu: [8527, 9705], alloc: [738, 739], mem: [586408, 585608], why: 读中文时崩溃（panic），没有西班牙语；英语 25 个对 13 个}
