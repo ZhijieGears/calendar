@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"slices"
 
 	"github.com/ZhijieGears/calendar/bench/compare"
 )
@@ -14,15 +13,9 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
-	names := []string{"baseline"}
 	for _, p := range parts {
-		for _, c := range p.Candidates {
-			if !slices.Contains(names, c.Footprint) {
-				names = append(names, c.Footprint)
-			}
+		for i, c := range p.Candidates {
+			fmt.Printf("%s\t%d\t%s\t%s\n", p.Name, i, c.Name, c.Footprint)
 		}
-	}
-	for _, n := range names {
-		fmt.Println(n)
 	}
 }

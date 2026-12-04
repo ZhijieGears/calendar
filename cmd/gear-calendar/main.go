@@ -12,12 +12,12 @@ import (
 var version = "dev"
 
 func main() {
-	srv, err := calendar.Server(calendar.New())
+	h, err := calendar.Handler(calendar.New())
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 	os.Exit(gearkit.Main(gearkit.Gear{
-		Name: "calendar", Version: version, Manifest: calendar.Manifest, Handler: srv,
+		Name: "calendar", Version: version, Manifest: calendar.Manifest, Handler: h,
 	}, os.Args[1:], os.Stdout, os.Stderr))
 }

@@ -18,13 +18,13 @@ import (
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	srv, err := Server(New())
+	h, err := Handler(New())
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := gearkit.Mux(gearkit.Gear{Name: "calendar", Version: "test", Manifest: Manifest, Handler: srv},
+	mux := gearkit.Mux(gearkit.Gear{Name: "calendar", Version: "test", Manifest: Manifest, Handler: h},
 		false, slog.New(slog.NewJSONHandler(io.Discard, nil)))
-	s := httptest.NewServer(h)
+	s := httptest.NewServer(mux)
 	t.Cleanup(s.Close)
 	return s
 }

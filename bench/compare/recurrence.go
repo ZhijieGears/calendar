@@ -136,7 +136,7 @@ func ownShifts(in Input) func() string {
 var recurrenceParts = []Part{
 	{"重复规则展开", recurrenceInputs, []Candidate{
 		{Own, ownRecurrence, "own"},
-		{"teambition/rrule-go 直接用", teambitionRecurrence, "rrule-go"},
+		{"teambition/rrule-go", teambitionRecurrence, "rrule-go"},
 		{"stephens2424/rrule", stephensRecurrence, "stephens-rrule"},
 	}},
 	{"班次日历", shiftInputs, []Candidate{

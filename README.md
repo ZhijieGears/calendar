@@ -52,7 +52,7 @@
 - 每个值分配的内存 1 KiB 以内（节气一次给出 24 个日期，4 KiB 以内）；
 - 整个包的常驻内存 64 KiB 以内。
 
-还没有测量；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），常驻内存由 `bench/footprint/` 里每个候选单独的程序量，`bench/run.sh <输出> <部分名>…` 跑一轮。
+还没有测量；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），常驻内存由 `bench/footprint/` 里每个候选单独的程序量；用 devkit 的 `gearbench <部分名>…` 量（每轮把每个候选跑 5 次取中位数，连跑两轮，量完把读数写进 `candidates.yaml`；用法与 `bench/` 的约定见 devkit 的 README）。
 
 ## 候选与选择
 

@@ -75,7 +75,7 @@ functions:
     - part: 按月与年加减
       status: 进行中
       note: 按月、年加减从对应日到对应日，到期月没有对应日的取月末；可选月末对月末
-      refs: [{title: 中华人民共和国民法典 第二百零二条}, {title: Código Civil 第 5 条, url: https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763}]
+      refs: [{title: 中华人民共和国民法典 第二百零二条}, {title: Código Civil 第 5 条, url: "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"}]
       candidates:
         - {own: true, lang: go, cases: 8/8, chosen: true}
         - {name: dromara/carbon, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, cases: 7/8, why: 没有月末对月末}

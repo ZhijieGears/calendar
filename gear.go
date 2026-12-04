@@ -3,6 +3,7 @@ package calendar
 import (
 	"context"
 	_ "embed"
+	"net/http"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 
@@ -76,7 +77,7 @@ func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	}}
 }
 
-func Server(g *Gear) (*gen.Server, error) {
+func Handler(g *Gear) (http.Handler, error) {
 	return gen.NewServer(g,
 		gen.WithErrorHandler(gearkit.ErrorHandler),
 		gen.WithNotFound(gearkit.NotFound),
