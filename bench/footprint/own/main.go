@@ -1,6 +1,8 @@
 package main
 
 import (
+	"strings"
+
 	"github.com/ZhijieGears/calendar/gen"
 	"github.com/ZhijieGears/calendar/ops"
 
@@ -21,5 +23,6 @@ func main() {
 		ops.SolarTerms(measure.Date(v).Year())
 		ops.PeriodOf(rules, v)
 		ops.AddToDate(&add, working, v)
+		ops.ExpandRecurrence(gen.Recurrence{Recurrence: "DTSTART;TZID=Europe/Madrid:" + strings.ReplaceAll(v, "-", "") + "T100000\nRRULE:FREQ=WEEKLY;COUNT=10"})
 	})
 }

@@ -50,6 +50,29 @@ type Invoker interface {
 	//
 	// POST /dates/between
 	CountBetween(ctx context.Context, request *BetweenRequest) (*CountBetweenOK, error)
+	// ExpandRecurrence invokes expandRecurrence operation.
+	//
+	// Recurrence holds the content lines of one recurrence set, one per line (folded lines are unfolded):
+	// a DTSTART, at most one RRULE and any RDATE and EXDATE, as in a VEVENT. DTSTART is the first
+	// occurrence and counts in COUNT, also when the rule would not give it (RFC 5545 sections 3.8.5.3 and
+	// 3.3.10). Times in a time zone (TZID, an IANA time zone name) are expanded in local time, so a weekly
+	// 10:00 stays at 10:00 across daylight saving changes; a local time that does not exist on a day is
+	// moved forward by the length of the gap (RFC 5545 section 3.3.5). Occurrences are written like
+	// DTSTART: a date (2026-12-04) for DATE values, a local date-time (2026-12-04T10:00:00) for floating
+	// times, a UTC date-time (2026-12-04T09:00:00Z) for UTC times, and a date-time with its UTC offset
+	// (2026-12-04T10:00:00+01:00) for times in a time zone.
+	//
+	// POST /recurrence/expand
+	ExpandRecurrence(ctx context.Context, request *RecurrenceRequest) (*ExpandRecurrenceOK, error)
+	// ExpandShifts invokes expandShifts operation.
+	//
+	// Pattern is the cycle of shift codes, one a day, chosen by the caller ("D" day, "N" night, "" off
+	// ...). The day anchor has the first code of the cycle; every other day has the code its distance from
+	// anchor gives, before anchor as well. Several crews on one pattern are several values with anchors a
+	// few days apart.
+	//
+	// POST /shifts/expand
+	ExpandShifts(ctx context.Context, request *ShiftRequest) (*ExpandShiftsOK, error)
 	// FromCalendarDate invokes fromCalendarDate operation.
 	//
 	// The calendars and ranges of toCalendarDate.
@@ -297,6 +320,183 @@ func (c *Client) sendCountBetween(ctx context.Context, request *BetweenRequest) 
 
 	stage = "DecodeResponse"
 	result, err := decodeCountBetweenResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ExpandRecurrence invokes expandRecurrence operation.
+//
+// Recurrence holds the content lines of one recurrence set, one per line (folded lines are unfolded):
+// a DTSTART, at most one RRULE and any RDATE and EXDATE, as in a VEVENT. DTSTART is the first
+// occurrence and counts in COUNT, also when the rule would not give it (RFC 5545 sections 3.8.5.3 and
+// 3.3.10). Times in a time zone (TZID, an IANA time zone name) are expanded in local time, so a weekly
+// 10:00 stays at 10:00 across daylight saving changes; a local time that does not exist on a day is
+// moved forward by the length of the gap (RFC 5545 section 3.3.5). Occurrences are written like
+// DTSTART: a date (2026-12-04) for DATE values, a local date-time (2026-12-04T10:00:00) for floating
+// times, a UTC date-time (2026-12-04T09:00:00Z) for UTC times, and a date-time with its UTC offset
+// (2026-12-04T10:00:00+01:00) for times in a time zone.
+//
+// POST /recurrence/expand
+func (c *Client) ExpandRecurrence(ctx context.Context, request *RecurrenceRequest) (*ExpandRecurrenceOK, error) {
+	res, err := c.sendExpandRecurrence(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendExpandRecurrence(ctx context.Context, request *RecurrenceRequest) (res *ExpandRecurrenceOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("expandRecurrence"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/recurrence/expand"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ExpandRecurrenceOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/recurrence/expand"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeExpandRecurrenceRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeExpandRecurrenceResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ExpandShifts invokes expandShifts operation.
+//
+// Pattern is the cycle of shift codes, one a day, chosen by the caller ("D" day, "N" night, "" off
+// ...). The day anchor has the first code of the cycle; every other day has the code its distance from
+// anchor gives, before anchor as well. Several crews on one pattern are several values with anchors a
+// few days apart.
+//
+// POST /shifts/expand
+func (c *Client) ExpandShifts(ctx context.Context, request *ShiftRequest) (*ExpandShiftsOK, error) {
+	res, err := c.sendExpandShifts(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendExpandShifts(ctx context.Context, request *ShiftRequest) (res *ExpandShiftsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("expandShifts"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/shifts/expand"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ExpandShiftsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/shifts/expand"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeExpandShiftsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeExpandShiftsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

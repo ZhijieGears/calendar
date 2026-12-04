@@ -60,6 +60,14 @@ func (g *Gear) CountBetween(_ context.Context, req *gen.BetweenRequest) (*gen.Co
 	})}, nil
 }
 
+func (g *Gear) ExpandRecurrence(_ context.Context, req *gen.RecurrenceRequest) (*gen.ExpandRecurrenceOK, error) {
+	return &gen.ExpandRecurrenceOK{Results: each(req.Values, ops.ExpandRecurrence)}, nil
+}
+
+func (g *Gear) ExpandShifts(_ context.Context, req *gen.ShiftRequest) (*gen.ExpandShiftsOK, error) {
+	return &gen.ExpandShiftsOK{Results: each(req.Values, ops.ExpandShifts)}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

@@ -83,6 +83,14 @@ var run = map[string]func(t testing.TB, c map[string]any) marshaler{
 		r := CountBetween(req.Unit, NewWorkingDays(req.WorkingDays), decode[gen.DateRange](t, c["value"]))
 		return &r
 	},
+	"expand-recurrence.json": func(t testing.TB, c map[string]any) marshaler {
+		r := ExpandRecurrence(decode[gen.Recurrence](t, c["value"]))
+		return &r
+	},
+	"expand-shifts.json": func(t testing.TB, c map[string]any) marshaler {
+		r := ExpandShifts(decode[gen.ShiftPattern](t, c["value"]))
+		return &r
+	},
 	"solar-terms.json": func(t testing.TB, c map[string]any) marshaler {
 		r := SolarTerms(decode[int](t, c["value"]))
 		return &r

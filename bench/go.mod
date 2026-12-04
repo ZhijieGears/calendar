@@ -14,6 +14,8 @@ require (
 	github.com/jinzhu/now v1.1.5
 	github.com/mshafiee/jalali v1.1.0
 	github.com/rickar/cal/v2 v2.1.35
+	github.com/stephens2424/rrule v1.2.0
+	github.com/teambition/rrule-go v1.8.2
 	github.com/yaa110/go-persian-calendar v1.3.0
 )
 

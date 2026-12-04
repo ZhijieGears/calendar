@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.2.0
+  version: 0.3.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -177,6 +177,63 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/CountResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /recurrence/expand:
+    post:
+      operationId: expandRecurrence
+      summary: The occurrences of iCalendar recurrence sets (RFC 5545 DTSTART, RRULE, RDATE and EXDATE)
+      description: |
+        recurrence holds the content lines of one recurrence set, one per line (folded lines are unfolded): a DTSTART,
+        at most one RRULE and any RDATE and EXDATE, as in a VEVENT. DTSTART is the first occurrence and counts in
+        COUNT, also when the rule would not give it (RFC 5545 sections 3.8.5.3 and 3.3.10). Times in a time zone (TZID, an IANA time zone name) are expanded in local time,
+        so a weekly 10:00 stays at 10:00 across daylight saving changes; a local time that does not exist on a day
+        is moved forward by the length of the gap (RFC 5545 section 3.3.5).
+        Occurrences are written like DTSTART: a date (2026-12-04) for DATE values, a local date-time
+        (2026-12-04T10:00:00) for floating times, a UTC date-time (2026-12-04T09:00:00Z) for UTC times, and a
+        date-time with its UTC offset (2026-12-04T10:00:00+01:00) for times in a time zone.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RecurrenceRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/RecurrenceResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /shifts/expand:
+    post:
+      operationId: expandShifts
+      summary: The shift of each day of a rotating shift pattern over a range of dates
+      description: |
+        pattern is the cycle of shift codes, one a day, chosen by the caller ("D" day, "N" night, "" off ...). The day
+        anchor has the first code of the cycle; every other day has the code its distance from anchor gives, before
+        anchor as well. Several crews on one pattern are several values with anchors a few days apart.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ShiftRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ShiftResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -208,7 +265,10 @@ components:
         range: outside the range the operation covers (dates: 0001-01-01 to 9999-12-31).
         month: the month code does not exist in that year of that calendar.
         day: the day does not exist in that month.
-      x-extensible-enum: [empty, date, range, month, day]
+        rule: a recurrence set that RFC 5545 does not allow or this Gear does not read (a missing DTSTART, two
+        RRULEs, an RDATE of PERIOD values).
+        time_zone: a TZID that is not an IANA time zone name.
+      x-extensible-enum: [empty, date, range, month, day, rule, time_zone]
     Calendar:
       type: string
       enum: [chinese, hebrew, islamic-umalqura, islamic-civil, persian]
@@ -419,3 +479,68 @@ components:
           type: array
           items: {$ref: '#/components/schemas/ValueProblem'}
         count: {type: integer}
+    Recurrence:
+      type: object
+      required: [recurrence]
+      properties:
+        recurrence: {type: string, maxLength: 8192, description: "Content lines, for example DTSTART;TZID=Europe/Madrid:20260105T100000 and RRULE:FREQ=WEEKLY;BYDAY=MO"}
+        from: {type: string, maxLength: 32, description: "Only occurrences at or after this local date or date-time (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS, in the time zone of DTSTART)"}
+        to: {type: string, maxLength: 32, description: "Only occurrences before this local date or date-time"}
+        limit: {type: integer, minimum: 1, maximum: 10000, description: At most this many occurrences; 100 when absent}
+    RecurrenceRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {$ref: '#/components/schemas/Recurrence'}
+    RecurrenceResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {$ref: '#/components/schemas/Recurrence'}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        occurrences:
+          type: array
+          items: {type: string}
+          description: In time order, written like DTSTART (see the operation)
+        more: {type: boolean, description: There are further occurrences before to that limit left out}
+    ShiftPattern:
+      type: object
+      required: [pattern, anchor, from, to]
+      properties:
+        pattern:
+          type: array
+          minItems: 1
+          maxItems: 366
+          items: {type: string, maxLength: 16}
+        anchor: {type: string, maxLength: 32, description: The date with the first code of the pattern}
+        from: {type: string, maxLength: 32, description: First date to give}
+        to: {type: string, maxLength: 32, description: Last date to give, at most 3660 days after from}
+    ShiftRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {$ref: '#/components/schemas/ShiftPattern'}
+    ShiftResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {$ref: '#/components/schemas/ShiftPattern'}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        shifts:
+          type: array
+          items: {type: string}
+          description: The code of each day from from to to

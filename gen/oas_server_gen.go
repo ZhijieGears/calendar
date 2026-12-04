@@ -31,6 +31,29 @@ type Handler interface {
 	//
 	// POST /dates/between
 	CountBetween(ctx context.Context, req *BetweenRequest) (*CountBetweenOK, error)
+	// ExpandRecurrence implements expandRecurrence operation.
+	//
+	// Recurrence holds the content lines of one recurrence set, one per line (folded lines are unfolded):
+	// a DTSTART, at most one RRULE and any RDATE and EXDATE, as in a VEVENT. DTSTART is the first
+	// occurrence and counts in COUNT, also when the rule would not give it (RFC 5545 sections 3.8.5.3 and
+	// 3.3.10). Times in a time zone (TZID, an IANA time zone name) are expanded in local time, so a weekly
+	// 10:00 stays at 10:00 across daylight saving changes; a local time that does not exist on a day is
+	// moved forward by the length of the gap (RFC 5545 section 3.3.5). Occurrences are written like
+	// DTSTART: a date (2026-12-04) for DATE values, a local date-time (2026-12-04T10:00:00) for floating
+	// times, a UTC date-time (2026-12-04T09:00:00Z) for UTC times, and a date-time with its UTC offset
+	// (2026-12-04T10:00:00+01:00) for times in a time zone.
+	//
+	// POST /recurrence/expand
+	ExpandRecurrence(ctx context.Context, req *RecurrenceRequest) (*ExpandRecurrenceOK, error)
+	// ExpandShifts implements expandShifts operation.
+	//
+	// Pattern is the cycle of shift codes, one a day, chosen by the caller ("D" day, "N" night, "" off
+	// ...). The day anchor has the first code of the cycle; every other day has the code its distance from
+	// anchor gives, before anchor as well. Several crews on one pattern are several values with anchors a
+	// few days apart.
+	//
+	// POST /shifts/expand
+	ExpandShifts(ctx context.Context, req *ShiftRequest) (*ExpandShiftsOK, error)
 	// FromCalendarDate implements fromCalendarDate operation.
 	//
 	// The calendars and ranges of toCalendarDate.

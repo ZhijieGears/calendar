@@ -14,20 +14,24 @@ import (
 	"github.com/ZhijieGears/calendar/ops"
 )
 
+func readCases(file string) []map[string]any {
+	b, err := os.ReadFile(root("tests", "cases", file))
+	if err != nil {
+		panic(err)
+	}
+	var f struct {
+		Cases []map[string]any `json:"cases"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		panic(err)
+	}
+	return f.Cases
+}
+
 func opInputs(file string, keep func(params map[string]any) bool, want func(c map[string]any) string) func() []Input {
 	return func() []Input {
-		b, err := os.ReadFile(root("tests", "cases", file))
-		if err != nil {
-			panic(err)
-		}
-		var f struct {
-			Cases []map[string]any `json:"cases"`
-		}
-		if err := json.Unmarshal(b, &f); err != nil {
-			panic(err)
-		}
 		var out []Input
-		for _, c := range f.Cases {
+		for _, c := range readCases(file) {
 			p, _ := c["params"].(map[string]any)
 			if c["valid"] == true && keep(p) {
 				v, _ := c["value"].(string)
@@ -63,7 +67,11 @@ func request[T any](in Input) T {
 	for k, v := range in.Params {
 		r[k] = v
 	}
-	b, _ := json.Marshal(r)
+	return decodeJSON[T](r)
+}
+
+func decodeJSON[T any](v any) T {
+	b, _ := json.Marshal(v)
 	var out T
 	if err := json.Unmarshal(b, &out); err != nil {
 		panic(err)

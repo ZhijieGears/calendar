@@ -9,6 +9,8 @@ const (
 	ProblemRange gen.ValueProblem = "range"
 	ProblemMonth gen.ValueProblem = "month"
 	ProblemDay   gen.ValueProblem = "day"
+	ProblemRule  gen.ValueProblem = "rule"
+	ProblemZone  gen.ValueProblem = "time_zone"
 )
 
-var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay}
+var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay, ProblemRule, ProblemZone}

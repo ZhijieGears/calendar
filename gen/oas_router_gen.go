@@ -11,10 +11,10 @@ import (
 )
 
 var (
-	rn9AllowedHeaders = map[string]string{
+	rn12AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn5AllowedHeaders = map[string]string{
+	rn7AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn1AllowedHeaders = map[string]string{
@@ -23,10 +23,16 @@ var (
 	rn3AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
+	rn8AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn5AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 	rn6AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn7AllowedHeaders = map[string]string{
+	rn10AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 )
@@ -109,7 +115,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 						default:
 							s.notAllowed(w, r, notAllowedParams{
 								allowedMethods: "POST",
-								allowedHeaders: rn9AllowedHeaders,
+								allowedHeaders: rn12AllowedHeaders,
 								acceptPost:     "application/json",
 								acceptPatch:    "",
 							})
@@ -134,7 +140,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 						default:
 							s.notAllowed(w, r, notAllowedParams{
 								allowedMethods: "POST",
-								allowedHeaders: rn5AllowedHeaders,
+								allowedHeaders: rn7AllowedHeaders,
 								acceptPost:     "application/json",
 								acceptPatch:    "",
 							})
@@ -225,7 +231,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
-							allowedHeaders: rn6AllowedHeaders,
+							allowedHeaders: rn8AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
@@ -234,9 +240,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					return
 				}
 
-			case 's': // Prefix: "solar-terms"
+			case 'r': // Prefix: "recurrence/expand"
 
-				if l := len("solar-terms"); len(elem) >= l && elem[0:l] == "solar-terms" {
+				if l := len("recurrence/expand"); len(elem) >= l && elem[0:l] == "recurrence/expand" {
 					elem = elem[l:]
 				} else {
 					break
@@ -246,17 +252,81 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					// Leaf node.
 					switch r.Method {
 					case "POST":
-						s.handleSolarTermsRequest([0]string{}, elemIsEscaped, w, r)
+						s.handleExpandRecurrenceRequest([0]string{}, elemIsEscaped, w, r)
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
-							allowedHeaders: rn7AllowedHeaders,
+							allowedHeaders: rn5AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
 					}
 
 					return
+				}
+
+			case 's': // Prefix: "s"
+
+				if l := len("s"); len(elem) >= l && elem[0:l] == "s" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'h': // Prefix: "hifts/expand"
+
+					if l := len("hifts/expand"); len(elem) >= l && elem[0:l] == "hifts/expand" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleExpandShiftsRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn6AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 'o': // Prefix: "olar-terms"
+
+					if l := len("olar-terms"); len(elem) >= l && elem[0:l] == "olar-terms" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleSolarTermsRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn10AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
 				}
 
 			}
@@ -512,9 +582,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					}
 				}
 
-			case 's': // Prefix: "solar-terms"
+			case 'r': // Prefix: "recurrence/expand"
 
-				if l := len("solar-terms"); len(elem) >= l && elem[0:l] == "solar-terms" {
+				if l := len("recurrence/expand"); len(elem) >= l && elem[0:l] == "recurrence/expand" {
 					elem = elem[l:]
 				} else {
 					break
@@ -524,17 +594,81 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					// Leaf node.
 					switch method {
 					case "POST":
-						r.name = SolarTermsOperation
-						r.summary = "The 24 solar terms (节气) of Gregorian years, as dates in UTC+8 under GB/T 33661-2017, 1901 to 2100"
-						r.operationID = "solarTerms"
+						r.name = ExpandRecurrenceOperation
+						r.summary = "The occurrences of iCalendar recurrence sets (RFC 5545 DTSTART, RRULE, RDATE and EXDATE)"
+						r.operationID = "expandRecurrence"
 						r.operationGroup = ""
-						r.pathPattern = "/solar-terms"
+						r.pathPattern = "/recurrence/expand"
 						r.args = args
 						r.count = 0
 						return r, true
 					default:
 						return
 					}
+				}
+
+			case 's': // Prefix: "s"
+
+				if l := len("s"); len(elem) >= l && elem[0:l] == "s" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'h': // Prefix: "hifts/expand"
+
+					if l := len("hifts/expand"); len(elem) >= l && elem[0:l] == "hifts/expand" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = ExpandShiftsOperation
+							r.summary = "The shift of each day of a rotating shift pattern over a range of dates"
+							r.operationID = "expandShifts"
+							r.operationGroup = ""
+							r.pathPattern = "/shifts/expand"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'o': // Prefix: "olar-terms"
+
+					if l := len("olar-terms"); len(elem) >= l && elem[0:l] == "olar-terms" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = SolarTermsOperation
+							r.summary = "The 24 solar terms (节气) of Gregorian years, as dates in UTC+8 under GB/T 33661-2017, 1901 to 2100"
+							r.operationID = "solarTerms"
+							r.operationGroup = ""
+							r.pathPattern = "/solar-terms"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
 				}
 
 			}

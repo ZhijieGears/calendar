@@ -159,6 +159,8 @@ func TestRejectedRequests(t *testing.T) {
 			"unit": "business_day", "values": []any{map[string]string{"start": "2026-01-01", "end": "2026-01-02"}},
 			"working_days": map[string]any{"holidays": []string{"2026-02-30"}},
 		}},
+		{"limit too large", "/recurrence/expand", map[string]any{"values": []any{map[string]any{"recurrence": "DTSTART:20260101T090000", "limit": 10001}}}},
+		{"empty pattern", "/shifts/expand", map[string]any{"values": []any{map[string]any{"pattern": []string{}, "anchor": "2026-01-01", "from": "2026-01-01", "to": "2026-01-02"}}}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)

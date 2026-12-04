@@ -789,6 +789,34 @@ func (s *DateResult) SetDate(val OptDate) {
 	s.Date = val
 }
 
+type ExpandRecurrenceOK struct {
+	Results []RecurrenceResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ExpandRecurrenceOK) GetResults() []RecurrenceResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ExpandRecurrenceOK) SetResults(val []RecurrenceResult) {
+	s.Results = val
+}
+
+type ExpandShiftsOK struct {
+	Results []ShiftResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ExpandShiftsOK) GetResults() []ShiftResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ExpandShiftsOK) SetResults(val []ShiftResult) {
+	s.Results = val
+}
+
 type FromCalendarDateOK struct {
 	Results []GregorianDateResult `json:"results"`
 }
@@ -918,6 +946,52 @@ func (o OptAddRequestEndOfMonth) Get() (v AddRequestEndOfMonth, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptAddRequestEndOfMonth) Or(d AddRequestEndOfMonth) AddRequestEndOfMonth {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptBool returns new OptBool with value set to v.
+func NewOptBool(v bool) OptBool {
+	return OptBool{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptBool is optional bool.
+type OptBool struct {
+	Value bool
+	Set   bool
+}
+
+// IsSet returns true if OptBool was set.
+func (o OptBool) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptBool) Reset() {
+	var v bool
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptBool) SetTo(v bool) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptBool) Get() (v bool, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptBool) Or(d bool) bool {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1614,6 +1688,250 @@ func (s *ProblemStatusCode) SetStatusCode(val int) {
 // SetResponse sets the value of Response.
 func (s *ProblemStatusCode) SetResponse(val Problem) {
 	s.Response = val
+}
+
+// Ref: #/components/schemas/Recurrence
+type Recurrence struct {
+	// Content lines, for example DTSTART;TZID=Europe/Madrid:20260105T100000 and RRULE:FREQ=WEEKLY;BYDAY=MO.
+	Recurrence string `json:"recurrence"`
+	// Only occurrences at or after this local date or date-time (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS, in the
+	// time zone of DTSTART).
+	From OptString `json:"from"`
+	// Only occurrences before this local date or date-time.
+	To OptString `json:"to"`
+	// At most this many occurrences; 100 when absent.
+	Limit OptInt `json:"limit"`
+}
+
+// GetRecurrence returns the value of Recurrence.
+func (s *Recurrence) GetRecurrence() string {
+	return s.Recurrence
+}
+
+// GetFrom returns the value of From.
+func (s *Recurrence) GetFrom() OptString {
+	return s.From
+}
+
+// GetTo returns the value of To.
+func (s *Recurrence) GetTo() OptString {
+	return s.To
+}
+
+// GetLimit returns the value of Limit.
+func (s *Recurrence) GetLimit() OptInt {
+	return s.Limit
+}
+
+// SetRecurrence sets the value of Recurrence.
+func (s *Recurrence) SetRecurrence(val string) {
+	s.Recurrence = val
+}
+
+// SetFrom sets the value of From.
+func (s *Recurrence) SetFrom(val OptString) {
+	s.From = val
+}
+
+// SetTo sets the value of To.
+func (s *Recurrence) SetTo(val OptString) {
+	s.To = val
+}
+
+// SetLimit sets the value of Limit.
+func (s *Recurrence) SetLimit(val OptInt) {
+	s.Limit = val
+}
+
+// Ref: #/components/schemas/RecurrenceRequest
+type RecurrenceRequest struct {
+	Values []Recurrence `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *RecurrenceRequest) GetValues() []Recurrence {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *RecurrenceRequest) SetValues(val []Recurrence) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/RecurrenceResult
+type RecurrenceResult struct {
+	Value    Recurrence     `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// In time order, written like DTSTART (see the operation).
+	Occurrences []string `json:"occurrences"`
+	// There are further occurrences before to that limit left out.
+	More OptBool `json:"more"`
+}
+
+// GetValue returns the value of Value.
+func (s *RecurrenceResult) GetValue() Recurrence {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *RecurrenceResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *RecurrenceResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetOccurrences returns the value of Occurrences.
+func (s *RecurrenceResult) GetOccurrences() []string {
+	return s.Occurrences
+}
+
+// GetMore returns the value of More.
+func (s *RecurrenceResult) GetMore() OptBool {
+	return s.More
+}
+
+// SetValue sets the value of Value.
+func (s *RecurrenceResult) SetValue(val Recurrence) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *RecurrenceResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *RecurrenceResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetOccurrences sets the value of Occurrences.
+func (s *RecurrenceResult) SetOccurrences(val []string) {
+	s.Occurrences = val
+}
+
+// SetMore sets the value of More.
+func (s *RecurrenceResult) SetMore(val OptBool) {
+	s.More = val
+}
+
+// Ref: #/components/schemas/ShiftPattern
+type ShiftPattern struct {
+	Pattern []string `json:"pattern"`
+	// The date with the first code of the pattern.
+	Anchor string `json:"anchor"`
+	// First date to give.
+	From string `json:"from"`
+	// Last date to give.
+	To string `json:"to"`
+}
+
+// GetPattern returns the value of Pattern.
+func (s *ShiftPattern) GetPattern() []string {
+	return s.Pattern
+}
+
+// GetAnchor returns the value of Anchor.
+func (s *ShiftPattern) GetAnchor() string {
+	return s.Anchor
+}
+
+// GetFrom returns the value of From.
+func (s *ShiftPattern) GetFrom() string {
+	return s.From
+}
+
+// GetTo returns the value of To.
+func (s *ShiftPattern) GetTo() string {
+	return s.To
+}
+
+// SetPattern sets the value of Pattern.
+func (s *ShiftPattern) SetPattern(val []string) {
+	s.Pattern = val
+}
+
+// SetAnchor sets the value of Anchor.
+func (s *ShiftPattern) SetAnchor(val string) {
+	s.Anchor = val
+}
+
+// SetFrom sets the value of From.
+func (s *ShiftPattern) SetFrom(val string) {
+	s.From = val
+}
+
+// SetTo sets the value of To.
+func (s *ShiftPattern) SetTo(val string) {
+	s.To = val
+}
+
+// Ref: #/components/schemas/ShiftRequest
+type ShiftRequest struct {
+	Values []ShiftPattern `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *ShiftRequest) GetValues() []ShiftPattern {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *ShiftRequest) SetValues(val []ShiftPattern) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/ShiftResult
+type ShiftResult struct {
+	Value    ShiftPattern   `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// The code of each day from from to to.
+	Shifts []string `json:"shifts"`
+}
+
+// GetValue returns the value of Value.
+func (s *ShiftResult) GetValue() ShiftPattern {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *ShiftResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *ShiftResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetShifts returns the value of Shifts.
+func (s *ShiftResult) GetShifts() []string {
+	return s.Shifts
+}
+
+// SetValue sets the value of Value.
+func (s *ShiftResult) SetValue(val ShiftPattern) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *ShiftResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *ShiftResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetShifts sets the value of Shifts.
+func (s *ShiftResult) SetShifts(val []string) {
+	s.Shifts = val
 }
 
 // Ref: #/components/schemas/SolarTerm

@@ -10,6 +10,8 @@ operations:
   periodOf: {call: request}
   addToDate: {call: request}
   countBetween: {call: request}
+  expandRecurrence: {call: request}
+  expandShifts: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

@@ -1,0 +1,173 @@
+{
+ "operation": "expandShifts",
+ "note": "Shift patterns (four crews on two days, two nights and four days off; a 2-2-3 pattern; a one-day cycle), with each day counted from anchor, also before it.",
+ "cases": [
+  {
+   "value": {
+    "pattern": [
+     "D",
+     "D",
+     "N",
+     "N",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "anchor": "2026-01-01",
+    "from": "2026-01-01",
+    "to": "2026-01-10"
+   },
+   "valid": true,
+   "problems": [],
+   "shifts": [
+    "D",
+    "D",
+    "N",
+    "N",
+    "",
+    "",
+    "",
+    "",
+    "D",
+    "D"
+   ]
+  },
+  {
+   "value": {
+    "pattern": [
+     "D",
+     "D",
+     "N",
+     "N",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "anchor": "2026-01-03",
+    "from": "2026-01-01",
+    "to": "2026-01-10"
+   },
+   "valid": true,
+   "problems": [],
+   "shifts": [
+    "",
+    "",
+    "D",
+    "D",
+    "N",
+    "N",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "value": {
+    "pattern": [
+     "D",
+     "D",
+     "",
+     "",
+     "D",
+     "D",
+     "D",
+     "",
+     "",
+     "D",
+     "D",
+     "",
+     "",
+     ""
+    ],
+    "anchor": "2026-02-23",
+    "from": "2026-02-27",
+    "to": "2026-03-03"
+   },
+   "valid": true,
+   "problems": [],
+   "shifts": [
+    "D",
+    "D",
+    "D",
+    "",
+    ""
+   ]
+  },
+  {
+   "value": {
+    "pattern": [
+     "A"
+    ],
+    "anchor": "2026-01-01",
+    "from": "2024-02-28",
+    "to": "2024-03-01"
+   },
+   "valid": true,
+   "problems": [],
+   "shifts": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "value": {
+    "pattern": [
+     "D"
+    ],
+    "anchor": "2026-02-30",
+    "from": "2026-01-01",
+    "to": "2026-01-02"
+   },
+   "valid": false,
+   "problems": [
+    "date"
+   ]
+  },
+  {
+   "value": {
+    "pattern": [
+     "D"
+    ],
+    "anchor": "2026-01-01",
+    "from": "2026-01-02",
+    "to": "2026-01-01"
+   },
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "value": {
+    "pattern": [
+     "D"
+    ],
+    "anchor": "2026-01-01",
+    "from": "2015-12-24",
+    "to": "2026-01-01"
+   },
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "value": {
+    "pattern": [
+     "D"
+    ],
+    "anchor": "",
+    "from": "2026-01-01",
+    "to": "2026-01-01"
+   },
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

@@ -38,6 +38,34 @@ func encodeCountBetweenRequest(
 	return nil
 }
 
+func encodeExpandRecurrenceRequest(
+	req *RecurrenceRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeExpandShiftsRequest(
+	req *ShiftRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeFromCalendarDateRequest(
 	req *FromCalendarDateRequest,
 	r *http.Request,
