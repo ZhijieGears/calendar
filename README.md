@@ -63,24 +63,30 @@
 - 每个值分配的内存 1 KiB 以内（节气一次给出 24 个日期，4 KiB 以内）；
 - 整个包的常驻内存 64 KiB 以内。
 
-还没有测量；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），常驻内存由 `bench/footprint/` 里每个候选单独的程序量；用 devkit 的 `gearbench <部分名>…` 量（每轮把每个候选跑 5 次取中位数，连跑两轮，量完把读数写进 `candidates.yaml`；用法与 `bench/` 的约定见 devkit 的 README）。
+量到的结果（gearbench v0.4.0，提交 69182e6，性能电源模式，两轮；量的时候另一个会话的程序占着 4.1–4.6 个核，机器有负载，两轮之间的差别以内都算波动；原始输出在 [`bench/results/2026-12-04-69182e6/`](bench/results/2026-12-04-69182e6/)）：
+
+- 达到：五种历法每个值 0.24–0.40 µs，自然周期、财务期、按月与年加减、工作日、班次日历 0.16–0.58 µs，分配都在 1 KiB 以内；节气一次给 24 个日期，4.3–4.4 µs、2.3 KiB。
+- 没达到：相对时间每个值 2.8–3.0 µs；常驻内存约 313 KiB（整个包，所有部分共用这一份）。按堆剖析（`bench/heapprof`），大头是相对时间三种语言预先编译的正则（约 210 KiB）与生成代码 `gen` 带进来的 `dlclark/regexp2` 的表（约 130 KiB，只要用 ogen 生成的服务端就有）。
+- 不按单个值算的：重复规则展开每组规则约 30 µs（一组展开出几十个日期）；iCalendar 每段约 104 µs、vCard 约 52–55 µs，都是整段读成 jCal、jCard 再写回。量完发现 iCalendar 与 vCard 每次转义都重建一个 `strings.Replacer`，改成包级变量后单次试跑约 42 µs 与 17 µs，要重新量这两部分。
+
+对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），常驻内存由 `bench/footprint/` 里每个候选单独的程序量；用 devkit 的 `gearbench <部分名>…` 量（每轮把每个候选跑 5 次取中位数，连跑两轮，量完把读数写进 `candidates.yaml`；用法与 `bench/` 的约定见 devkit 的 README）。
 
 ## 候选与选择
 
 每个候选先跑同一批输入（用例加上原表的每个月初一与月末），只有全部对的才有资格；合格的里面比实测的耗时、CPU、分配与常驻内存。库的那一份包括 Gear 调它之前要做的解析与转换（读日期、换成月份代码）。
 
-- 农历：`6tail/lunar-go` 与 `dromara/carbon` 在 2057 年九月初一上与天文台不同；`Lofanmi/chinese-calendar-golang` 全对，待测量后与自己的表比较。`nosixtools/solarlunar` 没有许可证，不能用。
-- 节气：两个库都在 6 个年份上差一天，`Lofanmi/chinese-calendar-golang` 还只从 1904 年开始、按机器的本地时区读北京时间的表；用自己的表。
-- 乌姆库拉历：`hablullah/go-hijri` 与自己的表都全对，待测量。
-- 伊斯兰表格历：`hablullah/go-hijri` 的纪元差 3 天；用自己的代码。
-- 希伯来历：`dromara/carbon` 在范围两端换算错，`hebcal/hebcal-go` 是 GPL-2.0；用自己的代码。
-- 波斯历：四个库都全对，待测量。
-- 自然周期：`jinzhu/now` 也全对，待测量；它不给标签，周号要用标准库另算。财务期没有库，自己写。
-- 按月与年加减：标准库的 `time.AddDate` 会溢出到下个月，`dromara/carbon` 不能月末对月末；用自己的代码。
-- 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`）；`stephens2424/rrule` 在 52 个用例上错 16 个。
-- iCalendar 与 vCard：没有做 jCal、jCard 的 Go 库；读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子；自己写。
-- 相对时间：`olebedev/when` 读中文时崩溃，`markusmobius/go-dateparser` 三种语言都读不了大部分用例，另外两个库只有英语；自己写。
-- 工作日：`rickar/cal` 也全对，待测量；它逐日判断，自己的按周整段计数，耗时与天数无关。
+- 农历：用自己的表，约 0.39 µs；唯一也全对的 `Lofanmi/chinese-calendar-golang` 约 1.46 µs，慢约 3.7 倍。`6tail/lunar-go`（约 51 µs，现算）与 `dromara/carbon` 在 2057 年九月初一上与天文台不同；`nosixtools/solarlunar` 没有许可证，不能用。
+- 节气：用自己的表；两个库都在 6 个年份上差一天，`Lofanmi/chinese-calendar-golang` 还只从 1904 年开始、按机器的本地时区读北京时间的表。
+- 乌姆库拉历：用自己的表，约 0.30 µs；`hablullah/go-hijri` 也全对，约 0.94 µs，慢约 3 倍。
+- 伊斯兰表格历：用自己的代码；`hablullah/go-hijri` 的纪元差 3 天。
+- 希伯来历：用自己的代码；`dromara/carbon` 在范围两端换算错，`hebcal/hebcal-go` 是 GPL-2.0。
+- 波斯历：用自己的代码，约 0.30 µs；`jalaali/go-jalaali`、`yaa110/go-persian-calendar`、`mshafiee/jalali` 也全对，0.37–0.46 µs，两轮都比自己的慢，差别超出波动；`dromara/carbon` 1.2–1.5 µs。
+- 自然周期：用自己的代码，与财务期共用；`jinzhu/now` 也全对，两轮的耗时（0.47–0.68 对 0.35–0.51 µs）差别在波动以内，算相当，但它不给标签、周号要用标准库另算，每个值多分配约 45 B。财务期没有库。
+- 按月与年加减：用自己的代码；标准库的 `time.AddDate` 会溢出到下个月，`dromara/carbon` 不能月末对月末。
+- 工作日：用自己的代码，约 0.29 µs；`rickar/cal` 也全对，逐日判断，约 10 µs，慢约 35 倍。
+- 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`），耗时与直接调它相当（约 30 对 31 µs，在波动以内）；`stephens2424/rrule` 在 52 个用例上错 16 个。
+- iCalendar 与 vCard：自己写；没有做 jCal、jCard 的 Go 库，读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子。这几个库只读进自己的模型再写回，量到的比自己的快 2–4 倍；自己的还要生成与读 jCal、jCard。
+- 相对时间：自己写；`olebedev/when` 读中文时崩溃，`markusmobius/go-dateparser` 三种语言都读不了大部分用例（约 100 µs，常驻多约 4 MiB），另外两个库只有英语。
 
 ## 版本
 

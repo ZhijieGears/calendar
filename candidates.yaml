@@ -6,7 +6,7 @@ functions:
       note: iCalendar 与 jCal 互转；属性与参数保持原来的顺序，值按 RFC 5545 的默认类型或 VALUE 换成 jCal 的形式，值不合它的类型时照 RFC 7265 第 5.1 节记为 unknown、保留原文；RFC 5545 第 3 节印出的每个内容行都能读、写回、再读不变。比较时各候选读进自己的模型再写回，比留下了什么
       refs: [{title: RFC 5545, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: RFC 7265 jCal, url: https://www.rfc-editor.org/rfc/rfc7265}, {title: RFC 6868, url: https://www.rfc-editor.org/rfc/rfc6868}, {title: icalendar 7.3.2（算 jCal 用例的参照）, url: https://pypi.org/project/icalendar/}]
       candidates:
-        - {own: true, lang: go, cases: 13/13, ns: [104045, 103174], cpu: [183328, 182438], alloc: [92038, 92108], mem: [320264, 322560], chosen: true, note: 没有做 jCal 的 Go 库，内容行、值的类型与 jCal 都自己写}
+        - {own: true, lang: go, cases: 13/13, ns: [104045, 103174], cpu: [183328, 182438], alloc: [92038, 92108], mem: [320264, 322560], chosen: true, note: 没有做 jCal 的 Go 库，内容行、值的类型与 jCal 都自己写；读数量在 69182e6 上，那时每次转义都重建 strings.Replacer，改掉以后要重新量}
         - {name: arran4/golang-ical, project: https://github.com/arran4/golang-ical, version: v0.3.8, lang: go, license: Apache-2.0, cases: 10/13, ns: [45430, 45334], cpu: [65961, 66318], alloc: [23469, 23523], mem: [56752, 54960], why: 写回时把 CATEGORIES 等多值属性的逗号转义成一个值，给参数值加反斜杠（DELEGATED-TO 的 mailto\:），REQUEST-STATUS 的分号也被转义；没有 jCal}
         - {name: emersion/go-ical, project: https://github.com/emersion/go-ical, version: v0.0.0-20261112170022-46c5b53a1723, lang: go, license: MIT, cases: 10/13, ns: [25521, 24497], cpu: [42242, 41216], alloc: [18291, 18291], mem: [57208, 56328], why: RFC 5545 第 4 节的 VFREEBUSY 例子写不回去（编码时报错）；没有 jCal}
         - {name: apognu/gocal, project: https://github.com/apognu/gocal, version: v0.9.1, lang: go, license: MIT, why: 只把 VEVENT 读成自己的事件结构，没有通用的组件与属性，也不能写回}
@@ -15,7 +15,7 @@ functions:
       note: vCard 与 jCard 互转；分组变成 group 参数，version 排第一，结构化的值（N、ADR、ORG、GENDER、CLIENTPIDMAP）变成数组，值不合它的类型时照 RFC 7095 第 5.1 节记为 unknown、保留原文；RFC 6350 第 5、6 节印出的内容行除第 5.4 节一个印错的都能读、写回、再读不变
       refs: [{title: RFC 6350, url: https://www.rfc-editor.org/rfc/rfc6350}, {title: RFC 7095 jCard, url: https://www.rfc-editor.org/rfc/rfc7095}]
       candidates:
-        - {own: true, lang: go, cases: 12/12, ns: [51747, 55464], cpu: [106709, 108414], alloc: [65475, 65471], mem: [320264, 322560], chosen: true, note: 与 iCalendar 共用内容行的读写}
+        - {own: true, lang: go, cases: 12/12, ns: [51747, 55464], cpu: [106709, 108414], alloc: [65475, 65471], mem: [320264, 322560], chosen: true, note: 与 iCalendar 共用内容行的读写；读数量在 69182e6 上，那时每次转义都重建 strings.Replacer，改掉以后要重新量}
         - {name: emersion/go-vcard, project: https://github.com/emersion/go-vcard, version: v0.1.0, lang: go, license: MIT, cases: 9/12, ns: [12142, 12734], cpu: [20260, 20843], alloc: [9513, 9513], mem: [38312, 37144], why: 写回时把 N、ADR、NICKNAME、CATEGORIES 里分隔多个值的逗号转义成一个值，GEO 的 URI 里的逗号也被转义；没有 jCard}
         - {name: mapaiva/vcard-go, project: https://github.com/mapaiva/vcard-go, version: v1.2.0, lang: go, license: MIT, why: 读进固定的几个字段，别的属性与参数丢掉}
   各国与地区的公共假日、调休与工作日计算:
@@ -27,7 +27,7 @@ functions:
       refs: [{title: GB/T 33661-2017 农历的编算和颁行}, {title: 香港天文台 公历与农历日期对照表 1901–2100（每年一个文件，T1901e.txt 至 T2100e.txt）, url: https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2026e.txt}, {title: 紫金山天文台《中国天文年历》（科学出版社，每年一册，只载当年；网上没有找到 1901–2100 年的朔与节气表）, url: https://www.pmo.cas.cn/}]
       candidates:
         - {own: true, lang: go, cases: 4952/4952, ns: [388, 399], cpu: [435, 444], alloc: [65, 65], mem: [320264, 322560], chosen: true, note: 按香港天文台的表查，每年一个 32 位整数}
-        - {name: Lofanmi/chinese-calendar-golang, project: https://github.com/Lofanmi/chinese-calendar-golang, version: v0.0.0-20250312143717-353343ff62ba, lang: go, license: MIT, cases: 4952/4952, ns: [1457, 1458], cpu: [1495, 1494], alloc: [48, 48], mem: [8984, 0], why: 全部用例通过，待实测比较}
+        - {name: Lofanmi/chinese-calendar-golang, project: https://github.com/Lofanmi/chinese-calendar-golang, version: v0.0.0-20250312143717-353343ff62ba, lang: go, license: MIT, cases: 4952/4952, ns: [1457, 1458], cpu: [1495, 1494], alloc: [48, 48], mem: [8984, 0], why: 全部用例通过，慢约 3.7 倍}
         - {name: 6tail/lunar-go, project: https://github.com/6tail/lunar-go, version: v1.4.7, lang: go, license: MIT, cases: 4950/4952, ns: [50895, 53373], cpu: [57881, 60037], alloc: [9515, 9515], mem: [49432, 52672], why: 2057 年九月初一与香港天文台不同；按寿星天文历现算，功能远多于换算（八字、黄历）}
         - {name: dromara/carbon lunar, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, cases: 4950/4952, ns: [630, 591], cpu: [701, 662], alloc: [96, 96], mem: [14864, 3424], why: 2057 年九月初一与香港天文台不同}
         - {name: nosixtools/solarlunar, project: https://github.com/nosixtools/solarlunar, version: v0.0.0-20211112060703-1b6dea7b4a19, lang: go, license: 无, why: 仓库没有许可证，不能用}
@@ -45,7 +45,7 @@ functions:
       refs: [{title: R.H. van Gent, The Umm al-Qura Calendar of Saudi Arabia, url: https://webspace.science.uu.nl/~gent0113/islam/ummalqura.htm}]
       candidates:
         - {own: true, lang: go, cases: 3488/3488, ns: [316, 285], cpu: [344, 314], alloc: [40, 40], mem: [320264, 322560], chosen: true, note: 每年 12 个字母记月长}
-        - {name: hablullah/go-hijri umm al-qura, project: https://github.com/hablullah/go-hijri, version: v1.0.2, lang: go, license: MIT, cases: 3488/3488, ns: [978, 905], cpu: [1016, 940], alloc: [48, 48], mem: [0, 0], why: 全部用例通过，待实测比较}
+        - {name: hablullah/go-hijri umm al-qura, project: https://github.com/hablullah/go-hijri, version: v1.0.2, lang: go, license: MIT, cases: 3488/3488, ns: [978, 905], cpu: [1016, 940], alloc: [48, 48], mem: [0, 0], why: 全部用例通过，慢约 3 倍}
     - part: 伊斯兰历（表格历）
       status: 进行中
       note: 30 年里第 2、5、7、10、13、16、18、21、24、26、29 年闰，纪元 622 年 7 月 16 日（儒略历，星期五）；与 convertdate 2.5.1 在 0001–9999 年每 37 天一个、共 98704 个日期上一致
@@ -67,10 +67,10 @@ functions:
       refs: [{title: 德黑兰大学地球物理研究所历法中心 闰年表 1206–1498, url: https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf}, {title: 同一张表的纯文本（CC0）, url: https://github.com/roozbehp/persiancalendar/blob/main/kabise.txt}]
       candidates:
         - {own: true, lang: go, cases: 590/590, ns: [300, 299], cpu: [330, 329], alloc: [40, 40], mem: [320264, 322560], chosen: true, note: 按闰年表查}
-        - {name: jalaali/go-jalaali, project: https://github.com/jalaali/go-jalaali, version: v0.1.0, lang: go, license: MIT, cases: 590/590, ns: [418, 457], cpu: [453, 494], alloc: [48, 48], mem: [384, 176], why: 全部用例通过，待实测比较}
-        - {name: yaa110/go-persian-calendar, project: https://github.com/yaa110/go-persian-calendar, version: v1.3.0, lang: go, license: MIT, cases: 590/590, ns: [420, 418], cpu: [456, 453], alloc: [48, 48], mem: [0, 0], why: 全部用例通过，待实测比较}
-        - {name: mshafiee/jalali, project: https://github.com/mshafiee/jalali, version: v1.1.0, lang: go, license: MIT, cases: 590/590, ns: [416, 370], cpu: [449, 404], alloc: [48, 48], mem: [0, 0], why: 全部用例通过，待实测比较}
-        - {name: dromara/carbon persian, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, cases: 590/590, ns: [1510, 1168], cpu: [1611, 1251], alloc: [136, 136], mem: [5848, 0], why: 全部用例通过，待实测比较}
+        - {name: jalaali/go-jalaali, project: https://github.com/jalaali/go-jalaali, version: v0.1.0, lang: go, license: MIT, cases: 590/590, ns: [418, 457], cpu: [453, 494], alloc: [48, 48], mem: [384, 176], why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
+        - {name: yaa110/go-persian-calendar, project: https://github.com/yaa110/go-persian-calendar, version: v1.3.0, lang: go, license: MIT, cases: 590/590, ns: [420, 418], cpu: [456, 453], alloc: [48, 48], mem: [0, 0], why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
+        - {name: mshafiee/jalali, project: https://github.com/mshafiee/jalali, version: v1.1.0, lang: go, license: MIT, cases: 590/590, ns: [416, 370], cpu: [449, 404], alloc: [48, 48], mem: [0, 0], why: 全部用例通过，两轮都比自己的慢（约 1.3 倍），差别超出波动}
+        - {name: dromara/carbon persian, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, cases: 590/590, ns: [1510, 1168], cpu: [1611, 1251], alloc: [136, 136], mem: [5848, 0], why: 全部用例通过，慢 4–5 倍}
   时区与夏令时:
     - {part: 时区, status: 未开始, note: 时区做成数据包（IANA 时区库，公有领域，gears.md 第 3.3 节），等数据包的格式发布；重复规则展开与相对时间带时区的结果取决于它}
   账期与周期：自然月、财务期、N 个工作日后:
@@ -80,7 +80,7 @@ functions:
       refs: [{title: ISO 8601-1:2019 日期与时间的表示（周与周号）}]
       candidates:
         - {own: true, lang: go, cases: 11/11, ns: [511, 354], cpu: [570, 396], alloc: [78, 78], mem: [320264, 322560], chosen: true}
-        - {name: jinzhu/now, project: https://github.com/jinzhu/now, version: v1.1.5, lang: go, license: MIT, uses: [Go 标准库 time.ISOWeek], cases: 11/11, ns: [683, 470], cpu: [776, 535], alloc: [123, 123], mem: [14968, 14472], why: 全部用例通过，待实测比较；周号与各周期的标签要另外拼}
+        - {name: jinzhu/now, project: https://github.com/jinzhu/now, version: v1.1.5, lang: go, license: MIT, uses: [Go 标准库 time.ISOWeek], cases: 11/11, ns: [683, 470], cpu: [776, 535], alloc: [123, 123], mem: [14968, 14472], why: 全部用例通过，耗时与自己的相当（两轮的差别在波动以内）；周号与各周期的标签要另外拼，每个值多分配约 45 B}
     - part: 财务期
       status: 进行中
       note: 财务年度从任一月的 1 至 28 日开始，按开始或结束的年份命名；财务月、季、半年随之；没有做财务期的 Go 库
@@ -101,7 +101,7 @@ functions:
       refs: [{title: 国务院办公厅关于2025年部分节假日安排的通知（国办发明电〔2024〕12号，用例的输入）, url: https://www.gov.cn/zhengce/content/202411/content_6986382.htm}]
       candidates:
         - {own: true, lang: go, cases: 13/13, ns: [304, 276], cpu: [316, 289], alloc: [16, 16], mem: [320264, 322560], chosen: true, note: 按周整段计数加上二分查找，耗时与 N 无关}
-        - {name: rickar/cal, project: https://github.com/rickar/cal, version: v2.1.35, lang: go, license: BSD-3-Clause, cases: 13/13, ns: [10112, 10013], cpu: [10862, 10730], alloc: [976, 976], mem: [0, 0], why: 全部用例通过，待实测比较；逐日判断，耗时随 N 增长；第 0 个工作日要自己往后滚}
+        - {name: rickar/cal, project: https://github.com/rickar/cal, version: v2.1.35, lang: go, license: BSD-3-Clause, cases: 13/13, ns: [10112, 10013], cpu: [10862, 10730], alloc: [976, 976], mem: [0, 0], why: 全部用例通过，逐日判断，慢约 35 倍且耗时随 N 增长；第 0 个工作日要自己往后滚}
   重复规则展开（RRULE）与班次日历:
     - part: 重复规则展开
       status: 进行中
