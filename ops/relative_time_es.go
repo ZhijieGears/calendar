@@ -1,7 +1,6 @@
 package ops
 
 import (
-	"regexp"
 	"strings"
 )
 
@@ -47,23 +46,24 @@ const (
 
 var (
 	esUnits = map[string]unit{"dia": unitDay, "semana": unitWeek, "mes": unitMonth, "ano": unitYear, "hora": unitHour, "minuto": unitMinute}
-	esAfter = []*regexp.Regexp{
-		regexp.MustCompile(`^(?:dentro de|en) ` + esNum + ` ` + esUnit + `$`),
-		regexp.MustCompile(`^` + esNum + ` ` + esUnit + ` (?:despues|mas tarde)$`),
+	esAfter = []*lazyRegexp{
+		lazy(`^(?:dentro de|en) `+esNum+` `+esUnit+`$`, "dentro de ", "en "),
+		lazy(`^`+esNum+` `+esUnit+` (?:despues|mas tarde)$`, "despues", "mas tarde"),
 	}
-	esAgo       = regexp.MustCompile(`^hace ` + esNum + ` ` + esUnit + `$`)
-	esHalfHour  = regexp.MustCompile(`^(?:dentro de|en) media hora$`)
+	esAgo       = lazy(`^hace `+esNum+` `+esUnit+`$`, "hace ")
+	esHalfHour  = lazy(`^(?:dentro de|en) media hora$`, "media hora")
 	esDays      = map[string]int{"hoy": 0, "manana": 1, "pasado manana": 2, "ayer": -1, "anteayer": -2, "antes de ayer": -2, "antier": -2}
 	esWeekdays  = map[string]int{"domingo": 0, "lunes": 1, "martes": 2, "miercoles": 3, "jueves": 4, "viernes": 5, "sabado": 6}
 	esDayName   = `(lunes|martes|miercoles|jueves|viernes|sabado|domingo)`
-	esBare      = regexp.MustCompile(`^(?:el )?` + esDayName + `$`)
-	esThis      = regexp.MustCompile(`^este ` + esDayName + `$`)
-	esComing    = regexp.MustCompile(`^(?:el )?(?:proximo ` + esDayName + `|` + esDayName + ` (?:que viene|proximo))$`)
-	esPast      = regexp.MustCompile(`^(?:el )?` + esDayName + ` pasado$`)
-	esOfWeek    = regexp.MustCompile(`^(?:el )?` + esDayName + ` de (esta semana|la semana que viene|la proxima semana|la semana pasada)$`)
-	esPeriodRe  = regexp.MustCompile(`^(?:(?:este|esta) (semana|mes|trimestre|ano|fin de semana)|(?:el|la) (semana|mes|trimestre|ano|fin de semana) (que viene|proxim[oa]|pasad[oa])|(?:el|la) proxim[oa] (semana|mes|trimestre|ano|fin de semana)|(?:el )?(fin de semana))$`)
-	esMonthPart = regexp.MustCompile(`^(?:a )?(principios|mediados|finales|fin|final) de(?:l)? (mes|este mes|mes que viene|proximo mes|mes pasado|ano|este ano|ano que viene|proximo ano|ano pasado)$`)
-	esTimeRe    = regexp.MustCompile(`^(?:a )?(?:las |la )?` + esNum + `(?::([0-9]{2})| y media| y cuarto| menos cuarto)?(?: en punto)?(?: de la (manana|tarde|noche|madrugada))?$`)
+	esDayNames  = []string{"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
+	esBare      = lazy(`^(?:el )?`+esDayName+`$`, esDayNames...)
+	esThis      = lazy(`^este `+esDayName+`$`, esDayNames...)
+	esComing    = lazy(`^(?:el )?(?:proximo `+esDayName+`|`+esDayName+` (?:que viene|proximo))$`, esDayNames...)
+	esPast      = lazy(`^(?:el )?`+esDayName+` pasado$`, esDayNames...)
+	esOfWeek    = lazy(`^(?:el )?`+esDayName+` de (esta semana|la semana que viene|la proxima semana|la semana pasada)$`, esDayNames...)
+	esPeriodRe  = lazy(`^(?:(?:este|esta) (semana|mes|trimestre|ano|fin de semana)|(?:el|la) (semana|mes|trimestre|ano|fin de semana) (que viene|proxim[oa]|pasad[oa])|(?:el|la) proxim[oa] (semana|mes|trimestre|ano|fin de semana)|(?:el )?(fin de semana))$`, "semana", "mes", "trimestre", "ano")
+	esMonthPart = lazy(`^(?:a )?(principios|mediados|finales|fin|final) de(?:l)? (mes|este mes|mes que viene|proximo mes|mes pasado|ano|este ano|ano que viene|proximo ano|ano pasado)$`, " de")
+	esTimeRe    = lazy(`^(?:a )?(?:las |la )?` + esNum + `(?::([0-9]{2})| y media| y cuarto| menos cuarto)?(?: en punto)?(?: de la (manana|tarde|noche|madrugada))?$`)
 	esYears     = map[string]int{"ano": 0, "este ano": 0, "ano que viene": 1, "proximo ano": 1, "ano pasado": -1}
 	esMonths    = map[string]int{"mes": 0, "este mes": 0, "mes que viene": 1, "proximo mes": 1, "mes pasado": -1}
 )
@@ -231,10 +231,10 @@ func esPoint(c RelativeContext, s string) (span, bool) {
 		if s[i] != ' ' {
 			continue
 		}
-		day, ok1 := esDay(c, s[:i])
-		h, mi, ok2 := esTime(s[i+1:])
-		if ok1 && ok2 {
-			return c.withTime(day, h, mi)
+		if h, mi, ok := esTime(s[i+1:]); ok {
+			if day, ok := esDay(c, s[:i]); ok {
+				return c.withTime(day, h, mi)
+			}
 		}
 	}
 	return span{}, false

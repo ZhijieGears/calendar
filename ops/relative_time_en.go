@@ -1,7 +1,6 @@
 package ops
 
 import (
-	"regexp"
 	"strings"
 )
 
@@ -24,18 +23,18 @@ const (
 
 var (
 	enUnits = map[string]unit{"day": unitDay, "week": unitWeek, "month": unitMonth, "year": unitYear, "hour": unitHour, "minute": unitMinute, "min": unitMinute}
-	enAfter = []*regexp.Regexp{
-		regexp.MustCompile(`^(?:in|after) ` + enNum + ` ` + enUnit + `$`),
-		regexp.MustCompile(`^` + enNum + ` ` + enUnit + ` (?:later|from now)$`),
+	enAfter = []*lazyRegexp{
+		lazy(`^(?:in|after) `+enNum+` `+enUnit+`$`, "in ", "after "),
+		lazy(`^`+enNum+` `+enUnit+` (?:later|from now)$`, "later", "from now"),
 	}
-	enAgo       = regexp.MustCompile(`^` + enNum + ` ` + enUnit + ` ago$`)
-	enHalfHour  = regexp.MustCompile(`^in half an hour$`)
+	enAgo       = lazy(`^`+enNum+` `+enUnit+` ago$`, " ago")
+	enHalfHour  = lazy(`^in half an hour$`, "half an hour")
 	enDays      = map[string]int{"today": 0, "tomorrow": 1, "the day after tomorrow": 2, "yesterday": -1, "the day before yesterday": -2}
 	enWeekdays  = map[string]int{"sunday": 0, "monday": 1, "tuesday": 2, "wednesday": 3, "thursday": 4, "friday": 5, "saturday": 6}
-	enWeekdayRe = regexp.MustCompile(`^(?:on )?(this |next |last )?` + enDayName + `$`)
-	enPeriodRe  = regexp.MustCompile(`^(?:the )?(this|next|last)? ?(week|month|quarter|year|weekend)$`)
-	enPartRe    = regexp.MustCompile(`^(?:at )?(?:the )?(beginning|start|middle|end) of (?:the )?(this |next |last )?(month|year)$`)
-	enTimeRe    = regexp.MustCompile(`^(?:at )?` + enNum + `(?::([0-9]{2}))?(?: ?(am|pm|a\.m\.|p\.m\.)| o'clock)?(?: (in the morning|in the afternoon|in the evening|at night|tonight))?$`)
+	enWeekdayRe = lazy(`^(?:on )?(this |next |last )?`+enDayName+`$`, "day")
+	enPeriodRe  = lazy(`^(?:the )?(this|next|last)? ?(week|month|quarter|year|weekend)$`, "week", "month", "quarter", "year")
+	enPartRe    = lazy(`^(?:at )?(?:the )?(beginning|start|middle|end) of (?:the )?(this |next |last )?(month|year)$`, " of ")
+	enTimeRe    = lazy(`^(?:at )?` + enNum + `(?::([0-9]{2}))?(?: ?(am|pm|a\.m\.|p\.m\.)| o'clock)?(?: (in the morning|in the afternoon|in the evening|at night|tonight))?$`)
 	enShorthand = map[string]string{"tonight": "today at 8 pm"}
 )
 

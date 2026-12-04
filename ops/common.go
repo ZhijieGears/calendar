@@ -98,4 +98,20 @@ func toTime(days int) time.Time {
 	return time.Date(y, time.Month(m), d, 0, 0, 0, 0, time.UTC)
 }
 
+func dateText(days int) string {
+	const d10 = "0123456789"
+	y, m, d := civilFromDays(days)
+	b := [10]byte{d10[y/1000], d10[y/100%10], d10[y/10%10], d10[y%10], '-', d10[m/10], d10[m%10], '-', d10[d/10], d10[d%10]}
+	return string(b[:])
+}
+
+func isASCII(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= 0x80 {
+			return false
+		}
+	}
+	return true
+}
+
 var minDay, maxDay = daysFromCivil(1, 1, 1), daysFromCivil(9999, 12, 31)

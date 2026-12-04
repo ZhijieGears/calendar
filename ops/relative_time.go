@@ -1,7 +1,6 @@
 package ops
 
 import (
-	"regexp"
 	"strings"
 	"time"
 
@@ -71,7 +70,7 @@ func (c RelativeContext) afterDuration(d time.Duration) span {
 
 func (c RelativeContext) format(day, sec int, exact *time.Time) string {
 	if sec < 0 {
-		return toTime(day).Format(time.DateOnly)
+		return dateText(day)
 	}
 	if exact != nil {
 		return exact.In(c.zone.loc).Format(time.RFC3339)
@@ -212,15 +211,15 @@ func (c RelativeContext) deadline(x span, included bool) (span, bool) {
 	return days(c.refDay, end), end >= c.refDay
 }
 
-var spaces = regexp.MustCompile(`\s+`)
+func asciiSpace(r rune) bool { return r == ' ' || r == '\t' || r == '\n' || r == '\f' || r == '\r' }
 
 func (c RelativeContext) normalize(s string) string {
 	s = strings.ToLower(strings.TrimSpace(s))
 	s = strings.TrimRight(s, ".,;!?。，！？")
 	if c.lang == gen.RelativeTimeRequestLanguageZh {
-		return spaces.ReplaceAllString(s, "")
+		return strings.Join(strings.FieldsFunc(s, asciiSpace), "")
 	}
-	if c.lang == gen.RelativeTimeRequestLanguageEs {
+	if c.lang == gen.RelativeTimeRequestLanguageEs && !isASCII(s) {
 		var b strings.Builder
 		for _, r := range norm.NFD.String(s) {
 			if r < 0x300 || r > 0x36f {
@@ -229,7 +228,13 @@ func (c RelativeContext) normalize(s string) string {
 		}
 		s = b.String()
 	}
-	return spaces.ReplaceAllString(s, " ")
+	return strings.Join(strings.FieldsFunc(s, asciiSpace), " ")
+}
+
+var grammars = map[gen.RelativeTimeRequestLanguage]grammar{
+	gen.RelativeTimeRequestLanguageZh: zhGrammar,
+	gen.RelativeTimeRequestLanguageEs: esGrammar,
+	gen.RelativeTimeRequestLanguageEn: enGrammar,
 }
 
 func ResolveRelativeTime(c RelativeContext, v string) gen.RelativeTimeResult {
@@ -243,11 +248,7 @@ func ResolveRelativeTime(c RelativeContext, v string) gen.RelativeTimeResult {
 		r.Problems = append(r.Problems, ProblemEmpty)
 		return r
 	}
-	g := map[gen.RelativeTimeRequestLanguage]grammar{
-		gen.RelativeTimeRequestLanguageZh: zhGrammar,
-		gen.RelativeTimeRequestLanguageEs: esGrammar,
-		gen.RelativeTimeRequestLanguageEn: enGrammar,
-	}[c.lang]
+	g := grammars[c.lang]
 	out, ok := g.parse(c, s)
 	if !ok {
 		r.Problems = append(r.Problems, ProblemPhrase)
