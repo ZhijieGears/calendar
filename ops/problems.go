@@ -1,0 +1,14 @@
+package ops
+
+import "github.com/ZhijieGears/calendar/gen"
+
+// ogen v1.27.0 generates no constants for an x-extensible-enum.
+const (
+	ProblemEmpty gen.ValueProblem = "empty"
+	ProblemDate  gen.ValueProblem = "date"
+	ProblemRange gen.ValueProblem = "range"
+	ProblemMonth gen.ValueProblem = "month"
+	ProblemDay   gen.ValueProblem = "day"
+)
+
+var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay}

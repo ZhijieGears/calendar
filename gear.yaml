@@ -1,0 +1,16 @@
+name: calendar
+category: D1
+language: go
+license: Apache-2.0
+contract: contract/openapi.yaml
+operations:
+  toCalendarDate: {call: request}
+  fromCalendarDate: {call: request}
+  solarTerms: {call: request}
+config: {type: object, additionalProperties: false}
+health: /healthz
+models: []
+data: []
+provided: []
+services: []
+needs: []

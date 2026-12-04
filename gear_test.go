@@ -1,0 +1,183 @@
+package calendar
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+
+	gearkit "github.com/ZhijieGears/gearkit/go"
+)
+
+func testServer(t *testing.T) *httptest.Server {
+	t.Helper()
+	srv, err := Server(New())
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := gearkit.Mux(gearkit.Gear{Name: "calendar", Version: "test", Manifest: Manifest, Handler: srv},
+		false, slog.New(slog.NewJSONHandler(io.Discard, nil)))
+	s := httptest.NewServer(h)
+	t.Cleanup(s.Close)
+	return s
+}
+
+func paths(t *testing.T) map[string]string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("contract", "openapi.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := map[string]string{}
+	path := ""
+	for _, line := range strings.Split(string(b), "\n") {
+		if strings.HasPrefix(line, "  /") && strings.HasSuffix(line, ":") {
+			path = strings.TrimSuffix(strings.TrimSpace(line), ":")
+		} else if id, ok := strings.CutPrefix(strings.TrimSpace(line), "operationId: "); ok {
+			out[id] = path
+		}
+	}
+	return out
+}
+
+func params(c map[string]any) map[string]any {
+	p := map[string]any{}
+	if m, ok := c["params"].(map[string]any); ok {
+		for k, v := range m {
+			p[k] = v
+		}
+	}
+	return p
+}
+
+func results(c map[string]any) map[string]any {
+	r := map[string]any{}
+	for k, v := range c {
+		if k != "params" {
+			r[k] = v
+		}
+	}
+	return r
+}
+
+func post(t *testing.T, url string, body any) (int, string, []byte) {
+	t.Helper()
+	b, _ := json.Marshal(body)
+	resp, err := http.Post(url, "application/json", bytes.NewReader(b))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	out, _ := io.ReadAll(resp.Body)
+	return resp.StatusCode, resp.Header.Get("Content-Type"), out
+}
+
+func TestCasesOverHTTP(t *testing.T) {
+	s := testServer(t)
+	paths := paths(t)
+	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
+	ops := map[string]bool{}
+	for _, path := range files {
+		raw, _ := os.ReadFile(path)
+		var f struct {
+			Operation string           `json:"operation"`
+			Cases     []map[string]any `json:"cases"`
+		}
+		if err := json.Unmarshal(raw, &f); err != nil {
+			t.Fatal(err)
+		}
+		ops[f.Operation] = true
+		batches := map[string][]map[string]any{}
+		var order []string
+		for _, c := range f.Cases {
+			key, _ := json.Marshal(params(c))
+			if _, ok := batches[string(key)]; !ok {
+				order = append(order, string(key))
+			}
+			batches[string(key)] = append(batches[string(key)], c)
+		}
+		for _, key := range order {
+			cases := batches[key]
+			req := params(cases[0])
+			values := []any{}
+			for _, c := range cases {
+				values = append(values, c["value"])
+			}
+			req["values"] = values
+			code, _, body := post(t, s.URL+paths[f.Operation], req)
+			if code != 200 {
+				t.Fatalf("%s: status %d %s", f.Operation, code, body)
+			}
+			var got struct{ Results []map[string]any }
+			if err := json.Unmarshal(body, &got); err != nil {
+				t.Fatal(err)
+			}
+			for i, c := range cases {
+				if want := results(c); !reflect.DeepEqual(got.Results[i], want) {
+					t.Errorf("%s %v:\n got  %v\n want %v", f.Operation, c["value"], got.Results[i], want)
+				}
+			}
+		}
+	}
+	for op := range paths {
+		if !ops[op] {
+			t.Errorf("no cases for %s", op)
+		}
+	}
+}
+
+func TestRejectedRequests(t *testing.T) {
+	s := testServer(t)
+	tooMany := make([]string, 1001)
+	cases := []struct {
+		name, path string
+		body       any
+	}{
+		{"no values", "/calendar-date/from-gregorian", map[string]any{"calendar": "chinese"}},
+		{"empty batch", "/calendar-date/from-gregorian", map[string]any{"calendar": "chinese", "values": []string{}}},
+		{"too many", "/calendar-date/from-gregorian", map[string]any{"calendar": "chinese", "values": tooMany}},
+		{"too long", "/calendar-date/from-gregorian", map[string]any{"calendar": "chinese", "values": []string{strings.Repeat("1", 33)}}},
+		{"no calendar", "/calendar-date/from-gregorian", map[string]any{"values": []string{"2026-01-01"}}},
+		{"unknown calendar", "/calendar-date/from-gregorian", map[string]any{"calendar": "julian", "values": []string{"2026-01-01"}}},
+		{"date without day", "/calendar-date/to-gregorian", map[string]any{"calendar": "hebrew", "values": []any{map[string]any{"year": 5787, "month_code": "M01"}}}},
+		{"year not a number", "/solar-terms", map[string]any{"values": []any{"2026"}}},
+		{"not json", "/solar-terms", "{"},
+	}
+	for _, c := range cases {
+		code, ct, body := post(t, s.URL+c.path, c.body)
+		var p map[string]any
+		_ = json.Unmarshal(body, &p)
+		if code != 400 || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
+			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
+		}
+	}
+	code, _, body := post(t, s.URL+"/nope", map[string]any{"values": []string{"x"}})
+	if code != 404 || !strings.Contains(string(body), gearkit.CodeNotFound) {
+		t.Errorf("unknown path: %d %s", code, body)
+	}
+}
+
+func TestManifest(t *testing.T) {
+	s := testServer(t)
+	resp, err := http.Get(s.URL + "/manifest")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	b, _ := io.ReadAll(resp.Body)
+	if !bytes.Equal(b, Manifest) || !strings.Contains(string(b), "name: calendar") {
+		t.Fatalf("manifest: %s", b)
+	}
+	for op := range paths(t) {
+		if !strings.Contains(string(b), op+":") {
+			t.Errorf("manifest does not list %s", op)
+		}
+	}
+}

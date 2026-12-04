@@ -1,0 +1,60 @@
+package calendar
+
+import (
+	"context"
+	_ "embed"
+
+	gearkit "github.com/ZhijieGears/gearkit/go"
+
+	"github.com/ZhijieGears/calendar/gen"
+	"github.com/ZhijieGears/calendar/ops"
+)
+
+//go:embed gear.yaml
+var Manifest []byte
+
+type Gear struct{}
+
+var _ gen.Handler = (*Gear)(nil)
+
+func New() *Gear { return &Gear{} }
+
+func each[V, R any](values []V, f func(V) R) []R {
+	out := make([]R, len(values))
+	for i, v := range values {
+		out[i] = f(v)
+	}
+	return out
+}
+
+func (g *Gear) ToCalendarDate(_ context.Context, req *gen.ToCalendarDateRequest) (*gen.ToCalendarDateOK, error) {
+	return &gen.ToCalendarDateOK{Results: each(req.Values, func(v string) gen.CalendarDateResult {
+		return ops.ToCalendarDate(req.Calendar, v)
+	})}, nil
+}
+
+func (g *Gear) FromCalendarDate(_ context.Context, req *gen.FromCalendarDateRequest) (*gen.FromCalendarDateOK, error) {
+	return &gen.FromCalendarDateOK{Results: each(req.Values, func(v gen.CalendarDate) gen.GregorianDateResult {
+		return ops.FromCalendarDate(req.Calendar, v)
+	})}, nil
+}
+
+func (g *Gear) SolarTerms(_ context.Context, req *gen.SolarTermsRequest) (*gen.SolarTermsOK, error) {
+	return &gen.SolarTermsOK{Results: each(req.Values, ops.SolarTerms)}, nil
+}
+
+func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
+	p := gearkit.ProblemFor(ctx, err)
+	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{
+		Type: "about:blank", Status: p.Status, Code: p.Code, Retryable: p.Retryable,
+		Detail: gen.NewOptString(p.Detail),
+	}}
+}
+
+func Server(g *Gear) (*gen.Server, error) {
+	return gen.NewServer(g,
+		gen.WithErrorHandler(gearkit.ErrorHandler),
+		gen.WithNotFound(gearkit.NotFound),
+		gen.WithMethodNotAllowed(gearkit.MethodNotAllowed),
+	)
+}

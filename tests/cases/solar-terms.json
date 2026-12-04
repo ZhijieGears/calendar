@@ -1,0 +1,401 @@
+{
+ "operation": "solarTerms",
+ "note": "Solar terms of 2026 and of the first and last years of the range, from the Hong Kong Observatory's tables (tests/sources/hko-solar-terms.txt; every year 1901-2100 is checked in ops/sources_test.go).",
+ "cases": [
+  {
+   "value": 2026,
+   "valid": true,
+   "problems": [],
+   "terms": [
+    {
+     "name": "小寒",
+     "longitude": 285,
+     "date": "2026-01-05"
+    },
+    {
+     "name": "大寒",
+     "longitude": 300,
+     "date": "2026-01-20"
+    },
+    {
+     "name": "立春",
+     "longitude": 315,
+     "date": "2026-02-04"
+    },
+    {
+     "name": "雨水",
+     "longitude": 330,
+     "date": "2026-02-18"
+    },
+    {
+     "name": "惊蛰",
+     "longitude": 345,
+     "date": "2026-03-05"
+    },
+    {
+     "name": "春分",
+     "longitude": 0,
+     "date": "2026-03-20"
+    },
+    {
+     "name": "清明",
+     "longitude": 15,
+     "date": "2026-04-05"
+    },
+    {
+     "name": "谷雨",
+     "longitude": 30,
+     "date": "2026-04-20"
+    },
+    {
+     "name": "立夏",
+     "longitude": 45,
+     "date": "2026-05-05"
+    },
+    {
+     "name": "小满",
+     "longitude": 60,
+     "date": "2026-05-21"
+    },
+    {
+     "name": "芒种",
+     "longitude": 75,
+     "date": "2026-06-05"
+    },
+    {
+     "name": "夏至",
+     "longitude": 90,
+     "date": "2026-06-21"
+    },
+    {
+     "name": "小暑",
+     "longitude": 105,
+     "date": "2026-07-07"
+    },
+    {
+     "name": "大暑",
+     "longitude": 120,
+     "date": "2026-07-23"
+    },
+    {
+     "name": "立秋",
+     "longitude": 135,
+     "date": "2026-08-07"
+    },
+    {
+     "name": "处暑",
+     "longitude": 150,
+     "date": "2026-08-23"
+    },
+    {
+     "name": "白露",
+     "longitude": 165,
+     "date": "2026-09-07"
+    },
+    {
+     "name": "秋分",
+     "longitude": 180,
+     "date": "2026-09-23"
+    },
+    {
+     "name": "寒露",
+     "longitude": 195,
+     "date": "2026-10-08"
+    },
+    {
+     "name": "霜降",
+     "longitude": 210,
+     "date": "2026-10-23"
+    },
+    {
+     "name": "立冬",
+     "longitude": 225,
+     "date": "2026-11-07"
+    },
+    {
+     "name": "小雪",
+     "longitude": 240,
+     "date": "2026-11-22"
+    },
+    {
+     "name": "大雪",
+     "longitude": 255,
+     "date": "2026-12-07"
+    },
+    {
+     "name": "冬至",
+     "longitude": 270,
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "value": 1901,
+   "valid": true,
+   "problems": [],
+   "terms": [
+    {
+     "name": "小寒",
+     "longitude": 285,
+     "date": "1901-01-06"
+    },
+    {
+     "name": "大寒",
+     "longitude": 300,
+     "date": "1901-01-21"
+    },
+    {
+     "name": "立春",
+     "longitude": 315,
+     "date": "1901-02-04"
+    },
+    {
+     "name": "雨水",
+     "longitude": 330,
+     "date": "1901-02-19"
+    },
+    {
+     "name": "惊蛰",
+     "longitude": 345,
+     "date": "1901-03-06"
+    },
+    {
+     "name": "春分",
+     "longitude": 0,
+     "date": "1901-03-21"
+    },
+    {
+     "name": "清明",
+     "longitude": 15,
+     "date": "1901-04-05"
+    },
+    {
+     "name": "谷雨",
+     "longitude": 30,
+     "date": "1901-04-21"
+    },
+    {
+     "name": "立夏",
+     "longitude": 45,
+     "date": "1901-05-06"
+    },
+    {
+     "name": "小满",
+     "longitude": 60,
+     "date": "1901-05-22"
+    },
+    {
+     "name": "芒种",
+     "longitude": 75,
+     "date": "1901-06-06"
+    },
+    {
+     "name": "夏至",
+     "longitude": 90,
+     "date": "1901-06-22"
+    },
+    {
+     "name": "小暑",
+     "longitude": 105,
+     "date": "1901-07-08"
+    },
+    {
+     "name": "大暑",
+     "longitude": 120,
+     "date": "1901-07-23"
+    },
+    {
+     "name": "立秋",
+     "longitude": 135,
+     "date": "1901-08-08"
+    },
+    {
+     "name": "处暑",
+     "longitude": 150,
+     "date": "1901-08-24"
+    },
+    {
+     "name": "白露",
+     "longitude": 165,
+     "date": "1901-09-08"
+    },
+    {
+     "name": "秋分",
+     "longitude": 180,
+     "date": "1901-09-24"
+    },
+    {
+     "name": "寒露",
+     "longitude": 195,
+     "date": "1901-10-09"
+    },
+    {
+     "name": "霜降",
+     "longitude": 210,
+     "date": "1901-10-24"
+    },
+    {
+     "name": "立冬",
+     "longitude": 225,
+     "date": "1901-11-08"
+    },
+    {
+     "name": "小雪",
+     "longitude": 240,
+     "date": "1901-11-23"
+    },
+    {
+     "name": "大雪",
+     "longitude": 255,
+     "date": "1901-12-08"
+    },
+    {
+     "name": "冬至",
+     "longitude": 270,
+     "date": "1901-12-22"
+    }
+   ]
+  },
+  {
+   "value": 2100,
+   "valid": true,
+   "problems": [],
+   "terms": [
+    {
+     "name": "小寒",
+     "longitude": 285,
+     "date": "2100-01-05"
+    },
+    {
+     "name": "大寒",
+     "longitude": 300,
+     "date": "2100-01-20"
+    },
+    {
+     "name": "立春",
+     "longitude": 315,
+     "date": "2100-02-04"
+    },
+    {
+     "name": "雨水",
+     "longitude": 330,
+     "date": "2100-02-18"
+    },
+    {
+     "name": "惊蛰",
+     "longitude": 345,
+     "date": "2100-03-05"
+    },
+    {
+     "name": "春分",
+     "longitude": 0,
+     "date": "2100-03-20"
+    },
+    {
+     "name": "清明",
+     "longitude": 15,
+     "date": "2100-04-05"
+    },
+    {
+     "name": "谷雨",
+     "longitude": 30,
+     "date": "2100-04-20"
+    },
+    {
+     "name": "立夏",
+     "longitude": 45,
+     "date": "2100-05-05"
+    },
+    {
+     "name": "小满",
+     "longitude": 60,
+     "date": "2100-05-21"
+    },
+    {
+     "name": "芒种",
+     "longitude": 75,
+     "date": "2100-06-05"
+    },
+    {
+     "name": "夏至",
+     "longitude": 90,
+     "date": "2100-06-21"
+    },
+    {
+     "name": "小暑",
+     "longitude": 105,
+     "date": "2100-07-07"
+    },
+    {
+     "name": "大暑",
+     "longitude": 120,
+     "date": "2100-07-23"
+    },
+    {
+     "name": "立秋",
+     "longitude": 135,
+     "date": "2100-08-07"
+    },
+    {
+     "name": "处暑",
+     "longitude": 150,
+     "date": "2100-08-23"
+    },
+    {
+     "name": "白露",
+     "longitude": 165,
+     "date": "2100-09-07"
+    },
+    {
+     "name": "秋分",
+     "longitude": 180,
+     "date": "2100-09-23"
+    },
+    {
+     "name": "寒露",
+     "longitude": 195,
+     "date": "2100-10-08"
+    },
+    {
+     "name": "霜降",
+     "longitude": 210,
+     "date": "2100-10-23"
+    },
+    {
+     "name": "立冬",
+     "longitude": 225,
+     "date": "2100-11-07"
+    },
+    {
+     "name": "小雪",
+     "longitude": 240,
+     "date": "2100-11-22"
+    },
+    {
+     "name": "大雪",
+     "longitude": 255,
+     "date": "2100-12-07"
+    },
+    {
+     "name": "冬至",
+     "longitude": 270,
+     "date": "2100-12-22"
+    }
+   ]
+  },
+  {
+   "value": 1900,
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "value": 2101,
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  }
+ ]
+}

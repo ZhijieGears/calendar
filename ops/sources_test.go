@@ -1,0 +1,115 @@
+package ops
+
+import (
+	"bufio"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/ZhijieGears/calendar/gen"
+)
+
+func sourceLines(t *testing.T, name string) [][]string {
+	t.Helper()
+	f, err := os.Open(filepath.Join("..", "tests", "sources", name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = f.Close() }()
+	var out [][]string
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		if l := sc.Text(); l != "" && !strings.HasPrefix(l, "#") {
+			out = append(out, strings.Fields(l))
+		}
+	}
+	return out
+}
+
+func atoi(t *testing.T, s string) int {
+	t.Helper()
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return n
+}
+
+func dayBefore(date string) string {
+	d, _ := parseDate(date)
+	return toTime(d - 1).Format("2006-01-02")
+}
+
+// checkMonthStarts checks every listed first day of a month both ways, and that the day before it is the last
+// day of the month before.
+func checkMonthStarts(t *testing.T, cal gen.Calendar, starts [][3]string) {
+	t.Helper()
+	for i, s := range starts {
+		date, year, code := s[0], atoi(t, s[1]), s[2]
+		got := ToCalendarDate(cal, date)
+		if !got.Valid || got.Year.Value != year || got.MonthCode.Value != code || got.Day.Value != 1 {
+			t.Errorf("%s %s: got %d %s %d %v", cal, date, got.Year.Value, got.MonthCode.Value, got.Day.Value, got.Problems)
+		}
+		back := FromCalendarDate(cal, gen.CalendarDate{Year: year, MonthCode: code, Day: 1})
+		if !back.Valid || back.Date.Value.Format("2006-01-02") != date {
+			t.Errorf("%s %d %s 1: got %v %v, want %s", cal, year, code, back.Date.Value, back.Problems, date)
+		}
+		if i > 0 {
+			prev := ToCalendarDate(cal, dayBefore(date))
+			if prev.Day.Value != prev.DaysInMonth.Value || prev.MonthCode.Value != starts[i-1][2] {
+				t.Errorf("%s %s: day before is %s %d of %d", cal, date, prev.MonthCode.Value, prev.Day.Value, prev.DaysInMonth.Value)
+			}
+		}
+	}
+}
+
+func TestChineseMonthsAgainstHKO(t *testing.T) {
+	var starts [][3]string
+	for _, r := range sourceLines(t, "hko-lunar-months.txt") {
+		starts = append(starts, [3]string{r[0], r[1], r[2]})
+	}
+	last := starts[len(starts)-1]
+	checkMonthStarts(t, gen.CalendarChinese, starts[:len(starts)-1])
+	if got := ToCalendarDate(gen.CalendarChinese, last[0]); got.Valid {
+		t.Errorf("%s: the length of this month is not published, got %v", last[0], got)
+	}
+}
+
+func TestSolarTermsAgainstHKO(t *testing.T) {
+	for _, r := range sourceLines(t, "hko-solar-terms.txt") {
+		got := SolarTerms(atoi(t, r[0]))
+		for k, md := range r[1:] {
+			if want := r[0] + "-" + md; got.Terms[k].Date.Format("2006-01-02") != want {
+				t.Errorf("%s %s: got %s, want %s", r[0], solarTermNames[k], got.Terms[k].Date.Format("2006-01-02"), want)
+			}
+			if day := ToCalendarDate(gen.CalendarChinese, r[0]+"-"+md); day.Valid && day.SolarTerm.Value != solarTermNames[k] {
+				t.Errorf("%s-%s: solar term %q, want %s", r[0], md, day.SolarTerm.Value, solarTermNames[k])
+			}
+		}
+	}
+}
+
+func TestUmmAlQuraAgainstVanGent(t *testing.T) {
+	var starts [][3]string
+	for _, r := range sourceLines(t, "ummalqura-months.txt") {
+		starts = append(starts, [3]string{r[0], r[1], monthCode(atoi(t, r[2]), false)})
+	}
+	last := starts[len(starts)-1]
+	checkMonthStarts(t, gen.CalendarIslamicUmalqura, starts[:len(starts)-1])
+	if got := ToCalendarDate(gen.CalendarIslamicUmalqura, last[0]); got.Valid {
+		t.Errorf("%s is after 1500 AH, got %v", last[0], got)
+	}
+}
+
+func TestPersianAgainstCalendarAuthority(t *testing.T) {
+	for _, r := range sourceLines(t, "kabise.txt") {
+		year := atoi(t, strings.TrimRight(r[0], "*"))
+		leap := strings.HasSuffix(r[0], "*")
+		checkMonthStarts(t, gen.CalendarPersian, [][3]string{{r[1], strconv.Itoa(year), "M01"}})
+		if got := FromCalendarDate(gen.CalendarPersian, gen.CalendarDate{Year: year, MonthCode: "M12", Day: 30}); got.Valid != leap {
+			t.Errorf("%d: 30 Esfand valid %v, leap year %v", year, got.Valid, leap)
+		}
+	}
+}

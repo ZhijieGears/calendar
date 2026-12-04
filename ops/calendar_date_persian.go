@@ -1,0 +1,64 @@
+package ops
+
+import "github.com/ZhijieGears/calendar/gen"
+
+type persian struct{}
+
+var persianYearStarts = func() []int {
+	start, _ := parseDate(persianStart)
+	out := make([]int, len(persianLeap)+1)
+	for i := range persianLeap {
+		out[i] = start
+		start += 365 + int(persianLeap[i]-'0')
+	}
+	out[len(persianLeap)] = start
+	return out
+}()
+
+func persianMonthLength(i, m int) int {
+	switch {
+	case m <= 6:
+		return 31
+	case m <= 11:
+		return 30
+	}
+	return 29 + int(persianLeap[i]-'0')
+}
+
+func persianMonthStart(i, m int) int {
+	if m <= 7 {
+		return persianYearStarts[i] + 31*(m-1)
+	}
+	return persianYearStarts[i] + 186 + 30*(m-7)
+}
+
+func (persian) bounds() (int, int) {
+	return persianYearStarts[0], persianYearStarts[len(persianLeap)] - 1
+}
+
+func (persian) monthOf(day int) (month, bool) {
+	i := 0
+	for i+1 < len(persianLeap) && persianYearStarts[i+1] <= day {
+		i++
+	}
+	doy := day - persianYearStarts[i]
+	m := doy/31 + 1
+	if doy >= 186 {
+		m = (doy-186)/30 + 7
+	}
+	return month{year: 1206 + i, ordinal: m, code: monthCode(m, false), start: persianMonthStart(i, m),
+		length: persianMonthLength(i, m), monthsInYear: 12}, true
+}
+
+func (persian) month(year int, code string) (month, gen.ValueProblem) {
+	n, leap, _ := parseMonthCode(code)
+	if leap {
+		return month{}, ProblemMonth
+	}
+	i := year - 1206
+	if i < 0 || i >= len(persianLeap) {
+		return month{}, ProblemRange
+	}
+	return month{year: year, ordinal: n, code: code, start: persianMonthStart(i, n),
+		length: persianMonthLength(i, n), monthsInYear: 12}, ""
+}

@@ -1,0 +1,217 @@
+openapi: 3.0.3
+info:
+  title: calendar
+  version: 0.1.0
+  description: |
+    Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
+    result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
+    problems found), not an error; errors are only for requests that cannot be processed at all.
+
+    Dates are ISO 8601 calendar dates (YYYY-MM-DD) in the proleptic Gregorian calendar. Months of other calendars are
+    named by month codes as in CLDR and TC39 Temporal: M01 to M12 in the order of the calendar's year, with an L
+    suffix for a leap month (M04L is the leap month after the fourth month of a Chinese year; M05L is Adar I of a
+    Hebrew leap year, and M06 is Adar, called Adar II in a leap year).
+  license:
+    name: Apache-2.0
+paths:
+  /calendar-date/from-gregorian:
+    post:
+      operationId: toCalendarDate
+      summary: Gregorian dates to dates of another calendar
+      description: |
+        chinese: the Chinese lunisolar calendar (农历) as computed for UTC+8 under GB/T 33661-2017, 1901-02-19 to
+        2100-12-30 (from the first month of lunar year 1901 to the eleventh of lunar year 2100). The year is the
+        Gregorian year in which the lunar year begins.
+        hebrew: the Hebrew calendar (arithmetic rules), 0001-01-01 to 9999-12-31.
+        islamic-umalqura: the Umm al-Qura calendar of Saudi Arabia, 1356 to 1500 AH (1937-03-14 to 2077-11-16).
+        islamic-civil: the tabular Islamic calendar (leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 of the
+        30-year cycle, epoch Friday 16 July 622 Julian), 0622-07-19 to 9999-12-31.
+        persian: the Solar Hijri calendar of Iran, years 1206 to 1498 AP (1827-03-22 to 2120-03-20), whose leap years
+        the calendar authority of Iran publishes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ToCalendarDateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CalendarDateResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /calendar-date/to-gregorian:
+    post:
+      operationId: fromCalendarDate
+      summary: Dates of another calendar to Gregorian dates
+      description: The calendars and ranges of toCalendarDate.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FromCalendarDateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/GregorianDateResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /solar-terms:
+    post:
+      operationId: solarTerms
+      summary: The 24 solar terms (节气) of Gregorian years, as dates in UTC+8 under GB/T 33661-2017, 1901 to 2100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SolarTermsRequest'}
+      responses:
+        '200':
+          description: One result per year
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/SolarTermsResult'}
+        default: {$ref: '#/components/responses/Problem'}
+components:
+  responses:
+    Problem:
+      description: The request could not be processed (RFC 9457)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, status, code, retryable]
+      properties:
+        type: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Reason code, for example gear.invalid_request
+        retryable:
+          type: boolean
+          description: True when the same request may succeed later (unavailable, timed out); false when it never will
+        detail: {type: string}
+    ValueProblem:
+      type: string
+      description: |
+        A problem found in a value. The set grows as operations are added: clients treat a value they do not know as
+        "the value cannot be used for another reason".
+        empty: the value is empty.
+        date: not a date in the form YYYY-MM-DD, or not a day of the Gregorian calendar.
+        range: outside the range the operation covers.
+        month: the month code does not exist in that year of that calendar.
+        day: the day does not exist in that month.
+      x-extensible-enum: [empty, date, range, month, day]
+    Calendar:
+      type: string
+      enum: [chinese, hebrew, islamic-umalqura, islamic-civil, persian]
+      description: Calendar identifiers of CLDR (BCP 47 -u-ca-)
+    ToCalendarDateRequest:
+      type: object
+      required: [calendar, values]
+      properties:
+        calendar: {$ref: '#/components/schemas/Calendar'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 32, description: A Gregorian date, YYYY-MM-DD}
+    CalendarDate:
+      type: object
+      required: [year, month_code, day]
+      properties:
+        year: {type: integer, description: "Year of the calendar (AM, AH, AP); chinese: the Gregorian year in which the lunar year begins"}
+        month_code: {type: string, maxLength: 4, description: M01 to M12, with L for a leap month}
+        day: {type: integer}
+    FromCalendarDateRequest:
+      type: object
+      required: [calendar, values]
+      properties:
+        calendar: {$ref: '#/components/schemas/Calendar'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/CalendarDate'}
+    CalendarDateResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string, description: The value as given}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        year: {type: integer, description: "AM, AH or AP; chinese: the Gregorian year in which the lunar year begins"}
+        month_code: {type: string, description: M01 to M12, with L for a leap month}
+        month: {type: integer, description: "Ordinal of the month in its year, from 1 (a Chinese or Hebrew leap year has 13)"}
+        day: {type: integer}
+        days_in_month: {type: integer}
+        months_in_year: {type: integer}
+        cyclic_year: {type: string, description: "chinese: the sexagenary name of the year (干支), for example 丙午"}
+        zodiac:
+          type: string
+          enum: [rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog, pig]
+          description: "chinese: the animal of the year"
+        text: {type: string, description: "chinese: month and day as written in Chinese, for example 正月初一 or 闰六月十五"}
+        solar_term: {type: string, description: "chinese: the solar term that falls on this day, for example 立春; absent on other days"}
+    GregorianDateResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {$ref: '#/components/schemas/CalendarDate'}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        date: {type: string, format: date, description: The Gregorian date; present when valid}
+    SolarTermsRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items: {type: integer, description: A Gregorian year}
+    SolarTerm:
+      type: object
+      required: [name, longitude, date]
+      properties:
+        name: {type: string, description: The Chinese name, for example 小寒}
+        longitude: {type: integer, description: Apparent ecliptic longitude of the Sun in degrees at which the term begins (285 for 小寒)}
+        date: {type: string, format: date, description: The day on which the term begins, in UTC+8}
+    SolarTermsResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: integer, description: The year as given}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        terms:
+          type: array
+          description: The 24 terms in date order, from 小寒 in January to 冬至 in December
+          items: {$ref: '#/components/schemas/SolarTerm'}
