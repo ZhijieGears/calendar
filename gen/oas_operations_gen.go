@@ -6,12 +6,16 @@ package gen
 type OperationName = string
 
 const (
-	AddToDateOperation        OperationName = "AddToDate"
-	CountBetweenOperation     OperationName = "CountBetween"
-	ExpandRecurrenceOperation OperationName = "ExpandRecurrence"
-	ExpandShiftsOperation     OperationName = "ExpandShifts"
-	FromCalendarDateOperation OperationName = "FromCalendarDate"
-	PeriodOfOperation         OperationName = "PeriodOf"
-	SolarTermsOperation       OperationName = "SolarTerms"
-	ToCalendarDateOperation   OperationName = "ToCalendarDate"
+	AddToDateOperation         OperationName = "AddToDate"
+	CountBetweenOperation      OperationName = "CountBetween"
+	ExpandRecurrenceOperation  OperationName = "ExpandRecurrence"
+	ExpandShiftsOperation      OperationName = "ExpandShifts"
+	FromCalendarDateOperation  OperationName = "FromCalendarDate"
+	GenerateICalendarOperation OperationName = "GenerateICalendar"
+	GenerateVCardOperation     OperationName = "GenerateVCard"
+	ParseICalendarOperation    OperationName = "ParseICalendar"
+	ParseVCardOperation        OperationName = "ParseVCard"
+	PeriodOfOperation          OperationName = "PeriodOf"
+	SolarTermsOperation        OperationName = "SolarTerms"
+	ToCalendarDateOperation    OperationName = "ToCalendarDate"
 )

@@ -1,0 +1,574 @@
+{
+ "operation": "generateVCard",
+ "note": "The jCard of the parseVCard cases back to vCard, written as generateICalendar writes iCalendar; TYPE and SORT-AS values are joined with commas in one parameter value (RFC 6350 sections 5.6 and 5.9), and the VALUE=uri of KEY in RFC 7095 appendix B, the default type of KEY (RFC 6350 section 6.8.1), is left out (RFC 7095 section 3.4.1).",
+ "cases": [
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "fn",
+       {},
+       "text",
+       "Simon Perreault"
+      ],
+      [
+       "n",
+       {},
+       "text",
+       [
+        "Perreault",
+        "Simon",
+        "",
+        "",
+        [
+         "ing. jr",
+         "M.Sc."
+        ]
+       ]
+      ],
+      [
+       "bday",
+       {},
+       "date-and-or-time",
+       "--02-03"
+      ],
+      [
+       "anniversary",
+       {},
+       "date-and-or-time",
+       "2009-08-08T14:30-05:00"
+      ],
+      [
+       "gender",
+       {},
+       "text",
+       "M"
+      ],
+      [
+       "lang",
+       {
+        "pref": "1"
+       },
+       "language-tag",
+       "fr"
+      ],
+      [
+       "lang",
+       {
+        "pref": "2"
+       },
+       "language-tag",
+       "en"
+      ],
+      [
+       "org",
+       {
+        "type": "work"
+       },
+       "text",
+       "Viagenie"
+      ],
+      [
+       "adr",
+       {
+        "type": "work"
+       },
+       "text",
+       [
+        "",
+        "Suite D2-630",
+        "2875 Laurier",
+        "Quebec",
+        "QC",
+        "G1V 2M2",
+        "Canada"
+       ]
+      ],
+      [
+       "tel",
+       {
+        "type": [
+         "work",
+         "voice"
+        ],
+        "pref": "1"
+       },
+       "uri",
+       "tel:+1-418-656-9254;ext=102"
+      ],
+      [
+       "tel",
+       {
+        "type": [
+         "work",
+         "cell",
+         "voice",
+         "video",
+         "text"
+        ]
+       },
+       "uri",
+       "tel:+1-418-262-6501"
+      ],
+      [
+       "email",
+       {
+        "type": "work"
+       },
+       "text",
+       "simon.perreault@viagenie.ca"
+      ],
+      [
+       "geo",
+       {
+        "type": "work"
+       },
+       "uri",
+       "geo:46.772673,-71.282945"
+      ],
+      [
+       "key",
+       {
+        "type": "work"
+       },
+       "uri",
+       "http://www.viagenie.ca/simon.perreault/simon.asc"
+      ],
+      [
+       "tz",
+       {},
+       "text",
+       "-0500"
+      ],
+      [
+       "url",
+       {
+        "type": "home"
+       },
+       "uri",
+       "http://nomis80.org"
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Simon Perreault\r\nN:Perreault;Simon;;;ing. jr,M.Sc.\r\nBDAY:--0203\r\nANNIVERSARY:20090808T1430-0500\r\nGENDER:M\r\nLANG;PREF=1:fr\r\nLANG;PREF=2:en\r\nORG;TYPE=work:Viagenie\r\nADR;TYPE=work:;Suite D2-630;2875 Laurier;Quebec;QC;G1V 2M2;Canada\r\nTEL;VALUE=uri;TYPE=work,voice;PREF=1:tel:+1-418-656-9254;ext=102\r\nTEL;VALUE=uri;TYPE=work,cell,voice,video,text:tel:+1-418-262-6501\r\nEMAIL;TYPE=work:simon.perreault@viagenie.ca\r\nGEO;TYPE=work:geo:46.772673,-71.282945\r\nKEY;TYPE=work:http://www.viagenie.ca/simon.perreault/simon.asc\r\nTZ:-0500\r\nURL;TYPE=home:http://nomis80.org\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "fn",
+       {
+        "group": "contact"
+       },
+       "text",
+       "Mr. John Q. Public, Esq."
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nCONTACT.FN:Mr. John Q. Public\\, Esq.\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "adr",
+       {},
+       "text",
+       [
+        "",
+        "",
+        "123 Main Street",
+        "Any Town",
+        "CA",
+        "91921-1234",
+        "U.S.A."
+       ]
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR:;;123 Main Street;Any Town;CA;91921-1234;U.S.A.\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "adr",
+       {},
+       "text",
+       [
+        "",
+        "",
+        [
+         "My Street",
+         "Left Side",
+         "Second Shack"
+        ],
+        "Hometown",
+        "PA",
+        "18252",
+        "U.S.A."
+       ]
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR:;;My Street,Left Side,Second Shack;Hometown;PA;18252;U.S.A.\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "gender",
+       {},
+       "text",
+       [
+        "F",
+        "grrrl"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nGENDER:F;grrrl\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "adr",
+       {
+        "label": "123 Maple Ave\\nSuite 901\\nVancouver BC\\nA1B 2C9\\nCanada"
+       },
+       "text",
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR;LABEL=123 Maple Ave\\nSuite 901\\nVancouver BC\\nA1B 2C9\\nCanada:;;;;;;\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "n",
+       {
+        "sort-as": [
+         "Harten",
+         "Rene"
+        ]
+       },
+       "text",
+       [
+        "van der Harten",
+        "Rene",
+        "J.",
+        "Sir",
+        "R.D.O.N."
+       ]
+      ],
+      [
+       "fn",
+       {},
+       "text",
+       "Rene van der Harten"
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nN;SORT-AS=Harten,Rene:van der Harten;Rene;J.;Sir;R.D.O.N.\r\nFN:Rene van der Harten\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "x-complaint-uri",
+       {},
+       "unknown",
+       "mailto:abuse@example.org"
+      ],
+      [
+       "x-coffee-data",
+       {},
+       "unknown",
+       "Stenophylla;Guinea\\,Africa"
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nX-COMPLAINT-URI:mailto:abuse@example.org\r\nX-COFFEE-DATA:Stenophylla;Guinea\\,Africa\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "gender",
+       {
+        "x-probability": "0.8"
+       },
+       "text",
+       "M"
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nGENDER;X-PROBABILITY=0.8:M\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "bday",
+       {},
+       "date",
+       "1985"
+      ],
+      [
+       "x-d",
+       {},
+       "date",
+       "1985-04"
+      ],
+      [
+       "x-e",
+       {},
+       "date",
+       "--04"
+      ],
+      [
+       "x-f",
+       {},
+       "date",
+       "---12"
+      ],
+      [
+       "x-t",
+       {},
+       "time",
+       "23:20:50"
+      ],
+      [
+       "x-u",
+       {},
+       "time",
+       "-20:50"
+      ],
+      [
+       "x-v",
+       {},
+       "time",
+       "--50Z"
+      ],
+      [
+       "rev",
+       {},
+       "timestamp",
+       "1995-10-31T22:27:10Z"
+      ],
+      [
+       "x-w",
+       {},
+       "date-time",
+       "--10-22T14:00"
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nBDAY;VALUE=date:1985\r\nX-D;VALUE=date:1985-04\r\nX-E;VALUE=date:--04\r\nX-F;VALUE=date:---12\r\nX-T;VALUE=time:232050\r\nX-U;VALUE=time:-2050\r\nX-V;VALUE=time:--50Z\r\nREV:19951031T222710Z\r\nX-W;VALUE=date-time:--1022T1400\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "nickname",
+       {},
+       "text",
+       "Jim",
+       "Jimmie"
+      ],
+      [
+       "categories",
+       {},
+       "text",
+       "TRAVEL AGENT",
+       "INTERNET, IETF"
+      ],
+      [
+       "org",
+       {},
+       "text",
+       [
+        "ABC, Inc.",
+        "North American Division",
+        "Marketing"
+       ]
+      ],
+      [
+       "clientpidmap",
+       {},
+       "text",
+       [
+        "1",
+        "urn:uuid:3df403f4-5924-4bb7-b077-3c711d9eb34b"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nNICKNAME:Jim,Jimmie\r\nCATEGORIES:TRAVEL AGENT,INTERNET\\, IETF\r\nORG:ABC\\, Inc.;North American Division;Marketing\r\nCLIENTPIDMAP:1;urn:uuid:3df403f4-5924-4bb7-b077-3c711d9eb34b\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
+       "bday",
+       {},
+       "date-and-or-time",
+       "1985-13-45"
+      ]
+     ]
+    ]
+   ],
+   "valid": false,
+   "problems": [
+    "value"
+   ]
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [],
+     []
+    ]
+   ],
+   "valid": false,
+   "problems": [
+    "syntax"
+   ]
+  }
+ ]
+}

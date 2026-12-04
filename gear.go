@@ -69,6 +69,22 @@ func (g *Gear) ExpandShifts(_ context.Context, req *gen.ShiftRequest) (*gen.Expa
 	return &gen.ExpandShiftsOK{Results: each(req.Values, ops.ExpandShifts)}, nil
 }
 
+func (g *Gear) ParseICalendar(_ context.Context, req *gen.TextRequest) (*gen.ParseICalendarOK, error) {
+	return &gen.ParseICalendarOK{Results: each(req.Values, ops.ParseICalendar)}, nil
+}
+
+func (g *Gear) GenerateICalendar(_ context.Context, req *gen.JCalRequest) (*gen.GenerateICalendarOK, error) {
+	return &gen.GenerateICalendarOK{Results: each(req.Values, ops.GenerateICalendar)}, nil
+}
+
+func (g *Gear) ParseVCard(_ context.Context, req *gen.TextRequest) (*gen.ParseVCardOK, error) {
+	return &gen.ParseVCardOK{Results: each(req.Values, ops.ParseVCard)}, nil
+}
+
+func (g *Gear) GenerateVCard(_ context.Context, req *gen.JCalRequest) (*gen.GenerateVCardOK, error) {
+	return &gen.GenerateVCardOK{Results: each(req.Values, ops.GenerateVCard)}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

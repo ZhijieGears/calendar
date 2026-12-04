@@ -1,0 +1,1308 @@
+{
+ "operation": "parseICalendar",
+ "note": "iCalendar: the examples of RFC 7265 appendix B (https://www.rfc-editor.org/rfc/rfc7265#appendix-B) and RFC 5545 section 4 (https://www.rfc-editor.org/rfc/rfc5545#section-4), and one event with the special cases of RFC 7265 sections 3.4.1, 3.5.2, 3.6.9, 3.6.10 and 5.3 and RFC 6868. The expected jCal comes from icalendar 7.3.2 (to_jcal, https://pypi.org/project/icalendar/) with properties and parameters put back in source order and rule parts of one value written as that value. RFC 7265 appendix B.1 reads DTSTART:20081006, which lacks the VALUE=DATE that RFC 5545 section 3.8.2.4 asks for, as a date; so does this Gear (a DATE-TIME property whose values are all dates), and generateICalendar writes it back with VALUE=DATE. Differences from the jCal printed in RFC 7265 appendix B.2, which does not match its own iCalendar data: BYDAY=-1SU, the second DTSTART 2006-01-04T14:00:00, SUMMARY \"Event #2 bis\", and the RDATE period as an array of start and duration (RFC 7265 section 3.6.9). The fourth example of RFC 5545 section 4 has TRIGGER:19980403T120000Z without VALUE=DATE-TIME, which RFC 5545 section 3.8.6.3 requires: it is invalid as given and valid with the parameter.",
+ "cases": [
+  {
+   "value": "BEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART:20081006\r\nSUMMARY:Planning meeting\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "calscale",
+       {},
+       "text",
+       "GREGORIAN"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//Example Inc.//Example Calendar//EN"
+      ],
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ]
+     ],
+     [
+      [
+       "vevent",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "2008-02-05T19:12:24Z"
+        ],
+        [
+         "dtstart",
+         {},
+         "date",
+         "2008-10-06"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Planning meeting"
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "4088E990AD89CB3DBB484909"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example Corp.//Example Client//EN\r\nBEGIN:VTIMEZONE\r\nLAST-MODIFIED:20040110T032845Z\r\nTZID:US/Eastern\r\nBEGIN:DAYLIGHT\r\nDTSTART:20000404T020000\r\nRRULE:FREQ=YEARLY;BYDAY=1SU;BYMONTH=4\r\nTZNAME:EDT\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nDTSTART:20001026T020000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nTZNAME:EST\r\nTZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nDTSTAMP:20060206T001121Z\r\nDTSTART;TZID=US/Eastern:20060102T120000\r\nDURATION:PT1H\r\nRRULE:FREQ=DAILY;COUNT=5\r\nRDATE;TZID=US/Eastern;VALUE=PERIOD:20060102T150000/PT2H\r\nSUMMARY:Event #2\r\nDESCRIPTION:We are having a meeting all this week at 12 pm fo\r\n r one hour\\, with an additional meeting on the first day 2 h\r\n ours long.\\nPlease bring your own lunch for the 12 pm meetin\r\n gs.\r\nUID:00959BC664CA650E933C892C@example.com\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nDTSTAMP:20060206T001121Z\r\nDTSTART;TZID=US/Eastern:20060104T140000\r\nDURATION:PT1H\r\nRECURRENCE-ID;TZID=US/Eastern:20060104T120000\r\nSUMMARY:Event #2 bis\r\nUID:00959BC664CA650E933C892C@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//Example Corp.//Example Client//EN"
+      ]
+     ],
+     [
+      [
+       "vtimezone",
+       [
+        [
+         "last-modified",
+         {},
+         "date-time",
+         "2004-01-10T03:28:45Z"
+        ],
+        [
+         "tzid",
+         {},
+         "text",
+         "US/Eastern"
+        ]
+       ],
+       [
+        [
+         "daylight",
+         [
+          [
+           "dtstart",
+           {},
+           "date-time",
+           "2000-04-04T02:00:00"
+          ],
+          [
+           "rrule",
+           {},
+           "recur",
+           {
+            "freq": "YEARLY",
+            "byday": "1SU",
+            "bymonth": 4
+           }
+          ],
+          [
+           "tzname",
+           {},
+           "text",
+           "EDT"
+          ],
+          [
+           "tzoffsetfrom",
+           {},
+           "utc-offset",
+           "-05:00"
+          ],
+          [
+           "tzoffsetto",
+           {},
+           "utc-offset",
+           "-04:00"
+          ]
+         ],
+         []
+        ],
+        [
+         "standard",
+         [
+          [
+           "dtstart",
+           {},
+           "date-time",
+           "2000-10-26T02:00:00"
+          ],
+          [
+           "rrule",
+           {},
+           "recur",
+           {
+            "freq": "YEARLY",
+            "byday": "-1SU",
+            "bymonth": 10
+           }
+          ],
+          [
+           "tzname",
+           {},
+           "text",
+           "EST"
+          ],
+          [
+           "tzoffsetfrom",
+           {},
+           "utc-offset",
+           "-04:00"
+          ],
+          [
+           "tzoffsetto",
+           {},
+           "utc-offset",
+           "-05:00"
+          ]
+         ],
+         []
+        ]
+       ]
+      ],
+      [
+       "vevent",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "2006-02-06T00:11:21Z"
+        ],
+        [
+         "dtstart",
+         {
+          "tzid": "US/Eastern"
+         },
+         "date-time",
+         "2006-01-02T12:00:00"
+        ],
+        [
+         "duration",
+         {},
+         "duration",
+         "PT1H"
+        ],
+        [
+         "rrule",
+         {},
+         "recur",
+         {
+          "freq": "DAILY",
+          "count": 5
+         }
+        ],
+        [
+         "rdate",
+         {
+          "tzid": "US/Eastern"
+         },
+         "period",
+         [
+          "2006-01-02T15:00:00",
+          "PT2H"
+         ]
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Event #2"
+        ],
+        [
+         "description",
+         {},
+         "text",
+         "We are having a meeting all this week at 12 pm for one hour, with an additional meeting on the first day 2 hours long.\nPlease bring your own lunch for the 12 pm meetings."
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "00959BC664CA650E933C892C@example.com"
+        ]
+       ],
+       []
+      ],
+      [
+       "vevent",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "2006-02-06T00:11:21Z"
+        ],
+        [
+         "dtstart",
+         {
+          "tzid": "US/Eastern"
+         },
+         "date-time",
+         "2006-01-04T14:00:00"
+        ],
+        [
+         "duration",
+         {},
+         "duration",
+         "PT1H"
+        ],
+        [
+         "recurrence-id",
+         {
+          "tzid": "US/Eastern"
+         },
+         "date-time",
+         "2006-01-04T12:00:00"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Event #2 bis"
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "00959BC664CA650E933C892C@example.com"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nPRODID:-//xyz Corp//NONSGML PDA Calendar Version 1.0//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:19960704T120000Z\r\nUID:uid1@example.com\r\nORGANIZER:mailto:jsmith@example.com\r\nDTSTART:19960918T143000Z\r\nDTEND:19960920T220000Z\r\nSTATUS:CONFIRMED\r\nCATEGORIES:CONFERENCE\r\nSUMMARY:Networld+Interop Conference\r\nDESCRIPTION:Networld+Interop Conference\r\n  and Exhibit\\nAtlanta World Congress Center\\n\r\n Atlanta\\, Georgia\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "prodid",
+       {},
+       "text",
+       "-//xyz Corp//NONSGML PDA Calendar Version 1.0//EN"
+      ],
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ]
+     ],
+     [
+      [
+       "vevent",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "1996-07-04T12:00:00Z"
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "uid1@example.com"
+        ],
+        [
+         "organizer",
+         {},
+         "cal-address",
+         "mailto:jsmith@example.com"
+        ],
+        [
+         "dtstart",
+         {},
+         "date-time",
+         "1996-09-18T14:30:00Z"
+        ],
+        [
+         "dtend",
+         {},
+         "date-time",
+         "1996-09-20T22:00:00Z"
+        ],
+        [
+         "status",
+         {},
+         "text",
+         "CONFIRMED"
+        ],
+        [
+         "categories",
+         {},
+         "text",
+         "CONFERENCE"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Networld+Interop Conference"
+        ],
+        [
+         "description",
+         {},
+         "text",
+         "Networld+Interop Conference and Exhibit\nAtlanta World Congress Center\nAtlanta, Georgia"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nPRODID:-//RDU Software//NONSGML HandCal//EN\r\nVERSION:2.0\r\nBEGIN:VTIMEZONE\r\nTZID:America/New_York\r\nBEGIN:STANDARD\r\nDTSTART:19981025T020000\r\nTZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500\r\nTZNAME:EST\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nDTSTART:19990404T020000\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400\r\nTZNAME:EDT\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nDTSTAMP:19980309T231000Z\r\nUID:guid-1.example.com\r\nORGANIZER:mailto:mrbig@example.com\r\nATTENDEE;RSVP=TRUE;ROLE=REQ-PARTICIPANT;CUTYPE=GROUP:\r\n mailto:employee-A@example.com\r\nDESCRIPTION:Project XYZ Review Meeting\r\nCATEGORIES:MEETING\r\nCLASS:PUBLIC\r\nCREATED:19980309T130000Z\r\nSUMMARY:XYZ Project Review\r\nDTSTART;TZID=America/New_York:19980312T083000\r\nDTEND;TZID=America/New_York:19980312T093000\r\nLOCATION:1CP Conference Room 4350\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "prodid",
+       {},
+       "text",
+       "-//RDU Software//NONSGML HandCal//EN"
+      ],
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ]
+     ],
+     [
+      [
+       "vtimezone",
+       [
+        [
+         "tzid",
+         {},
+         "text",
+         "America/New_York"
+        ]
+       ],
+       [
+        [
+         "standard",
+         [
+          [
+           "dtstart",
+           {},
+           "date-time",
+           "1998-10-25T02:00:00"
+          ],
+          [
+           "tzoffsetfrom",
+           {},
+           "utc-offset",
+           "-04:00"
+          ],
+          [
+           "tzoffsetto",
+           {},
+           "utc-offset",
+           "-05:00"
+          ],
+          [
+           "tzname",
+           {},
+           "text",
+           "EST"
+          ]
+         ],
+         []
+        ],
+        [
+         "daylight",
+         [
+          [
+           "dtstart",
+           {},
+           "date-time",
+           "1999-04-04T02:00:00"
+          ],
+          [
+           "tzoffsetfrom",
+           {},
+           "utc-offset",
+           "-05:00"
+          ],
+          [
+           "tzoffsetto",
+           {},
+           "utc-offset",
+           "-04:00"
+          ],
+          [
+           "tzname",
+           {},
+           "text",
+           "EDT"
+          ]
+         ],
+         []
+        ]
+       ]
+      ],
+      [
+       "vevent",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "1998-03-09T23:10:00Z"
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "guid-1.example.com"
+        ],
+        [
+         "organizer",
+         {},
+         "cal-address",
+         "mailto:mrbig@example.com"
+        ],
+        [
+         "attendee",
+         {
+          "rsvp": "TRUE",
+          "role": "REQ-PARTICIPANT",
+          "cutype": "GROUP"
+         },
+         "cal-address",
+         "mailto:employee-A@example.com"
+        ],
+        [
+         "description",
+         {},
+         "text",
+         "Project XYZ Review Meeting"
+        ],
+        [
+         "categories",
+         {},
+         "text",
+         "MEETING"
+        ],
+        [
+         "class",
+         {},
+         "text",
+         "PUBLIC"
+        ],
+        [
+         "created",
+         {},
+         "date-time",
+         "1998-03-09T13:00:00Z"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "XYZ Project Review"
+        ],
+        [
+         "dtstart",
+         {
+          "tzid": "America/New_York"
+         },
+         "date-time",
+         "1998-03-12T08:30:00"
+        ],
+        [
+         "dtend",
+         {
+          "tzid": "America/New_York"
+         },
+         "date-time",
+         "1998-03-12T09:30:00"
+        ],
+        [
+         "location",
+         {},
+         "text",
+         "1CP Conference Room 4350"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nMETHOD:xyz\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VEVENT\r\nDTSTAMP:19970324T120000Z\r\nSEQUENCE:0\r\nUID:uid3@example.com\r\nORGANIZER:mailto:jdoe@example.com\r\nATTENDEE;RSVP=TRUE:mailto:jsmith@example.com\r\nDTSTART:19970324T123000Z\r\nDTEND:19970324T210000Z\r\nCATEGORIES:MEETING,PROJECT\r\nCLASS:PUBLIC\r\nSUMMARY:Calendaring Interoperability Planning Meeting\r\nDESCRIPTION:Discuss how we can test c&s interoperability\\n\r\n using iCalendar and other IETF standards.\r\nLOCATION:LDB Lobby\r\nATTACH;FMTTYPE=application/postscript:ftp://example.com/pub/\r\n conf/bkgrnd.ps\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "method",
+       {},
+       "text",
+       "xyz"
+      ],
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//ABC Corporation//NONSGML My Product//EN"
+      ]
+     ],
+     [
+      [
+       "vevent",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "1997-03-24T12:00:00Z"
+        ],
+        [
+         "sequence",
+         {},
+         "integer",
+         0
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "uid3@example.com"
+        ],
+        [
+         "organizer",
+         {},
+         "cal-address",
+         "mailto:jdoe@example.com"
+        ],
+        [
+         "attendee",
+         {
+          "rsvp": "TRUE"
+         },
+         "cal-address",
+         "mailto:jsmith@example.com"
+        ],
+        [
+         "dtstart",
+         {},
+         "date-time",
+         "1997-03-24T12:30:00Z"
+        ],
+        [
+         "dtend",
+         {},
+         "date-time",
+         "1997-03-24T21:00:00Z"
+        ],
+        [
+         "categories",
+         {},
+         "text",
+         "MEETING",
+         "PROJECT"
+        ],
+        [
+         "class",
+         {},
+         "text",
+         "PUBLIC"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Calendaring Interoperability Planning Meeting"
+        ],
+        [
+         "description",
+         {},
+         "text",
+         "Discuss how we can test c&s interoperability\nusing iCalendar and other IETF standards."
+        ],
+        [
+         "location",
+         {},
+         "text",
+         "LDB Lobby"
+        ],
+        [
+         "attach",
+         {
+          "fmttype": "application/postscript"
+         },
+         "uri",
+         "ftp://example.com/pub/conf/bkgrnd.ps"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VJOURNAL\r\nDTSTAMP:19970324T120000Z\r\nUID:uid5@example.com\r\nORGANIZER:mailto:jsmith@example.com\r\nSTATUS:DRAFT\r\nCLASS:PUBLIC\r\nCATEGORIES:Project Report,XYZ,Weekly Meeting\r\nDESCRIPTION:Project xyz Review Meeting Minutes\\n\r\n Agenda\\n1. Review of project version 1.0 requirements.\\n2.\r\n  Definition\r\n of project processes.\\n3. Review of project schedule.\\n\r\n Participants: John Smith\\, Jane Doe\\, Jim Dandy\\n-It was\r\n  decided that the requirements need to be signed off by\r\n  product marketing.\\n-Project processes were accepted.\\n\r\n -Project schedule needs to account for scheduled holidays\r\n  and employee vacation time. Check with HR for specific\r\n  dates.\\n-New schedule will be distributed by Friday.\\n-\r\n Next weeks meeting is cancelled. No meeting until 3/23.\r\nEND:VJOURNAL\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//ABC Corporation//NONSGML My Product//EN"
+      ]
+     ],
+     [
+      [
+       "vjournal",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "1997-03-24T12:00:00Z"
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "uid5@example.com"
+        ],
+        [
+         "organizer",
+         {},
+         "cal-address",
+         "mailto:jsmith@example.com"
+        ],
+        [
+         "status",
+         {},
+         "text",
+         "DRAFT"
+        ],
+        [
+         "class",
+         {},
+         "text",
+         "PUBLIC"
+        ],
+        [
+         "categories",
+         {},
+         "text",
+         "Project Report",
+         "XYZ",
+         "Weekly Meeting"
+        ],
+        [
+         "description",
+         {},
+         "text",
+         "Project xyz Review Meeting Minutes\nAgenda\n1. Review of project version 1.0 requirements.\n2. Definitionof project processes.\n3. Review of project schedule.\nParticipants: John Smith, Jane Doe, Jim Dandy\n-It was decided that the requirements need to be signed off by product marketing.\n-Project processes were accepted.\n-Project schedule needs to account for scheduled holidays and employee vacation time. Check with HR for specific dates.\n-New schedule will be distributed by Friday.\n-Next weeks meeting is cancelled. No meeting until 3/23."
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//RDU Software//NONSGML HandCal//EN\r\nBEGIN:VFREEBUSY\r\nORGANIZER:mailto:jsmith@example.com\r\nDTSTART:19980313T141711Z\r\nDTEND:19980410T141711Z\r\nFREEBUSY:19980314T233000Z/19980315T003000Z\r\nFREEBUSY:19980316T153000Z/19980316T163000Z\r\nFREEBUSY:19980318T030000Z/19980318T040000Z\r\nURL:http://www.example.com/calendar/busytime/jsmith.ifb\r\nEND:VFREEBUSY\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//RDU Software//NONSGML HandCal//EN"
+      ]
+     ],
+     [
+      [
+       "vfreebusy",
+       [
+        [
+         "organizer",
+         {},
+         "cal-address",
+         "mailto:jsmith@example.com"
+        ],
+        [
+         "dtstart",
+         {},
+         "date-time",
+         "1998-03-13T14:17:11Z"
+        ],
+        [
+         "dtend",
+         {},
+         "date-time",
+         "1998-04-10T14:17:11Z"
+        ],
+        [
+         "freebusy",
+         {},
+         "period",
+         [
+          "1998-03-14T23:30:00Z",
+          "1998-03-15T00:30:00Z"
+         ]
+        ],
+        [
+         "freebusy",
+         {},
+         "period",
+         [
+          "1998-03-16T15:30:00Z",
+          "1998-03-16T16:30:00Z"
+         ]
+        ],
+        [
+         "freebusy",
+         {},
+         "period",
+         [
+          "1998-03-18T03:00:00Z",
+          "1998-03-18T04:00:00Z"
+         ]
+        ],
+        [
+         "url",
+         {},
+         "uri",
+         "http://www.example.com/calendar/busytime/jsmith.ifb"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VTODO\r\nDTSTAMP:19980130T134500Z\r\nSEQUENCE:2\r\nUID:uid4@example.com\r\nORGANIZER:mailto:unclesam@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:jqpublic@example.com\r\nDUE:19980415T000000\r\nSTATUS:NEEDS-ACTION\r\nSUMMARY:Submit Income Taxes\r\nBEGIN:VALARM\r\nACTION:AUDIO\r\nTRIGGER;VALUE=DATE-TIME:19980403T120000Z\r\nATTACH;FMTTYPE=audio/basic:http://example.com/pub/audio-\r\n files/ssbanner.aud\r\nREPEAT:4\r\nDURATION:PT1H\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//ABC Corporation//NONSGML My Product//EN"
+      ]
+     ],
+     [
+      [
+       "vtodo",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "1998-01-30T13:45:00Z"
+        ],
+        [
+         "sequence",
+         {},
+         "integer",
+         2
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "uid4@example.com"
+        ],
+        [
+         "organizer",
+         {},
+         "cal-address",
+         "mailto:unclesam@example.com"
+        ],
+        [
+         "attendee",
+         {
+          "partstat": "ACCEPTED"
+         },
+         "cal-address",
+         "mailto:jqpublic@example.com"
+        ],
+        [
+         "due",
+         {},
+         "date-time",
+         "1998-04-15T00:00:00"
+        ],
+        [
+         "status",
+         {},
+         "text",
+         "NEEDS-ACTION"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Submit Income Taxes"
+        ]
+       ],
+       [
+        [
+         "valarm",
+         [
+          [
+           "action",
+           {},
+           "text",
+           "AUDIO"
+          ],
+          [
+           "trigger",
+           {},
+           "date-time",
+           "1998-04-03T12:00:00Z"
+          ],
+          [
+           "attach",
+           {
+            "fmttype": "audio/basic"
+           },
+           "uri",
+           "http://example.com/pub/audio-files/ssbanner.aud"
+          ],
+          [
+           "repeat",
+           {},
+           "integer",
+           4
+          ],
+          [
+           "duration",
+           {},
+           "duration",
+           "PT1H"
+          ]
+         ],
+         []
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//Gear calendar cases//EN\r\nBEGIN:VEVENT\r\nUID:extra-1@example.org\r\nDTSTAMP:20260105T090000Z\r\nDTSTART;VALUE=DATE:20260105\r\nCATEGORIES:A,B\\,C\r\nGEO:37.386013;-122.082932\r\nREQUEST-STATUS:3.7;Invalid calendar user;ATTENDEE:mailto:jsmith@example.com\r\nX-COMPLAINT-DEADLINE:20110512T120000Z\r\nATTENDEE;DELEGATED-TO=\"mailto:jdoe@example.org\",\"mailto:jqpublic@example.org\";X-SLACK=30.3:mailto:jsmith@example.org\r\nATTENDEE;CN=George Herman ^'Babe^' Ruth:mailto:babe@example.com\r\nEXDATE:20260112T090000,20260119T090000\r\nRRULE:FREQ=MONTHLY;INTERVAL=2;BYMONTHDAY=1,15,-1;UNTIL=20131001\r\nFREEBUSY;FBTYPE=FREE:19970308T160000Z/P1D\r\nPERCENT-COMPLETE:95\r\nX-NON-SMOKING;VALUE=BOOLEAN:TRUE\r\nSUMMARY:Café — 会议 ⌘\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//Example//Gear calendar cases//EN"
+      ]
+     ],
+     [
+      [
+       "vevent",
+       [
+        [
+         "uid",
+         {},
+         "text",
+         "extra-1@example.org"
+        ],
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "2026-01-05T09:00:00Z"
+        ],
+        [
+         "dtstart",
+         {},
+         "date",
+         "2026-01-05"
+        ],
+        [
+         "categories",
+         {},
+         "text",
+         "A",
+         "B,C"
+        ],
+        [
+         "geo",
+         {},
+         "float",
+         [
+          37.386013,
+          -122.082932
+         ]
+        ],
+        [
+         "request-status",
+         {},
+         "text",
+         [
+          "3.7",
+          "Invalid calendar user",
+          "ATTENDEE:mailto:jsmith@example.com"
+         ]
+        ],
+        [
+         "x-complaint-deadline",
+         {},
+         "unknown",
+         "20110512T120000Z"
+        ],
+        [
+         "attendee",
+         {
+          "delegated-to": [
+           "mailto:jdoe@example.org",
+           "mailto:jqpublic@example.org"
+          ],
+          "x-slack": "30.3"
+         },
+         "cal-address",
+         "mailto:jsmith@example.org"
+        ],
+        [
+         "attendee",
+         {
+          "cn": "George Herman \"Babe\" Ruth"
+         },
+         "cal-address",
+         "mailto:babe@example.com"
+        ],
+        [
+         "exdate",
+         {},
+         "date-time",
+         "2026-01-12T09:00:00",
+         "2026-01-19T09:00:00"
+        ],
+        [
+         "rrule",
+         {},
+         "recur",
+         {
+          "freq": "MONTHLY",
+          "interval": 2,
+          "bymonthday": [
+           1,
+           15,
+           -1
+          ],
+          "until": "2013-10-01"
+         }
+        ],
+        [
+         "freebusy",
+         {
+          "fbtype": "FREE"
+         },
+         "period",
+         [
+          "1997-03-08T16:00:00Z",
+          "P1D"
+         ]
+        ],
+        [
+         "percent-complete",
+         {},
+         "integer",
+         95
+        ],
+        [
+         "x-non-smoking",
+         {},
+         "boolean",
+         true
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Café — 会议 ⌘"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART:20081006\r\nSUMMARY:Planning meeting\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\nBEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART:20081006\r\nSUMMARY:Second calendar\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "calscale",
+       {},
+       "text",
+       "GREGORIAN"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//Example Inc.//Example Calendar//EN"
+      ],
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ]
+     ],
+     [
+      [
+       "vevent",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "2008-02-05T19:12:24Z"
+        ],
+        [
+         "dtstart",
+         {},
+         "date",
+         "2008-10-06"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Planning meeting"
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "4088E990AD89CB3DBB484909"
+        ]
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "vcalendar",
+     [
+      [
+       "calscale",
+       {},
+       "text",
+       "GREGORIAN"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//Example Inc.//Example Calendar//EN"
+      ],
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ]
+     ],
+     [
+      [
+       "vevent",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "2008-02-05T19:12:24Z"
+        ],
+        [
+         "dtstart",
+         {},
+         "date",
+         "2008-10-06"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Second calendar"
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "4088E990AD89CB3DBB484909"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ]
+  },
+  {
+   "value": "VERSION:2.0\r\nBEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nEND:VCALENDAR\r\nEND:VEVENT\r\n",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ]
+  },
+  {
+   "value": "BEGIN:VCARD\r\nVERSION:4.0\r\nEND:VCARD\r\n",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nSUMMARY\r\nEND:VCALENDAR\r\n",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART:20261345T090000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": false,
+   "problems": [
+    "value"
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nBEGIN:VTODO\r\nPERCENT-COMPLETE:1.5\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
+   "valid": false,
+   "problems": [
+    "value"
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VTODO\r\nDTSTAMP:19980130T134500Z\r\nSEQUENCE:2\r\nUID:uid4@example.com\r\nORGANIZER:mailto:unclesam@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:jqpublic@example.com\r\nDUE:19980415T000000\r\nSTATUS:NEEDS-ACTION\r\nSUMMARY:Submit Income Taxes\r\nBEGIN:VALARM\r\nACTION:AUDIO\r\nTRIGGER:19980403T120000Z\r\nATTACH;FMTTYPE=audio/basic:http://example.com/pub/audio-\r\n files/ssbanner.aud\r\nREPEAT:4\r\nDURATION:PT1H\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
+   "valid": false,
+   "problems": [
+    "value"
+   ]
+  }
+ ]
+}

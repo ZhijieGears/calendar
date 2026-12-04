@@ -79,6 +79,38 @@ type Invoker interface {
 	//
 	// POST /calendar-date/to-gregorian
 	FromCalendarDate(ctx context.Context, request *FromCalendarDateRequest) (*FromCalendarDateOK, error)
+	// GenerateICalendar invokes generateICalendar operation.
+	//
+	// Each value is a list of jCal objects; the result is one iCalendar stream with CRLF line ends, lines
+	// folded at 75 octets, and a VALUE parameter, written first, only where the value type is not the
+	// property's default (RFC 7265 section 4).
+	//
+	// POST /icalendar/from-jcal
+	GenerateICalendar(ctx context.Context, request *JCalRequest) (*GenerateICalendarOK, error)
+	// GenerateVCard invokes generateVCard operation.
+	//
+	// Each value is a list of jCard objects; the result is one vCard stream, written as generateICalendar
+	// writes iCalendar.
+	//
+	// POST /vcard/from-jcard
+	GenerateVCard(ctx context.Context, request *JCalRequest) (*GenerateVCardOK, error)
+	// ParseICalendar invokes parseICalendar operation.
+	//
+	// Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF
+	// line ends. The result holds one jCal object per VCALENDAR, in order; properties keep their order. A
+	// property without a VALUE parameter has the default value type of RFC 5545 (and RFC 7986), or
+	// "unknown" when it has none (RFC 7265 section 5).
+	//
+	// POST /icalendar/to-jcal
+	ParseICalendar(ctx context.Context, request *TextRequest) (*ParseICalendarOK, error)
+	// ParseVCard invokes parseVCard operation.
+	//
+	// Each value is a vCard stream: one or more VCARD objects. The result holds one jCard object per
+	// VCARD, with version first; a property group becomes the group parameter (RFC 7095 section 3.3.1.2).
+	// Value types default as in RFC 6350, or "unknown".
+	//
+	// POST /vcard/to-jcard
+	ParseVCard(ctx context.Context, request *TextRequest) (*ParseVCardOK, error)
 	// PeriodOf invokes periodOf operation.
 	//
 	// Calendar periods begin on the first day of a month (quarters in January, April, July and October).
@@ -580,6 +612,346 @@ func (c *Client) sendFromCalendarDate(ctx context.Context, request *FromCalendar
 
 	stage = "DecodeResponse"
 	result, err := decodeFromCalendarDateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GenerateICalendar invokes generateICalendar operation.
+//
+// Each value is a list of jCal objects; the result is one iCalendar stream with CRLF line ends, lines
+// folded at 75 octets, and a VALUE parameter, written first, only where the value type is not the
+// property's default (RFC 7265 section 4).
+//
+// POST /icalendar/from-jcal
+func (c *Client) GenerateICalendar(ctx context.Context, request *JCalRequest) (*GenerateICalendarOK, error) {
+	res, err := c.sendGenerateICalendar(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendGenerateICalendar(ctx context.Context, request *JCalRequest) (res *GenerateICalendarOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("generateICalendar"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/icalendar/from-jcal"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GenerateICalendarOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/icalendar/from-jcal"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeGenerateICalendarRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGenerateICalendarResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// GenerateVCard invokes generateVCard operation.
+//
+// Each value is a list of jCard objects; the result is one vCard stream, written as generateICalendar
+// writes iCalendar.
+//
+// POST /vcard/from-jcard
+func (c *Client) GenerateVCard(ctx context.Context, request *JCalRequest) (*GenerateVCardOK, error) {
+	res, err := c.sendGenerateVCard(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendGenerateVCard(ctx context.Context, request *JCalRequest) (res *GenerateVCardOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("generateVCard"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/vcard/from-jcard"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, GenerateVCardOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/vcard/from-jcard"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeGenerateVCardRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeGenerateVCardResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ParseICalendar invokes parseICalendar operation.
+//
+// Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF
+// line ends. The result holds one jCal object per VCALENDAR, in order; properties keep their order. A
+// property without a VALUE parameter has the default value type of RFC 5545 (and RFC 7986), or
+// "unknown" when it has none (RFC 7265 section 5).
+//
+// POST /icalendar/to-jcal
+func (c *Client) ParseICalendar(ctx context.Context, request *TextRequest) (*ParseICalendarOK, error) {
+	res, err := c.sendParseICalendar(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendParseICalendar(ctx context.Context, request *TextRequest) (res *ParseICalendarOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseICalendar"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/icalendar/to-jcal"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ParseICalendarOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/icalendar/to-jcal"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeParseICalendarRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeParseICalendarResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ParseVCard invokes parseVCard operation.
+//
+// Each value is a vCard stream: one or more VCARD objects. The result holds one jCard object per
+// VCARD, with version first; a property group becomes the group parameter (RFC 7095 section 3.3.1.2).
+// Value types default as in RFC 6350, or "unknown".
+//
+// POST /vcard/to-jcard
+func (c *Client) ParseVCard(ctx context.Context, request *TextRequest) (*ParseVCardOK, error) {
+	res, err := c.sendParseVCard(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendParseVCard(ctx context.Context, request *TextRequest) (res *ParseVCardOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseVCard"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/vcard/to-jcard"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ParseVCardOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/vcard/to-jcard"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeParseVCardRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeParseVCardResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

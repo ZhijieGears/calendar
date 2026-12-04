@@ -8,11 +8,15 @@ import (
 	"testing"
 
 	"github.com/ZhijieGears/calendar/gen"
+	"github.com/go-faster/jx"
 )
 
 type caseFile struct {
 	Operation string           `json:"operation"`
 	Cases     []map[string]any `json:"cases"`
+	// RFC 8259 section 4 leaves the order of object members to the reader; raw keeps each value as written so that
+	// the order of jCal parameters holds.
+	raw []json.RawMessage
 }
 
 func loadCases(t testing.TB, name string) caseFile {
@@ -22,8 +26,19 @@ func loadCases(t testing.TB, name string) caseFile {
 		t.Fatal(err)
 	}
 	var f caseFile
+	var raw struct {
+		Cases []struct {
+			Value json.RawMessage `json:"value"`
+		} `json:"cases"`
+	}
 	if err := json.Unmarshal(b, &f); err != nil {
 		t.Fatal(err)
+	}
+	if err := json.Unmarshal(b, &raw); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range raw.Cases {
+		f.raw = append(f.raw, c.Value)
 	}
 	return f
 }
@@ -57,41 +72,70 @@ func request(c map[string]any) map[string]any {
 	return r
 }
 
+func rawList(t testing.TB, v json.RawMessage) []jx.Raw {
+	t.Helper()
+	var list []json.RawMessage
+	if err := json.Unmarshal(v, &list); err != nil {
+		t.Fatal(err)
+	}
+	out := make([]jx.Raw, len(list))
+	for i, r := range list {
+		out[i] = jx.Raw(r)
+	}
+	return out
+}
+
 type marshaler interface{ MarshalJSON() ([]byte, error) }
 
-var run = map[string]func(t testing.TB, c map[string]any) marshaler{
-	"to-calendar-date.json": func(_ testing.TB, c map[string]any) marshaler {
+var run = map[string]func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler{
+	"to-calendar-date.json": func(_ testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		r := ToCalendarDate(gen.Calendar(str(param(c, "calendar"))), str(c["value"]))
 		return &r
 	},
-	"from-calendar-date.json": func(t testing.TB, c map[string]any) marshaler {
+	"from-calendar-date.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		r := FromCalendarDate(gen.Calendar(str(param(c, "calendar"))), decode[gen.CalendarDate](t, c["value"]))
 		return &r
 	},
-	"period-of.json": func(t testing.TB, c map[string]any) marshaler {
+	"period-of.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		req := decode[gen.PeriodRequest](t, request(c))
 		r := PeriodOf(NewPeriodRules(&req), str(c["value"]))
 		return &r
 	},
-	"add-to-date.json": func(t testing.TB, c map[string]any) marshaler {
+	"add-to-date.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		req := decode[gen.AddRequest](t, request(c))
 		r := AddToDate(&req, NewWorkingDays(req.WorkingDays), str(c["value"]))
 		return &r
 	},
-	"count-between.json": func(t testing.TB, c map[string]any) marshaler {
+	"count-between.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		req := decode[gen.BetweenRequest](t, request(c))
 		r := CountBetween(req.Unit, NewWorkingDays(req.WorkingDays), decode[gen.DateRange](t, c["value"]))
 		return &r
 	},
-	"expand-recurrence.json": func(t testing.TB, c map[string]any) marshaler {
+	"expand-recurrence.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		r := ExpandRecurrence(decode[gen.Recurrence](t, c["value"]))
 		return &r
 	},
-	"expand-shifts.json": func(t testing.TB, c map[string]any) marshaler {
+	"expand-shifts.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		r := ExpandShifts(decode[gen.ShiftPattern](t, c["value"]))
 		return &r
 	},
-	"solar-terms.json": func(t testing.TB, c map[string]any) marshaler {
+	"parse-icalendar.json": func(_ testing.TB, c map[string]any, _ json.RawMessage) marshaler {
+		r := ParseICalendar(str(c["value"]))
+		return &r
+	},
+	"generate-icalendar.json": func(t testing.TB, _ map[string]any, raw json.RawMessage) marshaler {
+		r := GenerateICalendar(rawList(t, raw))
+		return &r
+	},
+	"parse-vcard.json": func(_ testing.TB, c map[string]any, _ json.RawMessage) marshaler {
+		r := ParseVCard(str(c["value"]))
+		return &r
+	},
+	"generate-vcard.json": func(t testing.TB, _ map[string]any, raw json.RawMessage) marshaler {
+		r := GenerateVCard(rawList(t, raw))
+		return &r
+	},
+	"solar-terms.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		r := SolarTerms(decode[int](t, c["value"]))
 		return &r
 	},
@@ -106,14 +150,15 @@ func TestCases(t *testing.T) {
 			t.Errorf("%s: no operation runs these cases", name)
 			continue
 		}
-		for _, c := range loadCases(t, name).Cases {
+		f := loadCases(t, name)
+		for i, c := range f.Cases {
 			want := map[string]any{}
 			for k, v := range c {
 				if k != "params" {
 					want[k] = v
 				}
 			}
-			b, err := op(t, c).MarshalJSON()
+			b, err := op(t, c, f.raw[i]).MarshalJSON()
 			if err != nil {
 				t.Fatal(err)
 			}

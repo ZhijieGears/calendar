@@ -90,25 +90,35 @@ func TestCasesOverHTTP(t *testing.T) {
 			Operation string           `json:"operation"`
 			Cases     []map[string]any `json:"cases"`
 		}
+		// RFC 8259 section 4 leaves the order of object members to the reader; the values go out as written in the file
+		// so that the order of jCal parameters holds.
+		var rawValues struct {
+			Cases []struct {
+				Value json.RawMessage `json:"value"`
+			} `json:"cases"`
+		}
 		if err := json.Unmarshal(raw, &f); err != nil {
 			t.Fatal(err)
 		}
+		if err := json.Unmarshal(raw, &rawValues); err != nil {
+			t.Fatal(err)
+		}
 		ops[f.Operation] = true
-		batches := map[string][]map[string]any{}
+		batches := map[string][]int{}
 		var order []string
-		for _, c := range f.Cases {
+		for i, c := range f.Cases {
 			key, _ := json.Marshal(params(c))
 			if _, ok := batches[string(key)]; !ok {
 				order = append(order, string(key))
 			}
-			batches[string(key)] = append(batches[string(key)], c)
+			batches[string(key)] = append(batches[string(key)], i)
 		}
 		for _, key := range order {
-			cases := batches[key]
-			req := params(cases[0])
+			indexes := batches[key]
+			req := params(f.Cases[indexes[0]])
 			values := []any{}
-			for _, c := range cases {
-				values = append(values, c["value"])
+			for _, i := range indexes {
+				values = append(values, rawValues.Cases[i].Value)
 			}
 			req["values"] = values
 			code, _, body := post(t, s.URL+paths[f.Operation], req)
@@ -119,9 +129,10 @@ func TestCasesOverHTTP(t *testing.T) {
 			if err := json.Unmarshal(body, &got); err != nil {
 				t.Fatal(err)
 			}
-			for i, c := range cases {
-				if want := results(c); !reflect.DeepEqual(got.Results[i], want) {
-					t.Errorf("%s %v:\n got  %v\n want %v", f.Operation, c["value"], got.Results[i], want)
+			for n, i := range indexes {
+				c := f.Cases[i]
+				if want := results(c); !reflect.DeepEqual(got.Results[n], want) {
+					t.Errorf("%s %v:\n got  %v\n want %v", f.Operation, c["value"], got.Results[n], want)
 				}
 			}
 		}
@@ -160,6 +171,8 @@ func TestRejectedRequests(t *testing.T) {
 			"working_days": map[string]any{"holidays": []string{"2026-02-30"}},
 		}},
 		{"limit too large", "/recurrence/expand", map[string]any{"values": []any{map[string]any{"recurrence": "DTSTART:20260101T090000", "limit": 10001}}}},
+		{"jcal not a list", "/icalendar/from-jcal", map[string]any{"values": []any{"BEGIN:VCALENDAR"}}},
+		{"icalendar not a string", "/icalendar/to-jcal", map[string]any{"values": []any{[]any{"vcalendar"}}}},
 		{"empty pattern", "/shifts/expand", map[string]any{"values": []any{map[string]any{"pattern": []string{}, "anchor": "2026-01-01", "from": "2026-01-01", "to": "2026-01-02"}}}},
 	}
 	for _, c := range cases {

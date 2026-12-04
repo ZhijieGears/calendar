@@ -42,6 +42,13 @@
 
 时区名按系统的 IANA 时区库（Go 的 `time.LoadLocation`）解析，结果随部署机器上的时区库版本变。
 
+## iCalendar 与 vCard
+
+- `parseICalendar`、`generateICalendar`：iCalendar（RFC 5545）与 jCal（RFC 7265）互转。一个值是一段 iCalendar 流，可以有几个 `VCALENDAR`，结果是 jCal 对象的列表；反过来一个值是 jCal 对象的列表，结果是一段 CRLF 换行、75 个八位组折行的 iCalendar。
+- `parseVCard`、`generateVCard`：vCard（RFC 6350）与 jCard（RFC 7095）互转，写法同上。
+
+属性与参数保持原来的顺序。值按属性的默认类型（RFC 5545、RFC 7986、RFC 6350）或 `VALUE` 参数换成 jCal、jCard 的形式；不认识的属性是 `unknown`，原样保留。值不合它的类型时整段报 `value`，不猜：一个只给日期、没写 `VALUE=DATE` 的 `DTSTART`（RFC 7265 附录 B.1 就是这样写的）按日期读，写回时补上 `VALUE=DATE`。RFC 7265 与 RFC 7095 印出的几个例子与它们自己的规则不一致，用例照规则，差别写在用例文件的说明里。
+
 每个功能做到了哪一步、依据哪些资料、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
 ## 性能目标
@@ -67,6 +74,7 @@
 - 自然周期：`jinzhu/now` 也全对，待测量；它不给标签，周号要用标准库另算。财务期没有库，自己写。
 - 按月与年加减：标准库的 `time.AddDate` 会溢出到下个月，`dromara/carbon` 不能月末对月末；用自己的代码。
 - 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`）；`stephens2424/rrule` 在 52 个用例上错 16 个。
+- iCalendar 与 vCard：没有做 jCal、jCard 的 Go 库；读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子；自己写。
 - 工作日：`rickar/cal` 也全对，待测量；它逐日判断，自己的按周整段计数，耗时与天数无关。
 
 ## 版本

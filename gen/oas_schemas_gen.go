@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/go-faster/errors"
+	"github.com/go-faster/jx"
 )
 
 func (s *ProblemStatusCode) Error() string {
@@ -857,6 +858,34 @@ func (s *FromCalendarDateRequest) SetValues(val []CalendarDate) {
 	s.Values = val
 }
 
+type GenerateICalendarOK struct {
+	Results []TextResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *GenerateICalendarOK) GetResults() []TextResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *GenerateICalendarOK) SetResults(val []TextResult) {
+	s.Results = val
+}
+
+type GenerateVCardOK struct {
+	Results []TextResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *GenerateVCardOK) GetResults() []TextResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *GenerateVCardOK) SetResults(val []TextResult) {
+	s.Results = val
+}
+
 // Ref: #/components/schemas/GregorianDateResult
 type GregorianDateResult struct {
 	Value    CalendarDate   `json:"value"`
@@ -904,6 +933,119 @@ func (s *GregorianDateResult) SetProblems(val []ValueProblem) {
 // SetDate sets the value of Date.
 func (s *GregorianDateResult) SetDate(val OptDate) {
 	s.Date = val
+}
+
+// Ref: #/components/schemas/JCalRequest
+type JCalRequest struct {
+	Values [][]jx.Raw `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *JCalRequest) GetValues() [][]jx.Raw {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *JCalRequest) SetValues(val [][]jx.Raw) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/JCalResult
+type JCalResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// One jCal object per VCALENDAR.
+	Jcal []jx.Raw `json:"jcal"`
+}
+
+// GetValue returns the value of Value.
+func (s *JCalResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *JCalResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *JCalResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetJcal returns the value of Jcal.
+func (s *JCalResult) GetJcal() []jx.Raw {
+	return s.Jcal
+}
+
+// SetValue sets the value of Value.
+func (s *JCalResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *JCalResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *JCalResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetJcal sets the value of Jcal.
+func (s *JCalResult) SetJcal(val []jx.Raw) {
+	s.Jcal = val
+}
+
+// Ref: #/components/schemas/JCardResult
+type JCardResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// One jCard object per VCARD.
+	Jcard []jx.Raw `json:"jcard"`
+}
+
+// GetValue returns the value of Value.
+func (s *JCardResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *JCardResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *JCardResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetJcard returns the value of Jcard.
+func (s *JCardResult) GetJcard() []jx.Raw {
+	return s.Jcard
+}
+
+// SetValue sets the value of Value.
+func (s *JCardResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *JCardResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *JCardResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetJcard sets the value of Jcard.
+func (s *JCardResult) SetJcard(val []jx.Raw) {
+	s.Jcard = val
 }
 
 // NewOptAddRequestEndOfMonth returns new OptAddRequestEndOfMonth with value set to v.
@@ -1318,6 +1460,34 @@ func (o OptWorkingDays) Or(d WorkingDays) WorkingDays {
 		return v
 	}
 	return d
+}
+
+type ParseICalendarOK struct {
+	Results []JCalResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ParseICalendarOK) GetResults() []JCalResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ParseICalendarOK) SetResults(val []JCalResult) {
+	s.Results = val
+}
+
+type ParseVCardOK struct {
+	Results []JCardResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ParseVCardOK) GetResults() []JCardResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ParseVCardOK) SetResults(val []JCardResult) {
+	s.Results = val
 }
 
 type PeriodOfOK struct {
@@ -2051,6 +2221,69 @@ func (s *SolarTermsResult) SetProblems(val []ValueProblem) {
 // SetTerms sets the value of Terms.
 func (s *SolarTermsResult) SetTerms(val []SolarTerm) {
 	s.Terms = val
+}
+
+// Ref: #/components/schemas/TextRequest
+type TextRequest struct {
+	Values []string `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *TextRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *TextRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/TextResult
+type TextResult struct {
+	Value    []jx.Raw       `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	Text     OptString      `json:"text"`
+}
+
+// GetValue returns the value of Value.
+func (s *TextResult) GetValue() []jx.Raw {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *TextResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *TextResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetText returns the value of Text.
+func (s *TextResult) GetText() OptString {
+	return s.Text
+}
+
+// SetValue sets the value of Value.
+func (s *TextResult) SetValue(val []jx.Raw) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *TextResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *TextResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetText sets the value of Text.
+func (s *TextResult) SetText(val OptString) {
+	s.Text = val
 }
 
 type ToCalendarDateOK struct {

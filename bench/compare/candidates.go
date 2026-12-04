@@ -201,7 +201,7 @@ var Parts = []Part{
 
 func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
 
-func init() { Parts = append(append(Parts, periodParts...), recurrenceParts...) }
+func init() { Parts = append(append(append(Parts, periodParts...), recurrenceParts...), cardParts...) }
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {

@@ -80,6 +80,50 @@ func (UnimplementedHandler) FromCalendarDate(ctx context.Context, req *FromCalen
 	return r, ht.ErrNotImplemented
 }
 
+// GenerateICalendar implements generateICalendar operation.
+//
+// Each value is a list of jCal objects; the result is one iCalendar stream with CRLF line ends, lines
+// folded at 75 octets, and a VALUE parameter, written first, only where the value type is not the
+// property's default (RFC 7265 section 4).
+//
+// POST /icalendar/from-jcal
+func (UnimplementedHandler) GenerateICalendar(ctx context.Context, req *JCalRequest) (r *GenerateICalendarOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GenerateVCard implements generateVCard operation.
+//
+// Each value is a list of jCard objects; the result is one vCard stream, written as generateICalendar
+// writes iCalendar.
+//
+// POST /vcard/from-jcard
+func (UnimplementedHandler) GenerateVCard(ctx context.Context, req *JCalRequest) (r *GenerateVCardOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ParseICalendar implements parseICalendar operation.
+//
+// Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF
+// line ends. The result holds one jCal object per VCALENDAR, in order; properties keep their order. A
+// property without a VALUE parameter has the default value type of RFC 5545 (and RFC 7986), or
+// "unknown" when it has none (RFC 7265 section 5).
+//
+// POST /icalendar/to-jcal
+func (UnimplementedHandler) ParseICalendar(ctx context.Context, req *TextRequest) (r *ParseICalendarOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ParseVCard implements parseVCard operation.
+//
+// Each value is a vCard stream: one or more VCARD objects. The result holds one jCard object per
+// VCARD, with version first; a property group becomes the group parameter (RFC 7095 section 3.3.1.2).
+// Value types default as in RFC 6350, or "unknown".
+//
+// POST /vcard/to-jcard
+func (UnimplementedHandler) ParseVCard(ctx context.Context, req *TextRequest) (r *ParseVCardOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // PeriodOf implements periodOf operation.
 //
 // Calendar periods begin on the first day of a month (quarters in January, April, July and October).

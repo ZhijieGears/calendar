@@ -61,14 +61,14 @@ func wallClock(t time.Time, loc *time.Location) time.Time {
 // zoned set is moved to its wall clock in the zone of DTSTART.
 func parseTimes(p property, def timeValue) ([]time.Time, timeValue, gen.ValueProblem) {
 	kind := def
-	if tz, ok := p.params["TZID"]; ok {
+	if tz, ok := p.param("TZID"); ok {
 		loc, err := time.LoadLocation(tz)
 		if err != nil || tz == "" || tz == "Local" {
 			return nil, kind, ProblemZone
 		}
 		kind = timeValue{kindZoned, loc}
 	}
-	if v := p.params["VALUE"]; v != "" && v != "DATE" && v != "DATE-TIME" {
+	if v, _ := p.param("VALUE"); v != "" && v != "DATE" && v != "DATE-TIME" {
 		return nil, kind, ProblemRule
 	}
 	var out []time.Time
@@ -123,7 +123,7 @@ func recurrenceSet(text string) (*rrule.Set, timeValue, gen.ValueProblem) {
 		if strings.TrimSpace(l) == "" {
 			continue
 		}
-		p, ok := parseProperty(l)
+		p, ok := parseProperty(l, nil)
 		if !ok {
 			return nil, timeValue{}, ProblemRule
 		}

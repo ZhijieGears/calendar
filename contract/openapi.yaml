@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.3.0
+  version: 0.4.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -234,6 +234,110 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/ShiftResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /icalendar/to-jcal:
+    post:
+      operationId: parseICalendar
+      summary: iCalendar streams (RFC 5545) to jCal (RFC 7265)
+      description: |
+        Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF line ends.
+        The result holds one jCal object per VCALENDAR, in order; properties keep their order. A property without a
+        VALUE parameter has the default value type of RFC 5545 (and RFC 7986), or "unknown" when it has none (RFC 7265
+        section 5).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TextRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/JCalResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /icalendar/from-jcal:
+    post:
+      operationId: generateICalendar
+      summary: jCal (RFC 7265) to iCalendar streams (RFC 5545)
+      description: |
+        Each value is a list of jCal objects; the result is one iCalendar stream with CRLF line ends, lines folded at
+        75 octets, and a VALUE parameter, written first, only where the value type is not the property's default
+        (RFC 7265 section 4).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JCalRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /vcard/to-jcard:
+    post:
+      operationId: parseVCard
+      summary: vCard streams (RFC 6350) to jCard (RFC 7095)
+      description: |
+        Each value is a vCard stream: one or more VCARD objects. The result holds one jCard object per VCARD, with
+        version first; a property group becomes the group parameter (RFC 7095 section 3.3.1.2). Value types default as
+        in RFC 6350, or "unknown".
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TextRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/JCardResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /vcard/from-jcard:
+    post:
+      operationId: generateVCard
+      summary: jCard (RFC 7095) to vCard streams (RFC 6350)
+      description: |
+        Each value is a list of jCard objects; the result is one vCard stream, written as generateICalendar writes
+        iCalendar.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JCalRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -268,7 +372,10 @@ components:
         rule: a recurrence set that RFC 5545 does not allow or this Gear does not read (a missing DTSTART, two
         RRULEs, an RDATE of PERIOD values).
         time_zone: a TZID that is not an IANA time zone name.
-      x-extensible-enum: [empty, date, range, month, day, rule, time_zone]
+        syntax: not iCalendar or vCard content lines (RFC 5545 section 3.1, RFC 6350 section 3.3) with matching
+        BEGIN and END, or not jCal or jCard (RFC 7265, RFC 7095).
+        value: a property value that is not of its value type (a DTSTART of 20261345, a PERCENT-COMPLETE of 1.5).
+      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value]
     Calendar:
       type: string
       enum: [chinese, hebrew, islamic-umalqura, islamic-civil, persian]
@@ -544,3 +651,62 @@ components:
           type: array
           items: {type: string}
           description: The code of each day from from to to
+    TextRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {type: string, maxLength: 1048576}
+    JCalRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: array
+            description: jCal or jCard objects
+            items: {}
+    JCalResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        jcal:
+          type: array
+          description: One jCal object per VCALENDAR
+          items: {}
+    JCardResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        jcard:
+          type: array
+          description: One jCard object per VCARD
+          items: {}
+    TextResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value:
+          type: array
+          items: {}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        text: {type: string}

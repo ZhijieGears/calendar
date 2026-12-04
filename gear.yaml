@@ -12,6 +12,10 @@ operations:
   countBetween: {call: request}
   expandRecurrence: {call: request}
   expandShifts: {call: request}
+  parseICalendar: {call: request}
+  generateICalendar: {call: request}
+  parseVCard: {call: request}
+  generateVCard: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

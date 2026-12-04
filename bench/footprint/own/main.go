@@ -23,6 +23,8 @@ func main() {
 		ops.SolarTerms(measure.Date(v).Year())
 		ops.PeriodOf(rules, v)
 		ops.AddToDate(&add, working, v)
+		ops.GenerateICalendar(ops.ParseICalendar("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:" + strings.ReplaceAll(v, "-", "") + "\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n").Jcal)
+		ops.GenerateVCard(ops.ParseVCard("BEGIN:VCARD\r\nVERSION:4.0\r\nBDAY:" + strings.ReplaceAll(v, "-", "") + "\r\nEND:VCARD\r\n").Jcard)
 		ops.ExpandRecurrence(gen.Recurrence{Recurrence: "DTSTART;TZID=Europe/Madrid:" + strings.ReplaceAll(v, "-", "") + "T100000\nRRULE:FREQ=WEEKLY;COUNT=10"})
 	})
 }
