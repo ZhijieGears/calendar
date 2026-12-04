@@ -1,0 +1,70 @@
+# power profile: performance (was balanced)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 4dd3257; 2026-12-04T23:28:28Z
+# parts: iCalendar, vCard, 相对时间; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/iCalendar/c0-12      	    2014	     31715 B/value	       622.6 allocs/value	     65067 cpu-ns/value	     44549 ns/value
+BenchmarkCheck/iCalendar/c0-12      	    2055	     31709 B/value	       622.6 allocs/value	     65736 cpu-ns/value	     45218 ns/value
+BenchmarkCheck/iCalendar/c0-12      	    2073	     31777 B/value	       622.6 allocs/value	     68376 cpu-ns/value	     45799 ns/value
+BenchmarkCheck/iCalendar/c0-12      	    2071	     31794 B/value	       622.6 allocs/value	     69415 cpu-ns/value	     46291 ns/value
+BenchmarkCheck/iCalendar/c0-12      	    1989	     31689 B/value	       622.6 allocs/value	     66387 cpu-ns/value	     46115 ns/value
+BenchmarkCheck/iCalendar/c1-12      	    3166	     23443 B/value	       383.1 allocs/value	     43264 cpu-ns/value	     29054 ns/value
+BenchmarkCheck/iCalendar/c1-12      	    3121	     23517 B/value	       383.2 allocs/value	     47737 cpu-ns/value	     31577 ns/value
+BenchmarkCheck/iCalendar/c1-12      	    3126	     23485 B/value	       383.2 allocs/value	     43623 cpu-ns/value	     29169 ns/value
+BenchmarkCheck/iCalendar/c1-12      	    2932	     23484 B/value	       383.2 allocs/value	     43183 cpu-ns/value	     29118 ns/value
+BenchmarkCheck/iCalendar/c1-12      	    2890	     23477 B/value	       383.2 allocs/value	     43563 cpu-ns/value	     29012 ns/value
+BenchmarkCheck/iCalendar/c2-12      	    5271	     18293 B/value	       197.4 allocs/value	     31306 cpu-ns/value	     17221 ns/value
+BenchmarkCheck/iCalendar/c2-12      	    5473	     18293 B/value	       197.4 allocs/value	     31813 cpu-ns/value	     17369 ns/value
+BenchmarkCheck/iCalendar/c2-12      	    5124	     18293 B/value	       197.4 allocs/value	     31795 cpu-ns/value	     17560 ns/value
+BenchmarkCheck/iCalendar/c2-12      	    4894	     18292 B/value	       197.4 allocs/value	     31416 cpu-ns/value	     17442 ns/value
+BenchmarkCheck/iCalendar/c2-12      	    5547	     18293 B/value	       197.4 allocs/value	     31849 cpu-ns/value	     17367 ns/value
+BenchmarkCheck/vCard/c0-12          	    5598	     10621 B/value	       251.9 allocs/value	     24891 cpu-ns/value	     17249 ns/value
+BenchmarkCheck/vCard/c0-12          	    6645	     10617 B/value	       251.9 allocs/value	     22648 cpu-ns/value	     15812 ns/value
+BenchmarkCheck/vCard/c0-12          	    5286	     10619 B/value	       251.9 allocs/value	     23347 cpu-ns/value	     16349 ns/value
+BenchmarkCheck/vCard/c0-12          	    6276	     10618 B/value	       251.9 allocs/value	     22575 cpu-ns/value	     15904 ns/value
+BenchmarkCheck/vCard/c0-12          	    6225	     10621 B/value	       251.9 allocs/value	     25567 cpu-ns/value	     17756 ns/value
+BenchmarkCheck/vCard/c1-12          	    9685	      9513 B/value	       113.6 allocs/value	     16455 cpu-ns/value	      9381 ns/value
+BenchmarkCheck/vCard/c1-12          	   10000	      9513 B/value	       113.6 allocs/value	     17042 cpu-ns/value	      9682 ns/value
+BenchmarkCheck/vCard/c1-12          	   10000	      9513 B/value	       113.6 allocs/value	     16413 cpu-ns/value	      9249 ns/value
+BenchmarkCheck/vCard/c1-12          	   10000	      9513 B/value	       113.6 allocs/value	     17233 cpu-ns/value	      9602 ns/value
+BenchmarkCheck/vCard/c1-12          	   10000	      9513 B/value	       113.6 allocs/value	     16584 cpu-ns/value	      9451 ns/value
+BenchmarkCheck/相对时间/c0-12           	   10000	       329.0 B/value	         7.382 allocs/value	      1582 cpu-ns/value	      1382 ns/value
+BenchmarkCheck/相对时间/c0-12           	   10191	       328.5 B/value	         7.376 allocs/value	      1598 cpu-ns/value	      1396 ns/value
+BenchmarkCheck/相对时间/c0-12           	   10000	       328.6 B/value	         7.376 allocs/value	      1580 cpu-ns/value	      1369 ns/value
+BenchmarkCheck/相对时间/c0-12           	   10000	       327.3 B/value	         7.375 allocs/value	      1572 cpu-ns/value	      1354 ns/value
+BenchmarkCheck/相对时间/c0-12           	   10000	       327.5 B/value	         7.375 allocs/value	      1564 cpu-ns/value	      1362 ns/value
+BenchmarkCheck/相对时间/c1-12           	    1770	       736.5 B/value	        12.35 allocs/value	      7364 cpu-ns/value	      6883 ns/value
+BenchmarkCheck/相对时间/c1-12           	    2122	       738.7 B/value	        12.36 allocs/value	      7134 cpu-ns/value	      6690 ns/value
+BenchmarkCheck/相对时间/c1-12           	    2222	       738.6 B/value	        12.36 allocs/value	      7362 cpu-ns/value	      6866 ns/value
+BenchmarkCheck/相对时间/c1-12           	    1974	       743.8 B/value	        12.36 allocs/value	      7256 cpu-ns/value	      6768 ns/value
+BenchmarkCheck/相对时间/c1-12           	    2289	       736.9 B/value	        12.35 allocs/value	      7077 cpu-ns/value	      6636 ns/value
+BenchmarkCheck/相对时间/c2-12           	     160	      5902 B/value	        97.66 allocs/value	     94469 cpu-ns/value	     90274 ns/value
+BenchmarkCheck/相对时间/c2-12           	     146	      5115 B/value	        94.48 allocs/value	    103074 cpu-ns/value	    100110 ns/value
+BenchmarkCheck/相对时间/c2-12           	     153	      5160 B/value	        94.53 allocs/value	     97542 cpu-ns/value	     94172 ns/value
+BenchmarkCheck/相对时间/c2-12           	     158	      5095 B/value	        94.41 allocs/value	     93143 cpu-ns/value	     89586 ns/value
+BenchmarkCheck/相对时间/c2-12           	     157	      5035 B/value	        94.41 allocs/value	     94221 cpu-ns/value	     90610 ns/value
+BenchmarkCheck/相对时间/c3-12           	   15568	      1219 B/value	        11.41 allocs/value	      1847 cpu-ns/value	       922.1 ns/value
+BenchmarkCheck/相对时间/c3-12           	   14493	      1219 B/value	        11.41 allocs/value	      1909 cpu-ns/value	       984.4 ns/value
+BenchmarkCheck/相对时间/c3-12           	   15054	      1219 B/value	        11.41 allocs/value	      1924 cpu-ns/value	       963.1 ns/value
+BenchmarkCheck/相对时间/c3-12           	   15273	      1219 B/value	        11.41 allocs/value	      1757 cpu-ns/value	       920.3 ns/value
+BenchmarkCheck/相对时间/c3-12           	   16142	      1219 B/value	        11.41 allocs/value	      1654 cpu-ns/value	       890.8 ns/value
+BenchmarkCheck/相对时间/c4-12           	    1206	      9553 B/value	       189.2 allocs/value	     18157 cpu-ns/value	     11867 ns/value
+BenchmarkCheck/相对时间/c4-12           	     999	      9546 B/value	       189.2 allocs/value	     18480 cpu-ns/value	     12152 ns/value
+BenchmarkCheck/相对时间/c4-12           	    1232	      9546 B/value	       189.2 allocs/value	     18056 cpu-ns/value	     11720 ns/value
+BenchmarkCheck/相对时间/c4-12           	    1322	      9547 B/value	       189.2 allocs/value	     18026 cpu-ns/value	     11665 ns/value
+BenchmarkCheck/相对时间/c4-12           	    1148	      9549 B/value	       189.2 allocs/value	     17948 cpu-ns/value	     11772 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	58.858s
+footprint baseline heap_bytes 786624
+footprint own heap_bytes 1123616
+footprint golang-ical heap_bytes 847232
+footprint go-ical heap_bytes 846296
+footprint go-vcard heap_bytes 818640
+footprint when heap_bytes 1378864
+footprint go-dateparser heap_bytes 4944512
+footprint go-naturaldate heap_bytes 816200
+footprint go-anytime heap_bytes 894568
+# other programs used 2.08 cores during the round (limit 12.00)
