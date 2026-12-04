@@ -20,7 +20,6 @@ func (y chineseYear) months() int {
 	return 12
 }
 
-// code gives the month code of the k-th month of the year, from 0.
 func (y chineseYear) code(k int) string {
 	switch {
 	case y.leap == 0 || k < y.leap:

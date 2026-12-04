@@ -7,10 +7,10 @@ import (
 )
 
 type month struct {
-	year, ordinal  int
-	code           string
-	start, length  int
-	monthsInYear   int
+	year, ordinal int
+	code          string
+	start, length int
+	monthsInYear  int
 }
 
 type calendar interface {
@@ -27,14 +27,21 @@ var calendars = map[gen.Calendar]calendar{
 	gen.CalendarPersian:         persian{},
 }
 
+var monthCodes = func() (out [2][13]string) {
+	for n := 1; n <= 12; n++ {
+		out[0][n] = fmt.Sprintf("M%02d", n)
+		out[1][n] = out[0][n] + "L"
+	}
+	return out
+}()
+
 func monthCode(n int, leap bool) string {
 	if leap {
-		return fmt.Sprintf("M%02dL", n)
+		return monthCodes[1][n]
 	}
-	return fmt.Sprintf("M%02d", n)
+	return monthCodes[0][n]
 }
 
-// parseMonthCode reads M01 to M12 with an optional L.
 func parseMonthCode(code string) (n int, leap, ok bool) {
 	if len(code) == 4 && code[3] == 'L' {
 		leap, code = true, code[:3]

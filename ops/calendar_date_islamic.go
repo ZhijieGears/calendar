@@ -2,8 +2,9 @@ package ops
 
 import "github.com/ZhijieGears/calendar/gen"
 
-// The tabular Islamic calendar as given by E.M. Reingold and N. Dershowitz, Calendrical Calculations (4th ed.,
-// 2018), chapter 7, with the epoch R.D. 227015 (Friday 16 July 622, Julian).
+// The tabular Islamic calendar as given by E.M. Reingold and N. Dershowitz, Calendrical Calculations, 4th ed.
+// (2018), chapter 7 (https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/), with the epoch R.D. 227015
+// (Friday 16 July 622, Julian).
 
 type islamicCivil struct{}
 
@@ -27,8 +28,10 @@ func (islamicCivil) bounds() (int, int) { return islamicFixed(1, 1, 1), maxDay }
 func (islamicCivil) monthOf(day int) (month, bool) {
 	y := floorDiv(30*(day-islamicEpoch)+10646, 10631)
 	m := floorDiv(11*(day-islamicFixed(y, 1, 1))+330, 325)
-	return month{year: y, ordinal: m, code: monthCode(m, false), start: islamicFixed(y, m, 1),
-		length: islamicMonthLength(y, m), monthsInYear: 12}, true
+	return month{
+		year: y, ordinal: m, code: monthCode(m, false), start: islamicFixed(y, m, 1),
+		length: islamicMonthLength(y, m), monthsInYear: 12,
+	}, true
 }
 
 func (islamicCivil) month(year int, code string) (month, gen.ValueProblem) {
@@ -39,8 +42,10 @@ func (islamicCivil) month(year int, code string) (month, gen.ValueProblem) {
 	if year < 1 || year > 10000 {
 		return month{}, ProblemRange
 	}
-	return month{year: year, ordinal: n, code: code, start: islamicFixed(year, n, 1),
-		length: islamicMonthLength(year, n), monthsInYear: 12}, ""
+	return month{
+		year: year, ordinal: n, code: code, start: islamicFixed(year, n, 1),
+		length: islamicMonthLength(year, n), monthsInYear: 12,
+	}, ""
 }
 
 type ummalqura struct{}

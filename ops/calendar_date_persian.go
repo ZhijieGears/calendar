@@ -46,8 +46,10 @@ func (persian) monthOf(day int) (month, bool) {
 	if doy >= 186 {
 		m = (doy-186)/30 + 7
 	}
-	return month{year: 1206 + i, ordinal: m, code: monthCode(m, false), start: persianMonthStart(i, m),
-		length: persianMonthLength(i, m), monthsInYear: 12}, true
+	return month{
+		year: 1206 + i, ordinal: m, code: monthCode(m, false), start: persianMonthStart(i, m),
+		length: persianMonthLength(i, m), monthsInYear: 12,
+	}, true
 }
 
 func (persian) month(year int, code string) (month, gen.ValueProblem) {
@@ -59,6 +61,8 @@ func (persian) month(year int, code string) (month, gen.ValueProblem) {
 	if i < 0 || i >= len(persianLeap) {
 		return month{}, ProblemRange
 	}
-	return month{year: year, ordinal: n, code: code, start: persianMonthStart(i, n),
-		length: persianMonthLength(i, n), monthsInYear: 12}, ""
+	return month{
+		year: year, ordinal: n, code: code, start: persianMonthStart(i, n),
+		length: persianMonthLength(i, n), monthsInYear: 12,
+	}, ""
 }

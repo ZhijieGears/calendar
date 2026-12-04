@@ -2,8 +2,9 @@ package ops
 
 import "github.com/ZhijieGears/calendar/gen"
 
-// The arithmetic Hebrew calendar as given by E.M. Reingold and N. Dershowitz, Calendrical Calculations (4th ed.,
-// 2018), chapter 8: the molad of Tishrei, the four postponements (dehiyyot) and the month lengths.
+// The arithmetic Hebrew calendar as given by E.M. Reingold and N. Dershowitz, Calendrical Calculations, 4th ed.
+// (2018), chapter 8 (https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/): the molad of Tishrei, the
+// four postponements (dehiyyot) and the month lengths.
 
 type hebrew struct{}
 
@@ -33,7 +34,6 @@ func hebrewNewYear(y int) int {
 	return hebrewEpoch + ny1
 }
 
-// hebrewMonths gives the months of year y in order from Tishrei.
 func hebrewMonths(y int, f func(code string, length int) bool) {
 	n := hebrewNewYear(y+1) - hebrewNewYear(y)
 	heshvan, kislev := 29, 30

@@ -1,6 +1,58 @@
 # calendar
 
-历法换算、账期与周期、重复规则展开与班次、iCalendar 与 vCard、相对时间表达的解析。
+历法换算与日期计算。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems` 与算出的内容。值用不了是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随操作增多，调用方遇到不认识的值，按“因别的原因用不了”处理。
+
+- 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
+- 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)；用例与表依据的公开资料：[`tests/sources/`](tests/sources/)。
+- Go：`github.com/ZhijieGears/calendar`；`calendar.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- 单独运行：`gear-calendar serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
+
+日期一律是公历（前推公历）的 `YYYY-MM-DD`。别的历法的月份用 CLDR 与 TC39 Temporal 的月份代码：按该历法一年里的顺序 `M01` 至 `M12`，闰月加 `L`（农历闰四月是 `M04L`；希伯来历闰年的亚达一月是 `M05L`，`M06` 是亚达月，闰年里即亚达二月）。
+
+## 历法
+
+`toCalendarDate` 把公历日期换成别的历法，`fromCalendarDate` 反过来，`solarTerms` 给出一年的 24 个节气。各历法与范围：
+
+| 历法 | 依据 | 范围 |
+| --- | --- | --- |
+| `chinese` 农历 | GB/T 33661-2017 按 UTC+8 编算；表来自香港天文台 1901–2100 年的公历与农历对照表 | 1901-02-19 至 2100-12-30 |
+| `hebrew` 希伯来历 | 算术规则（Calendrical Calculations 第 8 章） | 0001-01-01 至 9999-12-31 |
+| `islamic-umalqura` 乌姆库拉历 | 沙特官方的表（R.H. van Gent 整理） | 1356–1500 AH，1937-03-14 至 2077-11-16 |
+| `islamic-civil` 伊斯兰表格历 | 30 年 11 闰，纪元 622-07-16（儒略历） | 0622-07-19 至 9999-12-31 |
+| `persian` 波斯历 | 伊朗历法机构公布的闰年表 | 1206–1498 AP，1827-03-22 至 2120-03-20 |
+
+范围外的日期返回 `range`：农历与节气只到天文台公布的为止（2100 年农历十二月的长度没有公布），乌姆库拉历与波斯历只到官方的表为止，不外推。农历的结果另带干支纪年、生肖、中文的月日（`正月初一`、`闰六月十五`）与当天交的节气。
+
+香港天文台与按天文算法现算的库只在少数几天上不同（2057 年九月初一；1912、1913、1917、1927、1928、1979 年各一个节气），都是朔或交节的时刻在午夜前后；这里一律照天文台的表。
+
+不用模型、数据包、基础服务或别的 Gear。农历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
+
+每个功能做到了哪一步、依据哪些资料、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
+
+## 性能目标
+
+服务的需求：launchpad 在同一进程里调，用在表单、报表与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
+
+- 每个值的耗时 2 µs 以内，一次 1000 个值的请求 2 ms 以内；
+- 每个值分配的内存 1 KiB 以内（节气一次给出 24 个日期，4 KiB 以内）；
+- 整个包的常驻内存 64 KiB 以内。
+
+还没有测量；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），常驻内存由 `bench/footprint/` 里每个候选单独的程序量，`bench/run.sh <输出> <部分名>…` 跑一轮。
+
+## 候选与选择
+
+每个候选先跑同一批输入（用例加上原表的每个月初一与月末），只有全部对的才有资格；合格的里面比实测的耗时、CPU、分配与常驻内存。库的那一份包括 Gear 调它之前要做的解析与转换（读日期、换成月份代码）。
+
+- 农历：`6tail/lunar-go` 与 `dromara/carbon` 在 2057 年九月初一上与天文台不同；`Lofanmi/chinese-calendar-golang` 全对，待测量后与自己的表比较。`nosixtools/solarlunar` 没有许可证，不能用。
+- 节气：两个库都在 6 个年份上差一天，`Lofanmi/chinese-calendar-golang` 还只从 1904 年开始、按机器的本地时区读北京时间的表；用自己的表。
+- 乌姆库拉历：`hablullah/go-hijri` 与自己的表都全对，待测量。
+- 伊斯兰表格历：`hablullah/go-hijri` 的纪元差 3 天；用自己的代码。
+- 希伯来历：`dromara/carbon` 在范围两端换算错，`hebcal/hebcal-go` 是 GPL-2.0；用自己的代码。
+- 波斯历：四个库都全对，待测量。
+
+## 版本
+
+发布打 `vX.Y.Z` 标签。契约按语义化版本：契约有破坏性改动就升主版本。
 
 ## 许可证
 

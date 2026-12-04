@@ -6,6 +6,9 @@
 //	go run ./tables -ummalqura FILE  reads R.H. van Gent's islamcalendar_dat.js
 //	                            (https://webspace.science.uu.nl/~gent0113/islam/addfiles/islamcalendar_dat.js)
 //	                            and writes tests/sources/ummalqura-months.txt
+//	go run ./tables -hebcal DIR  reads Hebcal's holiday lists y1900.json to y2100.json
+//	                            (https://www.hebcal.com/hebcal?v=1&cfg=json&year=<year>&maj=on, CC BY 4.0) and writes
+//	                            tests/sources/hebcal-dates.txt
 //	go run ./tables             writes ops/*_data.go from tests/sources
 //
 // Run it from bench/.
@@ -13,11 +16,13 @@ package main
 
 import (
 	"bufio"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -30,8 +35,10 @@ var termNames = []string{
 	"Cold Dew", "Frost", "Winter Commences", "Light Snow", "Heavy Snow", "Winter Solstice",
 }
 
-var hkoLine = regexp.MustCompile(`^(\d{4})/(\d{1,2})/(\d{1,2})\s+(.+?)\s{2,}(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*(.*?)\s*$`)
-var monthStart = regexp.MustCompile(`(?i)^(\d+)(?:st|nd|rd|th) Lunar Month$`)
+var (
+	hkoLine    = regexp.MustCompile(`^(\d{4})/(\d{1,2})/(\d{1,2})\s+(.+?)\s{2,}(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*(.*?)\s*$`)
+	monthStart = regexp.MustCompile(`(?i)^(\d+)(?:st|nd|rd|th) Lunar Month$`)
+)
 
 func fail(err error) {
 	fmt.Fprintln(os.Stderr, err)
@@ -39,15 +46,17 @@ func fail(err error) {
 }
 
 func hko(dir string) {
-	months, _ := os.Create("../tests/sources/hko-lunar-months.txt")
-	terms, _ := os.Create("../tests/sources/hko-solar-terms.txt")
-	defer func() { _ = months.Close(); _ = terms.Close() }()
-	fmt.Fprintln(months, "# First day of each lunar month, 1901 to 2100: Gregorian date, lunar year, month code.")
-	fmt.Fprintln(months, "# From the Hong Kong Observatory's Gregorian-Lunar Calendar Conversion Tables,")
-	fmt.Fprintln(months, "# https://www.hko.gov.hk/en/gts/time/calendar/text/files/T<year>e.txt")
-	fmt.Fprintln(terms, "# The 24 solar terms of each Gregorian year 1901 to 2100, as MM-DD from 小寒 to 冬至.")
-	fmt.Fprintln(terms, "# From the Hong Kong Observatory's Gregorian-Lunar Calendar Conversion Tables,")
-	fmt.Fprintln(terms, "# https://www.hko.gov.hk/en/gts/time/calendar/text/files/T<year>e.txt")
+	var months, terms strings.Builder
+	defer func() {
+		save("hko-lunar-months.txt", months.String())
+		save("hko-solar-terms.txt", terms.String())
+	}()
+	fmt.Fprintln(&months, "# First day of each lunar month, 1901 to 2100: Gregorian date, lunar year, month code.")
+	fmt.Fprintln(&months, "# From the Hong Kong Observatory's Gregorian-Lunar Calendar Conversion Tables,")
+	fmt.Fprintln(&months, "# https://www.hko.gov.hk/en/gts/time/calendar/text/files/T<year>e.txt")
+	fmt.Fprintln(&terms, "# The 24 solar terms of each Gregorian year 1901 to 2100, as MM-DD from 小寒 to 冬至.")
+	fmt.Fprintln(&terms, "# From the Hong Kong Observatory's Gregorian-Lunar Calendar Conversion Tables,")
+	fmt.Fprintln(&terms, "# https://www.hko.gov.hk/en/gts/time/calendar/text/files/T<year>e.txt")
 	lunarYear, last := 1900, 0
 	for y := 1901; y <= 2100; y++ {
 		b, err := os.ReadFile(filepath.Join(dir, fmt.Sprintf("T%de.txt", y)))
@@ -74,7 +83,7 @@ func hko(dir string) {
 				}
 				last = n
 				if lunarYear >= 1901 {
-					fmt.Fprintf(months, "%s %d %s\n", date, lunarYear, code)
+					fmt.Fprintf(&months, "%s %d %s\n", date, lunarYear, code)
 				}
 			}
 			if m[5] != "" {
@@ -87,7 +96,7 @@ func hko(dir string) {
 		if len(row) != 24 {
 			fail(fmt.Errorf("%d: %d solar terms", y, len(row)))
 		}
-		fmt.Fprintf(terms, "%d %s\n", y, strings.Join(row, " "))
+		fmt.Fprintf(&terms, "%d %s\n", y, strings.Join(row, " "))
 	}
 }
 
@@ -103,16 +112,70 @@ func ummalqura(path string) {
 	if len(nums) != 145*12+1 {
 		fail(fmt.Errorf("%d month starts, want %d", len(nums), 145*12+1))
 	}
-	out, _ := os.Create("../tests/sources/ummalqura-months.txt")
-	defer func() { _ = out.Close() }()
-	fmt.Fprintln(out, "# First day of each month of the Umm al-Qura calendar, 1356 to 1500 AH, and of 1501 AH:")
-	fmt.Fprintln(out, "# Gregorian date, year, month. From R.H. van Gent, The Umm al-Qura Calendar of Saudi Arabia,")
-	fmt.Fprintln(out, "# https://webspace.science.uu.nl/~gent0113/islam/addfiles/islamcalendar_dat.js (Julian day numbers - 2400000)")
+	var out strings.Builder
+	defer func() { save("ummalqura-months.txt", out.String()) }()
+	fmt.Fprintln(&out, "# First day of each month of the Umm al-Qura calendar, 1356 to 1500 AH, and of 1501 AH:")
+	fmt.Fprintln(&out, "# Gregorian date, year, month. From R.H. van Gent, The Umm al-Qura Calendar of Saudi Arabia,")
+	fmt.Fprintln(&out, "# https://webspace.science.uu.nl/~gent0113/islam/addfiles/islamcalendar_dat.js (Julian day numbers - 2400000)")
 	for k, n := range nums {
 		v, _ := strconv.Atoi(n)
 		t := time.Date(1858, 11, 17, 0, 0, 0, 0, time.UTC).AddDate(0, 0, v-1)
-		fmt.Fprintf(out, "%s %d %d\n", t.Format(time.DateOnly), 1356+k/12, k%12+1)
+		fmt.Fprintf(&out, "%s %d %d\n", t.Format(time.DateOnly), 1356+k/12, k%12+1)
 	}
+}
+
+func save(name, body string) {
+	if err := os.WriteFile(filepath.Join("..", "tests", "sources", name), []byte(body), 0o644); err != nil {
+		fail(err)
+	}
+}
+
+var hebrewMonthCodes = map[string]string{
+	"Tishrei": "M01", "Cheshvan": "M02", "Kislev": "M03", "Tevet": "M04", "Sh'vat": "M05", "Adar I": "M05L",
+	"Adar": "M06", "Adar II": "M06", "Nisan": "M07", "Iyyar": "M08", "Sivan": "M09", "Tamuz": "M10", "Av": "M11",
+	"Elul": "M12",
+}
+
+func hebcal(dir string) {
+	seen := map[string]string{}
+	for y := 1900; y <= 2100; y++ {
+		b, err := os.ReadFile(filepath.Join(dir, fmt.Sprintf("y%d.json", y)))
+		if err != nil {
+			fail(err)
+		}
+		var f struct {
+			Items []struct {
+				Date  string `json:"date"`
+				Hdate string `json:"hdate"`
+			} `json:"items"`
+		}
+		if err := json.Unmarshal(b, &f); err != nil {
+			fail(err)
+		}
+		for _, it := range f.Items {
+			w := strings.Fields(it.Hdate)
+			if len(w) < 3 {
+				continue
+			}
+			code, ok := hebrewMonthCodes[strings.Join(w[1:len(w)-1], " ")]
+			if !ok {
+				fail(fmt.Errorf("%s: month %q", it.Date, it.Hdate))
+			}
+			seen[it.Date[:10]] = fmt.Sprintf("%s %s %s", w[len(w)-1], code, w[0])
+		}
+	}
+	dates := make([]string, 0, len(seen))
+	for d := range seen {
+		dates = append(dates, d)
+	}
+	slices.Sort(dates)
+	var out strings.Builder
+	fmt.Fprintln(&out, "# Major Jewish holidays 1900 to 2100: Gregorian date, Hebrew year, month code, day.")
+	fmt.Fprintln(&out, "# From Hebcal (https://www.hebcal.com/hebcal?v=1&cfg=json&year=<year>&maj=on), CC BY 4.0.")
+	for _, d := range dates {
+		fmt.Fprintf(&out, "%s %s\n", d, seen[d])
+	}
+	save("hebcal-dates.txt", out.String())
 }
 
 type record []string
@@ -263,12 +326,15 @@ func persianTable() {
 func main() {
 	hkoDir := flag.String("hko", "", "directory of the HKO tables")
 	uaq := flag.String("ummalqura", "", "van Gent's islamcalendar_dat.js")
+	heb := flag.String("hebcal", "", "directory of Hebcal's holiday lists")
 	flag.Parse()
 	switch {
 	case *hkoDir != "":
 		hko(*hkoDir)
 	case *uaq != "":
 		ummalqura(*uaq)
+	case *heb != "":
+		hebcal(*heb)
 	default:
 		chineseTables()
 		ummalquraTable()

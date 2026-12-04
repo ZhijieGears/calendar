@@ -42,8 +42,6 @@ func dayBefore(date string) string {
 	return toTime(d - 1).Format("2006-01-02")
 }
 
-// checkMonthStarts checks every listed first day of a month both ways, and that the day before it is the last
-// day of the month before.
 func checkMonthStarts(t *testing.T, cal gen.Calendar, starts [][3]string) {
 	t.Helper()
 	for i, s := range starts {
@@ -110,6 +108,20 @@ func TestPersianAgainstCalendarAuthority(t *testing.T) {
 		checkMonthStarts(t, gen.CalendarPersian, [][3]string{{r[1], strconv.Itoa(year), "M01"}})
 		if got := FromCalendarDate(gen.CalendarPersian, gen.CalendarDate{Year: year, MonthCode: "M12", Day: 30}); got.Valid != leap {
 			t.Errorf("%d: 30 Esfand valid %v, leap year %v", year, got.Valid, leap)
+		}
+	}
+}
+
+func TestHebrewAgainstHebcal(t *testing.T) {
+	for _, r := range sourceLines(t, "hebcal-dates.txt") {
+		year, day := atoi(t, r[1]), atoi(t, r[3])
+		got := ToCalendarDate(gen.CalendarHebrew, r[0])
+		if got.Year.Value != year || got.MonthCode.Value != r[2] || got.Day.Value != day {
+			t.Errorf("%s: got %d %s %d, want %s %s %s", r[0], got.Year.Value, got.MonthCode.Value, got.Day.Value, r[1], r[2], r[3])
+		}
+		back := FromCalendarDate(gen.CalendarHebrew, gen.CalendarDate{Year: year, MonthCode: r[2], Day: day})
+		if back.Date.Value.Format("2006-01-02") != r[0] {
+			t.Errorf("%s %s %s: got %v", r[1], r[2], r[3], back.Date.Value)
 		}
 	}
 }

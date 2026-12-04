@@ -38,7 +38,6 @@ func str(v any) string {
 	return s
 }
 
-// decode turns a JSON value of a case into the type an operation takes.
 func decode[T any](t testing.TB, v any) T {
 	t.Helper()
 	var out T

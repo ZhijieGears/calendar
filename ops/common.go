@@ -77,7 +77,6 @@ func digits(s string) (int, bool) {
 	return n, len(s) > 0
 }
 
-// parseDate reads YYYY-MM-DD, years 0001 to 9999.
 func parseDate(s string) (int, gen.ValueProblem) {
 	if s == "" {
 		return 0, ProblemEmpty
