@@ -90,8 +90,10 @@ func decodeCaret(s string) string {
 	return b.String()
 }
 
+var caretEncoder = strings.NewReplacer("^", "^^", "\n", "^n", `"`, "^'")
+
 func encodeCaret(s string) string {
-	return strings.NewReplacer("^", "^^", "\n", "^n", `"`, "^'").Replace(s)
+	return caretEncoder.Replace(s)
 }
 
 // parseProperty reads a content line of RFC 5545 section 3.1 and RFC 6350 section 3.3:

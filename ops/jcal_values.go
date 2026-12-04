@@ -131,8 +131,10 @@ func unescapeText(s string) string {
 	return b.String()
 }
 
+var textEscaper = strings.NewReplacer(`\`, `\\`, ";", `\;`, ",", `\,`, "\n", `\n`, "\r", "")
+
 func escapeText(s string) string {
-	return strings.NewReplacer(`\`, `\\`, ";", `\;`, ",", `\,`, "\n", `\n`, "\r", "").Replace(s)
+	return textEscaper.Replace(s)
 }
 
 func twoDigits(s string, limit int) bool {
