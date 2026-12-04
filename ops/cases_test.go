@@ -48,6 +48,15 @@ func decode[T any](t testing.TB, v any) T {
 	return out
 }
 
+func request(c map[string]any) map[string]any {
+	r := map[string]any{"values": []any{c["value"]}}
+	p, _ := c["params"].(map[string]any)
+	for k, v := range p {
+		r[k] = v
+	}
+	return r
+}
+
 type marshaler interface{ MarshalJSON() ([]byte, error) }
 
 var run = map[string]func(t testing.TB, c map[string]any) marshaler{
@@ -57,6 +66,21 @@ var run = map[string]func(t testing.TB, c map[string]any) marshaler{
 	},
 	"from-calendar-date.json": func(t testing.TB, c map[string]any) marshaler {
 		r := FromCalendarDate(gen.Calendar(str(param(c, "calendar"))), decode[gen.CalendarDate](t, c["value"]))
+		return &r
+	},
+	"period-of.json": func(t testing.TB, c map[string]any) marshaler {
+		req := decode[gen.PeriodRequest](t, request(c))
+		r := PeriodOf(NewPeriodRules(&req), str(c["value"]))
+		return &r
+	},
+	"add-to-date.json": func(t testing.TB, c map[string]any) marshaler {
+		req := decode[gen.AddRequest](t, request(c))
+		r := AddToDate(&req, NewWorkingDays(req.WorkingDays), str(c["value"]))
+		return &r
+	},
+	"count-between.json": func(t testing.TB, c map[string]any) marshaler {
+		req := decode[gen.BetweenRequest](t, request(c))
+		r := CountBetween(req.Unit, NewWorkingDays(req.WorkingDays), decode[gen.DateRange](t, c["value"]))
 		return &r
 	},
 	"solar-terms.json": func(t testing.TB, c map[string]any) marshaler {

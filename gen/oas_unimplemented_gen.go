@@ -13,12 +13,54 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// AddToDate implements addToDate operation.
+//
+// Months and years count from date to date; when the month reached has no such day, the result is its
+// last day (China Civil Code art. 202; Spain Código Civil art. 5). With end_of_month: last_day, the
+// last day of a month gives the last day of the month reached (2026-02-28 plus one month is
+// 2026-03-31). Business days: amount N > 0 is the N-th working day after the date, the date itself not
+// counted; N < 0 the N-th before it; 0 is the date if it is a working day, else the next working day.
+// A working day is a day whose weekday is not in weekend, or that is in working_days (a weekend day
+// made a working day, 调休), and that is not in holidays. The caller passes the holidays; this Gear
+// holds no holiday data.
+//
+// POST /dates/add
+func (UnimplementedHandler) AddToDate(ctx context.Context, req *AddRequest) (r *AddToDateOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CountBetween implements countBetween operation.
+//
+// The inverse of addToDate: the count n such that adding n to start reaches end. Business days: the
+// working days after start up to and including end; when end is before start, minus the working days
+// from end up to the day before start (so that start plus that many business days is end when end is a
+// working day). Whole months and years are the largest n for which start plus n, counted as in
+// addToDate with end_of_month same_day, does not pass end.
+//
+// POST /dates/between
+func (UnimplementedHandler) CountBetween(ctx context.Context, req *BetweenRequest) (r *CountBetweenOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // FromCalendarDate implements fromCalendarDate operation.
 //
 // The calendars and ranges of toCalendarDate.
 //
 // POST /calendar-date/to-gregorian
 func (UnimplementedHandler) FromCalendarDate(ctx context.Context, req *FromCalendarDateRequest) (r *FromCalendarDateOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// PeriodOf implements periodOf operation.
+//
+// Calendar periods begin on the first day of a month (quarters in January, April, July and October).
+// Weeks begin on week_start; with Monday they are ISO 8601 weeks and carry an ISO week label
+// (2026-W10). Fiscal periods begin on fiscal_year_start: a fiscal year from 1 April (Japan), 1 July
+// (Australia), 1 October (United States federal government) or 6 April (United Kingdom income tax).
+// Fiscal months run from that day of a month to the day before it in the next.
+//
+// POST /periods/containing
+func (UnimplementedHandler) PeriodOf(ctx context.Context, req *PeriodRequest) (r *PeriodOfOK, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

@@ -27,12 +27,45 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// AddToDate invokes addToDate operation.
+	//
+	// Months and years count from date to date; when the month reached has no such day, the result is its
+	// last day (China Civil Code art. 202; Spain Código Civil art. 5). With end_of_month: last_day, the
+	// last day of a month gives the last day of the month reached (2026-02-28 plus one month is
+	// 2026-03-31). Business days: amount N > 0 is the N-th working day after the date, the date itself not
+	// counted; N < 0 the N-th before it; 0 is the date if it is a working day, else the next working day.
+	// A working day is a day whose weekday is not in weekend, or that is in working_days (a weekend day
+	// made a working day, 调休), and that is not in holidays. The caller passes the holidays; this Gear
+	// holds no holiday data.
+	//
+	// POST /dates/add
+	AddToDate(ctx context.Context, request *AddRequest) (*AddToDateOK, error)
+	// CountBetween invokes countBetween operation.
+	//
+	// The inverse of addToDate: the count n such that adding n to start reaches end. Business days: the
+	// working days after start up to and including end; when end is before start, minus the working days
+	// from end up to the day before start (so that start plus that many business days is end when end is a
+	// working day). Whole months and years are the largest n for which start plus n, counted as in
+	// addToDate with end_of_month same_day, does not pass end.
+	//
+	// POST /dates/between
+	CountBetween(ctx context.Context, request *BetweenRequest) (*CountBetweenOK, error)
 	// FromCalendarDate invokes fromCalendarDate operation.
 	//
 	// The calendars and ranges of toCalendarDate.
 	//
 	// POST /calendar-date/to-gregorian
 	FromCalendarDate(ctx context.Context, request *FromCalendarDateRequest) (*FromCalendarDateOK, error)
+	// PeriodOf invokes periodOf operation.
+	//
+	// Calendar periods begin on the first day of a month (quarters in January, April, July and October).
+	// Weeks begin on week_start; with Monday they are ISO 8601 weeks and carry an ISO week label
+	// (2026-W10). Fiscal periods begin on fiscal_year_start: a fiscal year from 1 April (Japan), 1 July
+	// (Australia), 1 October (United States federal government) or 6 April (United Kingdom income tax).
+	// Fiscal months run from that day of a month to the day before it in the next.
+	//
+	// POST /periods/containing
+	PeriodOf(ctx context.Context, request *PeriodRequest) (*PeriodOfOK, error)
 	// SolarTerms invokes solarTerms operation.
 	//
 	// The 24 solar terms (节气) of Gregorian years, as dates in UTC+8 under GB/T 33661-2017, 1901 to
@@ -92,6 +125,183 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// AddToDate invokes addToDate operation.
+//
+// Months and years count from date to date; when the month reached has no such day, the result is its
+// last day (China Civil Code art. 202; Spain Código Civil art. 5). With end_of_month: last_day, the
+// last day of a month gives the last day of the month reached (2026-02-28 plus one month is
+// 2026-03-31). Business days: amount N > 0 is the N-th working day after the date, the date itself not
+// counted; N < 0 the N-th before it; 0 is the date if it is a working day, else the next working day.
+// A working day is a day whose weekday is not in weekend, or that is in working_days (a weekend day
+// made a working day, 调休), and that is not in holidays. The caller passes the holidays; this Gear
+// holds no holiday data.
+//
+// POST /dates/add
+func (c *Client) AddToDate(ctx context.Context, request *AddRequest) (*AddToDateOK, error) {
+	res, err := c.sendAddToDate(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendAddToDate(ctx context.Context, request *AddRequest) (res *AddToDateOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("addToDate"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/dates/add"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AddToDateOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/dates/add"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAddToDateRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAddToDateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CountBetween invokes countBetween operation.
+//
+// The inverse of addToDate: the count n such that adding n to start reaches end. Business days: the
+// working days after start up to and including end; when end is before start, minus the working days
+// from end up to the day before start (so that start plus that many business days is end when end is a
+// working day). Whole months and years are the largest n for which start plus n, counted as in
+// addToDate with end_of_month same_day, does not pass end.
+//
+// POST /dates/between
+func (c *Client) CountBetween(ctx context.Context, request *BetweenRequest) (*CountBetweenOK, error) {
+	res, err := c.sendCountBetween(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCountBetween(ctx context.Context, request *BetweenRequest) (res *CountBetweenOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("countBetween"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/dates/between"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CountBetweenOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/dates/between"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCountBetweenRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCountBetweenResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }
 
 // FromCalendarDate invokes fromCalendarDate operation.
@@ -170,6 +380,93 @@ func (c *Client) sendFromCalendarDate(ctx context.Context, request *FromCalendar
 
 	stage = "DecodeResponse"
 	result, err := decodeFromCalendarDateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// PeriodOf invokes periodOf operation.
+//
+// Calendar periods begin on the first day of a month (quarters in January, April, July and October).
+// Weeks begin on week_start; with Monday they are ISO 8601 weeks and carry an ISO week label
+// (2026-W10). Fiscal periods begin on fiscal_year_start: a fiscal year from 1 April (Japan), 1 July
+// (Australia), 1 October (United States federal government) or 6 April (United Kingdom income tax).
+// Fiscal months run from that day of a month to the day before it in the next.
+//
+// POST /periods/containing
+func (c *Client) PeriodOf(ctx context.Context, request *PeriodRequest) (*PeriodOfOK, error) {
+	res, err := c.sendPeriodOf(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendPeriodOf(ctx context.Context, request *PeriodRequest) (res *PeriodOfOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("periodOf"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/periods/containing"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, PeriodOfOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/periods/containing"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodePeriodOfRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodePeriodOfResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

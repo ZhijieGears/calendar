@@ -1,0 +1,281 @@
+{
+ "operation": "periodOf",
+ "note": "ISO weeks follow ISO 8601-1:2019 (weeks begin on Monday; week 01 is the week with the year's first Thursday): week-numbering years that begin before and end after the calendar year (2008-12-29 is 2009-W01, 2010-01-03 is 2009-W53) and years that begin on Thursday and Friday (2026, 2027); expected values agree with Python's date.isocalendar. Fiscal years: United States federal government from 1 October, named by the year in which it ends (31 U.S.C. 1102); Japan from 1 April, named by the year in which it begins (財政法 第11条); United Kingdom income tax year from 6 April (Income Tax Act 2007 s.4); Australia from 1 July, named by the year in which it ends (Acts Interpretation Act 1901 s.2B); without fiscal_year_start the fiscal year is the calendar year (China, 预算法 第十八条). The week of 0001-01-01 that begins on Sunday starts before the range.",
+ "cases": [
+  {
+   "params": {
+    "unit": "week"
+   },
+   "value": "2008-12-29",
+   "valid": true,
+   "problems": [],
+   "start": "2008-12-29",
+   "end": "2009-01-04",
+   "label": "2009-W01"
+  },
+  {
+   "params": {
+    "unit": "week"
+   },
+   "value": "2010-01-03",
+   "valid": true,
+   "problems": [],
+   "start": "2009-12-28",
+   "end": "2010-01-03",
+   "label": "2009-W53"
+  },
+  {
+   "params": {
+    "unit": "week"
+   },
+   "value": "2026-01-01",
+   "valid": true,
+   "problems": [],
+   "start": "2025-12-29",
+   "end": "2026-01-04",
+   "label": "2026-W01"
+  },
+  {
+   "params": {
+    "unit": "week"
+   },
+   "value": "2027-01-01",
+   "valid": true,
+   "problems": [],
+   "start": "2026-12-28",
+   "end": "2027-01-03",
+   "label": "2026-W53"
+  },
+  {
+   "params": {
+    "unit": "week"
+   },
+   "value": "2026-12-04",
+   "valid": true,
+   "problems": [],
+   "start": "2026-11-30",
+   "end": "2026-12-06",
+   "label": "2026-W49"
+  },
+  {
+   "params": {
+    "unit": "week",
+    "week_start": "sunday"
+   },
+   "value": "2026-12-04",
+   "valid": true,
+   "problems": [],
+   "start": "2026-11-29",
+   "end": "2026-12-05"
+  },
+  {
+   "params": {
+    "unit": "week",
+    "week_start": "sunday"
+   },
+   "value": "0001-01-01",
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "params": {
+    "unit": "month"
+   },
+   "value": "2026-08-15",
+   "valid": true,
+   "problems": [],
+   "start": "2026-08-01",
+   "end": "2026-08-31",
+   "label": "2026-08"
+  },
+  {
+   "params": {
+    "unit": "quarter"
+   },
+   "value": "2026-08-15",
+   "valid": true,
+   "problems": [],
+   "start": "2026-07-01",
+   "end": "2026-09-30",
+   "label": "2026-Q3"
+  },
+  {
+   "params": {
+    "unit": "half_year"
+   },
+   "value": "2026-08-15",
+   "valid": true,
+   "problems": [],
+   "start": "2026-07-01",
+   "end": "2026-12-31",
+   "label": "2026-H2"
+  },
+  {
+   "params": {
+    "unit": "year"
+   },
+   "value": "2026-08-15",
+   "valid": true,
+   "problems": [],
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "label": "2026"
+  },
+  {
+   "params": {
+    "unit": "month"
+   },
+   "value": "2024-02-29",
+   "valid": true,
+   "problems": [],
+   "start": "2024-02-01",
+   "end": "2024-02-29",
+   "label": "2024-02"
+  },
+  {
+   "params": {
+    "unit": "fiscal_year",
+    "fiscal_year_start": "10-01",
+    "fiscal_year_named_by": "end"
+   },
+   "value": "2026-10-01",
+   "valid": true,
+   "problems": [],
+   "start": "2026-10-01",
+   "end": "2027-09-30",
+   "label": "FY2027"
+  },
+  {
+   "params": {
+    "unit": "fiscal_year",
+    "fiscal_year_start": "10-01",
+    "fiscal_year_named_by": "end"
+   },
+   "value": "2026-09-30",
+   "valid": true,
+   "problems": [],
+   "start": "2025-10-01",
+   "end": "2026-09-30",
+   "label": "FY2026"
+  },
+  {
+   "params": {
+    "unit": "fiscal_quarter",
+    "fiscal_year_start": "10-01",
+    "fiscal_year_named_by": "end"
+   },
+   "value": "2026-12-04",
+   "valid": true,
+   "problems": [],
+   "start": "2026-10-01",
+   "end": "2026-12-31",
+   "label": "FY2027-Q1"
+  },
+  {
+   "params": {
+    "unit": "fiscal_year",
+    "fiscal_year_start": "04-01"
+   },
+   "value": "2026-04-01",
+   "valid": true,
+   "problems": [],
+   "start": "2026-04-01",
+   "end": "2027-03-31",
+   "label": "FY2026"
+  },
+  {
+   "params": {
+    "unit": "fiscal_half_year",
+    "fiscal_year_start": "04-01"
+   },
+   "value": "2027-03-31",
+   "valid": true,
+   "problems": [],
+   "start": "2026-10-01",
+   "end": "2027-03-31",
+   "label": "FY2026-H2"
+  },
+  {
+   "params": {
+    "unit": "fiscal_year",
+    "fiscal_year_start": "04-06"
+   },
+   "value": "2026-04-05",
+   "valid": true,
+   "problems": [],
+   "start": "2025-04-06",
+   "end": "2026-04-05",
+   "label": "FY2025"
+  },
+  {
+   "params": {
+    "unit": "fiscal_month",
+    "fiscal_year_start": "04-06"
+   },
+   "value": "2026-04-06",
+   "valid": true,
+   "problems": [],
+   "start": "2026-04-06",
+   "end": "2026-05-05",
+   "label": "FY2026-M01"
+  },
+  {
+   "params": {
+    "unit": "fiscal_month",
+    "fiscal_year_start": "04-06"
+   },
+   "value": "2027-01-05",
+   "valid": true,
+   "problems": [],
+   "start": "2026-12-06",
+   "end": "2027-01-05",
+   "label": "FY2026-M09"
+  },
+  {
+   "params": {
+    "unit": "fiscal_year",
+    "fiscal_year_start": "07-01",
+    "fiscal_year_named_by": "end"
+   },
+   "value": "2026-07-01",
+   "valid": true,
+   "problems": [],
+   "start": "2026-07-01",
+   "end": "2027-06-30",
+   "label": "FY2027"
+  },
+  {
+   "params": {
+    "unit": "fiscal_year"
+   },
+   "value": "2026-12-04",
+   "valid": true,
+   "problems": [],
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "label": "FY2026"
+  },
+  {
+   "params": {
+    "unit": "month"
+   },
+   "value": "2026-13-01",
+   "valid": false,
+   "problems": [
+    "date"
+   ]
+  },
+  {
+   "params": {
+    "unit": "month"
+   },
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

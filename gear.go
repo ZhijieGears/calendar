@@ -43,6 +43,23 @@ func (g *Gear) SolarTerms(_ context.Context, req *gen.SolarTermsRequest) (*gen.S
 	return &gen.SolarTermsOK{Results: each(req.Values, ops.SolarTerms)}, nil
 }
 
+func (g *Gear) PeriodOf(_ context.Context, req *gen.PeriodRequest) (*gen.PeriodOfOK, error) {
+	rules := ops.NewPeriodRules(req)
+	return &gen.PeriodOfOK{Results: each(req.Values, func(v string) gen.PeriodResult { return ops.PeriodOf(rules, v) })}, nil
+}
+
+func (g *Gear) AddToDate(_ context.Context, req *gen.AddRequest) (*gen.AddToDateOK, error) {
+	w := ops.NewWorkingDays(req.WorkingDays)
+	return &gen.AddToDateOK{Results: each(req.Values, func(v string) gen.DateResult { return ops.AddToDate(req, w, v) })}, nil
+}
+
+func (g *Gear) CountBetween(_ context.Context, req *gen.BetweenRequest) (*gen.CountBetweenOK, error) {
+	w := ops.NewWorkingDays(req.WorkingDays)
+	return &gen.CountBetweenOK{Results: each(req.Values, func(v gen.DateRange) gen.CountResult {
+		return ops.CountBetween(req.Unit, w, v)
+	})}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

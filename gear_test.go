@@ -149,6 +149,16 @@ func TestRejectedRequests(t *testing.T) {
 		{"date without day", "/calendar-date/to-gregorian", map[string]any{"calendar": "hebrew", "values": []any{map[string]any{"year": 5787, "month_code": "M01"}}}},
 		{"year not a number", "/solar-terms", map[string]any{"values": []any{"2026"}}},
 		{"not json", "/solar-terms", "{"},
+		{"fiscal year from the 30th", "/periods/containing", map[string]any{"unit": "fiscal_year", "fiscal_year_start": "02-30", "values": []string{"2026-01-01"}}},
+		{"amount too large", "/dates/add", map[string]any{"unit": "day", "amount": 100001, "values": []string{"2026-01-01"}}},
+		{"no working weekday", "/dates/add", map[string]any{
+			"unit": "business_day", "amount": 1, "values": []string{"2026-01-01"},
+			"working_days": map[string]any{"weekend": []string{"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}},
+		}},
+		{"holiday not a date", "/dates/between", map[string]any{
+			"unit": "business_day", "values": []any{map[string]string{"start": "2026-01-01", "end": "2026-01-02"}},
+			"working_days": map[string]any{"holidays": []string{"2026-02-30"}},
+		}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)

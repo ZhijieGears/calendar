@@ -13,6 +13,274 @@ func (s *ProblemStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
 }
 
+// Ref: #/components/schemas/AddRequest
+type AddRequest struct {
+	Unit        AddRequestUnit          `json:"unit"`
+	Amount      int                     `json:"amount"`
+	EndOfMonth  OptAddRequestEndOfMonth `json:"end_of_month"`
+	WorkingDays OptWorkingDays          `json:"working_days"`
+	Values      []string                `json:"values"`
+}
+
+// GetUnit returns the value of Unit.
+func (s *AddRequest) GetUnit() AddRequestUnit {
+	return s.Unit
+}
+
+// GetAmount returns the value of Amount.
+func (s *AddRequest) GetAmount() int {
+	return s.Amount
+}
+
+// GetEndOfMonth returns the value of EndOfMonth.
+func (s *AddRequest) GetEndOfMonth() OptAddRequestEndOfMonth {
+	return s.EndOfMonth
+}
+
+// GetWorkingDays returns the value of WorkingDays.
+func (s *AddRequest) GetWorkingDays() OptWorkingDays {
+	return s.WorkingDays
+}
+
+// GetValues returns the value of Values.
+func (s *AddRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetUnit sets the value of Unit.
+func (s *AddRequest) SetUnit(val AddRequestUnit) {
+	s.Unit = val
+}
+
+// SetAmount sets the value of Amount.
+func (s *AddRequest) SetAmount(val int) {
+	s.Amount = val
+}
+
+// SetEndOfMonth sets the value of EndOfMonth.
+func (s *AddRequest) SetEndOfMonth(val OptAddRequestEndOfMonth) {
+	s.EndOfMonth = val
+}
+
+// SetWorkingDays sets the value of WorkingDays.
+func (s *AddRequest) SetWorkingDays(val OptWorkingDays) {
+	s.WorkingDays = val
+}
+
+// SetValues sets the value of Values.
+func (s *AddRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+type AddRequestEndOfMonth string
+
+const (
+	AddRequestEndOfMonthSameDay AddRequestEndOfMonth = "same_day"
+	AddRequestEndOfMonthLastDay AddRequestEndOfMonth = "last_day"
+)
+
+// AllValues returns all AddRequestEndOfMonth values.
+func (AddRequestEndOfMonth) AllValues() []AddRequestEndOfMonth {
+	return []AddRequestEndOfMonth{
+		AddRequestEndOfMonthSameDay,
+		AddRequestEndOfMonthLastDay,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AddRequestEndOfMonth) MarshalText() ([]byte, error) {
+	switch s {
+	case AddRequestEndOfMonthSameDay:
+		return []byte(s), nil
+	case AddRequestEndOfMonthLastDay:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AddRequestEndOfMonth) UnmarshalText(data []byte) error {
+	switch AddRequestEndOfMonth(data) {
+	case AddRequestEndOfMonthSameDay:
+		*s = AddRequestEndOfMonthSameDay
+		return nil
+	case AddRequestEndOfMonthLastDay:
+		*s = AddRequestEndOfMonthLastDay
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type AddRequestUnit string
+
+const (
+	AddRequestUnitDay         AddRequestUnit = "day"
+	AddRequestUnitWeek        AddRequestUnit = "week"
+	AddRequestUnitMonth       AddRequestUnit = "month"
+	AddRequestUnitYear        AddRequestUnit = "year"
+	AddRequestUnitBusinessDay AddRequestUnit = "business_day"
+)
+
+// AllValues returns all AddRequestUnit values.
+func (AddRequestUnit) AllValues() []AddRequestUnit {
+	return []AddRequestUnit{
+		AddRequestUnitDay,
+		AddRequestUnitWeek,
+		AddRequestUnitMonth,
+		AddRequestUnitYear,
+		AddRequestUnitBusinessDay,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AddRequestUnit) MarshalText() ([]byte, error) {
+	switch s {
+	case AddRequestUnitDay:
+		return []byte(s), nil
+	case AddRequestUnitWeek:
+		return []byte(s), nil
+	case AddRequestUnitMonth:
+		return []byte(s), nil
+	case AddRequestUnitYear:
+		return []byte(s), nil
+	case AddRequestUnitBusinessDay:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AddRequestUnit) UnmarshalText(data []byte) error {
+	switch AddRequestUnit(data) {
+	case AddRequestUnitDay:
+		*s = AddRequestUnitDay
+		return nil
+	case AddRequestUnitWeek:
+		*s = AddRequestUnitWeek
+		return nil
+	case AddRequestUnitMonth:
+		*s = AddRequestUnitMonth
+		return nil
+	case AddRequestUnitYear:
+		*s = AddRequestUnitYear
+		return nil
+	case AddRequestUnitBusinessDay:
+		*s = AddRequestUnitBusinessDay
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type AddToDateOK struct {
+	Results []DateResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *AddToDateOK) GetResults() []DateResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *AddToDateOK) SetResults(val []DateResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/BetweenRequest
+type BetweenRequest struct {
+	Unit        BetweenRequestUnit `json:"unit"`
+	WorkingDays OptWorkingDays     `json:"working_days"`
+	Values      []DateRange        `json:"values"`
+}
+
+// GetUnit returns the value of Unit.
+func (s *BetweenRequest) GetUnit() BetweenRequestUnit {
+	return s.Unit
+}
+
+// GetWorkingDays returns the value of WorkingDays.
+func (s *BetweenRequest) GetWorkingDays() OptWorkingDays {
+	return s.WorkingDays
+}
+
+// GetValues returns the value of Values.
+func (s *BetweenRequest) GetValues() []DateRange {
+	return s.Values
+}
+
+// SetUnit sets the value of Unit.
+func (s *BetweenRequest) SetUnit(val BetweenRequestUnit) {
+	s.Unit = val
+}
+
+// SetWorkingDays sets the value of WorkingDays.
+func (s *BetweenRequest) SetWorkingDays(val OptWorkingDays) {
+	s.WorkingDays = val
+}
+
+// SetValues sets the value of Values.
+func (s *BetweenRequest) SetValues(val []DateRange) {
+	s.Values = val
+}
+
+type BetweenRequestUnit string
+
+const (
+	BetweenRequestUnitDay         BetweenRequestUnit = "day"
+	BetweenRequestUnitBusinessDay BetweenRequestUnit = "business_day"
+	BetweenRequestUnitMonth       BetweenRequestUnit = "month"
+	BetweenRequestUnitYear        BetweenRequestUnit = "year"
+)
+
+// AllValues returns all BetweenRequestUnit values.
+func (BetweenRequestUnit) AllValues() []BetweenRequestUnit {
+	return []BetweenRequestUnit{
+		BetweenRequestUnitDay,
+		BetweenRequestUnitBusinessDay,
+		BetweenRequestUnitMonth,
+		BetweenRequestUnitYear,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s BetweenRequestUnit) MarshalText() ([]byte, error) {
+	switch s {
+	case BetweenRequestUnitDay:
+		return []byte(s), nil
+	case BetweenRequestUnitBusinessDay:
+		return []byte(s), nil
+	case BetweenRequestUnitMonth:
+		return []byte(s), nil
+	case BetweenRequestUnitYear:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *BetweenRequestUnit) UnmarshalText(data []byte) error {
+	switch BetweenRequestUnit(data) {
+	case BetweenRequestUnitDay:
+		*s = BetweenRequestUnitDay
+		return nil
+	case BetweenRequestUnitBusinessDay:
+		*s = BetweenRequestUnitBusinessDay
+		return nil
+	case BetweenRequestUnitMonth:
+		*s = BetweenRequestUnitMonth
+		return nil
+	case BetweenRequestUnitYear:
+		*s = BetweenRequestUnitYear
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Calendar identifiers of CLDR (BCP 47 -u-ca-).
 // Ref: #/components/schemas/Calendar
 type Calendar string
@@ -383,6 +651,144 @@ func (s *CalendarDateResultZodiac) UnmarshalText(data []byte) error {
 	}
 }
 
+type CountBetweenOK struct {
+	Results []CountResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CountBetweenOK) GetResults() []CountResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CountBetweenOK) SetResults(val []CountResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/CountResult
+type CountResult struct {
+	Value    DateRange      `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	Count    OptInt         `json:"count"`
+}
+
+// GetValue returns the value of Value.
+func (s *CountResult) GetValue() DateRange {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *CountResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *CountResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetCount returns the value of Count.
+func (s *CountResult) GetCount() OptInt {
+	return s.Count
+}
+
+// SetValue sets the value of Value.
+func (s *CountResult) SetValue(val DateRange) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *CountResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *CountResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetCount sets the value of Count.
+func (s *CountResult) SetCount(val OptInt) {
+	s.Count = val
+}
+
+// Ref: #/components/schemas/DateRange
+type DateRange struct {
+	// A date.
+	Start string `json:"start"`
+	// A date.
+	End string `json:"end"`
+}
+
+// GetStart returns the value of Start.
+func (s *DateRange) GetStart() string {
+	return s.Start
+}
+
+// GetEnd returns the value of End.
+func (s *DateRange) GetEnd() string {
+	return s.End
+}
+
+// SetStart sets the value of Start.
+func (s *DateRange) SetStart(val string) {
+	s.Start = val
+}
+
+// SetEnd sets the value of End.
+func (s *DateRange) SetEnd(val string) {
+	s.End = val
+}
+
+// Ref: #/components/schemas/DateResult
+type DateResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	Date     OptDate        `json:"date"`
+}
+
+// GetValue returns the value of Value.
+func (s *DateResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *DateResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *DateResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetDate returns the value of Date.
+func (s *DateResult) GetDate() OptDate {
+	return s.Date
+}
+
+// SetValue sets the value of Value.
+func (s *DateResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *DateResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *DateResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetDate sets the value of Date.
+func (s *DateResult) SetDate(val OptDate) {
+	s.Date = val
+}
+
 type FromCalendarDateOK struct {
 	Results []GregorianDateResult `json:"results"`
 }
@@ -470,6 +876,52 @@ func (s *GregorianDateResult) SetProblems(val []ValueProblem) {
 // SetDate sets the value of Date.
 func (s *GregorianDateResult) SetDate(val OptDate) {
 	s.Date = val
+}
+
+// NewOptAddRequestEndOfMonth returns new OptAddRequestEndOfMonth with value set to v.
+func NewOptAddRequestEndOfMonth(v AddRequestEndOfMonth) OptAddRequestEndOfMonth {
+	return OptAddRequestEndOfMonth{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAddRequestEndOfMonth is optional AddRequestEndOfMonth.
+type OptAddRequestEndOfMonth struct {
+	Value AddRequestEndOfMonth
+	Set   bool
+}
+
+// IsSet returns true if OptAddRequestEndOfMonth was set.
+func (o OptAddRequestEndOfMonth) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAddRequestEndOfMonth) Reset() {
+	var v AddRequestEndOfMonth
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAddRequestEndOfMonth) SetTo(v AddRequestEndOfMonth) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAddRequestEndOfMonth) Get() (v AddRequestEndOfMonth, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAddRequestEndOfMonth) Or(d AddRequestEndOfMonth) AddRequestEndOfMonth {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
 }
 
 // NewOptCalendarDateResultZodiac returns new OptCalendarDateResultZodiac with value set to v.
@@ -610,6 +1062,52 @@ func (o OptInt) Or(d int) int {
 	return d
 }
 
+// NewOptPeriodRequestFiscalYearNamedBy returns new OptPeriodRequestFiscalYearNamedBy with value set to v.
+func NewOptPeriodRequestFiscalYearNamedBy(v PeriodRequestFiscalYearNamedBy) OptPeriodRequestFiscalYearNamedBy {
+	return OptPeriodRequestFiscalYearNamedBy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPeriodRequestFiscalYearNamedBy is optional PeriodRequestFiscalYearNamedBy.
+type OptPeriodRequestFiscalYearNamedBy struct {
+	Value PeriodRequestFiscalYearNamedBy
+	Set   bool
+}
+
+// IsSet returns true if OptPeriodRequestFiscalYearNamedBy was set.
+func (o OptPeriodRequestFiscalYearNamedBy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPeriodRequestFiscalYearNamedBy) Reset() {
+	var v PeriodRequestFiscalYearNamedBy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPeriodRequestFiscalYearNamedBy) SetTo(v PeriodRequestFiscalYearNamedBy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPeriodRequestFiscalYearNamedBy) Get() (v PeriodRequestFiscalYearNamedBy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPeriodRequestFiscalYearNamedBy) Or(d PeriodRequestFiscalYearNamedBy) PeriodRequestFiscalYearNamedBy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -654,6 +1152,381 @@ func (o OptString) Or(d string) string {
 		return v
 	}
 	return d
+}
+
+// NewOptWeekday returns new OptWeekday with value set to v.
+func NewOptWeekday(v Weekday) OptWeekday {
+	return OptWeekday{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptWeekday is optional Weekday.
+type OptWeekday struct {
+	Value Weekday
+	Set   bool
+}
+
+// IsSet returns true if OptWeekday was set.
+func (o OptWeekday) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptWeekday) Reset() {
+	var v Weekday
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptWeekday) SetTo(v Weekday) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptWeekday) Get() (v Weekday, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptWeekday) Or(d Weekday) Weekday {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptWorkingDays returns new OptWorkingDays with value set to v.
+func NewOptWorkingDays(v WorkingDays) OptWorkingDays {
+	return OptWorkingDays{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptWorkingDays is optional WorkingDays.
+type OptWorkingDays struct {
+	Value WorkingDays
+	Set   bool
+}
+
+// IsSet returns true if OptWorkingDays was set.
+func (o OptWorkingDays) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptWorkingDays) Reset() {
+	var v WorkingDays
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptWorkingDays) SetTo(v WorkingDays) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptWorkingDays) Get() (v WorkingDays, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptWorkingDays) Or(d WorkingDays) WorkingDays {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+type PeriodOfOK struct {
+	Results []PeriodResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *PeriodOfOK) GetResults() []PeriodResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *PeriodOfOK) SetResults(val []PeriodResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/PeriodRequest
+type PeriodRequest struct {
+	Unit      PeriodRequestUnit `json:"unit"`
+	WeekStart OptWeekday        `json:"week_start"`
+	// MM-DD, the first day of the fiscal year; days up to 28, so that every month has it.
+	FiscalYearStart OptString `json:"fiscal_year_start"`
+	// Whether FY2026 is the fiscal year that begins in 2026 (Japan) or ends in 2026 (United States,
+	// Australia).
+	FiscalYearNamedBy OptPeriodRequestFiscalYearNamedBy `json:"fiscal_year_named_by"`
+	Values            []string                          `json:"values"`
+}
+
+// GetUnit returns the value of Unit.
+func (s *PeriodRequest) GetUnit() PeriodRequestUnit {
+	return s.Unit
+}
+
+// GetWeekStart returns the value of WeekStart.
+func (s *PeriodRequest) GetWeekStart() OptWeekday {
+	return s.WeekStart
+}
+
+// GetFiscalYearStart returns the value of FiscalYearStart.
+func (s *PeriodRequest) GetFiscalYearStart() OptString {
+	return s.FiscalYearStart
+}
+
+// GetFiscalYearNamedBy returns the value of FiscalYearNamedBy.
+func (s *PeriodRequest) GetFiscalYearNamedBy() OptPeriodRequestFiscalYearNamedBy {
+	return s.FiscalYearNamedBy
+}
+
+// GetValues returns the value of Values.
+func (s *PeriodRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetUnit sets the value of Unit.
+func (s *PeriodRequest) SetUnit(val PeriodRequestUnit) {
+	s.Unit = val
+}
+
+// SetWeekStart sets the value of WeekStart.
+func (s *PeriodRequest) SetWeekStart(val OptWeekday) {
+	s.WeekStart = val
+}
+
+// SetFiscalYearStart sets the value of FiscalYearStart.
+func (s *PeriodRequest) SetFiscalYearStart(val OptString) {
+	s.FiscalYearStart = val
+}
+
+// SetFiscalYearNamedBy sets the value of FiscalYearNamedBy.
+func (s *PeriodRequest) SetFiscalYearNamedBy(val OptPeriodRequestFiscalYearNamedBy) {
+	s.FiscalYearNamedBy = val
+}
+
+// SetValues sets the value of Values.
+func (s *PeriodRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Whether FY2026 is the fiscal year that begins in 2026 (Japan) or ends in 2026 (United States,
+// Australia).
+type PeriodRequestFiscalYearNamedBy string
+
+const (
+	PeriodRequestFiscalYearNamedByStart PeriodRequestFiscalYearNamedBy = "start"
+	PeriodRequestFiscalYearNamedByEnd   PeriodRequestFiscalYearNamedBy = "end"
+)
+
+// AllValues returns all PeriodRequestFiscalYearNamedBy values.
+func (PeriodRequestFiscalYearNamedBy) AllValues() []PeriodRequestFiscalYearNamedBy {
+	return []PeriodRequestFiscalYearNamedBy{
+		PeriodRequestFiscalYearNamedByStart,
+		PeriodRequestFiscalYearNamedByEnd,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PeriodRequestFiscalYearNamedBy) MarshalText() ([]byte, error) {
+	switch s {
+	case PeriodRequestFiscalYearNamedByStart:
+		return []byte(s), nil
+	case PeriodRequestFiscalYearNamedByEnd:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PeriodRequestFiscalYearNamedBy) UnmarshalText(data []byte) error {
+	switch PeriodRequestFiscalYearNamedBy(data) {
+	case PeriodRequestFiscalYearNamedByStart:
+		*s = PeriodRequestFiscalYearNamedByStart
+		return nil
+	case PeriodRequestFiscalYearNamedByEnd:
+		*s = PeriodRequestFiscalYearNamedByEnd
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type PeriodRequestUnit string
+
+const (
+	PeriodRequestUnitWeek           PeriodRequestUnit = "week"
+	PeriodRequestUnitMonth          PeriodRequestUnit = "month"
+	PeriodRequestUnitQuarter        PeriodRequestUnit = "quarter"
+	PeriodRequestUnitHalfYear       PeriodRequestUnit = "half_year"
+	PeriodRequestUnitYear           PeriodRequestUnit = "year"
+	PeriodRequestUnitFiscalMonth    PeriodRequestUnit = "fiscal_month"
+	PeriodRequestUnitFiscalQuarter  PeriodRequestUnit = "fiscal_quarter"
+	PeriodRequestUnitFiscalHalfYear PeriodRequestUnit = "fiscal_half_year"
+	PeriodRequestUnitFiscalYear     PeriodRequestUnit = "fiscal_year"
+)
+
+// AllValues returns all PeriodRequestUnit values.
+func (PeriodRequestUnit) AllValues() []PeriodRequestUnit {
+	return []PeriodRequestUnit{
+		PeriodRequestUnitWeek,
+		PeriodRequestUnitMonth,
+		PeriodRequestUnitQuarter,
+		PeriodRequestUnitHalfYear,
+		PeriodRequestUnitYear,
+		PeriodRequestUnitFiscalMonth,
+		PeriodRequestUnitFiscalQuarter,
+		PeriodRequestUnitFiscalHalfYear,
+		PeriodRequestUnitFiscalYear,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PeriodRequestUnit) MarshalText() ([]byte, error) {
+	switch s {
+	case PeriodRequestUnitWeek:
+		return []byte(s), nil
+	case PeriodRequestUnitMonth:
+		return []byte(s), nil
+	case PeriodRequestUnitQuarter:
+		return []byte(s), nil
+	case PeriodRequestUnitHalfYear:
+		return []byte(s), nil
+	case PeriodRequestUnitYear:
+		return []byte(s), nil
+	case PeriodRequestUnitFiscalMonth:
+		return []byte(s), nil
+	case PeriodRequestUnitFiscalQuarter:
+		return []byte(s), nil
+	case PeriodRequestUnitFiscalHalfYear:
+		return []byte(s), nil
+	case PeriodRequestUnitFiscalYear:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PeriodRequestUnit) UnmarshalText(data []byte) error {
+	switch PeriodRequestUnit(data) {
+	case PeriodRequestUnitWeek:
+		*s = PeriodRequestUnitWeek
+		return nil
+	case PeriodRequestUnitMonth:
+		*s = PeriodRequestUnitMonth
+		return nil
+	case PeriodRequestUnitQuarter:
+		*s = PeriodRequestUnitQuarter
+		return nil
+	case PeriodRequestUnitHalfYear:
+		*s = PeriodRequestUnitHalfYear
+		return nil
+	case PeriodRequestUnitYear:
+		*s = PeriodRequestUnitYear
+		return nil
+	case PeriodRequestUnitFiscalMonth:
+		*s = PeriodRequestUnitFiscalMonth
+		return nil
+	case PeriodRequestUnitFiscalQuarter:
+		*s = PeriodRequestUnitFiscalQuarter
+		return nil
+	case PeriodRequestUnitFiscalHalfYear:
+		*s = PeriodRequestUnitFiscalHalfYear
+		return nil
+	case PeriodRequestUnitFiscalYear:
+		*s = PeriodRequestUnitFiscalYear
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/PeriodResult
+type PeriodResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// First day of the period.
+	Start OptDate `json:"start"`
+	// Last day of the period.
+	End OptDate `json:"end"`
+	// 2026-03, 2026-Q1, 2026-H1, 2026, ISO weeks 2026-W10; fiscal FY2026-M01, FY2026-Q1, FY2026-H1,
+	// FY2026. Absent for weeks that do not begin on Monday.
+	Label OptString `json:"label"`
+}
+
+// GetValue returns the value of Value.
+func (s *PeriodResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *PeriodResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *PeriodResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetStart returns the value of Start.
+func (s *PeriodResult) GetStart() OptDate {
+	return s.Start
+}
+
+// GetEnd returns the value of End.
+func (s *PeriodResult) GetEnd() OptDate {
+	return s.End
+}
+
+// GetLabel returns the value of Label.
+func (s *PeriodResult) GetLabel() OptString {
+	return s.Label
+}
+
+// SetValue sets the value of Value.
+func (s *PeriodResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *PeriodResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *PeriodResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetStart sets the value of Start.
+func (s *PeriodResult) SetStart(val OptDate) {
+	s.Start = val
+}
+
+// SetEnd sets the value of End.
+func (s *PeriodResult) SetEnd(val OptDate) {
+	s.End = val
+}
+
+// SetLabel sets the value of Label.
+func (s *PeriodResult) SetLabel(val OptString) {
+	s.Label = val
 }
 
 // Ref: #/components/schemas/Problem
@@ -903,3 +1776,120 @@ func (s *ToCalendarDateRequest) SetValues(val []string) {
 }
 
 type ValueProblem string
+
+// Ref: #/components/schemas/Weekday
+type Weekday string
+
+const (
+	WeekdayMonday    Weekday = "monday"
+	WeekdayTuesday   Weekday = "tuesday"
+	WeekdayWednesday Weekday = "wednesday"
+	WeekdayThursday  Weekday = "thursday"
+	WeekdayFriday    Weekday = "friday"
+	WeekdaySaturday  Weekday = "saturday"
+	WeekdaySunday    Weekday = "sunday"
+)
+
+// AllValues returns all Weekday values.
+func (Weekday) AllValues() []Weekday {
+	return []Weekday{
+		WeekdayMonday,
+		WeekdayTuesday,
+		WeekdayWednesday,
+		WeekdayThursday,
+		WeekdayFriday,
+		WeekdaySaturday,
+		WeekdaySunday,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s Weekday) MarshalText() ([]byte, error) {
+	switch s {
+	case WeekdayMonday:
+		return []byte(s), nil
+	case WeekdayTuesday:
+		return []byte(s), nil
+	case WeekdayWednesday:
+		return []byte(s), nil
+	case WeekdayThursday:
+		return []byte(s), nil
+	case WeekdayFriday:
+		return []byte(s), nil
+	case WeekdaySaturday:
+		return []byte(s), nil
+	case WeekdaySunday:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *Weekday) UnmarshalText(data []byte) error {
+	switch Weekday(data) {
+	case WeekdayMonday:
+		*s = WeekdayMonday
+		return nil
+	case WeekdayTuesday:
+		*s = WeekdayTuesday
+		return nil
+	case WeekdayWednesday:
+		*s = WeekdayWednesday
+		return nil
+	case WeekdayThursday:
+		*s = WeekdayThursday
+		return nil
+	case WeekdayFriday:
+		*s = WeekdayFriday
+		return nil
+	case WeekdaySaturday:
+		*s = WeekdaySaturday
+		return nil
+	case WeekdaySunday:
+		*s = WeekdaySunday
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/WorkingDays
+type WorkingDays struct {
+	// Weekdays that are not working days; saturday and sunday when absent.
+	Weekend []Weekday `json:"weekend"`
+	// Days that are not working days.
+	Holidays []time.Time `json:"holidays"`
+	// Days that are working days although their weekday is in weekend.
+	WorkingDays []time.Time `json:"working_days"`
+}
+
+// GetWeekend returns the value of Weekend.
+func (s *WorkingDays) GetWeekend() []Weekday {
+	return s.Weekend
+}
+
+// GetHolidays returns the value of Holidays.
+func (s *WorkingDays) GetHolidays() []time.Time {
+	return s.Holidays
+}
+
+// GetWorkingDays returns the value of WorkingDays.
+func (s *WorkingDays) GetWorkingDays() []time.Time {
+	return s.WorkingDays
+}
+
+// SetWeekend sets the value of Weekend.
+func (s *WorkingDays) SetWeekend(val []Weekday) {
+	s.Weekend = val
+}
+
+// SetHolidays sets the value of Holidays.
+func (s *WorkingDays) SetHolidays(val []time.Time) {
+	s.Holidays = val
+}
+
+// SetWorkingDays sets the value of WorkingDays.
+func (s *WorkingDays) SetWorkingDays(val []time.Time) {
+	s.WorkingDays = val
+}

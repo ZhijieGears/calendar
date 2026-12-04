@@ -7,6 +7,9 @@ operations:
   toCalendarDate: {call: request}
   fromCalendarDate: {call: request}
   solarTerms: {call: request}
+  periodOf: {call: request}
+  addToDate: {call: request}
+  countBetween: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

@@ -6,7 +6,10 @@ package gen
 type OperationName = string
 
 const (
+	AddToDateOperation        OperationName = "AddToDate"
+	CountBetweenOperation     OperationName = "CountBetween"
 	FromCalendarDateOperation OperationName = "FromCalendarDate"
+	PeriodOfOperation         OperationName = "PeriodOf"
 	SolarTermsOperation       OperationName = "SolarTerms"
 	ToCalendarDateOperation   OperationName = "ToCalendarDate"
 )

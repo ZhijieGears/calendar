@@ -10,13 +10,13 @@ import (
 	"time"
 )
 
-func safe(f func(string) string, v string) (out string) {
+func safe(f func() string) (out string) {
 	defer func() {
 		if recover() != nil {
 			out = "panic"
 		}
 	}()
-	return f(v)
+	return f()
 }
 
 func TestCorrectness(t *testing.T) {
@@ -25,7 +25,7 @@ func TestCorrectness(t *testing.T) {
 		for _, c := range p.Candidates {
 			var wrong []string
 			for _, in := range inputs {
-				if got := safe(c.Convert, in.Value); got != in.Want {
+				if got := safe(c.Prepare(in)); got != in.Want {
 					wrong = append(wrong, fmt.Sprintf("%s: %q, want %q", in.Value, got, in.Want))
 				}
 			}
@@ -58,16 +58,16 @@ func BenchmarkCheck(b *testing.B) {
 	}
 	for _, p := range parts {
 		inputs := p.Inputs()
-		values := make([]string, len(inputs))
-		for i, in := range inputs {
-			values[i] = in.Value
-		}
-		b.Run(BenchPart(p.Name), func(b *testing.B) { benchPart(b, p, values) })
+		b.Run(BenchPart(p.Name), func(b *testing.B) { benchPart(b, p, inputs) })
 	}
 }
 
-func benchPart(b *testing.B, p Part, values []string) {
+func benchPart(b *testing.B, p Part, inputs []Input) {
 	for ci, c := range p.Candidates {
+		calls := make([]func() string, len(inputs))
+		for i, in := range inputs {
+			calls[i] = c.Prepare(in)
+		}
 		b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
 			var m0, m1 runtime.MemStats
 			runtime.GC()
@@ -75,10 +75,10 @@ func benchPart(b *testing.B, p Part, values []string) {
 			cpu0, wall0 := cpuTime(), time.Now()
 			n := 0
 			for b.Loop() {
-				for _, v := range values {
-					safe(c.Convert, v)
+				for _, call := range calls {
+					safe(call)
 				}
-				n += len(values)
+				n += len(calls)
 			}
 			wall, cpu := time.Since(wall0), cpuTime()-cpu0
 			runtime.ReadMemStats(&m1)

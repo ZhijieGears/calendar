@@ -11,7 +11,9 @@ require (
 	github.com/dromara/carbon/v2 v2.7.2
 	github.com/hablullah/go-hijri v1.0.2
 	github.com/jalaali/go-jalaali v0.1.0
+	github.com/jinzhu/now v1.1.5
 	github.com/mshafiee/jalali v1.1.0
+	github.com/rickar/cal/v2 v2.1.35
 	github.com/yaa110/go-persian-calendar v1.3.0
 )
 

@@ -11,8 +11,9 @@ import (
 )
 
 type Input struct {
-	Value string
-	Want  string
+	Value  string
+	Params map[string]any
+	Want   string
 }
 
 func root(parts ...string) string { return filepath.Join(append([]string{"..", ".."}, parts...)...) }
@@ -56,7 +57,7 @@ func caseInputs(cal string) []Input {
 	var out []Input
 	for _, c := range f.Cases {
 		if c.Params["calendar"] == cal && c.Valid {
-			out = append(out, Input{c.Value, answer(c.Year, c.MonthCode, c.Day)})
+			out = append(out, Input{Value: c.Value, Want: answer(c.Year, c.MonthCode, c.Day)})
 		}
 	}
 	return out
@@ -76,8 +77,8 @@ func monthStarts(rows [][3]string) []Input {
 		start, next := date(rows[i][0]), date(rows[i+1][0])
 		last := next.AddDate(0, 0, -1)
 		out = append(out,
-			Input{rows[i][0], rows[i][1] + " " + rows[i][2] + " 1"},
-			Input{last.Format(time.DateOnly), fmt.Sprintf("%s %s %d", rows[i][1], rows[i][2], int(next.Sub(start).Hours()/24))})
+			Input{Value: rows[i][0], Want: rows[i][1] + " " + rows[i][2] + " 1"},
+			Input{Value: last.Format(time.DateOnly), Want: fmt.Sprintf("%s %s %d", rows[i][1], rows[i][2], int(next.Sub(start).Hours()/24))})
 	}
 	return out
 }
@@ -105,14 +106,14 @@ func persianInputs() []Input {
 	rows := sourceLines("kabise.txt")
 	for i, r := range rows {
 		year := strings.TrimRight(r[0], "*")
-		out = append(out, Input{r[1], year + " M01 1"})
+		out = append(out, Input{Value: r[1], Want: year + " M01 1"})
 		if i > 0 {
 			prev := strings.TrimRight(rows[i-1][0], "*")
 			days := 29
 			if strings.HasSuffix(rows[i-1][0], "*") {
 				days = 30
 			}
-			out = append(out, Input{date(r[1]).AddDate(0, 0, -1).Format(time.DateOnly), fmt.Sprintf("%s M12 %d", prev, days)})
+			out = append(out, Input{Value: date(r[1]).AddDate(0, 0, -1).Format(time.DateOnly), Want: fmt.Sprintf("%s M12 %d", prev, days)})
 		}
 	}
 	return out
@@ -125,7 +126,7 @@ func solarTermInputs() []Input {
 		for _, md := range r[1:] {
 			dates = append(dates, r[0]+"-"+md)
 		}
-		out = append(out, Input{r[0], strings.Join(dates, " ")})
+		out = append(out, Input{Value: r[0], Want: strings.Join(dates, " ")})
 	}
 	return out
 }
@@ -133,7 +134,7 @@ func solarTermInputs() []Input {
 func hebrewInputs() []Input {
 	out := caseInputs("hebrew")
 	for _, r := range sourceLines("hebcal-dates.txt") {
-		out = append(out, Input{r[0], r[1] + " " + r[2] + " " + r[3]})
+		out = append(out, Input{Value: r[0], Want: r[1] + " " + r[2] + " " + r[3]})
 	}
 	return out
 }

@@ -24,8 +24,12 @@ import (
 
 type Candidate struct {
 	Name      string
-	Convert   func(v string) string
+	Prepare   func(in Input) func() string
 	Footprint string
+}
+
+func byValue(f func(v string) string) func(Input) func() string {
+	return func(in Input) func() string { return func() string { return f(in.Value) } }
 }
 
 const Own = "自己写"
@@ -118,84 +122,86 @@ func lofanmiTerms(v string) string {
 
 var Parts = []Part{
 	{"农历", chineseInputs, []Candidate{
-		{Own, own(gen.CalendarChinese), "own"},
-		{"6tail/lunar-go", func(v string) string {
+		{Own, byValue(own(gen.CalendarChinese)), "own"},
+		{"6tail/lunar-go", byValue(func(v string) string {
 			t := parse(v)
 			l := calendar.NewSolarFromYmd(t.Year(), int(t.Month()), t.Day()).GetLunar()
 			m := l.GetMonth()
 			return answer(l.GetYear(), chineseCode(max(m, -m), m < 0), l.GetDay())
-		}, "lunar-go"},
-		{"dromara/carbon lunar", func(v string) string {
+		}), "lunar-go"},
+		{"dromara/carbon lunar", byValue(func(v string) string {
 			l := carbonlunar.FromStdTime(parse(v))
 			if l.Error != nil {
 				return ""
 			}
 			return answer(l.Year(), chineseCode(l.Month(), l.IsLeapMonth()), l.Day())
-		}, "carbon-lunar"},
-		{"Lofanmi/chinese-calendar-golang", func(v string) string {
+		}), "carbon-lunar"},
+		{"Lofanmi/chinese-calendar-golang", byValue(func(v string) string {
 			t := parse(v)
 			y, m, d, leap := lofanmilunar.FromSolarTimestamp(time.Date(t.Year(), t.Month(), t.Day(), 12, 0, 0, 0, cst).Unix())
 			return answer(int(y), chineseCode(int(m), leap), int(d))
-		}, "lofanmi"},
+		}), "lofanmi"},
 	}},
 	{"节气", solarTermInputs, []Candidate{
-		{Own, ownTerms, "own"},
-		{"6tail/lunar-go", lunarGoTerms, "lunar-go"},
-		{"Lofanmi/chinese-calendar-golang", lofanmiTerms, "lofanmi"},
+		{Own, byValue(ownTerms), "own"},
+		{"6tail/lunar-go", byValue(lunarGoTerms), "lunar-go"},
+		{"Lofanmi/chinese-calendar-golang", byValue(lofanmiTerms), "lofanmi"},
 	}},
 	{"伊斯兰历（乌姆库拉）", ummalquraInputs, []Candidate{
-		{Own, own(gen.CalendarIslamicUmalqura), "own"},
-		{"hablullah/go-hijri umm al-qura", func(v string) string {
+		{Own, byValue(own(gen.CalendarIslamicUmalqura)), "own"},
+		{"hablullah/go-hijri umm al-qura", byValue(func(v string) string {
 			d, err := hijri.CreateUmmAlQuraDate(parse(v))
 			if err != nil {
 				return ""
 			}
 			return answer(int(d.Year), fmt.Sprintf("M%02d", d.Month), int(d.Day))
-		}, "go-hijri"},
+		}), "go-hijri"},
 	}},
 	{"伊斯兰历（表格历）", func() []Input { return caseInputs("islamic-civil") }, []Candidate{
-		{Own, own(gen.CalendarIslamicCivil), "own"},
-		{"hablullah/go-hijri", func(v string) string {
+		{Own, byValue(own(gen.CalendarIslamicCivil)), "own"},
+		{"hablullah/go-hijri", byValue(func(v string) string {
 			d, err := hijri.CreateHijriDate(parse(v), hijri.Default)
 			if err != nil {
 				return ""
 			}
 			return answer(int(d.Year), fmt.Sprintf("M%02d", d.Month), int(d.Day))
-		}, "go-hijri"},
+		}), "go-hijri"},
 	}},
 	{"希伯来历", hebrewInputs, []Candidate{
-		{Own, own(gen.CalendarHebrew), "own"},
-		{"dromara/carbon hebrew", func(v string) string {
+		{Own, byValue(own(gen.CalendarHebrew)), "own"},
+		{"dromara/carbon hebrew", byValue(func(v string) string {
 			h := carbonhebrew.FromStdTime(parse(v))
 			return answer(h.Year(), hebrewCode(h.Month(), h.IsLeapYear()), h.Day())
-		}, "carbon-hebrew"},
+		}), "carbon-hebrew"},
 	}},
 	{"波斯历", persianInputs, []Candidate{
-		{Own, own(gen.CalendarPersian), "own"},
-		{"jalaali/go-jalaali", func(v string) string {
+		{Own, byValue(own(gen.CalendarPersian)), "own"},
+		{"jalaali/go-jalaali", byValue(func(v string) string {
 			t := parse(v)
 			y, m, d, err := jalaali.ToJalaali(t.Year(), t.Month(), t.Day())
 			if err != nil {
 				return ""
 			}
 			return answer(y, fmt.Sprintf("M%02d", int(m)), d)
-		}, "go-jalaali"},
-		{"yaa110/go-persian-calendar", func(v string) string {
+		}), "go-jalaali"},
+		{"yaa110/go-persian-calendar", byValue(func(v string) string {
 			p := ptime.New(parse(v))
 			return answer(p.Year(), fmt.Sprintf("M%02d", int(p.Month())), p.Day())
-		}, "go-persian-calendar"},
-		{"mshafiee/jalali", func(v string) string {
+		}), "go-persian-calendar"},
+		{"mshafiee/jalali", byValue(func(v string) string {
 			j := jalali.ToJalali(parse(v))
 			return answer(j.Year(), fmt.Sprintf("M%02d", int(j.Month())), j.Day())
-		}, "mshafiee-jalali"},
-		{"dromara/carbon persian", func(v string) string {
+		}), "mshafiee-jalali"},
+		{"dromara/carbon persian", byValue(func(v string) string {
 			p := carbonpersian.FromStdTime(parse(v))
 			return answer(p.Year(), fmt.Sprintf("M%02d", p.Month()), p.Day())
-		}, "carbon-persian"},
+		}), "carbon-persian"},
 	}},
 }
 
 func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
+
+func init() { Parts = append(Parts, periodParts...) }
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {

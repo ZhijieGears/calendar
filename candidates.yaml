@@ -59,7 +59,34 @@ functions:
   时区与夏令时:
     - {part: 时区, status: 未开始, note: 等数据包的设计}
   账期与周期：自然月、财务期、N 个工作日后:
-    - {part: 账期与周期, status: 未开始}
+    - part: 自然周期
+      status: 进行中
+      note: 周、月、季、半年、年；周一开始的周带 ISO 8601 的周号
+      refs: [{title: ISO 8601-1:2019 日期与时间的表示（周与周号）}]
+      candidates:
+        - {own: true, lang: go, cases: 11/11, chosen: true}
+        - {name: jinzhu/now, project: https://github.com/jinzhu/now, version: v1.1.5, lang: go, license: MIT, cases: 11/11, uses: [Go 标准库 time.ISOWeek], why: 全部用例通过，待实测比较；周号与各周期的标签要另外拼}
+    - part: 财务期
+      status: 进行中
+      note: 财务年度从任一月的 1 至 28 日开始，按开始或结束的年份命名；财务月、季、半年随之；没有做财务期的 Go 库
+      refs: [{title: 31 U.S.C. 1102（美国联邦财政年度）, url: https://www.law.cornell.edu/uscode/text/31/1102}, {title: 財政法 第十一条（日本 会计年度）}, {title: Income Tax Act 2007 s.4（英国 税务年度）}, {title: Acts Interpretation Act 1901 s.2B（澳大利亚 财政年度）}, {title: 中华人民共和国预算法 第十八条}]
+      candidates:
+        - {own: true, lang: go, cases: 10/10, chosen: true}
+    - part: 按月与年加减
+      status: 进行中
+      note: 按月、年加减从对应日到对应日，到期月没有对应日的取月末；可选月末对月末
+      refs: [{title: 中华人民共和国民法典 第二百零二条}, {title: Código Civil 第 5 条, url: https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763}]
+      candidates:
+        - {own: true, lang: go, cases: 8/8, chosen: true}
+        - {name: dromara/carbon, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, cases: 7/8, why: 没有月末对月末}
+        - {name: Go 标准库 time.AddDate, project: https://pkg.go.dev/time, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 2/8, why: 溢出到下个月（1 月 31 日加一个月是 3 月 3 日），与民法典和西班牙民法典的算法不同}
+    - part: 工作日
+      status: 进行中
+      note: 周末、假日与调休上班日都由调用方传入（数据包出来以前）；N 个工作日后不算当天；与逐日数的参照在随机的日历上做差分测试
+      refs: [{title: 国务院办公厅关于2025年部分节假日安排的通知（国办发明电〔2024〕12号，用例的输入）, url: https://www.gov.cn/zhengce/content/202411/content_6986382.htm}]
+      candidates:
+        - {own: true, lang: go, cases: 13/13, chosen: true, note: 按周整段计数加上二分查找，耗时与 N 无关}
+        - {name: rickar/cal, project: https://github.com/rickar/cal, version: v2.1.35, lang: go, license: BSD-3-Clause, cases: 13/13, why: 全部用例通过，待实测比较；逐日判断，耗时随 N 增长；第 0 个工作日要自己往后滚}
   重复规则展开（RRULE）与班次日历:
     - {part: 重复规则展开, status: 未开始}
     - {part: 班次日历, status: 未开始}
