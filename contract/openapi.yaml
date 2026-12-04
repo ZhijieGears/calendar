@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.4.0
+  version: 0.5.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -338,6 +338,54 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/TextResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /relative-time/resolve:
+    post:
+      operationId: resolveRelativeTime
+      summary: Relative time expressions ("下周三", "月底前", "mañana a las 10", "in 2 hours") to dates and times
+      description: |
+        Each value is resolved against reference, a local date and time in time_zone (an IANA time zone name),
+        and gives a span: start and end, both included. A day or a run of days is written as dates (precision
+        day); a moment as date-times with the UTC offset of time_zone (precision second), where a wall clock that
+        does not exist is moved forward and one that occurs twice is the first (as RFC 5545 section 3.3.5 does).
+        What is read, in the language given:
+        - days: today, tomorrow, the day after tomorrow, yesterday, the day before yesterday (今天, 明天, 后天,
+          大后天, 昨天, 前天; hoy, mañana, pasado mañana, ayer, anteayer);
+        - an amount before or after: N days, weeks, months or years (from the reference date; a month or year
+          that lacks the day ends on its last day) and N hours or minutes (from the reference moment): "3天后",
+          "两周前", "dentro de 3 días", "hace 2 horas", "in 3 days", "2 hours ago";
+        - weekdays: a weekday alone is the first such day on or after the reference date; "this" is the one in the
+          reference's week, "next" and "last" the one in the week after or before (下周三, 上周五, next
+          wednesday, last friday); in Spanish "el próximo" and "que viene" are the first such day after the
+          reference date and "pasado" the last one before it;
+        - weeks, months, quarters and years: this, next and last (本周, 下个月, 上季度, 明年; esta semana, el mes
+          que viene, el año pasado; next week, last month), and the weekend (Saturday and Sunday) of a week;
+        - parts of a month: early (days 1 to 10), middle (11 to 20) and late (21 to the end) (月初, 月中, 月底;
+          a principios, mediados and finales de mes; the beginning, middle and end of the month), and the end of
+          a year (its December);
+        - a time of day after a day or alone (today): "下午3点半", "晚上8点", "a las 10 de la mañana", "at 3pm",
+          "15:30", noon, midnight;
+        - a deadline: "X前" or "X之前" (by X, X included), "antes de X" and "before X" (X not included, except the
+          end of a month or year, which is reached whole), "para X" and "by X" (X included), from the reference
+          (its date, or its moment when X has a time).
+        Weeks begin on week_start (Monday by default, ISO 8601).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RelativeTimeRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/RelativeTimeResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -375,7 +423,8 @@ components:
         syntax: not iCalendar or vCard content lines (RFC 5545 section 3.1, RFC 6350 section 3.3) with matching
         BEGIN and END, or not jCal or jCard (RFC 7265, RFC 7095).
         value: a property value that is not of its value type (a DTSTART of 20261345, a PERCENT-COMPLETE of 1.5).
-      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value]
+        expression: not a relative time expression this operation reads in that language.
+      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression]
     Calendar:
       type: string
       enum: [chinese, hebrew, islamic-umalqura, islamic-civil, persian]
@@ -710,3 +759,28 @@ components:
           type: array
           items: {$ref: '#/components/schemas/ValueProblem'}
         text: {type: string}
+    RelativeTimeRequest:
+      type: object
+      required: [language, reference, time_zone, values]
+      properties:
+        language: {type: string, enum: [zh, es, en]}
+        reference: {type: string, maxLength: 32, description: "The local date and time the expressions are relative to, YYYY-MM-DDTHH:MM:SS"}
+        time_zone: {type: string, maxLength: 64, description: An IANA time zone name}
+        week_start: {$ref: '#/components/schemas/Weekday'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 200}
+    RelativeTimeResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        precision: {type: string, enum: [day, second]}
+        start: {type: string, description: "A date (precision day) or a date-time with its UTC offset (precision second)"}
+        end: {type: string, description: Included; equal to start for one day or one moment}

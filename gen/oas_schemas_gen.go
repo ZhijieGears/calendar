@@ -1324,6 +1324,52 @@ func (o OptPeriodRequestFiscalYearNamedBy) Or(d PeriodRequestFiscalYearNamedBy) 
 	return d
 }
 
+// NewOptRelativeTimeResultPrecision returns new OptRelativeTimeResultPrecision with value set to v.
+func NewOptRelativeTimeResultPrecision(v RelativeTimeResultPrecision) OptRelativeTimeResultPrecision {
+	return OptRelativeTimeResultPrecision{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptRelativeTimeResultPrecision is optional RelativeTimeResultPrecision.
+type OptRelativeTimeResultPrecision struct {
+	Value RelativeTimeResultPrecision
+	Set   bool
+}
+
+// IsSet returns true if OptRelativeTimeResultPrecision was set.
+func (o OptRelativeTimeResultPrecision) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptRelativeTimeResultPrecision) Reset() {
+	var v RelativeTimeResultPrecision
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptRelativeTimeResultPrecision) SetTo(v RelativeTimeResultPrecision) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptRelativeTimeResultPrecision) Get() (v RelativeTimeResultPrecision, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptRelativeTimeResultPrecision) Or(d RelativeTimeResultPrecision) RelativeTimeResultPrecision {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -1987,6 +2033,242 @@ func (s *RecurrenceResult) SetOccurrences(val []string) {
 // SetMore sets the value of More.
 func (s *RecurrenceResult) SetMore(val OptBool) {
 	s.More = val
+}
+
+// Ref: #/components/schemas/RelativeTimeRequest
+type RelativeTimeRequest struct {
+	Language RelativeTimeRequestLanguage `json:"language"`
+	// The local date and time the expressions are relative to, YYYY-MM-DDTHH:MM:SS.
+	Reference string `json:"reference"`
+	// An IANA time zone name.
+	TimeZone  string     `json:"time_zone"`
+	WeekStart OptWeekday `json:"week_start"`
+	Values    []string   `json:"values"`
+}
+
+// GetLanguage returns the value of Language.
+func (s *RelativeTimeRequest) GetLanguage() RelativeTimeRequestLanguage {
+	return s.Language
+}
+
+// GetReference returns the value of Reference.
+func (s *RelativeTimeRequest) GetReference() string {
+	return s.Reference
+}
+
+// GetTimeZone returns the value of TimeZone.
+func (s *RelativeTimeRequest) GetTimeZone() string {
+	return s.TimeZone
+}
+
+// GetWeekStart returns the value of WeekStart.
+func (s *RelativeTimeRequest) GetWeekStart() OptWeekday {
+	return s.WeekStart
+}
+
+// GetValues returns the value of Values.
+func (s *RelativeTimeRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetLanguage sets the value of Language.
+func (s *RelativeTimeRequest) SetLanguage(val RelativeTimeRequestLanguage) {
+	s.Language = val
+}
+
+// SetReference sets the value of Reference.
+func (s *RelativeTimeRequest) SetReference(val string) {
+	s.Reference = val
+}
+
+// SetTimeZone sets the value of TimeZone.
+func (s *RelativeTimeRequest) SetTimeZone(val string) {
+	s.TimeZone = val
+}
+
+// SetWeekStart sets the value of WeekStart.
+func (s *RelativeTimeRequest) SetWeekStart(val OptWeekday) {
+	s.WeekStart = val
+}
+
+// SetValues sets the value of Values.
+func (s *RelativeTimeRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+type RelativeTimeRequestLanguage string
+
+const (
+	RelativeTimeRequestLanguageZh RelativeTimeRequestLanguage = "zh"
+	RelativeTimeRequestLanguageEs RelativeTimeRequestLanguage = "es"
+	RelativeTimeRequestLanguageEn RelativeTimeRequestLanguage = "en"
+)
+
+// AllValues returns all RelativeTimeRequestLanguage values.
+func (RelativeTimeRequestLanguage) AllValues() []RelativeTimeRequestLanguage {
+	return []RelativeTimeRequestLanguage{
+		RelativeTimeRequestLanguageZh,
+		RelativeTimeRequestLanguageEs,
+		RelativeTimeRequestLanguageEn,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s RelativeTimeRequestLanguage) MarshalText() ([]byte, error) {
+	switch s {
+	case RelativeTimeRequestLanguageZh:
+		return []byte(s), nil
+	case RelativeTimeRequestLanguageEs:
+		return []byte(s), nil
+	case RelativeTimeRequestLanguageEn:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *RelativeTimeRequestLanguage) UnmarshalText(data []byte) error {
+	switch RelativeTimeRequestLanguage(data) {
+	case RelativeTimeRequestLanguageZh:
+		*s = RelativeTimeRequestLanguageZh
+		return nil
+	case RelativeTimeRequestLanguageEs:
+		*s = RelativeTimeRequestLanguageEs
+		return nil
+	case RelativeTimeRequestLanguageEn:
+		*s = RelativeTimeRequestLanguageEn
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/RelativeTimeResult
+type RelativeTimeResult struct {
+	Value     string                         `json:"value"`
+	Valid     bool                           `json:"valid"`
+	Problems  []ValueProblem                 `json:"problems"`
+	Precision OptRelativeTimeResultPrecision `json:"precision"`
+	// A date (precision day) or a date-time with its UTC offset (precision second).
+	Start OptString `json:"start"`
+	// Included; equal to start for one day or one moment.
+	End OptString `json:"end"`
+}
+
+// GetValue returns the value of Value.
+func (s *RelativeTimeResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *RelativeTimeResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *RelativeTimeResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetPrecision returns the value of Precision.
+func (s *RelativeTimeResult) GetPrecision() OptRelativeTimeResultPrecision {
+	return s.Precision
+}
+
+// GetStart returns the value of Start.
+func (s *RelativeTimeResult) GetStart() OptString {
+	return s.Start
+}
+
+// GetEnd returns the value of End.
+func (s *RelativeTimeResult) GetEnd() OptString {
+	return s.End
+}
+
+// SetValue sets the value of Value.
+func (s *RelativeTimeResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *RelativeTimeResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *RelativeTimeResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetPrecision sets the value of Precision.
+func (s *RelativeTimeResult) SetPrecision(val OptRelativeTimeResultPrecision) {
+	s.Precision = val
+}
+
+// SetStart sets the value of Start.
+func (s *RelativeTimeResult) SetStart(val OptString) {
+	s.Start = val
+}
+
+// SetEnd sets the value of End.
+func (s *RelativeTimeResult) SetEnd(val OptString) {
+	s.End = val
+}
+
+type RelativeTimeResultPrecision string
+
+const (
+	RelativeTimeResultPrecisionDay    RelativeTimeResultPrecision = "day"
+	RelativeTimeResultPrecisionSecond RelativeTimeResultPrecision = "second"
+)
+
+// AllValues returns all RelativeTimeResultPrecision values.
+func (RelativeTimeResultPrecision) AllValues() []RelativeTimeResultPrecision {
+	return []RelativeTimeResultPrecision{
+		RelativeTimeResultPrecisionDay,
+		RelativeTimeResultPrecisionSecond,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s RelativeTimeResultPrecision) MarshalText() ([]byte, error) {
+	switch s {
+	case RelativeTimeResultPrecisionDay:
+		return []byte(s), nil
+	case RelativeTimeResultPrecisionSecond:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *RelativeTimeResultPrecision) UnmarshalText(data []byte) error {
+	switch RelativeTimeResultPrecision(data) {
+	case RelativeTimeResultPrecisionDay:
+		*s = RelativeTimeResultPrecisionDay
+		return nil
+	case RelativeTimeResultPrecisionSecond:
+		*s = RelativeTimeResultPrecisionSecond
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type ResolveRelativeTimeOK struct {
+	Results []RelativeTimeResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ResolveRelativeTimeOK) GetResults() []RelativeTimeResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ResolveRelativeTimeOK) SetResults(val []RelativeTimeResult) {
+	s.Results = val
 }
 
 // Ref: #/components/schemas/ShiftPattern

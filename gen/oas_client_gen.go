@@ -121,6 +121,38 @@ type Invoker interface {
 	//
 	// POST /periods/containing
 	PeriodOf(ctx context.Context, request *PeriodRequest) (*PeriodOfOK, error)
+	// ResolveRelativeTime invokes resolveRelativeTime operation.
+	//
+	// Each value is resolved against reference, a local date and time in time_zone (an IANA time zone
+	// name), and gives a span: start and end, both included. A day or a run of days is written as dates
+	// (precision day); a moment as date-times with the UTC offset of time_zone (precision second), where a
+	// wall clock that does not exist is moved forward and one that occurs twice is the first (as RFC 5545
+	// section 3.3.5 does). What is read, in the language given:
+	//
+	//  - days: today, tomorrow, the day after tomorrow, yesterday, the day before yesterday (今天,
+	//    明天, 后天, 大后天, 昨天, 前天; hoy, mañana, pasado mañana, ayer, anteayer);
+	//  - an amount before or after: N days, weeks, months or years (from the reference date; a month or
+	//    year that lacks the day ends on its last day) and N hours or minutes (from the reference moment):
+	//    "3天后", "两周前", "dentro de 3 días", "hace 2 horas", "in 3 days", "2 hours ago";
+	//  - weekdays: a weekday alone is the first such day on or after the reference date; "this" is the one
+	//    in the reference's week, "next" and "last" the one in the week after or before (下周三,
+	//    上周五, next wednesday, last friday); in Spanish "el próximo" and "que viene" are the first
+	//    such day after the reference date and "pasado" the last one before it;
+	//  - weeks, months, quarters and years: this, next and last (本周, 下个月, 上季度, 明年;
+	//    esta semana, el mes que viene, el año pasado; next week, last month), and the weekend (Saturday
+	//    and Sunday) of a week;
+	//  - parts of a month: early (days 1 to 10), middle (11 to 20) and late (21 to the end) (月初,
+	//    月中, 月底; a principios, mediados and finales de mes; the beginning, middle and end of the
+	//    month), and the end of a year (its December);
+	//  - a time of day after a day or alone (today): "下午3点半", "晚上8点", "a las 10 de la
+	//    mañana", "at 3pm", "15:30", noon, midnight;
+	//  - a deadline: "X前" or "X之前" (by X, X included), "antes de X" and "before X" (X not included,
+	//    except the end of a month or year, which is reached whole), "para X" and "by X" (X included),
+	//    from the reference (its date, or its moment when X has a time). Weeks begin on week_start (Monday
+	//    by default, ISO 8601).
+	//
+	// POST /relative-time/resolve
+	ResolveRelativeTime(ctx context.Context, request *RelativeTimeRequest) (*ResolveRelativeTimeOK, error)
 	// SolarTerms invokes solarTerms operation.
 	//
 	// The 24 solar terms (节气) of Gregorian years, as dates in UTC+8 under GB/T 33661-2017, 1901 to
@@ -1039,6 +1071,115 @@ func (c *Client) sendPeriodOf(ctx context.Context, request *PeriodRequest) (res 
 
 	stage = "DecodeResponse"
 	result, err := decodePeriodOfResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ResolveRelativeTime invokes resolveRelativeTime operation.
+//
+// Each value is resolved against reference, a local date and time in time_zone (an IANA time zone
+// name), and gives a span: start and end, both included. A day or a run of days is written as dates
+// (precision day); a moment as date-times with the UTC offset of time_zone (precision second), where a
+// wall clock that does not exist is moved forward and one that occurs twice is the first (as RFC 5545
+// section 3.3.5 does). What is read, in the language given:
+//
+//   - days: today, tomorrow, the day after tomorrow, yesterday, the day before yesterday (今天,
+//     明天, 后天, 大后天, 昨天, 前天; hoy, mañana, pasado mañana, ayer, anteayer);
+//   - an amount before or after: N days, weeks, months or years (from the reference date; a month or
+//     year that lacks the day ends on its last day) and N hours or minutes (from the reference moment):
+//     "3天后", "两周前", "dentro de 3 días", "hace 2 horas", "in 3 days", "2 hours ago";
+//   - weekdays: a weekday alone is the first such day on or after the reference date; "this" is the one
+//     in the reference's week, "next" and "last" the one in the week after or before (下周三,
+//     上周五, next wednesday, last friday); in Spanish "el próximo" and "que viene" are the first
+//     such day after the reference date and "pasado" the last one before it;
+//   - weeks, months, quarters and years: this, next and last (本周, 下个月, 上季度, 明年;
+//     esta semana, el mes que viene, el año pasado; next week, last month), and the weekend (Saturday
+//     and Sunday) of a week;
+//   - parts of a month: early (days 1 to 10), middle (11 to 20) and late (21 to the end) (月初,
+//     月中, 月底; a principios, mediados and finales de mes; the beginning, middle and end of the
+//     month), and the end of a year (its December);
+//   - a time of day after a day or alone (today): "下午3点半", "晚上8点", "a las 10 de la
+//     mañana", "at 3pm", "15:30", noon, midnight;
+//   - a deadline: "X前" or "X之前" (by X, X included), "antes de X" and "before X" (X not included,
+//     except the end of a month or year, which is reached whole), "para X" and "by X" (X included),
+//     from the reference (its date, or its moment when X has a time). Weeks begin on week_start (Monday
+//     by default, ISO 8601).
+//
+// POST /relative-time/resolve
+func (c *Client) ResolveRelativeTime(ctx context.Context, request *RelativeTimeRequest) (*ResolveRelativeTimeOK, error) {
+	res, err := c.sendResolveRelativeTime(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendResolveRelativeTime(ctx context.Context, request *RelativeTimeRequest) (res *ResolveRelativeTimeOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("resolveRelativeTime"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/relative-time/resolve"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ResolveRelativeTimeOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/relative-time/resolve"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeResolveRelativeTimeRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeResolveRelativeTimeResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

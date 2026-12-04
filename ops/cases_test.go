@@ -135,6 +135,11 @@ var run = map[string]func(t testing.TB, c map[string]any, _ json.RawMessage) mar
 		r := GenerateVCard(rawList(t, raw))
 		return &r
 	},
+	"resolve-relative-time.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
+		req := decode[gen.RelativeTimeRequest](t, request(c))
+		r := ResolveRelativeTime(NewRelativeContext(&req), str(c["value"]))
+		return &r
+	},
 	"solar-terms.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		r := SolarTerms(decode[int](t, c["value"]))
 		return &r

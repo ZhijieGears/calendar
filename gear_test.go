@@ -173,6 +173,8 @@ func TestRejectedRequests(t *testing.T) {
 		{"limit too large", "/recurrence/expand", map[string]any{"values": []any{map[string]any{"recurrence": "DTSTART:20260101T090000", "limit": 10001}}}},
 		{"jcal not a list", "/icalendar/from-jcal", map[string]any{"values": []any{"BEGIN:VCALENDAR"}}},
 		{"icalendar not a string", "/icalendar/to-jcal", map[string]any{"values": []any{[]any{"vcalendar"}}}},
+		{"no reference", "/relative-time/resolve", map[string]any{"language": "zh", "time_zone": "Asia/Shanghai", "values": []string{"明天"}}},
+		{"unknown language", "/relative-time/resolve", map[string]any{"language": "fr", "reference": "2026-12-02T10:15:00", "time_zone": "Europe/Paris", "values": []string{"demain"}}},
 		{"empty pattern", "/shifts/expand", map[string]any{"values": []any{map[string]any{"pattern": []string{}, "anchor": "2026-01-01", "from": "2026-01-01", "to": "2026-01-02"}}}},
 	}
 	for _, c := range cases {

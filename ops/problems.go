@@ -13,6 +13,7 @@ const (
 	ProblemZone   gen.ValueProblem = "time_zone"
 	ProblemSyntax gen.ValueProblem = "syntax"
 	ProblemValue  gen.ValueProblem = "value"
+	ProblemPhrase gen.ValueProblem = "expression"
 )
 
-var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay, ProblemRule, ProblemZone, ProblemSyntax, ProblemValue}
+var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay, ProblemRule, ProblemZone, ProblemSyntax, ProblemValue, ProblemPhrase}

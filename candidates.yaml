@@ -120,4 +120,13 @@ functions:
   交易日与结算日:
     - {part: 交易日, status: 未开始, note: 等数据包的设计}
   相对时间表达解析：“下周三”“月底前”:
-    - {part: 相对时间, status: 未开始}
+    - part: 相对时间
+      status: 进行中
+      note: 中文、西班牙语、英语；参照时刻与时区由调用方给，结果是含两端的一段日子或一个时刻。比较时只比每段的开头（库只给一个时刻）。读法（下周三是下一周的周三，el próximo miércoles 是今天以后的第一个周三，月底是 21 日到月末）写在契约里
+      refs: [{title: ISO 8601-1:2019（周从周一开始）}, {title: 中华人民共和国民法典 第二百零二条}, {title: Código Civil 第 5 条, url: "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"}]
+      candidates:
+        - {own: true, lang: go, cases: 83/83, chosen: true}
+        - {name: olebedev/when, project: https://github.com/olebedev/when, version: v1.1.0, lang: go, license: Apache-2.0, cases: 18/83, why: 读中文时崩溃（panic），没有西班牙语；英语 25 个对 13 个}
+        - {name: markusmobius/go-dateparser, project: https://github.com/markusmobius/go-dateparser, version: v1.4.8, lang: go, license: BSD-3-Clause, cases: 18/83, why: 三种语言都读不了“下周三”“月底前”“明天下午3点”这类说法，本周之类给的是今天；常驻内存约多 4 MiB（语言数据）}
+        - {name: tj/go-naturaldate, project: https://github.com/tj/go-naturaldate, version: v1.3.0, lang: go, license: MIT, cases: 10/83, why: 只有英语；next week、at noon、3pm tomorrow 等算错}
+        - {name: ijt/go-anytime, project: https://github.com/ijt/go-anytime, version: v1.9.2, lang: go, license: MIT, cases: 12/83, why: 只有英语；in 3 days、this weekend、by the end of the month 读不了}

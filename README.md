@@ -49,6 +49,10 @@
 
 属性与参数保持原来的顺序。值按属性的默认类型（RFC 5545、RFC 7986、RFC 6350）或 `VALUE` 参数换成 jCal、jCard 的形式；不认识的属性是 `unknown`，原样保留。值不合它的类型时整段报 `value`，不猜：一个只给日期、没写 `VALUE=DATE` 的 `DTSTART`（RFC 7265 附录 B.1 就是这样写的）按日期读，写回时补上 `VALUE=DATE`。RFC 7265 与 RFC 7095 印出的几个例子与它们自己的规则不一致，用例照规则，差别写在用例文件的说明里。
 
+## 相对时间
+
+`resolveRelativeTime` 把“下周三”“月底前”“mañana a las 10”“in 2 hours”这类说法按调用方给的参照时刻（`reference`，`time_zone` 里的当地时间）与语言（`zh`、`es`、`en`）换成含两端的一段：一天或几天写日期，一个时刻写带 UTC 偏移的时间。读哪些说法、每种怎样算写在契约里；读不了的报 `expression`，不猜。周默认从周一开始，可用 `week_start` 改。
+
 每个功能做到了哪一步、依据哪些资料、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
 ## 性能目标
@@ -75,6 +79,7 @@
 - 按月与年加减：标准库的 `time.AddDate` 会溢出到下个月，`dromara/carbon` 不能月末对月末；用自己的代码。
 - 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`）；`stephens2424/rrule` 在 52 个用例上错 16 个。
 - iCalendar 与 vCard：没有做 jCal、jCard 的 Go 库；读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子；自己写。
+- 相对时间：`olebedev/when` 读中文时崩溃，`markusmobius/go-dateparser` 三种语言都读不了大部分用例，另外两个库只有英语；自己写。
 - 工作日：`rickar/cal` 也全对，待测量；它逐日判断，自己的按周整段计数，耗时与天数无关。
 
 ## 版本

@@ -1,0 +1,1195 @@
+{
+ "operation": "resolveRelativeTime",
+ "note": "Relative time expressions in Chinese, Spanish and English against a Wednesday (2026-12-02 10:15 in Europe/Madrid), the eve of the spring change of Europe/Madrid (24 hours later is 11:00, and 02:30 on 2026-03-29 does not exist), month ends (Civil Code of China art. 202 and Spanish Civil Code art. 5: a month later from 31 January ends on the last day of February), and a week from Sunday. Weeks from Monday follow ISO 8601-1:2019; the readings are those the contract describes.",
+ "cases": [
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "下周三",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-09",
+   "end": "2026-12-09"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "月底前",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-02",
+   "end": "2026-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "明天下午3点",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-03T15:00:00+01:00",
+   "end": "2026-12-03T15:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "3天后",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-05",
+   "end": "2026-12-05"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "两周前",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-11-18",
+   "end": "2026-11-18"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "2小时后",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T12:15:00+01:00",
+   "end": "2026-12-02T12:15:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "半小时后",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T10:45:00+01:00",
+   "end": "2026-12-02T10:45:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "本周",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-11-30",
+   "end": "2026-12-06"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "下个月",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-01-01",
+   "end": "2027-01-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "周末",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-05",
+   "end": "2026-12-06"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "今晚8点",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T20:00:00+01:00",
+   "end": "2026-12-02T20:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "下周三上午10点半",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-09T10:30:00+01:00",
+   "end": "2026-12-09T10:30:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "周五前",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-02",
+   "end": "2026-12-04"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "月初",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-01",
+   "end": "2026-12-10"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "年底",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-01",
+   "end": "2026-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "上季度",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-07-01",
+   "end": "2026-09-30"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "15:30",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T15:30:00+01:00",
+   "end": "2026-12-02T15:30:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "中午",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T12:00:00+01:00",
+   "end": "2026-12-02T12:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "后天晚上9点",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-04T21:00:00+01:00",
+   "end": "2026-12-04T21:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "三十分钟后",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T10:45:00+01:00",
+   "end": "2026-12-02T10:45:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "星期日",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-06",
+   "end": "2026-12-06"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "下下周",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-14",
+   "end": "2026-12-20"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "上周五",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-11-27",
+   "end": "2026-11-27"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "明年",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-01-01",
+   "end": "2027-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "下个月中旬",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-01-11",
+   "end": "2027-01-20"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "明天下午三点一刻前",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T10:15:00+01:00",
+   "end": "2026-12-03T15:15:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "mañana",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-03",
+   "end": "2026-12-03"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "pasado mañana",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-04",
+   "end": "2026-12-04"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "el próximo miércoles",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-09",
+   "end": "2026-12-09"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "el viernes que viene",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-04",
+   "end": "2026-12-04"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "el lunes pasado",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-11-30",
+   "end": "2026-11-30"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "dentro de 3 días",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-05",
+   "end": "2026-12-05"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "hace 2 horas",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T08:15:00+01:00",
+   "end": "2026-12-02T08:15:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "en media hora",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T10:45:00+01:00",
+   "end": "2026-12-02T10:45:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "la semana que viene",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-07",
+   "end": "2026-12-13"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "este mes",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-01",
+   "end": "2026-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "a finales de mes",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-21",
+   "end": "2026-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "antes de fin de mes",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-02",
+   "end": "2026-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "mañana a las 10",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-03T10:00:00+01:00",
+   "end": "2026-12-03T10:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "a las 3 de la tarde",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T15:00:00+01:00",
+   "end": "2026-12-02T15:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "a las 8 y media de la mañana",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T08:30:00+01:00",
+   "end": "2026-12-02T08:30:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "antes del viernes",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-02",
+   "end": "2026-12-03"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "el fin de semana",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-05",
+   "end": "2026-12-06"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "este viernes",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-04",
+   "end": "2026-12-04"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "el miércoles de la semana que viene",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-09",
+   "end": "2026-12-09"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "veintidós días después",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-24",
+   "end": "2026-12-24"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "para el viernes",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-02",
+   "end": "2026-12-04"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "al mediodía",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T12:00:00+01:00",
+   "end": "2026-12-02T12:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "a las 15:30",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T15:30:00+01:00",
+   "end": "2026-12-02T15:30:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "el domingo",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-06",
+   "end": "2026-12-06"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "el año pasado",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2025-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "Manana a las once menos cuarto de la noche",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-03T22:45:00+01:00",
+   "end": "2026-12-03T22:45:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "tomorrow",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-03",
+   "end": "2026-12-03"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "next wednesday",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-09",
+   "end": "2026-12-09"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "last friday",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-11-27",
+   "end": "2026-11-27"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "in 3 days",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-05",
+   "end": "2026-12-05"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "2 hours ago",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T08:15:00+01:00",
+   "end": "2026-12-02T08:15:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "in half an hour",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T10:45:00+01:00",
+   "end": "2026-12-02T10:45:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "next week",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-07",
+   "end": "2026-12-13"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "this weekend",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-05",
+   "end": "2026-12-06"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "by the end of the month",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-02",
+   "end": "2026-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "before the end of the month",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-02",
+   "end": "2026-12-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "before friday",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-02",
+   "end": "2026-12-03"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "tomorrow at 3pm",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-03T15:00:00+01:00",
+   "end": "2026-12-03T15:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "3pm tomorrow",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-03T15:00:00+01:00",
+   "end": "2026-12-03T15:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "at noon",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T12:00:00+01:00",
+   "end": "2026-12-02T12:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "15:30",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T15:30:00+01:00",
+   "end": "2026-12-02T15:30:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "twenty-one days from now",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-23",
+   "end": "2026-12-23"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "tonight",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T20:00:00+01:00",
+   "end": "2026-12-02T20:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "on friday",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-04",
+   "end": "2026-12-04"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "the end of next month",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-01-21",
+   "end": "2027-01-31"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "a week ago",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-11-25",
+   "end": "2026-11-25"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "Tomorrow at 9:30 in the evening.",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-03T21:30:00+01:00",
+   "end": "2026-12-03T21:30:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "by friday at 5 pm",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-12-02T10:15:00+01:00",
+   "end": "2026-12-04T17:00:00+01:00"
+  },
+  {
+   "params": {
+    "reference": "2026-03-28T10:00:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "明天上午10点",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-03-29T10:00:00+02:00",
+   "end": "2026-03-29T10:00:00+02:00"
+  },
+  {
+   "params": {
+    "reference": "2026-03-28T10:00:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "24小时后",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-03-29T11:00:00+02:00",
+   "end": "2026-03-29T11:00:00+02:00"
+  },
+  {
+   "params": {
+    "reference": "2026-03-28T10:00:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "明天凌晨2点半",
+   "valid": true,
+   "problems": [],
+   "precision": "second",
+   "start": "2026-03-29T03:30:00+02:00",
+   "end": "2026-03-29T03:30:00+02:00"
+  },
+  {
+   "params": {
+    "reference": "2027-01-31T09:00:00",
+    "time_zone": "Asia/Shanghai",
+    "language": "zh"
+   },
+   "value": "一个月后",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-02-28",
+   "end": "2027-02-28"
+  },
+  {
+   "params": {
+    "reference": "2027-01-31T09:00:00",
+    "time_zone": "Asia/Shanghai",
+    "language": "zh"
+   },
+   "value": "一年前",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-01-31",
+   "end": "2026-01-31"
+  },
+  {
+   "params": {
+    "reference": "2027-01-31T09:00:00",
+    "time_zone": "Asia/Shanghai",
+    "language": "en"
+   },
+   "value": "in 1 month",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-02-28",
+   "end": "2027-02-28"
+  },
+  {
+   "params": {
+    "reference": "2027-01-31T09:00:00",
+    "time_zone": "Asia/Shanghai",
+    "language": "es"
+   },
+   "value": "dentro de un mes",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-02-28",
+   "end": "2027-02-28"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en",
+    "week_start": "sunday"
+   },
+   "value": "this week",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-11-29",
+   "end": "2026-12-05"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en",
+    "week_start": "sunday"
+   },
+   "value": "next sunday",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2026-12-06",
+   "end": "2026-12-06"
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "下下下周",
+   "valid": false,
+   "problems": [
+    "expression"
+   ]
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "火星时间",
+   "valid": false,
+   "problems": [
+    "expression"
+   ]
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "zh"
+   },
+   "value": "上周五前",
+   "valid": false,
+   "problems": [
+    "expression"
+   ]
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "next fortnight",
+   "valid": false,
+   "problems": [
+    "expression"
+   ]
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "at 25 pm",
+   "valid": false,
+   "problems": [
+    "expression"
+   ]
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "el próximo jupiter",
+   "valid": false,
+   "problems": [
+    "expression"
+   ]
+  },
+  {
+   "params": {
+    "reference": "2026-12-02T10:15:00",
+    "time_zone": "Mars/Olympus",
+    "language": "en"
+   },
+   "value": "tomorrow",
+   "valid": false,
+   "problems": [
+    "time_zone"
+   ]
+  },
+  {
+   "params": {
+    "reference": "2026-02-30T10:00:00",
+    "time_zone": "Europe/Madrid",
+    "language": "en"
+   },
+   "value": "tomorrow",
+   "valid": false,
+   "problems": [
+    "date"
+   ]
+  }
+ ]
+}

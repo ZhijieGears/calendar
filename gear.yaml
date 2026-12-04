@@ -16,6 +16,7 @@ operations:
   generateICalendar: {call: request}
   parseVCard: {call: request}
   generateVCard: {call: request}
+  resolveRelativeTime: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

@@ -1657,6 +1657,191 @@ func (s *Server) handlePeriodOfRequest(args [0]string, argsEscaped bool, w http.
 	}
 }
 
+// handleResolveRelativeTimeRequest handles resolveRelativeTime operation.
+//
+// Each value is resolved against reference, a local date and time in time_zone (an IANA time zone
+// name), and gives a span: start and end, both included. A day or a run of days is written as dates
+// (precision day); a moment as date-times with the UTC offset of time_zone (precision second), where a
+// wall clock that does not exist is moved forward and one that occurs twice is the first (as RFC 5545
+// section 3.3.5 does). What is read, in the language given:
+//
+//   - days: today, tomorrow, the day after tomorrow, yesterday, the day before yesterday (今天,
+//     明天, 后天, 大后天, 昨天, 前天; hoy, mañana, pasado mañana, ayer, anteayer);
+//   - an amount before or after: N days, weeks, months or years (from the reference date; a month or
+//     year that lacks the day ends on its last day) and N hours or minutes (from the reference moment):
+//     "3天后", "两周前", "dentro de 3 días", "hace 2 horas", "in 3 days", "2 hours ago";
+//   - weekdays: a weekday alone is the first such day on or after the reference date; "this" is the one
+//     in the reference's week, "next" and "last" the one in the week after or before (下周三,
+//     上周五, next wednesday, last friday); in Spanish "el próximo" and "que viene" are the first
+//     such day after the reference date and "pasado" the last one before it;
+//   - weeks, months, quarters and years: this, next and last (本周, 下个月, 上季度, 明年;
+//     esta semana, el mes que viene, el año pasado; next week, last month), and the weekend (Saturday
+//     and Sunday) of a week;
+//   - parts of a month: early (days 1 to 10), middle (11 to 20) and late (21 to the end) (月初,
+//     月中, 月底; a principios, mediados and finales de mes; the beginning, middle and end of the
+//     month), and the end of a year (its December);
+//   - a time of day after a day or alone (today): "下午3点半", "晚上8点", "a las 10 de la
+//     mañana", "at 3pm", "15:30", noon, midnight;
+//   - a deadline: "X前" or "X之前" (by X, X included), "antes de X" and "before X" (X not included,
+//     except the end of a month or year, which is reached whole), "para X" and "by X" (X included),
+//     from the reference (its date, or its moment when X has a time). Weeks begin on week_start (Monday
+//     by default, ISO 8601).
+//
+// POST /relative-time/resolve
+func (s *Server) handleResolveRelativeTimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/relative-time/resolve"
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("resolveRelativeTime"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/relative-time/resolve"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), ResolveRelativeTimeOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: ResolveRelativeTimeOperation,
+			ID:   "resolveRelativeTime",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeResolveRelativeTimeRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, span); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *ResolveRelativeTimeOK
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    ResolveRelativeTimeOperation,
+			OperationSummary: "Relative time expressions (\"下周三\", \"月底前\", \"mañana a las 10\", \"in 2 hours\") to dates and times",
+			OperationID:      "resolveRelativeTime",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
+			Raw:              r,
+		}
+
+		type (
+			Request  = *RelativeTimeRequest
+			Params   = struct{}
+			Response = *ResolveRelativeTimeOK
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.ResolveRelativeTime(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.ResolveRelativeTime(ctx, request)
+	}
+	if err != nil {
+		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
+			if err := encodeErrorResponse(errRes, w, span); err != nil {
+				defer recordError("Internal", err)
+			}
+			return
+		}
+		if errors.Is(err, ht.ErrNotImplemented) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+			return
+		}
+		if err := encodeErrorResponse(s.h.NewError(ctx, err), w, span); err != nil {
+			defer recordError("Internal", err)
+		}
+		return
+	}
+
+	if err := encodeResolveRelativeTimeResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleSolarTermsRequest handles solarTerms operation.
 //
 // The 24 solar terms (节气) of Gregorian years, as dates in UTC+8 under GB/T 33661-2017, 1901 to

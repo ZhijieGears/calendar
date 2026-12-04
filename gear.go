@@ -85,6 +85,11 @@ func (g *Gear) GenerateVCard(_ context.Context, req *gen.JCalRequest) (*gen.Gene
 	return &gen.GenerateVCardOK{Results: each(req.Values, ops.GenerateVCard)}, nil
 }
 
+func (g *Gear) ResolveRelativeTime(_ context.Context, req *gen.RelativeTimeRequest) (*gen.ResolveRelativeTimeOK, error) {
+	c := ops.NewRelativeContext(req)
+	return &gen.ResolveRelativeTimeOK{Results: each(req.Values, func(v string) gen.RelativeTimeResult { return ops.ResolveRelativeTime(c, v) })}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{
