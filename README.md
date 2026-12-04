@@ -66,7 +66,7 @@
 - 波斯历：四个库都全对，待测量。
 - 自然周期：`jinzhu/now` 也全对，待测量；它不给标签，周号要用标准库另算。财务期没有库，自己写。
 - 按月与年加减：标准库的 `time.AddDate` 会溢出到下个月，`dromara/carbon` 不能月末对月末；用自己的代码。
-- 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`）；`stephens2424/rrule` 在 RFC 的例子上错 11 个。
+- 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`）；`stephens2424/rrule` 在 52 个用例上错 16 个。
 - 工作日：`rickar/cal` 也全对，待测量；它逐日判断，自己的按周整段计数，耗时与天数无关。
 
 ## 版本
