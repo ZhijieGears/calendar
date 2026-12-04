@@ -404,15 +404,13 @@ func (f *cardFormat) propertyJSON(p property) ([]any, gen.ValueProblem) {
 		}
 		params = append(params, jsonMember{strings.ToLower(q.name), list})
 	}
-	raw := p.value
+	raw, withEncoding := p.value, slices.Clone(params)
 	// RFC 7265 section 3.1: a value that is not BINARY loses its base64 encoding and the ENCODING parameter.
 	if encoded && typ != "binary" {
-		b, err := base64.StdEncoding.DecodeString(raw)
-		if err != nil {
-			return nil, ProblemValue
+		if b, err := base64.StdEncoding.DecodeString(raw); err == nil {
+			raw = string(b)
+			params = slices.DeleteFunc(params, func(m jsonMember) bool { return m.key == "encoding" })
 		}
-		raw = string(b)
-		params = slices.DeleteFunc(params, func(m jsonMember) bool { return m.key == "encoding" })
 	}
 	values, ok := f.valuesJSON(p.name, typ, raw)
 	if !ok && !f.vcard && typ == "date-time" && !hasValue {
@@ -421,7 +419,11 @@ func (f *cardFormat) propertyJSON(p property) ([]any, gen.ValueProblem) {
 		values, ok = f.valuesJSON(p.name, typ, raw)
 	}
 	if !ok {
-		return nil, ProblemValue
+		// RFC 7265 section 5.1 and RFC 7095 section 5.1: a value whose type cannot be read keeps its original text
+		// as type unknown, so that it comes back unchanged (RFC 5545 section 4 has TRIGGER:19980403T120000Z
+		// without the VALUE=DATE-TIME that section 3.8.6.3 asks for).
+		typ, values = "unknown", []any{p.value}
+		params = withEncoding
 	}
 	return append([]any{strings.ToLower(p.name), params, typ}, values...), ""
 }

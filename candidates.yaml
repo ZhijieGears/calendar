@@ -3,20 +3,20 @@ functions:
   iCalendar、vCard 解析与生成:
     - part: iCalendar
       status: 进行中
-      note: iCalendar 与 jCal 互转；属性与参数保持原来的顺序，值按 RFC 5545 的默认类型或 VALUE 换成 jCal 的形式，值不合它的类型时报 value。比较时各候选读进自己的模型再写回，比留下了什么
+      note: iCalendar 与 jCal 互转；属性与参数保持原来的顺序，值按 RFC 5545 的默认类型或 VALUE 换成 jCal 的形式，值不合它的类型时照 RFC 7265 第 5.1 节记为 unknown、保留原文；RFC 5545 第 3 节印出的每个内容行都能读、写回、再读不变。比较时各候选读进自己的模型再写回，比留下了什么
       refs: [{title: RFC 5545, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: RFC 7265 jCal, url: https://www.rfc-editor.org/rfc/rfc7265}, {title: RFC 6868, url: https://www.rfc-editor.org/rfc/rfc6868}, {title: icalendar 7.3.2（算 jCal 用例的参照）, url: https://pypi.org/project/icalendar/}]
       candidates:
-        - {own: true, lang: go, cases: 10/10, chosen: true, note: 没有做 jCal 的 Go 库，内容行、值的类型与 jCal 都自己写}
-        - {name: arran4/golang-ical, project: https://github.com/arran4/golang-ical, version: v0.3.8, lang: go, license: Apache-2.0, cases: 7/10, why: 写回时把 CATEGORIES 等多值属性的逗号转义成一个值，给参数值加反斜杠（DELEGATED-TO 的 mailto\:），REQUEST-STATUS 的分号也被转义；没有 jCal}
-        - {name: emersion/go-ical, project: https://github.com/emersion/go-ical, version: v0.0.0-20261112170022-46c5b53a1723, lang: go, license: MIT, cases: 9/10, why: RFC 5545 第 4 节的 VFREEBUSY 例子写不回去（编码时报错）；没有 jCal}
+        - {own: true, lang: go, cases: 13/13, chosen: true, note: 没有做 jCal 的 Go 库，内容行、值的类型与 jCal 都自己写}
+        - {name: arran4/golang-ical, project: https://github.com/arran4/golang-ical, version: v0.3.8, lang: go, license: Apache-2.0, cases: 10/13, why: 写回时把 CATEGORIES 等多值属性的逗号转义成一个值，给参数值加反斜杠（DELEGATED-TO 的 mailto\:），REQUEST-STATUS 的分号也被转义；没有 jCal}
+        - {name: emersion/go-ical, project: https://github.com/emersion/go-ical, version: v0.0.0-20261112170022-46c5b53a1723, lang: go, license: MIT, cases: 10/13, why: RFC 5545 第 4 节的 VFREEBUSY 例子写不回去（编码时报错）；没有 jCal}
         - {name: apognu/gocal, project: https://github.com/apognu/gocal, version: v0.9.1, lang: go, license: MIT, why: 只把 VEVENT 读成自己的事件结构，没有通用的组件与属性，也不能写回}
     - part: vCard
       status: 进行中
-      note: vCard 与 jCard 互转；分组变成 group 参数，version 排第一，结构化的值（N、ADR、ORG、GENDER、CLIENTPIDMAP）变成数组
+      note: vCard 与 jCard 互转；分组变成 group 参数，version 排第一，结构化的值（N、ADR、ORG、GENDER、CLIENTPIDMAP）变成数组，值不合它的类型时照 RFC 7095 第 5.1 节记为 unknown、保留原文；RFC 6350 第 5、6 节印出的内容行除第 5.4 节一个印错的都能读、写回、再读不变
       refs: [{title: RFC 6350, url: https://www.rfc-editor.org/rfc/rfc6350}, {title: RFC 7095 jCard, url: https://www.rfc-editor.org/rfc/rfc7095}]
       candidates:
-        - {own: true, lang: go, cases: 11/11, chosen: true, note: 与 iCalendar 共用内容行的读写}
-        - {name: emersion/go-vcard, project: https://github.com/emersion/go-vcard, version: v0.1.0, lang: go, license: MIT, cases: 8/11, why: 写回时把 N、ADR、NICKNAME、CATEGORIES 里分隔多个值的逗号转义成一个值，GEO 的 URI 里的逗号也被转义；没有 jCard}
+        - {own: true, lang: go, cases: 12/12, chosen: true, note: 与 iCalendar 共用内容行的读写}
+        - {name: emersion/go-vcard, project: https://github.com/emersion/go-vcard, version: v0.1.0, lang: go, license: MIT, cases: 9/12, why: 写回时把 N、ADR、NICKNAME、CATEGORIES 里分隔多个值的逗号转义成一个值，GEO 的 URI 里的逗号也被转义；没有 jCard}
         - {name: mapaiva/vcard-go, project: https://github.com/mapaiva/vcard-go, version: v1.2.0, lang: go, license: MIT, why: 读进固定的几个字段，别的属性与参数丢掉}
   各国与地区的公共假日、调休与工作日计算:
     - {part: 公共假日, status: 未开始, note: 等数据包的设计}
@@ -72,7 +72,7 @@ functions:
         - {name: mshafiee/jalali, project: https://github.com/mshafiee/jalali, version: v1.1.0, lang: go, license: MIT, cases: 590/590, why: 全部用例通过，待实测比较}
         - {name: dromara/carbon persian, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, cases: 590/590, why: 全部用例通过，待实测比较}
   时区与夏令时:
-    - {part: 时区, status: 未开始, note: 等数据包的设计}
+    - {part: 时区, status: 未开始, note: 时区做成数据包（IANA 时区库，公有领域，gears.md 第 3.3 节），等数据包的格式发布；重复规则展开与相对时间带时区的结果取决于它}
   账期与周期：自然月、财务期、N 个工作日后:
     - part: 自然周期
       status: 进行中
@@ -105,7 +105,7 @@ functions:
   重复规则展开（RRULE）与班次日历:
     - part: 重复规则展开
       status: 进行中
-      note: DTSTART、RRULE、RDATE、EXDATE；带时区的按当地时间展开，不存在的时刻往后挪、出现两次的取第一次，DTSTART 总是第一次并计入 COUNT；时区用 Go 的 time.LoadLocation（系统的 IANA 时区库）
+      note: DTSTART、RRULE、RDATE、EXDATE；带时区的按当地时间展开，不存在的时刻往后挪、出现两次的取第一次，DTSTART 总是第一次并计入 COUNT；带时区的结果取决于时区数据包，数据包的格式发布之前用 Go 的 time.LoadLocation（部署机器上的 IANA 时区库）
       refs: [{title: RFC 5545 第 3.3.10、3.8.5 节, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: python-dateutil 4.0.0（算用例结果的参照）, url: https://pypi.org/project/python-dateutil/}]
       candidates:
         - {own: true, lang: go, cases: 52/52, chosen: true, uses: [teambition/rrule-go v1.8.2], note: 自己读内容行与时间，在当地时间里用 rrule-go 展开，再按 RFC 5545 补上它不做的}

@@ -1176,7 +1176,8 @@ func (s *Server) handleGenerateVCardRequest(args [0]string, argsEscaped bool, w 
 // Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF
 // line ends. The result holds one jCal object per VCALENDAR, in order; properties keep their order. A
 // property without a VALUE parameter has the default value type of RFC 5545 (and RFC 7986), or
-// "unknown" when it has none (RFC 7265 section 5).
+// "unknown" when it has none (RFC 7265 section 5); a value that is not of its type is "unknown" with
+// its original text.
 //
 // POST /icalendar/to-jcal
 func (s *Server) handleParseICalendarRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

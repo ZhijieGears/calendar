@@ -1,6 +1,6 @@
 {
  "operation": "parseICalendar",
- "note": "iCalendar: the examples of RFC 7265 appendix B (https://www.rfc-editor.org/rfc/rfc7265#appendix-B) and RFC 5545 section 4 (https://www.rfc-editor.org/rfc/rfc5545#section-4), and one event with the special cases of RFC 7265 sections 3.4.1, 3.5.2, 3.6.9, 3.6.10 and 5.3 and RFC 6868. The expected jCal comes from icalendar 7.3.2 (to_jcal, https://pypi.org/project/icalendar/) with properties and parameters put back in source order and rule parts of one value written as that value. RFC 7265 appendix B.1 reads DTSTART:20081006, which lacks the VALUE=DATE that RFC 5545 section 3.8.2.4 asks for, as a date; so does this Gear (a DATE-TIME property whose values are all dates), and generateICalendar writes it back with VALUE=DATE. Differences from the jCal printed in RFC 7265 appendix B.2, which does not match its own iCalendar data: BYDAY=-1SU, the second DTSTART 2006-01-04T14:00:00, SUMMARY \"Event #2 bis\", and the RDATE period as an array of start and duration (RFC 7265 section 3.6.9). The fourth example of RFC 5545 section 4 has TRIGGER:19980403T120000Z without VALUE=DATE-TIME, which RFC 5545 section 3.8.6.3 requires: it is invalid as given and valid with the parameter.",
+ "note": "iCalendar: the examples of RFC 7265 appendix B (https://www.rfc-editor.org/rfc/rfc7265#appendix-B) and RFC 5545 section 4 (https://www.rfc-editor.org/rfc/rfc5545#section-4), and one event with the special cases of RFC 7265 sections 3.4.1, 3.5.2, 3.6.9, 3.6.10 and 5.3 and RFC 6868. The expected jCal comes from icalendar 7.3.2 (to_jcal, https://pypi.org/project/icalendar/) with properties and parameters put back in source order and rule parts of one value written as that value. RFC 7265 appendix B.1 reads DTSTART:20081006, which lacks the VALUE=DATE that RFC 5545 section 3.8.2.4 asks for, as a date; so does this Gear (a DATE-TIME property whose values are all dates), and generateICalendar writes it back with VALUE=DATE. Differences from the jCal printed in RFC 7265 appendix B.2, which does not match its own iCalendar data: BYDAY=-1SU, the second DTSTART 2006-01-04T14:00:00, SUMMARY \"Event #2 bis\", and the RDATE period as an array of start and duration (RFC 7265 section 3.6.9). A value that cannot be read as its type is kept as type unknown with its original text, as RFC 7265 section 5.1 does for a type that is not known, and written back without a VALUE parameter (section 5.2): the fourth example of RFC 5545 section 4 has TRIGGER:19980403T120000Z without the VALUE=DATE-TIME that RFC 5545 section 3.8.6.3 requires, so its TRIGGER is unknown (with the parameter it is a date-time); so are DTSTART:20261345T090000 and PERCENT-COMPLETE:1.5. Every content line printed in RFC 5545 sections 3.1 to 3.8 is also read, written and read again unchanged (tests/sources/rfc5545-content-lines.txt).",
  "cases": [
   {
    "value": "BEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART:20081006\r\nSUMMARY:Planning meeting\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
@@ -1242,6 +1242,177 @@
    ]
   },
   {
+   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VTODO\r\nDTSTAMP:19980130T134500Z\r\nSEQUENCE:2\r\nUID:uid4@example.com\r\nORGANIZER:mailto:unclesam@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:jqpublic@example.com\r\nDUE:19980415T000000\r\nSTATUS:NEEDS-ACTION\r\nSUMMARY:Submit Income Taxes\r\nBEGIN:VALARM\r\nACTION:AUDIO\r\nTRIGGER:19980403T120000Z\r\nATTACH;FMTTYPE=audio/basic:http://example.com/pub/audio-\r\n files/ssbanner.aud\r\nREPEAT:4\r\nDURATION:PT1H\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [
+      [
+       "version",
+       {},
+       "text",
+       "2.0"
+      ],
+      [
+       "prodid",
+       {},
+       "text",
+       "-//ABC Corporation//NONSGML My Product//EN"
+      ]
+     ],
+     [
+      [
+       "vtodo",
+       [
+        [
+         "dtstamp",
+         {},
+         "date-time",
+         "1998-01-30T13:45:00Z"
+        ],
+        [
+         "sequence",
+         {},
+         "integer",
+         2
+        ],
+        [
+         "uid",
+         {},
+         "text",
+         "uid4@example.com"
+        ],
+        [
+         "organizer",
+         {},
+         "cal-address",
+         "mailto:unclesam@example.com"
+        ],
+        [
+         "attendee",
+         {
+          "partstat": "ACCEPTED"
+         },
+         "cal-address",
+         "mailto:jqpublic@example.com"
+        ],
+        [
+         "due",
+         {},
+         "date-time",
+         "1998-04-15T00:00:00"
+        ],
+        [
+         "status",
+         {},
+         "text",
+         "NEEDS-ACTION"
+        ],
+        [
+         "summary",
+         {},
+         "text",
+         "Submit Income Taxes"
+        ]
+       ],
+       [
+        [
+         "valarm",
+         [
+          [
+           "action",
+           {},
+           "text",
+           "AUDIO"
+          ],
+          [
+           "trigger",
+           {},
+           "unknown",
+           "19980403T120000Z"
+          ],
+          [
+           "attach",
+           {
+            "fmttype": "audio/basic"
+           },
+           "uri",
+           "http://example.com/pub/audio-files/ssbanner.aud"
+          ],
+          [
+           "repeat",
+           {},
+           "integer",
+           4
+          ],
+          [
+           "duration",
+           {},
+           "duration",
+           "PT1H"
+          ]
+         ],
+         []
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART:20261345T090000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [],
+     [
+      [
+       "vevent",
+       [
+        [
+         "dtstart",
+         {},
+         "unknown",
+         "20261345T090000"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "value": "BEGIN:VCALENDAR\r\nBEGIN:VTODO\r\nPERCENT-COMPLETE:1.5\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
+   "valid": true,
+   "problems": [],
+   "jcal": [
+    [
+     "vcalendar",
+     [],
+     [
+      [
+       "vtodo",
+       [
+        [
+         "percent-complete",
+         {},
+         "unknown",
+         "1.5"
+        ]
+       ],
+       []
+      ]
+     ]
+    ]
+   ]
+  },
+  {
    "value": "",
    "valid": false,
    "problems": [
@@ -1281,27 +1452,6 @@
    "valid": false,
    "problems": [
     "syntax"
-   ]
-  },
-  {
-   "value": "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART:20261345T090000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
-   "valid": false,
-   "problems": [
-    "value"
-   ]
-  },
-  {
-   "value": "BEGIN:VCALENDAR\r\nBEGIN:VTODO\r\nPERCENT-COMPLETE:1.5\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
-   "valid": false,
-   "problems": [
-    "value"
-   ]
-  },
-  {
-   "value": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VTODO\r\nDTSTAMP:19980130T134500Z\r\nSEQUENCE:2\r\nUID:uid4@example.com\r\nORGANIZER:mailto:unclesam@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:jqpublic@example.com\r\nDUE:19980415T000000\r\nSTATUS:NEEDS-ACTION\r\nSUMMARY:Submit Income Taxes\r\nBEGIN:VALARM\r\nACTION:AUDIO\r\nTRIGGER:19980403T120000Z\r\nATTACH;FMTTYPE=audio/basic:http://example.com/pub/audio-\r\n files/ssbanner.aud\r\nREPEAT:4\r\nDURATION:PT1H\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
-   "valid": false,
-   "problems": [
-    "value"
    ]
   }
  ]

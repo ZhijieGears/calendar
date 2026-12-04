@@ -40,14 +40,14 @@
 - `expandRecurrence`：展开一组 iCalendar 的重复规则（RFC 5545 的 `DTSTART`、`RRULE`、`RDATE`、`EXDATE` 内容行）。带 `TZID` 的按当地时间展开：每周一 10:00 跨过夏令时还是 10:00；当天不存在的时刻往后挪一个跳变的长度，出现两次的取第一次（RFC 5545 第 3.3.5 节）。`DTSTART` 总是第一次，也计入 `COUNT`。`from`、`to` 是 `DTSTART` 时区里的当地时间；最多给 `limit` 个，还有更多时 `more` 为真。
 - `expandShifts`：一个循环的班次代码（`D`、`N`、空串……由调用方定）从锚定日起排到每一天，锚定日以前也按同一个循环倒推。
 
-时区名按系统的 IANA 时区库（Go 的 `time.LoadLocation`）解析，结果随部署机器上的时区库版本变。
+带时区的结果取决于时区数据包：IANA 时区库（公有领域）要做成数据包（gears.md 第 3.3 节），它的格式还没发布；在那之前时区名由 Go 的 `time.LoadLocation` 按部署机器上的时区库解析，结果随那里的版本变。`resolveRelativeTime` 的 `time_zone` 也一样。
 
 ## iCalendar 与 vCard
 
 - `parseICalendar`、`generateICalendar`：iCalendar（RFC 5545）与 jCal（RFC 7265）互转。一个值是一段 iCalendar 流，可以有几个 `VCALENDAR`，结果是 jCal 对象的列表；反过来一个值是 jCal 对象的列表，结果是一段 CRLF 换行、75 个八位组折行的 iCalendar。
 - `parseVCard`、`generateVCard`：vCard（RFC 6350）与 jCard（RFC 7095）互转，写法同上。
 
-属性与参数保持原来的顺序。值按属性的默认类型（RFC 5545、RFC 7986、RFC 6350）或 `VALUE` 参数换成 jCal、jCard 的形式；不认识的属性是 `unknown`，原样保留。值不合它的类型时整段报 `value`，不猜：一个只给日期、没写 `VALUE=DATE` 的 `DTSTART`（RFC 7265 附录 B.1 就是这样写的）按日期读，写回时补上 `VALUE=DATE`。RFC 7265 与 RFC 7095 印出的几个例子与它们自己的规则不一致，用例照规则，差别写在用例文件的说明里。
+属性与参数保持原来的顺序。值按属性的默认类型（RFC 5545、RFC 7986、RFC 6350）或 `VALUE` 参数换成 jCal、jCard 的形式；不认识的属性是 `unknown`，原样保留。值不合它的类型时，照 RFC 7265 与 RFC 7095 第 5.1 节对不认识的类型的做法，记为 `unknown`、保留原文，写回时不加 `VALUE`（例如 RFC 5545 第 4 节的 `TRIGGER:19980403T120000Z` 少了第 3.8.6.3 节要求的 `VALUE=DATE-TIME`）；只有一个只给日期、没写 `VALUE=DATE` 的 `DTSTART`（RFC 7265 附录 B.1 就是这样写的）按日期读，写回时补上 `VALUE=DATE`。jCal、jCard 里值不合它的类型时报 `value`。RFC 5545 第 3 节与 RFC 6350 第 5、6 节印出的每个内容行都能读、写回、再读不变（`tests/sources/`），只有 RFC 6350 第 5.4 节的 `PHOTO;ALTID=1;data:image/jp2;base64,...` 把冒号印成了分号，读不了。RFC 7265 与 RFC 7095 印出的几个例子与它们自己的规则不一致，用例照规则，差别写在用例文件的说明里。
 
 ## 相对时间
 

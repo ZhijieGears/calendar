@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.5.0
+  version: 0.6.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -242,7 +242,7 @@ paths:
         Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF line ends.
         The result holds one jCal object per VCALENDAR, in order; properties keep their order. A property without a
         VALUE parameter has the default value type of RFC 5545 (and RFC 7986), or "unknown" when it has none (RFC 7265
-        section 5).
+        section 5); a value that is not of its type is "unknown" with its original text.
       requestBody:
         required: true
         content:
@@ -422,7 +422,9 @@ components:
         time_zone: a TZID that is not an IANA time zone name.
         syntax: not iCalendar or vCard content lines (RFC 5545 section 3.1, RFC 6350 section 3.3) with matching
         BEGIN and END, or not jCal or jCard (RFC 7265, RFC 7095).
-        value: a property value that is not of its value type (a DTSTART of 20261345, a PERCENT-COMPLETE of 1.5).
+        value: a jCal or jCard value that is not of its type (a date-time of "2026-01-05", an integer of "95"). An
+        iCalendar or vCard value that is not of its type is read as type unknown with its text, as RFC 7265 and
+        RFC 7095 section 5.1 do for a type that is not known.
         expression: not a relative time expression this operation reads in that language.
       x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression]
     Calendar:

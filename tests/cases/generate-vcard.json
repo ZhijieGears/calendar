@@ -544,6 +544,30 @@
      "vcard",
      [
       [
+       "version",
+       {},
+       "text",
+       "4.0"
+      ],
+      [
+       "bday",
+       {},
+       "unknown",
+       "19851345"
+      ]
+     ]
+    ]
+   ],
+   "valid": true,
+   "problems": [],
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nBDAY:19851345\r\nEND:VCARD\r\n"
+  },
+  {
+   "value": [
+    [
+     "vcard",
+     [
+      [
        "bday",
        {},
        "date-and-or-time",
