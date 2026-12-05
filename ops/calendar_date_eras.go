@@ -14,7 +14,7 @@ type japaneseEra struct {
 
 func eraOf(cal gen.Calendar, day, year int) (code string, eraYear int, ok bool) {
 	switch cal {
-	case gen.CalendarChinese:
+	case gen.CalendarChinese, gen.CalendarDangi:
 		return "", 0, false
 	case gen.CalendarHebrew, gen.CalendarCoptic:
 		return "am", year, true

@@ -1,6 +1,6 @@
 {
  "operation": "parseCalendarDate",
- "note": "The texts ICU 78.3 writes in format-calendar-date.json, each read back to its date, with calendar fields equal to toCalendarDate's; upper and lower case, a missing weekday, Arabic text without its right-to-left marks; a wrong weekday and a day past the month's end (date); two-digit years, a text one format reads as year 16 and another as a two-digit year, and Chinese years given only in the 60-year cycle (incomplete); an empty value; a tag without data (xx) read with the root patterns.",
+ "note": "The texts ICU 78.3 writes in format-calendar-date.json, each read back to its date, with calendar fields equal to toCalendarDate's; upper and lower case, a missing weekday, Arabic text without its right-to-left marks; a wrong weekday and a day past the month's end (date); two-digit years, a text one format reads as year 16 and another as a two-digit year, and Chinese years given only in the 60-year cycle (incomplete); an empty value; a tag without data (xx) read with the root patterns. Korean (dangi): ICU 78.3's texts of Seollal 2027; ko writes the year only in the 60-year cycle (incomplete).",
  "cases": [
   {
    "params": {
@@ -2381,6 +2381,56 @@
     "locale": "bs"
    },
    "value": "27.10.43.",
+   "valid": false,
+   "problems": [
+    "incomplete"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "en"
+   },
+   "value": "First Month 1, 2027(ding-wei)",
+   "valid": true,
+   "problems": [],
+   "style": "long",
+   "year": 2027,
+   "month_code": "M01",
+   "day": 1,
+   "date": "2027-02-07"
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "zh"
+   },
+   "value": "2027丁未年正月初一",
+   "valid": true,
+   "problems": [],
+   "style": "long",
+   "year": 2027,
+   "month_code": "M01",
+   "day": 1,
+   "date": "2027-02-07"
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "ko"
+   },
+   "value": "정미년 1월 1일",
+   "valid": false,
+   "problems": [
+    "incomplete"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "ko"
+   },
+   "value": "44. 1. 1.",
    "valid": false,
    "problems": [
     "incomplete"

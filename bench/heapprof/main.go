@@ -32,7 +32,7 @@ func main() {
 		contexts[lang] = ops.NewRelativeContext(&gen.RelativeTimeRequest{Language: lang, Reference: "2026-12-02T10:15:00", TimeZone: "Asia/Shanghai"}, zones)
 	}
 	for _, c := range []gen.Calendar{
-		gen.CalendarChinese, gen.CalendarHebrew, gen.CalendarIslamicUmalqura,
+		gen.CalendarChinese, gen.CalendarDangi, gen.CalendarHebrew, gen.CalendarIslamicUmalqura,
 		gen.CalendarIslamicCivil, gen.CalendarPersian,
 	} {
 		ops.ToCalendarDate(c, v)

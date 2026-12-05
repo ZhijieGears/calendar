@@ -65,7 +65,13 @@ functions:
       refs: [{title: "E.M. Reingold, N. Dershowitz, Calendrical Calculations 第 4 版（2018）第 7 章", url: https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/}, {title: TC39 Intl Era and Month Code 提案（纪元代码与纪元年）, url: https://tc39.es/proposal-intl-era-monthcode/}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
         - {own: true, lang: go, cases: 16/16, ns: [203, 202], cpu: [231, 229], alloc: [52, 52], mem: [351512, 345856], chosen: true}
-    - {part: 朝鲜历, status: 未开始, note: CLDR 的 dangi，韩国的阴阳历；ICU 按首尔的经度现算，韩国天文研究院（KASI）发布官方的历表；要先查 KASI 历表的许可与范围}
+    - part: 朝鲜历
+      status: 进行中
+      note: "CLDR 的 dangi，韩国的阴历。照 ICU 78.3：农历的规则按韩国时间（1912-01-16 起 UTC+9，以前 UTC+8）用天文算法现算。表由 ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat）逐日算出，存为 tests/sources/icu-dangi-months.txt，再由 bench/tables 生成，每个月的初一与月末都在测试里核对；范围 1901-02-19 至 2101-01-28（1901–2100 年）。与 chunghha/go-klc 的表（说是照韩国天文研究院 KASI 的历表，1391–2050 年）在 1901–2050 年只有 2017 年二月初一不同：ICU 是 2 月 27 日，表是 2 月 26 日（那次朔在韩国时间 23 点 50 多分，ICU 的日月位置是近似的）。照 ICU；KASI 的历表（https://astro.kasi.re.kr/life/pageView/8 ）还没有直接核对，可以用来核对。日期文本：641 个语言区域 × 4 种格式 × 12 个日期与 ICU 78.3 写的全部相同"
+      refs: [{title: ICU 78.3 dangical.cpp 与 chnsecal.cpp（朝鲜历的算法与韩国时区）, url: https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算表与用例的来源）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}, {title: 韩国天文研究院 KASI 的阴阳历换算（可以用来核对，还没有核对）, url: https://astro.kasi.re.kr/life/pageView/8}]
+      candidates:
+        - {own: true, lang: go, chosen: true, note: 按 ICU 算出的表查，每年一个 32 位整数，与农历用同一套代码}
+        - {name: chunghha/go-klc, project: https://github.com/chunghha/go-klc, version: v0.1.3, lang: go, license: MIT, why: 只到 2050 年；IsIntercalation 总是 false（setLunarDateBySolarDate 里的局部变量遮住了包级变量），闰月读成平月；结果放在包级变量里，不能并发}
     - part: 非公历的日期文本（写）
       status: 进行中
       note: 公历日期按一个语言区域的 full、long、medium、short 写成某个历法的日期文本（“2026丙午年十月廿七”“令和元年5月1日”“כ״ה בכסלו תשפ״ז”）。格式、月名、星期、纪元、干支与数字来自数据包 calendar-text：从 cldr-json 的 npm 包构建，只留格式用到的名字，766 个语言区域、13 种历法共约 1.2 MB。语言区域照 UTS #35 回退（zh-TW 用 zh-Hant），最后是 root；扩展（-u-nu 等）不读。641 个 ICU 也有的语言区域 × 13 种历法 × 4 种格式 × 13 个日期，与 ICU 78.3 写的全部相同，除了 zh-Hans-HK、zh-Hans-MO、zh-Hans-SG 的科普特历与埃塞俄比亚历 short：CLDR 自己按该语言区域的 generic 格式解析，ICU 取 zh 的，这里照 CLDR。日本历从 1873 年起写；乌姆库拉历与 ICU 的表不同的日子文字也不同（见伊斯兰历（乌姆库拉））

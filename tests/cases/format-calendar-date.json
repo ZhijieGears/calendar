@@ -1,6 +1,6 @@
 {
  "operation": "formatCalendarDate",
- "note": "Expected text from ICU 78.3 (Node 24.21.0 Intl.DateTimeFormat with dateStyle, time zone UTC) over CLDR 48, the release the calendar-text package is built from: every calendar in English and a locale of its own, each style; eras before and after their starts, Japanese gannen (jpanyear), Hebrew numerals in he (hebr: 15 and 16, Adar I and Adar II, the thousands ICU drops from 5001 to 5999 and writes elsewhere), Chinese leap months and day names (hanidays, hanidec in ja), Lower Roman months in haw (romanlow), native digits and minus signs; tags that reach their data through likely subtags or a shorter tag (zh-TW, zh-CN, ja-JP, he-IL, fa-IR, ar-MA); Japanese before 1873, an impossible date, an empty value and a year past 9999.",
+ "note": "Expected text from ICU 78.3 (Node 24.21.0 Intl.DateTimeFormat with dateStyle, time zone UTC) over CLDR 48, the release the calendar-text package is built from: every calendar in English and a locale of its own, each style; eras before and after their starts, Japanese gannen (jpanyear), Hebrew numerals in he (hebr: 15 and 16, Adar I and Adar II, the thousands ICU drops from 5001 to 5999 and writes elsewhere), Chinese leap months and day names (hanidays, hanidec in ja), Lower Roman months in haw (romanlow), native digits and minus signs; tags that reach their data through likely subtags or a shorter tag (zh-TW, zh-CN, ja-JP, he-IL, fa-IR, ar-MA); Japanese before 1873, an impossible date, an empty value and a year past 9999. Korean (dangi): ko in each style (years named only in the 60-year cycle, 윤 for a leap month), en and zh on Seollal 2027, a day after the Chinese New Year, and zh on 1914-06-23, the 30th of the fifth month in Korea and the first of the Chinese leap month.",
  "cases": [
   {
    "params": {
@@ -1893,6 +1893,94 @@
    "valid": true,
    "problems": [],
    "text": "2026丙午年十月廿七"
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "ko",
+    "style": "full"
+   },
+   "value": "2027-02-07",
+   "valid": true,
+   "problems": [],
+   "text": "정미년 1월 1일 일요일"
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "ko",
+    "style": "long"
+   },
+   "value": "2027-02-07",
+   "valid": true,
+   "problems": [],
+   "text": "정미년 1월 1일"
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "ko",
+    "style": "medium"
+   },
+   "value": "2027-02-07",
+   "valid": true,
+   "problems": [],
+   "text": "44. 1. 1."
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "ko",
+    "style": "short"
+   },
+   "value": "2027-02-07",
+   "valid": true,
+   "problems": [],
+   "text": "44. 1. 1."
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "ko",
+    "style": "long"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "계묘년 윤2월 1일"
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2027-02-07",
+   "valid": true,
+   "problems": [],
+   "text": "First Month 1, 2027(ding-wei)"
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2027-02-07",
+   "valid": true,
+   "problems": [],
+   "text": "2027丁未年正月初一"
+  },
+  {
+   "params": {
+    "calendar": "dangi",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "1914-06-23",
+   "valid": true,
+   "problems": [],
+   "text": "1914甲寅年五月三十"
   },
   {
    "params": {

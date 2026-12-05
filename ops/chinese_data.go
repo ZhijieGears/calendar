@@ -2,7 +2,7 @@
 
 package ops
 
-// chineseYears holds the lunar years 1901 to 2100: bits 0-12 are the month lengths in order (1: 30 days),
+// chineseYears holds the Chinese lunar years 1901 to 2100: bits 0-12 are the month lengths in order (1: 30 days),
 // bits 13-16 the month after which the leap month comes (0: none), bits 17-22 the days from 1 January to
 // the first day of the year, bits 23-26 the number of months whose length is known.
 var chineseYears = [...]uint32{

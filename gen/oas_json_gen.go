@@ -580,6 +580,8 @@ func (s *Calendar) Decode(d *jx.Decoder) error {
 	switch Calendar(v) {
 	case CalendarChinese:
 		*s = CalendarChinese
+	case CalendarDangi:
+		*s = CalendarDangi
 	case CalendarHebrew:
 		*s = CalendarHebrew
 	case CalendarIslamicUmalqura:

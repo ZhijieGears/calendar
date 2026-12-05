@@ -301,6 +301,8 @@ func (s Calendar) Validate() error {
 	switch s {
 	case "chinese":
 		return nil
+	case "dangi":
+		return nil
 	case "hebrew":
 		return nil
 	case "islamic-umalqura":

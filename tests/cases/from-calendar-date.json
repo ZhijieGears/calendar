@@ -1,6 +1,6 @@
 {
  "operation": "fromCalendarDate",
- "note": "The same sources as to-calendar-date.json: leap months exist only in the years that have them (M02L in Chinese 2023, not 2024; M05L in Hebrew leap years; none in the Islamic and Persian calendars); the 30th of Esfand exists only in Persian leap years (1403 AP, not 1404 AP). Eras: an era year must fall in its era on the date (Heisei 31 ends on 30 April 2019, Meiji counts from year 6, 1873), year and era year must agree, and the thirteenth month exists only in the Coptic and Ethiopian calendars, with 6 days in years that leave 3 divided by 4 (Coptic 1743, not 1742).",
+ "note": "The same sources as to-calendar-date.json: leap months exist only in the years that have them (M02L in Chinese 2023, not 2024; M05L in Hebrew leap years; none in the Islamic and Persian calendars); the 30th of Esfand exists only in Persian leap years (1403 AP, not 1404 AP). Eras: an era year must fall in its era on the date (Heisei 31 ends on 30 April 2019, Meiji counts from year 6, 1873), year and era year must agree, and the thirteenth month exists only in the Coptic and Ethiopian calendars, with 6 days in years that leave 3 divided by 4 (Coptic 1743, not 1742). Korean (dangi): ICU 78.3's (tests/sources/icu-dangi-months.txt).",
  "cases": [
   {
    "params": {
@@ -123,6 +123,89 @@
    "valid": false,
    "problems": [
     "month"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": {
+    "year": 2027,
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2027-02-07"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": {
+    "year": 2023,
+    "month_code": "M02L",
+    "day": 1
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2023-03-22"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": {
+    "year": 2024,
+    "month_code": "M02L",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "month"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": {
+    "year": 2101,
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": {
+    "year": 2100,
+    "month_code": "M12",
+    "day": 30
+   },
+   "valid": false,
+   "problems": [
+    "day"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": {
+    "year": 2027,
+    "era": "ce",
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "era"
    ]
   },
   {

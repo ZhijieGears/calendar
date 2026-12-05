@@ -1,6 +1,6 @@
 {
  "operation": "toCalendarDate",
- "note": "Chinese: the Hong Kong Observatory's Gregorian-Lunar Calendar Conversion Tables (tests/sources/hko-lunar-months.txt and hko-solar-terms.txt; every month start and solar term 1901-2100 is checked in ops/sources_test.go); 2026-02-17 is the Spring Festival, 2023, 2025 and 2033 have leap months; the range ends with the eleventh month of 2100 because the length of the twelfth is not published. Hebrew: Rosh Hashanah 5786 and 5787, Adar I and Adar II of the leap year 5784 and 15 Nisan 5786 (Hebcal, https://www.hebcal.com), and the ends of the range; values agree with convertdate 2.5.1. Umm al-Qura: the principal days of 1447 and 1448 AH in R.H. van Gent's table (https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm), the 28-day month 8 of 1364 AH and the ends of the table (tests/sources/ummalqura-months.txt). Islamic civil: values agree with convertdate 2.5.1. Persian: first days of 1404 and 1405 AP and the leap day of 1403 AP from the calendar authority of Iran (tests/sources/kabise.txt). Buddhist, ROC, Japanese, Coptic, Ethiopian (both eras), Indian national and islamic-tbla dates are ICU 78.3's (before 1583, and for Japanese before 1873, the Buddhist, ROC and Japanese ones are the proleptic Gregorian date with the proposal's eras, since ICU is Julian there and uses older eras; Coptic years before 1 are ICU's era 0 years counted as 1 - year) (Intl.DateTimeFormat of Node.js 24.21.0), with eras and years as the TC39 Intl Era and Month Code proposal maps them; these calendars also agree with ICU 78.3 on every 37th day from 0001-01-01 to 9999-12-31 (1583 on for buddhist and roc, whose ICU dates are Julian before 1582-10-15; 1873 on for japanese, whose earlier ICU eras the proposal replaces with ce).",
+ "note": "Chinese: the Hong Kong Observatory's Gregorian-Lunar Calendar Conversion Tables (tests/sources/hko-lunar-months.txt and hko-solar-terms.txt; every month start and solar term 1901-2100 is checked in ops/sources_test.go); 2026-02-17 is the Spring Festival, 2023, 2025 and 2033 have leap months; the range ends with the eleventh month of 2100 because the length of the twelfth is not published. Hebrew: Rosh Hashanah 5786 and 5787, Adar I and Adar II of the leap year 5784 and 15 Nisan 5786 (Hebcal, https://www.hebcal.com), and the ends of the range; values agree with convertdate 2.5.1. Umm al-Qura: the principal days of 1447 and 1448 AH in R.H. van Gent's table (https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm), the 28-day month 8 of 1364 AH and the ends of the table (tests/sources/ummalqura-months.txt). Islamic civil: values agree with convertdate 2.5.1. Persian: first days of 1404 and 1405 AP and the leap day of 1403 AP from the calendar authority of Iran (tests/sources/kabise.txt). Buddhist, ROC, Japanese, Coptic, Ethiopian (both eras), Indian national and islamic-tbla dates are ICU 78.3's (before 1583, and for Japanese before 1873, the Buddhist, ROC and Japanese ones are the proleptic Gregorian date with the proposal's eras, since ICU is Julian there and uses older eras; Coptic years before 1 are ICU's era 0 years counted as 1 - year) (Intl.DateTimeFormat of Node.js 24.21.0), with eras and years as the TC39 Intl Era and Month Code proposal maps them; these calendars also agree with ICU 78.3 on every 37th day from 0001-01-01 to 9999-12-31 (1583 on for buddhist and roc, whose ICU dates are Julian before 1582-10-15; 1873 on for japanese, whose earlier ICU eras the proposal replaces with ce). Korean (dangi): ICU 78.3's (tests/sources/icu-dangi-months.txt, from Intl.DateTimeFormat of Node.js 24.21.0; every month start 1901-2100 is checked in ops/sources_test.go); 1997-02-08 and 2027-02-07 are Seollal a day after the Chinese New Year, 1914-06-24 a leap month starting a day after the Chinese one, and the range ends with lunar year 2100.",
  "cases": [
   {
    "params": {
@@ -189,6 +189,138 @@
    "valid": false,
    "problems": [
     "empty"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "2027-02-07",
+   "valid": true,
+   "problems": [],
+   "year": 2027,
+   "month_code": "M01",
+   "month": 1,
+   "day": 1,
+   "days_in_month": 29,
+   "months_in_year": 12,
+   "cyclic_year": "丁未",
+   "zodiac": "goat"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "2027-02-06",
+   "valid": true,
+   "problems": [],
+   "year": 2026,
+   "month_code": "M12",
+   "month": 12,
+   "day": 30,
+   "days_in_month": 30,
+   "months_in_year": 12,
+   "cyclic_year": "丙午",
+   "zodiac": "horse"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "1997-02-08",
+   "valid": true,
+   "problems": [],
+   "year": 1997,
+   "month_code": "M01",
+   "month": 1,
+   "day": 1,
+   "days_in_month": 29,
+   "months_in_year": 12,
+   "cyclic_year": "丁丑",
+   "zodiac": "ox"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "year": 2023,
+   "month_code": "M02L",
+   "month": 3,
+   "day": 1,
+   "days_in_month": 29,
+   "months_in_year": 13,
+   "cyclic_year": "癸卯",
+   "zodiac": "rabbit"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "1914-06-24",
+   "valid": true,
+   "problems": [],
+   "year": 1914,
+   "month_code": "M05L",
+   "month": 6,
+   "day": 1,
+   "days_in_month": 29,
+   "months_in_year": 13,
+   "cyclic_year": "甲寅",
+   "zodiac": "tiger"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "1901-02-19",
+   "valid": true,
+   "problems": [],
+   "year": 1901,
+   "month_code": "M01",
+   "month": 1,
+   "day": 1,
+   "days_in_month": 29,
+   "months_in_year": 12,
+   "cyclic_year": "辛丑",
+   "zodiac": "ox"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "2101-01-28",
+   "valid": true,
+   "problems": [],
+   "year": 2100,
+   "month_code": "M12",
+   "month": 12,
+   "day": 29,
+   "days_in_month": 29,
+   "months_in_year": 12,
+   "cyclic_year": "庚申",
+   "zodiac": "monkey"
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "1901-02-18",
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "dangi"
+   },
+   "value": "2101-01-29",
+   "valid": false,
+   "problems": [
+    "range"
    ]
   },
   {

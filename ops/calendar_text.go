@@ -329,7 +329,7 @@ func (c *textCalendar) appendFormat(b []byte, style int, d textDate) ([]byte, bo
 			ok = ok && good
 		case 'y':
 			y := d.eraYear
-			if d.cal == gen.CalendarChinese {
+			if cyclicYears(d.cal) {
 				y = mod(d.m.year-4, 60) + 1
 			}
 			if f.Count == 2 {
@@ -354,7 +354,7 @@ func (c *textCalendar) appendFormat(b []byte, style int, d textDate) ([]byte, bo
 				b = append(b, f.set[hebrewMonthKey(d.m)]...)
 			case f.Count > 2:
 				b = append(b, f.set[strconv.Itoa(n)]...)
-			case d.cal == gen.CalendarChinese:
+			case cyclicYears(d.cal):
 				b, good = c.appendNumber(b, n, f)
 				ok = ok && good
 			default:

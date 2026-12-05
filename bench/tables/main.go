@@ -9,7 +9,7 @@
 //	go run ./tables -hebcal DIR  reads Hebcal's holiday lists y1900.json to y2100.json
 //	                            (https://www.hebcal.com/hebcal?v=1&cfg=json&year=<year>&maj=on, CC BY 4.0) and writes
 //	                            tests/sources/hebcal-dates.txt
-//	go run ./tables             writes ops/*_data.go from tests/sources
+//	go run ./tables             writes ops/*_data.go from tests/sources (icu-dangi-months.txt says how it was made)
 //
 // Run it from bench/.
 package main
@@ -211,8 +211,8 @@ func write(name, body string) {
 	}
 }
 
-func chineseTables() {
-	months := read("hko-lunar-months.txt")
+func lunarYears(source, name, what string) string {
+	months := read(source)
 	type year struct {
 		start   time.Time
 		lengths []int
@@ -221,6 +221,9 @@ func chineseTables() {
 	var years []*year
 	for i, r := range months {
 		y, _ := strconv.Atoi(r[1])
+		if y > 2100 {
+			break
+		}
 		if y-1901 == len(years) {
 			years = append(years, &year{start: day(r[0])})
 		}
@@ -233,24 +236,31 @@ func chineseTables() {
 		}
 	}
 	var b strings.Builder
-	b.WriteString("// chineseYears holds the lunar years 1901 to 2100: bits 0-12 are the month lengths in order (1: 30 days),\n")
+	fmt.Fprintf(&b, "// %s holds the %s years 1901 to 2100: bits 0-12 are the month lengths in order (1: 30 days),\n", name, what)
 	b.WriteString("// bits 13-16 the month after which the leap month comes (0: none), bits 17-22 the days from 1 January to\n")
 	b.WriteString("// the first day of the year, bits 23-26 the number of months whose length is known.\n")
-	b.WriteString("var chineseYears = [...]uint32{\n")
+	fmt.Fprintf(&b, "var %s = [...]uint32{\n", name)
 	for i, y := range years {
 		var v uint32
 		for k, l := range y.lengths {
 			if l == 30 {
 				v |= 1 << k
 			} else if l != 29 {
-				fail(fmt.Errorf("%d: month of %d days", 1901+i, l))
+				fail(fmt.Errorf("%s %d: month of %d days", source, 1901+i, l))
 			}
 		}
 		off := int(y.start.Sub(time.Date(y.start.Year(), 1, 1, 0, 0, 0, 0, time.UTC)) / (24 * time.Hour))
 		v |= uint32(y.leap)<<13 | uint32(off)<<17 | uint32(len(y.lengths))<<23
 		fmt.Fprintf(&b, "\t%#08x, // %d\n", v, 1901+i)
 	}
-	b.WriteString("}\n\n")
+	b.WriteString("}\n")
+	return b.String()
+}
+
+func chineseTables() {
+	var b strings.Builder
+	b.WriteString(lunarYears("hko-lunar-months.txt", "chineseYears", "Chinese lunar"))
+	b.WriteString("\n")
 	b.WriteString("// solarTermDays holds the day of the month of each solar term, 1901 to 2100, from 小寒 to 冬至.\n")
 	b.WriteString("var solarTermDays = [...][24]uint8{\n")
 	for _, r := range read("hko-solar-terms.txt") {
@@ -337,6 +347,7 @@ func main() {
 		hebcal(*heb)
 	default:
 		chineseTables()
+		write("dangi_data.go", lunarYears("icu-dangi-months.txt", "dangiYears", "Korean lunar"))
 		ummalquraTable()
 		persianTable()
 	}

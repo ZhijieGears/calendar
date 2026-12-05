@@ -37,7 +37,7 @@ func main() {
 	}
 	measure.Run(func(v string) {
 		for _, c := range []gen.Calendar{
-			gen.CalendarChinese, gen.CalendarHebrew, gen.CalendarIslamicUmalqura,
+			gen.CalendarChinese, gen.CalendarDangi, gen.CalendarHebrew, gen.CalendarIslamicUmalqura,
 			gen.CalendarIslamicCivil, gen.CalendarPersian,
 		} {
 			ops.ToCalendarDate(c, v)

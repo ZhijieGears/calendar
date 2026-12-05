@@ -10,6 +10,7 @@ import (
 	"github.com/6tail/lunar-go/calendar"
 	lofanmilunar "github.com/Lofanmi/chinese-calendar-golang/lunar"
 	lofanmiterm "github.com/Lofanmi/chinese-calendar-golang/solarterm"
+	klc "github.com/chunghha/go-klc"
 	carbonhebrew "github.com/dromara/carbon/v2/calendar/hebrew"
 	carbonlunar "github.com/dromara/carbon/v2/calendar/lunar"
 	carbonpersian "github.com/dromara/carbon/v2/calendar/persian"
@@ -141,6 +142,16 @@ var Parts = []Part{
 			y, m, d, leap := lofanmilunar.FromSolarTimestamp(time.Date(t.Year(), t.Month(), t.Day(), 12, 0, 0, 0, cst).Unix())
 			return answer(int(y), chineseCode(int(m), leap), int(d))
 		}), "lofanmi"},
+	}},
+	{"朝鲜历", dangiInputs, []Candidate{
+		{Own, byValue(own(gen.CalendarDangi)), "own"},
+		{"chunghha/go-klc", byValue(func(v string) string {
+			t := parse(v)
+			if !klc.SetSolarDate(t.Year(), int(t.Month()), t.Day()) {
+				return ""
+			}
+			return answer(klc.GetLunarYear(), chineseCode(klc.GetLunarMonth(), klc.IsIntercalation()), klc.GetLunarDay())
+		}), "go-klc"},
 	}},
 	{"节气", solarTermInputs, []Candidate{
 		{Own, byValue(ownTerms), "own"},

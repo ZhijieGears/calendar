@@ -75,6 +75,21 @@ func TestChineseMonthsAgainstHKO(t *testing.T) {
 	}
 }
 
+func TestDangiMonthsAgainstICU(t *testing.T) {
+	var starts [][3]string
+	for _, r := range sourceLines(t, "icu-dangi-months.txt") {
+		starts = append(starts, [3]string{r[0], r[1], r[2]})
+	}
+	last := starts[len(starts)-1]
+	checkMonthStarts(t, gen.CalendarDangi, starts[:len(starts)-1])
+	if got := ToCalendarDate(gen.CalendarDangi, last[0]); got.Valid {
+		t.Errorf("%s: lunar year %s is out of range, got %v", last[0], last[1], got)
+	}
+	if got := ToCalendarDate(gen.CalendarDangi, dayBefore(last[0])); !got.Valid {
+		t.Errorf("%s: the last day of lunar year 2100 is in range, got %v", dayBefore(last[0]), got.Problems)
+	}
+}
+
 func TestSolarTermsAgainstHKO(t *testing.T) {
 	for _, r := range sourceLines(t, "hko-solar-terms.txt") {
 		got := SolarTerms(atoi(t, r[0]))

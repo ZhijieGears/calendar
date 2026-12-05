@@ -288,6 +288,7 @@ type Calendar string
 
 const (
 	CalendarChinese         Calendar = "chinese"
+	CalendarDangi           Calendar = "dangi"
 	CalendarHebrew          Calendar = "hebrew"
 	CalendarIslamicUmalqura Calendar = "islamic-umalqura"
 	CalendarIslamicCivil    Calendar = "islamic-civil"
@@ -306,6 +307,7 @@ const (
 func (Calendar) AllValues() []Calendar {
 	return []Calendar{
 		CalendarChinese,
+		CalendarDangi,
 		CalendarHebrew,
 		CalendarIslamicUmalqura,
 		CalendarIslamicCivil,
@@ -325,6 +327,8 @@ func (Calendar) AllValues() []Calendar {
 func (s Calendar) MarshalText() ([]byte, error) {
 	switch s {
 	case CalendarChinese:
+		return []byte(s), nil
+	case CalendarDangi:
 		return []byte(s), nil
 	case CalendarHebrew:
 		return []byte(s), nil
@@ -360,6 +364,9 @@ func (s *Calendar) UnmarshalText(data []byte) error {
 	switch Calendar(data) {
 	case CalendarChinese:
 		*s = CalendarChinese
+		return nil
+	case CalendarDangi:
+		*s = CalendarDangi
 		return nil
 	case CalendarHebrew:
 		*s = CalendarHebrew
@@ -405,7 +412,8 @@ func (s *Calendar) UnmarshalText(data []byte) error {
 // The year is given as year, as era and era_year, or as both when they agree.
 // Ref: #/components/schemas/CalendarDate
 type CalendarDate struct {
-	// The arithmetic year of the calendar; chinese: the Gregorian year in which the lunar year begins.
+	// The arithmetic year of the calendar; chinese, dangi: the Gregorian year in which the lunar year
+	// begins.
 	Year OptInt `json:"year"`
 	// An era code of the calendar (be, roc, broc, meiji, taisho, showa, heisei, reiwa, ce, am, aa, shaka,
 	// ah, ap).
@@ -473,9 +481,10 @@ type CalendarDateResult struct {
 	Value    string         `json:"value"`
 	Valid    bool           `json:"valid"`
 	Problems []ValueProblem `json:"problems"`
-	// The arithmetic year of the calendar; chinese: the Gregorian year in which the lunar year begins.
+	// The arithmetic year of the calendar; chinese, dangi: the Gregorian year in which the lunar year
+	// begins.
 	Year OptInt `json:"year"`
-	// The era of the date; absent for chinese.
+	// The era of the date; absent for chinese and dangi.
 	Era OptString `json:"era"`
 	// The year counted in the era.
 	EraYear OptInt `json:"era_year"`
@@ -487,9 +496,9 @@ type CalendarDateResult struct {
 	Day          OptInt `json:"day"`
 	DaysInMonth  OptInt `json:"days_in_month"`
 	MonthsInYear OptInt `json:"months_in_year"`
-	// Chinese: the sexagenary name of the year (干支), for example 丙午.
+	// Chinese, dangi: the sexagenary name of the year (干支), for example 丙午.
 	CyclicYear OptString `json:"cyclic_year"`
-	// Chinese: the animal of the year.
+	// Chinese, dangi: the animal of the year.
 	Zodiac OptCalendarDateResultZodiac `json:"zodiac"`
 	// Chinese: month and day as written in Chinese, for example 正月初一 or 闰六月十五.
 	Text OptString `json:"text"`
@@ -647,7 +656,7 @@ func (s *CalendarDateResult) SetSolarTerm(val OptString) {
 	s.SolarTerm = val
 }
 
-// Chinese: the animal of the year.
+// Chinese, dangi: the animal of the year.
 type CalendarDateResultZodiac string
 
 const (

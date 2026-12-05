@@ -20,7 +20,8 @@ type calendar interface {
 }
 
 var calendars = map[gen.Calendar]calendar{
-	gen.CalendarChinese:         chinese{},
+	gen.CalendarChinese:         chineseCalendar,
+	gen.CalendarDangi:           dangiCalendar,
 	gen.CalendarHebrew:          hebrew{},
 	gen.CalendarIslamicUmalqura: ummalqura{},
 	gen.CalendarIslamicCivil:    islamicCivil,
@@ -88,6 +89,9 @@ func ToCalendarDate(cal gen.Calendar, value string) gen.CalendarDateResult {
 	if era, eraYear, ok := eraOf(cal, day, m.year); ok {
 		r.Era = gen.NewOptString(era)
 		r.EraYear = gen.NewOptInt(eraYear)
+	}
+	if cyclicYears(cal) {
+		cyclicExtras(&r, m)
 	}
 	if cal == gen.CalendarChinese {
 		chineseExtras(&r, m, day)

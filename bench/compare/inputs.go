@@ -91,6 +91,14 @@ func chineseInputs() []Input {
 	return append(caseInputs("chinese"), monthStarts(rows)...)
 }
 
+func dangiInputs() []Input {
+	var rows [][3]string
+	for _, r := range sourceLines("icu-dangi-months.txt") {
+		rows = append(rows, [3]string{r[0], r[1], r[2]})
+	}
+	return append(caseInputs("dangi"), monthStarts(rows)...)
+}
+
 func ummalquraInputs() []Input {
 	var rows [][3]string
 	for _, r := range sourceLines("ummalqura-months.txt") {

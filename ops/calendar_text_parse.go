@@ -357,9 +357,9 @@ func (p *parser) match(fields []textField, s string, f parsedFields, done func(p
 func (x TextContext) years(f parsedFields, style int) (years [3]int, n int, incomplete bool) {
 	cal := x.cal
 	switch {
-	case cal == gen.CalendarChinese && f.relSet:
+	case cyclicYears(cal) && f.relSet:
 		return [3]int{f.related}, 1, false
-	case cal == gen.CalendarChinese:
+	case cyclicYears(cal):
 		return years, 0, true
 	case f.weekSet:
 		y := f.weekYear
@@ -493,7 +493,7 @@ func ParseCalendarDate(x TextContext, v string) gen.ParsedCalendarDate {
 	r.Valid = true
 	r.Style = gen.NewOptParsedCalendarDateStyle(gen.ParsedCalendarDateStyle([]string{"full", "long", "medium", "short"}[g.style]))
 	r.Year = gen.NewOptInt(g.year)
-	if x.cal != gen.CalendarChinese {
+	if !cyclicYears(x.cal) {
 		r.Era, r.EraYear = gen.NewOptString(era), gen.NewOptInt(eraYear)
 	}
 	r.MonthCode = gen.NewOptString(g.code)
@@ -509,7 +509,7 @@ func eraKeys(cal gen.Calendar) []string {
 		return []string{"232", "233", "234", "235", "236"}
 	case gen.CalendarRoc, gen.CalendarCoptic, gen.CalendarEthiopic:
 		return []string{"0", "1"}
-	case gen.CalendarChinese, gen.CalendarHebrew, gen.CalendarIslamicUmalqura, gen.CalendarIslamicCivil,
+	case gen.CalendarChinese, gen.CalendarDangi, gen.CalendarHebrew, gen.CalendarIslamicUmalqura, gen.CalendarIslamicCivil,
 		gen.CalendarIslamicTbla, gen.CalendarPersian, gen.CalendarBuddhist, gen.CalendarEthioaa, gen.CalendarIndian:
 	}
 	return []string{"0"}

@@ -202,12 +202,17 @@ type Invoker interface {
 	//
 	// Chinese: the Chinese lunisolar calendar (农历) as computed for UTC+8 under GB/T 33661-2017,
 	// 1901-02-19 to 2100-12-30 (from the first month of lunar year 1901 to the eleventh of lunar year
-	// 2100). The year is the Gregorian year in which the lunar year begins. hebrew: the Hebrew calendar
-	// (arithmetic rules), 0001-01-01 to 9999-12-31. islamic-umalqura: the Umm al-Qura calendar of Saudi
-	// Arabia, 1356 to 1500 AH (1937-03-14 to 2077-11-16). islamic-civil: the tabular Islamic calendar
-	// (leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 of the 30-year cycle, epoch Friday 16 July
-	// 622 Julian), 0622-07-19 to 9999-12-31. persian: the Solar Hijri calendar of Iran, years 1206 to 1498
-	// AP (1827-03-22 to 2120-03-20), whose leap years the calendar authority of Iran publishes.
+	// 2100). The year is the Gregorian year in which the lunar year begins. dangi: the Korean lunisolar
+	// calendar (음력) as ICU 78.3 computes it: the rules of the Chinese calendar applied astronomically
+	// to the time of Korea (UTC+9 from 1912-01-16, UTC+8 before), 1901-02-19 to 2101-01-28 (lunar years
+	// 1901 to 2100). ICU's positions of the sun and moon are approximate, so a month may start a day apart
+	// from the tables of the Korea Astronomy and Space Science Institute (KASI); it has not been checked
+	// against them. The year is the Gregorian year in which the lunar year begins. hebrew: the Hebrew
+	// calendar (arithmetic rules), 0001-01-01 to 9999-12-31. islamic-umalqura: the Umm al-Qura calendar of
+	// Saudi Arabia, 1356 to 1500 AH (1937-03-14 to 2077-11-16). islamic-civil: the tabular Islamic
+	// calendar (leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 of the 30-year cycle, epoch Friday
+	// 16 July 622 Julian), 0622-07-19 to 9999-12-31. persian: the Solar Hijri calendar of Iran, years 1206
+	// to 1498 AP (1827-03-22 to 2120-03-20), whose leap years the calendar authority of Iran publishes.
 	// islamic-tbla: the tabular Islamic calendar of islamic-civil with the astronomical epoch, Thursday 15
 	// July 622 Julian, 0622-07-18 to 9999-12-31. buddhist: the Gregorian calendar with years of the
 	// Buddhist era (year = Gregorian year + 543). roc: the Gregorian calendar with years of the Republic
@@ -1598,12 +1603,17 @@ func (c *Client) sendSolarTerms(ctx context.Context, request *SolarTermsRequest)
 //
 // Chinese: the Chinese lunisolar calendar (农历) as computed for UTC+8 under GB/T 33661-2017,
 // 1901-02-19 to 2100-12-30 (from the first month of lunar year 1901 to the eleventh of lunar year
-// 2100). The year is the Gregorian year in which the lunar year begins. hebrew: the Hebrew calendar
-// (arithmetic rules), 0001-01-01 to 9999-12-31. islamic-umalqura: the Umm al-Qura calendar of Saudi
-// Arabia, 1356 to 1500 AH (1937-03-14 to 2077-11-16). islamic-civil: the tabular Islamic calendar
-// (leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 of the 30-year cycle, epoch Friday 16 July
-// 622 Julian), 0622-07-19 to 9999-12-31. persian: the Solar Hijri calendar of Iran, years 1206 to 1498
-// AP (1827-03-22 to 2120-03-20), whose leap years the calendar authority of Iran publishes.
+// 2100). The year is the Gregorian year in which the lunar year begins. dangi: the Korean lunisolar
+// calendar (음력) as ICU 78.3 computes it: the rules of the Chinese calendar applied astronomically
+// to the time of Korea (UTC+9 from 1912-01-16, UTC+8 before), 1901-02-19 to 2101-01-28 (lunar years
+// 1901 to 2100). ICU's positions of the sun and moon are approximate, so a month may start a day apart
+// from the tables of the Korea Astronomy and Space Science Institute (KASI); it has not been checked
+// against them. The year is the Gregorian year in which the lunar year begins. hebrew: the Hebrew
+// calendar (arithmetic rules), 0001-01-01 to 9999-12-31. islamic-umalqura: the Umm al-Qura calendar of
+// Saudi Arabia, 1356 to 1500 AH (1937-03-14 to 2077-11-16). islamic-civil: the tabular Islamic
+// calendar (leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 of the 30-year cycle, epoch Friday
+// 16 July 622 Julian), 0622-07-19 to 9999-12-31. persian: the Solar Hijri calendar of Iran, years 1206
+// to 1498 AP (1827-03-22 to 2120-03-20), whose leap years the calendar authority of Iran publishes.
 // islamic-tbla: the tabular Islamic calendar of islamic-civil with the astronomical epoch, Thursday 15
 // July 622 Julian, 0622-07-18 to 9999-12-31. buddhist: the Gregorian calendar with years of the
 // Buddhist era (year = Gregorian year + 543). roc: the Gregorian calendar with years of the Republic

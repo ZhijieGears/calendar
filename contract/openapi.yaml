@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.9.0
+  version: 0.10.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -24,6 +24,11 @@ paths:
         chinese: the Chinese lunisolar calendar (农历) as computed for UTC+8 under GB/T 33661-2017, 1901-02-19 to
         2100-12-30 (from the first month of lunar year 1901 to the eleventh of lunar year 2100). The year is the
         Gregorian year in which the lunar year begins.
+        dangi: the Korean lunisolar calendar (음력) as ICU 78.3 computes it: the rules of the Chinese calendar applied
+        astronomically to the time of Korea (UTC+9 from 1912-01-16, UTC+8 before), 1901-02-19 to 2101-01-28 (lunar
+        years 1901 to 2100). ICU's positions of the sun and moon are approximate, so a month may start a day apart
+        from the tables of the Korea Astronomy and Space Science Institute (KASI); it has not been checked against
+        them. The year is the Gregorian year in which the lunar year begins.
         hebrew: the Hebrew calendar (arithmetic rules), 0001-01-01 to 9999-12-31.
         islamic-umalqura: the Umm al-Qura calendar of Saudi Arabia, 1356 to 1500 AH (1937-03-14 to 2077-11-16).
         islamic-civil: the tabular Islamic calendar (leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 of the
@@ -545,7 +550,7 @@ components:
       x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression, date_time, era, incomplete]
     Calendar:
       type: string
-      enum: [chinese, hebrew, islamic-umalqura, islamic-civil, islamic-tbla, persian, buddhist, roc, japanese, coptic, ethiopic, ethioaa, indian]
+      enum: [chinese, dangi, hebrew, islamic-umalqura, islamic-civil, islamic-tbla, persian, buddhist, roc, japanese, coptic, ethiopic, ethioaa, indian]
       description: Calendar identifiers of CLDR (BCP 47 -u-ca-)
     ToCalendarDateRequest:
       type: object
@@ -562,7 +567,7 @@ components:
       required: [month_code, day]
       description: The year is given as year, as era and era_year, or as both when they agree.
       properties:
-        year: {type: integer, description: "The arithmetic year of the calendar; chinese: the Gregorian year in which the lunar year begins"}
+        year: {type: integer, description: "The arithmetic year of the calendar; chinese, dangi: the Gregorian year in which the lunar year begins"}
         era: {type: string, maxLength: 16, description: "An era code of the calendar (be, roc, broc, meiji, taisho, showa, heisei, reiwa, ce, am, aa, shaka, ah, ap)"}
         era_year: {type: integer, description: The year counted in the era}
         month_code: {type: string, maxLength: 4, description: M01 to M13, with L for a leap month}
@@ -586,19 +591,19 @@ components:
         problems:
           type: array
           items: {$ref: '#/components/schemas/ValueProblem'}
-        year: {type: integer, description: "The arithmetic year of the calendar; chinese: the Gregorian year in which the lunar year begins"}
-        era: {type: string, description: "The era of the date; absent for chinese"}
+        year: {type: integer, description: "The arithmetic year of the calendar; chinese, dangi: the Gregorian year in which the lunar year begins"}
+        era: {type: string, description: "The era of the date; absent for chinese and dangi"}
         era_year: {type: integer, description: The year counted in the era}
         month_code: {type: string, description: M01 to M13, with L for a leap month}
         month: {type: integer, description: "Ordinal of the month in its year, from 1 (a Chinese or Hebrew leap year has 13, the Coptic and Ethiopian years 13)"}
         day: {type: integer}
         days_in_month: {type: integer}
         months_in_year: {type: integer}
-        cyclic_year: {type: string, description: "chinese: the sexagenary name of the year (干支), for example 丙午"}
+        cyclic_year: {type: string, description: "chinese, dangi: the sexagenary name of the year (干支), for example 丙午"}
         zodiac:
           type: string
           enum: [rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog, pig]
-          description: "chinese: the animal of the year"
+          description: "chinese, dangi: the animal of the year"
         text: {type: string, description: "chinese: month and day as written in Chinese, for example 正月初一 or 闰六月十五"}
         solar_term: {type: string, description: "chinese: the solar term that falls on this day, for example 立春; absent on other days"}
     GregorianDateResult:
