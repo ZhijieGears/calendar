@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
@@ -46,4 +47,24 @@ func Texts(root string) *ops.CalendarTexts {
 		}
 		return nil, fmt.Errorf("%w: %s", datapack.ErrUnknown, name)
 	})
+}
+
+// Holidays gives the holidays-country-<CC> packages built from vacanza/holidays 0.110 and the State Council notices
+// archived in data/holidays/sources, by country.
+func Holidays(root string) map[string]*datapack.Pack {
+	return byCountry(open("holidays", filepath.Join(root, "data", "holidays", "sources")), "holidays")
+}
+
+// Trading gives the trading-country-<CC> packages built from vacanza/holidays 0.110 and ISO 10383 archived in
+// data/trading/sources, by country.
+func Trading(root string) map[string]*datapack.Pack {
+	return byCountry(open("trading", filepath.Join(root, "data", "trading", "sources")), "trading")
+}
+
+func byCountry(packs map[string]*datapack.Pack, table string) map[string]*datapack.Pack {
+	out := map[string]*datapack.Pack{}
+	for name, p := range packs {
+		out[strings.TrimPrefix(name, datapack.CountryPackage(table, ""))] = p
+	}
+	return out
 }

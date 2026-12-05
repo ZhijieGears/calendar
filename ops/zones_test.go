@@ -71,18 +71,37 @@ var holidayPacks = sync.OnceValues(func() (map[string][]byte, error) {
 	return data.Packs("holidays", filepath.Join("..", "data", "holidays", "sources"))
 })
 
-// testDaysOff builds the holidays of the country a request names from the archived sources (data/holidays/sources,
-// gearkit v0.4.2 build.Recipe).
+var tradingPacks = sync.OnceValues(func() (map[string][]byte, error) {
+	return data.Packs("trading", filepath.Join("..", "data", "trading", "sources"))
+})
+
+// testDaysOff builds the holidays of the country a request names, or the closed days of its market, from the
+// archived sources (data/holidays/sources and data/trading/sources, gearkit v0.4.2 build.Recipe).
 func testDaysOff(t testing.TB, o gen.OptWorkingDays) *DaysOff {
 	t.Helper()
 	if !o.Set || !o.Value.Country.Set {
 		return nil
 	}
+	cc := o.Value.Country.Value
+	if o.Value.Market.Set {
+		packs, err := tradingPacks()
+		if err != nil {
+			t.Fatal(err)
+		}
+		p, err := datapack.Parse(packs[datapack.CountryPackage("trading", cc)])
+		if err != nil {
+			t.Fatal(err)
+		}
+		m, err := NewMarkets(cc, p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return m.Market(o.Value.Market.Value)
+	}
 	packs, err := holidayPacks()
 	if err != nil {
 		t.Fatal(err)
 	}
-	cc := o.Value.Country.Value
 	p, err := datapack.Parse(packs[datapack.CountryPackage("holidays", cc)])
 	if err != nil {
 		t.Fatal(err)
