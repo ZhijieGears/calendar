@@ -1,3 +1,0 @@
-# What this Gear's own dependencies allocate at init, beyond devkit gearcheck's list: package, the most it may
-# allocate, reason. rrule-go v1.8.2 expands RRULE for expandRecurrence; measured with GODEBUG=inittrace=1, Go 1.27.4.
-github.com/teambition/rrule-go 56KiB the year masks (month, month day, negative month day, weekday per day of a 365- and 366-day year) its init() builds in rrule.go; the only Go library that passes the expansion cases (stephens2424/rrule v1.2.0 misses 16 of 52); 50496 B

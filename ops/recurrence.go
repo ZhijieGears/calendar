@@ -1,10 +1,9 @@
 package ops
 
 import (
+	"slices"
 	"strings"
 	"time"
-
-	"github.com/teambition/rrule-go"
 
 	"github.com/ZhijieGears/calendar/gen"
 )
@@ -117,7 +116,15 @@ func parseBound(s string) (time.Time, bool) {
 	return t, err == nil
 }
 
-func recurrenceSet(text string, zones *TimeZones) (*rrule.Set, timeValue, gen.ValueProblem) {
+// recurrence is a recurrence set (RFC 5545 section 3.8.5.3): DTSTART, the occurrences of its RRULE and its RDATEs,
+// less its EXDATEs, in order and once each.
+type recurrence struct {
+	rule  *ruleIter
+	dates []int64
+	ex    []int64
+}
+
+func recurrenceSet(text string, zones *TimeZones) (*recurrence, timeValue, gen.ValueProblem) {
 	var props []property
 	for _, l := range unfold(text) {
 		if strings.TrimSpace(l) == "" {
@@ -146,39 +153,22 @@ func recurrenceSet(text string, zones *TimeZones) (*rrule.Set, timeValue, gen.Va
 	if len(start) != 1 {
 		return nil, kind, ProblemRule
 	}
-	set := &rrule.Set{}
-	set.DTStart(start[0])
-	set.RDate(start[0])
-	rules := 0
+	first := start[0].Unix()
+	set := &recurrence{dates: []int64{first}}
+	var zone *time.Location
+	if kind.kind == kindZoned {
+		zone = kind.loc
+	}
 	for _, p := range props {
 		switch p.name {
 		case "DTSTART":
 		case "RRULE":
-			rules++
-			opt, err := rrule.StrToROptionInLocation(p.value, time.UTC)
-			if err != nil || rules > 1 {
+			r, ok := parseRule(p.value, first, zone)
+			if !ok || set.rule != nil {
 				return nil, kind, ProblemRule
 			}
-			if kind.kind == kindZoned && !opt.Until.IsZero() {
-				opt.Until = wallClock(opt.Until, kind.loc)
-			}
-			opt.Dtstart = start[0]
-			r, err := rrule.NewRRule(*opt)
-			if err != nil {
-				return nil, kind, ProblemRule
-			}
-			// RFC 5545 section 3.3.10: DTSTART always counts as the first occurrence of COUNT, also when the rule
-			// does not give it.
-			if opt.Count > 0 && !r.After(start[0], true).Equal(start[0]) {
-				if opt.Count == 1 {
-					continue
-				}
-				opt.Count--
-				if r, err = rrule.NewRRule(*opt); err != nil {
-					return nil, kind, ProblemRule
-				}
-			}
-			set.RRule(r)
+			set.rule = r.iterator(first)
+			set.rule.startCounts = true
 		case "RDATE", "EXDATE":
 			ts, _, problem := parseTimes(p, kind, zones)
 			if problem != "" {
@@ -186,16 +176,51 @@ func recurrenceSet(text string, zones *TimeZones) (*rrule.Set, timeValue, gen.Va
 			}
 			for _, t := range ts {
 				if p.name == "RDATE" {
-					set.RDate(t)
+					set.dates = append(set.dates, t.Unix())
 				} else {
-					set.ExDate(t)
+					set.ex = append(set.ex, t.Unix())
 				}
 			}
 		default:
 			return nil, kind, ProblemRule
 		}
 	}
+	slices.Sort(set.dates)
+	set.dates = slices.Compact(set.dates)
+	slices.Sort(set.ex)
 	return set, kind, ""
+}
+
+// next gives the occurrences in order, each once, the EXDATEs left out (RFC 5545 section 3.8.5.3).
+func (s *recurrence) next() (time.Time, bool) {
+	for {
+		var t int64
+		r, rok := int64(0), false
+		if s.rule != nil {
+			if s.rule.pos >= len(s.rule.buf) && !s.rule.done {
+				s.rule.fill()
+				continue
+			}
+			if s.rule.pos < len(s.rule.buf) {
+				r, rok = s.rule.buf[s.rule.pos], true
+			}
+		}
+		switch {
+		case rok && (len(s.dates) == 0 || r <= s.dates[0]):
+			t = r
+			s.rule.pos++
+			if len(s.dates) > 0 && s.dates[0] == r {
+				s.dates = s.dates[1:]
+			}
+		case len(s.dates) > 0:
+			t, s.dates = s.dates[0], s.dates[1:]
+		default:
+			return time.Time{}, false
+		}
+		if _, found := slices.BinarySearch(s.ex, t); !found {
+			return time.Unix(t, 0).UTC(), true
+		}
+	}
 }
 
 func ExpandRecurrence(zones *TimeZones, v gen.Recurrence) gen.RecurrenceResult {
@@ -226,9 +251,8 @@ func ExpandRecurrence(zones *TimeZones, v gen.Recurrence) gen.RecurrenceResult {
 	}
 	limit := v.Limit.Or(100)
 	r.Occurrences = []string{}
-	next := set.Iterator()
 	for {
-		t, ok := next()
+		t, ok := set.next()
 		if !ok || !to.IsZero() && !t.Before(to) {
 			break
 		}

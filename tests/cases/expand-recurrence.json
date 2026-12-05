@@ -1,6 +1,6 @@
 {
  "operation": "expandRecurrence",
- "note": "The first 42 cases are the rules of the examples in RFC 5545 section 3.8.5.3 (https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3); their occurrences, and those of the other valid cases, were computed with python-dateutil 4.0.0 and zoneinfo (IANA tzdata), which follow the RFC lists. Unbounded examples are cut at limit. The cases after them cover: a yearly rule from 29 February, which skips the years without it (RFC 5545 section 3.3.10, invalid dates are ignored); UTC and floating times; RDATE and EXDATE, also in another time zone; a wall clock in the spring-forward gap of Europe/Madrid, moved forward, and one in the fall-back overlap, which is the first of the two (RFC 5545 section 3.3.5); a weekly time that keeps its wall clock across the change; a DTSTART not on the rule, which counts as the first of COUNT (RFC 5545 section 3.3.10); UNTIL in UTC. Invalid: no DTSTART, two RRULEs (RFC 5545 section 3.6.1), an unknown FREQ, an unknown TZID, an RDATE of PERIOD values, values not in the form of RFC 5545 section 3.3.4, and properties outside a recurrence set.",
+ "note": "The first 42 cases are the rules of the examples in RFC 5545 section 3.8.5.3 (https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3); their occurrences, and those of the other valid cases, were computed with python-dateutil 4.0.0 and zoneinfo (IANA tzdata), which follow the RFC lists. Unbounded examples are cut at limit. The cases after them cover: a yearly rule from 29 February, which skips the years without it (RFC 5545 section 3.3.10, invalid dates are ignored); UTC and floating times; RDATE and EXDATE, also in another time zone; a wall clock in the spring-forward gap of Europe/Madrid, moved forward, and one in the fall-back overlap, which is the first of the two (RFC 5545 section 3.3.5); a weekly time that keeps its wall clock across the change; a DTSTART not on the rule, which counts as the first of COUNT (RFC 5545 section 3.3.10); UNTIL in UTC. Three cases follow RFC 5545 section 3.3.10 where python-dateutil 4.0.0 reads otherwise: a BYDAY with a plain and a numbered day gives the days of either (dateutil only days that are both); 2027-01-01 is in week 52 of 2026 with WKST=SU, the last week of the year before (dateutil counts it as week 53); BYSETPOS takes its positions in the whole first week, not from DTSTART on. Invalid: no DTSTART, two RRULEs (RFC 5545 section 3.6.1), an unknown FREQ, an unknown TZID, an RDATE of PERIOD values, values not in the form of RFC 5545 section 3.3.4, properties outside a recurrence set, and the rule parts RFC 5545 section 3.3.10 rules out: COUNT with UNTIL, BYWEEKNO without YEARLY, BYSETPOS without another BYxxx part, a numbered BYDAY with WEEKLY, a repeated or unknown part; BYSECOND=60 (a leap second) is not read.",
  "cases": [
   {
    "value": {
@@ -1296,6 +1296,46 @@
   },
   {
    "value": {
+    "recurrence": "DTSTART:20260105T090000\nRRULE:FREQ=MONTHLY;BYDAY=1TU,FR;COUNT=4"
+   },
+   "valid": true,
+   "problems": [],
+   "occurrences": [
+    "2026-01-05T09:00:00",
+    "2026-01-06T09:00:00",
+    "2026-01-09T09:00:00",
+    "2026-01-16T09:00:00"
+   ],
+   "more": false
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20260101T000000\nRRULE:FREQ=YEARLY;BYWEEKNO=52;BYDAY=FR;WKST=SU;COUNT=3"
+   },
+   "valid": true,
+   "problems": [],
+   "occurrences": [
+    "2026-01-01T00:00:00",
+    "2027-01-01T00:00:00",
+    "2027-12-31T00:00:00"
+   ],
+   "more": false
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20170203T010000\nRRULE:FREQ=WEEKLY;BYDAY=SU,FR,TU;BYSETPOS=2;COUNT=3"
+   },
+   "valid": true,
+   "problems": [],
+   "occurrences": [
+    "2017-02-03T01:00:00",
+    "2017-02-10T01:00:00",
+    "2017-02-17T01:00:00"
+   ],
+   "more": false
+  },
+  {
+   "value": {
     "recurrence": ""
    },
    "valid": false,
@@ -1370,6 +1410,69 @@
   {
    "value": {
     "recurrence": "DTSTART:20260105T090000\nSUMMARY:Standup"
+   },
+   "valid": false,
+   "problems": [
+    "rule"
+   ]
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20260105T090000\nRRULE:FREQ=DAILY;COUNT=3;UNTIL=20260110T000000"
+   },
+   "valid": false,
+   "problems": [
+    "rule"
+   ]
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20260105T090000\nRRULE:FREQ=MONTHLY;BYWEEKNO=2"
+   },
+   "valid": false,
+   "problems": [
+    "rule"
+   ]
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20260105T090000\nRRULE:FREQ=DAILY;BYSETPOS=1"
+   },
+   "valid": false,
+   "problems": [
+    "rule"
+   ]
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20260105T090000\nRRULE:FREQ=WEEKLY;BYDAY=1MO"
+   },
+   "valid": false,
+   "problems": [
+    "rule"
+   ]
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20260105T090000\nRRULE:FREQ=DAILY;BYSECOND=60"
+   },
+   "valid": false,
+   "problems": [
+    "rule"
+   ]
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20260105T090000\nRRULE:FREQ=DAILY;FREQ=WEEKLY"
+   },
+   "valid": false,
+   "problems": [
+    "rule"
+   ]
+  },
+  {
+   "value": {
+    "recurrence": "DTSTART:20260105T090000\nRRULE:FREQ=DAILY;X-NAME=1"
    },
    "valid": false,
    "problems": [

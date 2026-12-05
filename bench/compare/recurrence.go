@@ -92,8 +92,13 @@ func teambitionRecurrence(in Input) func() string {
 	}
 }
 
+// stephensRecurrence counts an input as wrong without running it when stephens2424/rrule v1.2.0 loops for ever on it:
+// WEEKLY with BYSETPOS (its Next never returns on the case from 20170203T010000), so the comparison ends.
 func stephensRecurrence(in Input) func() string {
 	limit, format := limitOf(in), formatLike(in.Value)
+	if strings.Contains(in.Value, "FREQ=WEEKLY") && strings.Contains(in.Value, "BYSETPOS") {
+		return func() string { return "loops" }
+	}
 	return func() string {
 		r, err := srrule.ParseRecurrence([]byte(in.Value), time.UTC)
 		if err != nil {
