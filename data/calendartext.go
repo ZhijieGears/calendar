@@ -12,7 +12,6 @@ import (
 	"path"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -77,28 +76,19 @@ type calendarTextSplit struct {
 
 // calendarTextRows reads the cldr-json 48.0.0 archive once for all the units of a build.
 var calendarTextRows = func() func(*os.Root, []datapack.Source) (calendarTextSplit, error) {
-	var mu sync.Mutex
-	built := map[string]calendarTextSplit{}
+	var steps shared[calendarTextSplit]
 	return func(sources *os.Root, recorded []datapack.Source) (calendarTextSplit, error) {
-		mu.Lock()
-		defer mu.Unlock()
 		key := sources.Name()
 		for _, r := range recorded {
 			key += " " + r.SHA256
 		}
-		if s, ok := built[key]; ok {
-			return s, nil
-		}
-		_, rows, err := buildCalendarText(sources, recorded)
-		if err != nil {
-			return calendarTextSplit{}, err
-		}
-		s, err := splitCalendarText(rows)
-		if err != nil {
-			return calendarTextSplit{}, err
-		}
-		built[key] = s
-		return s, nil
+		return steps.get(key, len(calendarTextLanguages)+1, func() (calendarTextSplit, error) {
+			_, rows, err := buildCalendarText(sources, recorded)
+			if err != nil {
+				return calendarTextSplit{}, err
+			}
+			return splitCalendarText(rows)
+		})
 	}
 }()
 

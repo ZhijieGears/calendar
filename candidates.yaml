@@ -878,7 +878,7 @@ functions:
       status: 进行中
       note: DTSTART、RRULE、RDATE、EXDATE；带时区的按当地时间展开，不存在的时刻往后挪、出现两次的取第一次，DTSTART 总是第一次并计入 COUNT；时区来自数据包 tzdb
       refs: [{title: RFC 5545 第 3.3.10、3.8.5 节, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: python-dateutil 4.0.0（算用例结果的参照）, url: https://pypi.org/project/python-dateutil/}]
-      strong: 用例全过（55/55）；rrule-go 直接用 47/55、stephens2424/rrule 36/55；读数是换成自己的展开之前的，待测
+      strong: 用例全过（55/55）；每组规则 13.2–13.6 µs、分配约 2.7 KB，比用 rrule-go 展开时（约 14 µs、12.5 KB）少分配约五分之四；rrule-go 直接用 47/55、每组 1.24–1.26 ms、分配约 5.4 MB（它把 MONTHLY;BYDAY=1TU,FR 读成“第一个周二且是周五”，没有一天合格，一直找到 9999 年，单这一条约 72 ms），stephens2424/rrule 36/55、约 21 µs
       rewrite: {condition: flawed, why: Go 的候选都有错：rrule-go 直接用读不了 VALUE=DATE、出现两次的时刻取第二次、DTSTART 不在规则上时不算，规则上也与 RFC 5545 不同——BYDAY 混用带序号与不带序号的当作同时满足、负的 BYWEEKNO 不算下一年的第 1 周、BYWEEKNO=53 用错了年份的长度、WEEKLY 加 BYSETPOS 的第一周从 DTSTART 算、重复的值在 COUNT 里各算一次、YEARLY 加 BYMONTH 的第 6 个以上的星期几越界、到不了的 BYHOUR 与短于一天的 BYSETPOS 死循环、只展开到 DTSTART 后约 290 年，初始化还分配约 50 KB；stephens2424/rrule 错 19 个、WEEKLY 加 BYSETPOS 死循环。所以照 RFC 5545 第 3.3.10 节自己写（ops/rrule.go），python-dateutil 当参照：用例全过，与 rrule-go 的旧路径在两者读法相同的 3000 条随机规则上差分测试（bench/compare/recurrence_diff_test.go），读法不同的上面几处按 RFC}
       candidates:
         - {own: true, lang: go, cases: 55/55, ns: [13196, 13612], cpu: [14901, 15338], alloc: [2662, 2662], mem: [17636320], chosen: true, note: 自己读内容行与时间，在当地时间里按 RFC 5545 第 3.3.10 节展开（ops/rrule.go），没有依赖}

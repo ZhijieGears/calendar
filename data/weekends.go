@@ -32,7 +32,7 @@ func WeekendTable(dir string) (string, error) {
 	if err := json.Unmarshal(j, &recorded); err != nil {
 		return "", fmt.Errorf("%s: %w", filepath.Join(dir, "sources.json"), err)
 	}
-	entries, err := runVacanza(root, recorded, "countries")
+	entries, err := runVacanza(root, recorded, "countries", 1)
 	if err != nil {
 		return "", err
 	}

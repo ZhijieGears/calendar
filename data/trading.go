@@ -85,7 +85,7 @@ func micCountries(sources *os.Root) (map[string]string, error) {
 }
 
 func tradingRows(cc string, sources *os.Root, recorded []datapack.Source) ([]datapack.Row, error) {
-	entries, err := runVacanza(sources, recorded, "markets")
+	entries, err := runVacanza(sources, recorded, "markets", len(tradingCountries))
 	if err != nil {
 		return nil, err
 	}

@@ -62,7 +62,7 @@ func prefixed(prefix string, list []string) []string {
 // vacanzaHolidays gives a country's rows from vacanza/holidays 0.110: its days off nationwide and those its subdivisions
 // add (kind holiday), and the weekend days it makes working days (kind workday).
 func vacanzaHolidays(cc string, sources *os.Root, recorded []datapack.Source) ([]datapack.Row, error) {
-	entries, err := runVacanza(sources, recorded, "countries")
+	entries, err := runVacanza(sources, recorded, "countries", len(vacanzaCountries))
 	if err != nil {
 		return nil, err
 	}

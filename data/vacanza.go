@@ -14,7 +14,6 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
-	"sync"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 )
@@ -72,29 +71,21 @@ func vacanzaYears(recorded []datapack.Source) (int, error) {
 	return y + 2, nil
 }
 
-var runVacanza = func() func(*os.Root, []datapack.Source, string) (map[string]vacanzaEntry, error) {
-	var mu sync.Mutex
-	done := map[string]map[string]vacanzaEntry{}
-	return func(sources *os.Root, recorded []datapack.Source, mode string) (map[string]vacanzaEntry, error) {
-		mu.Lock()
-		defer mu.Unlock()
+// runVacanza runs expand.py once in a mode for the readers (units) of a build that share it.
+var runVacanza = func() func(*os.Root, []datapack.Source, string, int) (map[string]vacanzaEntry, error) {
+	var steps shared[map[string]vacanzaEntry]
+	return func(sources *os.Root, recorded []datapack.Source, mode string, readers int) (map[string]vacanzaEntry, error) {
 		key := mode + " " + sources.Name()
 		for _, r := range recorded {
 			key += " " + r.SHA256
 		}
-		if e, ok := done[key]; ok {
-			return e, nil
-		}
-		last, err := vacanzaYears(recorded)
-		if err != nil {
-			return nil, err
-		}
-		e, err := expand(sources, mode, last)
-		if err != nil {
-			return nil, err
-		}
-		done[key] = e
-		return e, nil
+		return steps.get(key, readers, func() (map[string]vacanzaEntry, error) {
+			last, err := vacanzaYears(recorded)
+			if err != nil {
+				return nil, err
+			}
+			return expand(sources, mode, last)
+		})
 	}
 }()
 
