@@ -32,39 +32,39 @@ functions:
       note: 公历的月日，年份按佛历（公历年 + 543，纪元 be）与民国（公历年 − 1911，民国前为 broc）；1583 年以后在 0001–9999 年每 37 天一个日期上与 ICU 78.3 一致（ICU 在 1582-10-15 以前用儒略历，这里与 TC39 Temporal 一样是前推公历）。纪元与纪元年照 TC39 提案；没有做这件事的 Go 库，公历加减一个数
       refs: [{title: TC39 Intl Era and Month Code 提案（纪元代码与纪元年）, url: https://tc39.es/proposal-intl-era-monthcode/}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
-        - {own: true, lang: go, chosen: true}
+        - {own: true, lang: go, cases: 5/5, ns: [189, 189], cpu: [218, 215], alloc: [51, 51], mem: [351512, 345856], chosen: true}
     - part: 日本年号
       status: 进行中
       note: 公历的月日，年号明治（从 1873 年即明治 6 年起，日本这年改用公历）、大正、昭和、平成、令和；1873 年以前照 TC39 提案记为 ce。年号的起始日照 CLDR 48 的 supplemental calendarData；1873 年以后在 0001–9999 年每 37 天一个日期上与 ICU 78.3 一致。ICU 在 1873 年以前还给出大化以来的年号，但那些年号的起止本是旧历的日子，ICU 把它们当公历用，TC39 提案因此不用
       refs: [{title: TC39 Intl Era and Month Code 提案（纪元代码与纪元年）, url: https://tc39.es/proposal-intl-era-monthcode/}, {title: CLDR 48 supplemental calendarData（japanese 的 eras）, url: https://github.com/unicode-org/cldr/blob/release-48/common/supplemental/supplementalData.xml}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
-        - {own: true, lang: go, chosen: true}
-        - {name: blekksprut.net/gengou, project: https://pkg.go.dev/blekksprut.net/gengou, version: v0.1.0, lang: go, license: BSD-2-Clause, note: 只给年号的汉字与年份文字，不能从年号换回公历；1873 年以前给大化以来的旧年号}
+        - {own: true, lang: go, cases: 9/9, ns: [187, 187], cpu: [213, 212], alloc: [48, 48], mem: [351512, 345856], chosen: true}
+        - {name: blekksprut.net/gengou, project: https://pkg.go.dev/blekksprut.net/gengou, version: v0.1.0, lang: go, license: BSD-2-Clause, cases: 9/9, ns: [374, 366], cpu: [506, 494], alloc: [257, 257], mem: [17320, 17096], note: 只给年号的汉字与年份文字，不能从年号换回公历；1873 年以前给大化以来的旧年号}
     - part: 科普特历
       status: 进行中
       note: 十二个 30 天的月与第十三个 5 天（年份除以 4 余 3 时 6 天）的月，纪元儒略历 284 年 8 月 29 日；纪元前的年份照 TC39 提案记为 am 的 0 与负数年；在 0001–9999 年每 37 天一个日期上与 ICU 78.3 一致
       refs: [{title: "E.M. Reingold, N. Dershowitz, Calendrical Calculations 第 4 版（2018）第 4 章", url: https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/}, {title: TC39 Intl Era and Month Code 提案（纪元代码与纪元年）, url: https://tc39.es/proposal-intl-era-monthcode/}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
-        - {own: true, lang: go, chosen: true}
+        - {own: true, lang: go, cases: 5/5, ns: [202, 202], cpu: [232, 230], alloc: [54, 54], mem: [351512, 345856], chosen: true}
     - part: 埃塞俄比亚历
       status: 进行中
       note: ethiopic 与科普特历同样的月，纪元儒略历 8 年 8 月 29 日（am，Amete Mihret），之前记为 aa（Amete Alem，早 5500 年）；ethioaa 一律用 aa 计年；在 0001–9999 年每 37 天一个日期上与 ICU 78.3 一致
       refs: [{title: "E.M. Reingold, N. Dershowitz, Calendrical Calculations 第 4 版（2018）第 4 章", url: https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/}, {title: TC39 Intl Era and Month Code 提案（纪元代码与纪元年）, url: https://tc39.es/proposal-intl-era-monthcode/}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
-        - {own: true, lang: go, chosen: true}
-        - {name: lgirma/ethiopian-calendar, project: https://github.com/lgirma/ethiopian-calendar, version: v1.0.2, lang: go, license: ISC, note: 只有 Amete Mihret 一种计年}
+        - {own: true, lang: go, cases: 5/5, ns: [211, 207], cpu: [242, 236], alloc: [56, 56], mem: [351512, 345856], chosen: true}
+        - {name: lgirma/ethiopian-calendar, project: https://github.com/lgirma/ethiopian-calendar, version: v1.0.2, lang: go, license: ISC, cases: 3/5, ns: [348, 347], cpu: [493, 487], alloc: [285, 285], mem: [22432, 10928], note: 只有 Amete Mihret 一种计年}
     - part: 印度国定历
       status: 进行中
       note: 萨卡纪元，公历年 − 78，年初是 3 月 22 日（公历闰年是 3 月 21 日）；第一个月 30 天（那些年 31 天），接下来五个月 31 天，最后六个月 30 天，照 ICU 78 IndianCalendar；在 0001–9999 年每 37 天一个日期上与 ICU 78.3 一致
       refs: [{title: ICU 78 IndianCalendar, url: https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/indiancal.cpp}, {title: TC39 Intl Era and Month Code 提案（纪元代码与纪元年）, url: https://tc39.es/proposal-intl-era-monthcode/}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
-        - {own: true, lang: go, chosen: true}
+        - {own: true, lang: go, cases: 5/5, ns: [289, 290], cpu: [322, 322], alloc: [61, 61], mem: [351512, 345856], chosen: true}
     - part: 伊斯兰历（天文纪元表格历）
       status: 进行中
       note: islamic-tbla，与伊斯兰表格历同样的闰年，纪元早一天（儒略历 622 年 7 月 15 日，星期四），照 ICU 78 IslamicTBLACalendar；在 0001–9999 年每 37 天一个日期上与 ICU 78.3 一致。ICU 另有的 islamic（按月相现算）与 islamic-rgsa 不做：TC39 提案不收这两种，结果也不是哪一国官方用的历
       refs: [{title: "E.M. Reingold, N. Dershowitz, Calendrical Calculations 第 4 版（2018）第 7 章", url: https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/}, {title: TC39 Intl Era and Month Code 提案（纪元代码与纪元年）, url: https://tc39.es/proposal-intl-era-monthcode/}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
-        - {own: true, lang: go, chosen: true}
+        - {own: true, lang: go, cases: 2/2, ns: [203, 202], cpu: [231, 229], alloc: [52, 52], mem: [351512, 345856], chosen: true}
     - {part: 朝鲜历, status: 未开始, note: CLDR 的 dangi，韩国的阴阳历；ICU 按首尔的经度现算，韩国天文研究院（KASI）发布官方的历表；要先查 KASI 历表的许可与范围}
     - {part: 非公历的日期文本, status: 未开始, note: 按 CLDR 48 各语言区域的写法读写各历法的日期文本（民国、令和、回历、农历“腊月廿三”这类），CLDR 数据做成数据包（与 lexical 的 dates 一样从 cldr-json 的 npm 包构建）；lexical 的自由文本日期只认公历}
     - part: 农历

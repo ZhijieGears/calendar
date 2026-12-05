@@ -1,0 +1,55 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit da3ee1d; 2026-12-05T04:04:37Z
+# parts: 佛历与民国纪年, 日本年号, 科普特历, 埃塞俄比亚历, 印度国定历, 伊斯兰历（天文纪元表格历）; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/佛历与民国纪年/c0-12                    	 1273977	        51.23 B/value	         3.400 allocs/value	       217.8 cpu-ns/value	       189.2 ns/value
+BenchmarkCheck/佛历与民国纪年/c0-12                    	 1251956	        51.23 B/value	         3.400 allocs/value	       222.3 cpu-ns/value	       193.7 ns/value
+BenchmarkCheck/佛历与民国纪年/c0-12                    	 1259973	        51.23 B/value	         3.400 allocs/value	       218.1 cpu-ns/value	       189.8 ns/value
+BenchmarkCheck/佛历与民国纪年/c0-12                    	 1262156	        51.23 B/value	         3.400 allocs/value	       216.1 cpu-ns/value	       188.1 ns/value
+BenchmarkCheck/佛历与民国纪年/c0-12                    	 1282213	        51.23 B/value	         3.400 allocs/value	       214.5 cpu-ns/value	       186.7 ns/value
+BenchmarkCheck/日本年号/c0-12                       	  704490	        48.03 B/value	         3.000 allocs/value	       211.7 cpu-ns/value	       185.4 ns/value
+BenchmarkCheck/日本年号/c0-12                       	  686840	        48.03 B/value	         3.000 allocs/value	       216.3 cpu-ns/value	       189.9 ns/value
+BenchmarkCheck/日本年号/c0-12                       	  726294	        48.03 B/value	         3.000 allocs/value	       212.2 cpu-ns/value	       186.0 ns/value
+BenchmarkCheck/日本年号/c0-12                       	  625794	        48.03 B/value	         3.000 allocs/value	       212.9 cpu-ns/value	       186.7 ns/value
+BenchmarkCheck/日本年号/c0-12                       	  627150	        48.03 B/value	         3.000 allocs/value	       215.2 cpu-ns/value	       189.7 ns/value
+BenchmarkCheck/日本年号/c1-12                       	  323442	       257.3 B/value	         7.223 allocs/value	       503.0 cpu-ns/value	       369.7 ns/value
+BenchmarkCheck/日本年号/c1-12                       	  323353	       257.3 B/value	         7.223 allocs/value	       521.1 cpu-ns/value	       385.9 ns/value
+BenchmarkCheck/日本年号/c1-12                       	  340405	       257.3 B/value	         7.223 allocs/value	       513.6 cpu-ns/value	       377.6 ns/value
+BenchmarkCheck/日本年号/c1-12                       	  332034	       257.3 B/value	         7.223 allocs/value	       505.4 cpu-ns/value	       372.4 ns/value
+BenchmarkCheck/日本年号/c1-12                       	  342222	       257.3 B/value	         7.223 allocs/value	       506.5 cpu-ns/value	       373.7 ns/value
+BenchmarkCheck/科普特历/c0-12                       	 1000000	        54.43 B/value	         3.800 allocs/value	       230.2 cpu-ns/value	       200.4 ns/value
+BenchmarkCheck/科普特历/c0-12                       	 1000000	        54.43 B/value	         3.800 allocs/value	       234.2 cpu-ns/value	       203.8 ns/value
+BenchmarkCheck/科普特历/c0-12                       	 1000000	        54.43 B/value	         3.800 allocs/value	       231.3 cpu-ns/value	       200.9 ns/value
+BenchmarkCheck/科普特历/c0-12                       	 1000000	        54.43 B/value	         3.800 allocs/value	       231.9 cpu-ns/value	       201.5 ns/value
+BenchmarkCheck/科普特历/c0-12                       	 1000000	        54.43 B/value	         3.800 allocs/value	       234.5 cpu-ns/value	       204.4 ns/value
+BenchmarkCheck/埃塞俄比亚历/c0-12                     	 1000000	        56.03 B/value	         4.000 allocs/value	       239.1 cpu-ns/value	       208.2 ns/value
+BenchmarkCheck/埃塞俄比亚历/c0-12                     	 1000000	        56.03 B/value	         4.000 allocs/value	       240.6 cpu-ns/value	       209.3 ns/value
+BenchmarkCheck/埃塞俄比亚历/c0-12                     	  958281	        56.03 B/value	         4.000 allocs/value	       248.5 cpu-ns/value	       217.2 ns/value
+BenchmarkCheck/埃塞俄比亚历/c0-12                     	 1000000	        56.03 B/value	         4.000 allocs/value	       241.6 cpu-ns/value	       210.7 ns/value
+BenchmarkCheck/埃塞俄比亚历/c0-12                     	 1000000	        56.03 B/value	         4.000 allocs/value	       244.0 cpu-ns/value	       213.5 ns/value
+BenchmarkCheck/埃塞俄比亚历/c1-12                     	  685105	       285.0 B/value	         5.800 allocs/value	       490.9 cpu-ns/value	       346.5 ns/value
+BenchmarkCheck/埃塞俄比亚历/c1-12                     	  666156	       285.0 B/value	         5.800 allocs/value	       498.9 cpu-ns/value	       354.2 ns/value
+BenchmarkCheck/埃塞俄比亚历/c1-12                     	  727842	       285.0 B/value	         5.800 allocs/value	       493.4 cpu-ns/value	       348.3 ns/value
+BenchmarkCheck/埃塞俄比亚历/c1-12                     	  683250	       285.0 B/value	         5.800 allocs/value	       484.4 cpu-ns/value	       340.8 ns/value
+BenchmarkCheck/埃塞俄比亚历/c1-12                     	  645807	       285.0 B/value	         5.800 allocs/value	       498.6 cpu-ns/value	       353.9 ns/value
+BenchmarkCheck/印度国定历/c0-12                      	  749060	        60.84 B/value	         4.000 allocs/value	       322.1 cpu-ns/value	       288.6 ns/value
+BenchmarkCheck/印度国定历/c0-12                      	  840376	        60.84 B/value	         4.000 allocs/value	       319.9 cpu-ns/value	       286.2 ns/value
+BenchmarkCheck/印度国定历/c0-12                      	  798012	        60.84 B/value	         4.000 allocs/value	       326.7 cpu-ns/value	       292.8 ns/value
+BenchmarkCheck/印度国定历/c0-12                      	  785596	        60.84 B/value	         4.000 allocs/value	       322.2 cpu-ns/value	       289.0 ns/value
+BenchmarkCheck/印度国定历/c0-12                      	  779494	        60.84 B/value	         4.000 allocs/value	       320.3 cpu-ns/value	       286.0 ns/value
+BenchmarkCheck/伊斯兰历（天文纪元表格历）/c0-12                                	 2972937	        52.03 B/value	         3.500 allocs/value	       230.2 cpu-ns/value	       201.4 ns/value
+BenchmarkCheck/伊斯兰历（天文纪元表格历）/c0-12                                	 3031106	        52.03 B/value	         3.500 allocs/value	       227.1 cpu-ns/value	       198.6 ns/value
+BenchmarkCheck/伊斯兰历（天文纪元表格历）/c0-12                                	 2925382	        52.03 B/value	         3.500 allocs/value	       232.7 cpu-ns/value	       204.3 ns/value
+BenchmarkCheck/伊斯兰历（天文纪元表格历）/c0-12                                	 3017862	        52.03 B/value	         3.500 allocs/value	       231.1 cpu-ns/value	       202.6 ns/value
+BenchmarkCheck/伊斯兰历（天文纪元表格历）/c0-12                                	 2946615	        52.03 B/value	         3.500 allocs/value	       232.2 cpu-ns/value	       204.1 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	45.364s
+footprint baseline heap_bytes 781384
+footprint own heap_bytes 1132896
+footprint gengou heap_bytes 798704
+footprint ethiopian-calendar heap_bytes 803816
+# other programs used 1.17 cores during the round (limit 12.00)
