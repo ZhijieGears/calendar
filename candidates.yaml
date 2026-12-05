@@ -653,6 +653,7 @@ functions:
   各国与地区的公共假日、调休与工作日计算:
     - part: 公共假日
       status: 已发布
+      data: [holidays]
       note: 数据包 holidays，按国家拆（holidays-country-<CC>），每行是一天：国家、一级行政区（ISO 3166-2，全国的为空）、名称、类型（holiday 放假日或 workday 调休上班日）；包覆盖它的行落在的整年，两头没有这类日子的年份由一行 covered（跨整年、名称为空）补上（乌克兰 2022 年起战时状态不放假，布韦岛、赫德岛和麦克唐纳群岛、英属印度洋领地没有假日），工作日的运算跨出这些年份时报 range；请求不给周末时用国家的周末（见工作日）。vacanza 的 table 判断周末上班日用逐日的 is_weekend（周末随年份变的国家，如阿联酋、沙特，用固定的 weekend 属性会把以前的周日记成上班日）。比的是数据来源，不是实现：每个国家取最权威的来源，同一套代码从来源表构建。中国从国务院（办公厅）每年的放假通知转录（data/holidays_cn.go，每条注明通知的文号，存档的通知核对文号），2001–2027 年；2000 年的放假通知网上没有公布（中国政府网与国务院公报都查不到），所以从 2001 年起；2003 年因非典调整“五一”的通知网上没有，照〔2002〕27号。别的 250 个国家与地区照维护者定的用 vacanza/holidays 0.110 在构建时展开成表（data/vacanza/expand.py：钉住的 wheel 存档在 sources，python3 -I 在空目录里运行，语言用各国的 default_language），年份从 2000 年（或它的 start_year，或它对之前的年份发警告不全时的下一年，如印度 2001、斯里兰卡 2003）到取得来源那年 + 2（2028；它的 end_year 更早时到 end_year，斯里兰卡 2027）；它的周末调休上班日记为 workday。一级行政区只收 ISO 3166-2 的代码（1–3 位字母数字），行只记与全国不同的日子；它另给的非 ISO 的区域（城市、学区与语言区，共 23 个：AU NSW Western、Brisbane，BE Flemish、French、German，BR São Paulo Capital，CH Stadt Zurich，DE Augsburg，ES Barcelona，FR Zone A–C，IT Andria 等 7 个城市，NL Midden、Noord、Zuid，NZ South Canterbury）不收
       refs: [{title: 国务院办公厅关于2027年部分节假日安排的通知（国办发明电〔2026〕10号）, url: https://www.gov.cn/zhengce/content/202611/content_7085101.htm}, {title: 全国年节及纪念日放假办法（国务院令第270号，1999）, url: https://www.gov.cn/gongbao/content/2000/content_60010.htm}, {title: ISO 3166-2, url: https://www.iso.org/iso-3166-country-codes.html}]
       search:
@@ -740,6 +741,7 @@ functions:
         - {name: ICU4C, project: https://github.com/unicode-org/icu, version: "78.3", lang: c++, license: Unicode-3.0, roles: [reference], fit: {extras: ICU 的 islamic、islamic-rgsa 等历法与公历的全部格式, released: "2026-10-22", commits: 507, license_use: project, deploy: C++ 库：经 cgo 进程内，带约 30 MB 的数据；Gear 不开 cgo, vulns: none}, why: 算用例结果的参照（经 Node.js 24.21.0 的 Intl.DateTimeFormat）；要 cgo 与约 30 MB 的数据，不能编进纯 Go 的程序}
     - part: 非公历的日期文本（写）
       status: 已发布
+      data: [calendar-text]
       note: 公历日期按一个语言区域的 full、long、medium、short 写成某个历法的日期文本（“2026丙午年十月廿七”“令和元年5月1日”“כ״ה בכסלו תשפ״ז”）。格式、月名、星期、纪元、干支与数字来自数据包 calendar-text：从 cldr-json 的 npm 包构建，只留格式用到的名字，766 个语言区域、14 种历法；按语言拆成 322 个 calendar-text-lang-<语言>（最大的 en 约 146 KB）与放 root 的 calendar-text-common，查一个语言区域只打开它的语言与 common（回退跨到别的语言的，如 nb→no，构建时把要回退的行复制进来）。语言区域照 UTS #35 回退（zh-TW 用 zh-Hant），最后是 root；扩展（-u-nu 等）不读。641 个 ICU 也有的语言区域 × 14 种历法 × 4 种格式 × 12 或 13 个日期，与 ICU 78.3 写的全部相同，除了 zh-Hans-HK、zh-Hans-MO、zh-Hans-SG 的科普特历与埃塞俄比亚历 short：CLDR 自己按该语言区域的 generic 格式解析，ICU 取 zh 的，这里照 CLDR。日本历从 1873 年起写；乌姆库拉历与 ICU 的表不同的日子文字也不同（见伊斯兰历（乌姆库拉））
       refs: [{title: CLDR 48 cldr-json（npm 包 cldr-cal-*-full、cldr-numbers-full、cldr-core 48.0.0）, url: https://github.com/unicode-org/cldr-json}, {title: "UTS #35 第 1 部分第 4.4 节（语言区域的回退）与第 4 部分（日期格式的字段）", url: https://www.unicode.org/reports/tr35/}, {title: CLDR 48 RBNF（hebr、hanidays、romanlow 的写法）, url: https://github.com/unicode-org/cldr/tree/release-48/common/rbnf}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       strong: 用例全过（176/176），与 ICU 78.3 的 641 个语言区域全部相同；每个日期约 210 ns、分配 29 B，对项目没有实际差别
@@ -754,6 +756,7 @@ functions:
         - {name: ICU4C, project: https://github.com/unicode-org/icu, version: "78.3", lang: c++, license: Unicode-3.0, roles: [reference], fit: {extras: ICU 的 islamic、islamic-rgsa 等历法与公历的全部格式, released: "2026-10-22", commits: 507, license_use: project, deploy: C++ 库：经 cgo 进程内，带约 30 MB 的数据；Gear 不开 cgo, vulns: none}, why: 算用例结果的参照（经 Node.js 24.21.0 的 Intl.DateTimeFormat）；要 cgo 与约 30 MB 的数据，不能编进纯 Go 的程序}
     - part: 非公历的日期文本（读）
       status: 已发布
+      data: [calendar-text]
       note: 某个语言区域写的历法日期文本读回历法日期与公历日期：四种格式都试，名字不分大小写，任何空白相当，文字方向标记可有可无；每种读法都要能按同一格式写回原文。年份不确定的不猜，报 incomplete：两位数的年、只有干支的农历年、两种格式读成不同日子的（ca 的“5/5/16 AM”在 medium 是 16 年，在 short 是不知世纪的两位年）。用例是“写”的全部 ICU 文本读回原日期，加上大小写、少了方向标记、错的星期、超出月末与年份不确定的
       refs: [{title: CLDR 48 cldr-json（npm 包 cldr-cal-*-full、cldr-numbers-full、cldr-core 48.0.0）, url: https://github.com/unicode-org/cldr-json}, {title: "UTS #35 第 1 部分第 4.4 节（语言区域的回退）与第 4 部分（日期格式的字段）", url: https://www.unicode.org/reports/tr35/}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       strong: 用例全过（148/148）；每个文本约 1.8 µs、分配 45 B，没有别的 Go 库读非公历的文本，对项目没有实际差别
@@ -829,6 +832,7 @@ functions:
   时区与夏令时:
     - part: 时区换算
       status: 已发布
+      data: [tzdb]
       note: 一个时区的当地时间（或带 Z、UTC 偏移的时刻）换成另一个时区的当地时间；不存在的当地时刻按跳变前的偏移读（往后挪一个跳变的长度），出现两次的取第一次（RFC 5545 第 3.3.5 节），结果里注明是哪种。时区来自数据包 tzdb：IANA 时区库的最新版用自己的 Go 代码编成 TZif（与 Go 1.27.4 自带的 2026c zoneinfo 在 1800–2200 年的每个跳变上一致），重复规则展开与相对时间也用它。比较时只比时刻与当地时间（库不报告调整）
       refs: [{title: RFC 5545 第 3.3.5 节, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: RFC 8536 TZif, url: https://www.rfc-editor.org/rfc/rfc8536}, {title: IANA 时区库（公有领域）, url: https://data.iana.org/time-zones/tz-link.html}, {title: Python zoneinfo 与 tzdata 2026.3（tzdb 2026c，算用例结果的参照）, url: https://pypi.org/project/tzdata/}]
       strong: 用例全过（33/33）；每个值约 890 ns、分配 120 B，标准库 28/33，对项目没有实际差别
@@ -867,6 +871,7 @@ functions:
         - {name: Go 标准库 time.AddDate, project: https://pkg.go.dev/time, version: go1.27.4, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2026-11-10", commits: 19, license_use: project, deploy: Go 标准库，随编译器, vulns: none}, cases: 2/8, ns: [212, 204], cpu: [224, 216], alloc: [16, 16], mem: [0, 0], why: 溢出到下个月（1 月 31 日加一个月是 3 月 3 日），与民法典和西班牙民法典的算法不同}
     - part: 工作日
       status: 已发布
+      data: [holidays, trading]
       note: 周末、假日与调休上班日由调用方传入，或给 country（与可选的 subdivision）从数据包 holidays 读、给 country 与 market 从数据包 trading 读（见交易日），两者合在一起（同一天既是假日又是上班日时算假日）；请求不给周末时，给了 country 用国家（或有自己周末的一级行政区）的周末，照 vacanza/holidays 0.110 的 is_weekend 逐年取，生成在 ops/weekends_data.go（常量，启动不分配；不放进数据包，holidays-country-CN 已发布）：现在的周末当作周末，以前不同的天在数据包覆盖的年份里折成放假日与上班日（阿联酋 2022 年由周五周六改周六周日，沙特 2013 年由周四周五改周五周六，台湾 2000 年隔周周六）；请求给了周末就每年都用它；N 个工作日后不算当天；与逐日数的参照在随机的日历上做差分测试。比较只用调用方给日历的用例（rickar/cal 没有中国）
       refs: [{title: 国务院办公厅关于2025年部分节假日安排的通知（国办发明电〔2024〕12号，用例的输入）, url: https://www.gov.cn/zhengce/content/202411/content_6986382.htm}]
       strong: 用例全过（13/13 由调用方给日历的；按国家的 10 个读数据包，没有可比的库）；每个值约 300 ns、分配 16 B，与 N 无关，全过的 rickar/cal 慢约 35 倍，对项目没有实际差别
@@ -877,6 +882,7 @@ functions:
   重复规则展开（RRULE）与班次日历:
     - part: 重复规则展开
       status: 已发布
+      data: [tzdb]
       note: DTSTART、RRULE、RDATE、EXDATE；带时区的按当地时间展开，不存在的时刻往后挪、出现两次的取第一次，DTSTART 总是第一次并计入 COUNT；时区来自数据包 tzdb
       refs: [{title: RFC 5545 第 3.3.10、3.8.5 节, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: python-dateutil 4.0.0（算用例结果的参照）, url: https://pypi.org/project/python-dateutil/}]
       strong: 用例全过（55/55）；每组规则 13.2–13.5 µs、分配约 2.7 KB，比用 rrule-go 展开时（约 14 µs、12.5 KB）少分配约五分之四；常驻内存比基线多约 0.42 MB（量的是整个 Gear 的 footprint，构建缓存释放以后）；rrule-go 直接用 47/55、每组 1.24–1.26 ms、分配约 5.4 MB（它把 MONTHLY;BYDAY=1TU,FR 读成“第一个周二且是周五”，没有一天合格，一直找到 9999 年，单这一条约 72 ms），stephens2424/rrule 36/55、约 21 µs
@@ -897,6 +903,7 @@ functions:
   交易日与结算日:
     - part: 交易日
       status: 已发布
+      data: [trading]
       note: 维护者已定：不另加拆分单位，按国家拆（trading-country-<CC>，一国一个包，行按交易所的 ISO 10383 MIC 分，如 trading-country-CN 有 XSHG 与 XSHE），每行是一天：market、名称、类型（closed 休市或 half_day 半日市），不要交易时段；国家取 ISO 10383 给这个 MIC 的国家。契约给工作日加 market（0.12.0）：要 country、不能同时给 subdivision，休市日代替国家的假日，半日市算交易日（维护者定：这次只留在数据里，不加运算），请求不给周末时用国家的周末（vacanza 的市场在各自覆盖的年份里周末与国家一致，如 XDFM 与阿联酋、XSAU 与沙特）；交易日不等于工作日：中国的交易所调休上班的周末也休市。每个市场覆盖它的行落在的整年（同公共假日的 covered），年份从 2000 年（或来源的 start_year、它对之前的年份发警告不全时的下一年）到取得来源那年 + 2。40 个国家：AE AR AT AU BE BR CA CH CN CO CZ DE ES FR GB GR HK HR HU ID IE IN IT JP KR MX NL NO NZ PK PL PT QA SA SE SG TR TW US ZA。来源给的 XECB（ISO 10383 里是欧洲央行汇率，来源拿它记 TARGET2 的关闭日）、ENX（Euronext 集团，它的 XAMS、XATH、XBRU、XDUB、XLIS、XMIL、XOSL、XPAR 分开收）、XFED（美联储的银行日）、XSIF（SIFMA 的债市）不是交易所的 MIC，不收；来源出现别的不在 ISO 10383 里的代码时构建失败。交易所的休市公告还没有拿来核对（维护者定：这次不做）
       refs: [{title: ISO 10383 MIC（市场识别码）, url: https://www.iso20022.org/market-identifier-codes}]
       search:
@@ -924,6 +931,7 @@ functions:
   相对时间表达解析：“下周三”“月底前”:
     - part: 相对时间
       status: 已发布
+      data: [tzdb]
       note: 中文、西班牙语、英语；参照时刻与时区由调用方给，结果是含两端的一段日子或一个时刻。比较时只比每段的开头（库只给一个时刻）。读法写在契约里，每种读法的依据见 refs：周从周一开始（ISO 8601、GB/T 7408）；el próximo、que viene 是今天以后的第一个（RAE próximo 1.b“inmediatamente posterior”，venir 1.c“el mes que viene”），pasado 是今天以前的最后一个（RAE pasado）；a principios、a mediados、a finales de 照 RAE；月初、月中、月底按上旬、中旬、下旬算（汉典：旬是十日，下旬是“每月二十一日到月底的日子”，月底是“一个月的最后几天”）；by 含当天（Cambridge“not later than; at or before”），before 不含（Cambridge“earlier than”），para 照 RAE para。两处没有权威的读法，是这里定的：英语 next Wednesday 没有通行的读法（Brians, Common Errors in English Usage“next, this”），取下一周的周三，与 next week 一致；“X前”词典没有说含不含 X，取含 X（截止日当天还算），与 by、para 一致
       refs: [{title: ISO 8601-1:2019（周从周一开始）}, {title: GB/T 7408.1-2023 日期和时间 信息交换表示法}, {title: 中华人民共和国民法典 第二百零二条}, {title: Código Civil 第 5 条, url: "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"}, {title: RAE DLE próximo, url: https://dle.rae.es/próximo}, {title: RAE DLE venir（el mes que viene）, url: https://dle.rae.es/venir}, {title: RAE DLE pasado, url: https://dle.rae.es/pasado}, {title: RAE DLE principio（a principios）, url: https://dle.rae.es/principio}, {title: RAE DLE mediado（a mediados）, url: https://dle.rae.es/mediado}, {title: RAE DLE final（a finales de）, url: https://dle.rae.es/final}, {title: RAE DLE para, url: https://dle.rae.es/para}, {title: 汉典 旬, url: https://www.zdic.net/hans/旬}, {title: 汉典 下旬, url: https://www.zdic.net/hans/下旬}, {title: 汉典 月底, url: https://www.zdic.net/hans/月底}, {title: Cambridge Dictionary by（NOT LATER THAN）, url: https://dictionary.cambridge.org/dictionary/english/by}, {title: Cambridge Dictionary before, url: https://dictionary.cambridge.org/dictionary/english/before}, {title: Cambridge Grammar next, url: https://dictionary.cambridge.org/grammar/british-grammar/next}, {title: "Paul Brians, Common Errors in English Usage：next, this", url: https://brians.wsu.edu/2016/05/19/next-this/}]
       strong: 用例全过（83/83）；每个值约 1.3 µs、分配 328 B，别的库最多 18/83，对项目没有实际差别
