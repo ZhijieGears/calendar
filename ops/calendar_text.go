@@ -24,22 +24,22 @@ type CalendarTexts struct {
 
 type textCalendar struct {
 	cldrtext.CalendarText
-	locale string
-	digits []string
-	minus  string
-	fields [4][]cldrtext.PatternField
-	folded struct {
-		fields    [4][]parseField
-		minus     string
-		leapMonth []string
-	}
+	locale      string
+	digits      []rune
+	minus       string
+	fields      [4][]textField
+	foldedMinus string
+	foldedLeap  []string
 }
 
-type parseField struct {
+type textField struct {
 	cldrtext.PatternField
-	names  []nameMatch
-	digits []string
+	folded string
 	system string
+	digits [10]rune
+	set    map[string]string
+	leap   [2]string
+	names  []nameMatch
 }
 
 type nameMatch struct {
@@ -176,22 +176,23 @@ func (t *CalendarTexts) load(row int) *textCalendar {
 			c.minus = t.pack.Value(row, "digits")[i:]
 			break
 		}
-		c.digits = append(c.digits, string(r))
+		c.digits = append(c.digits, r)
 	}
 	if len(c.digits) != 10 {
 		return nil
 	}
-	for i, p := range c.Patterns {
-		c.fields[i] = cldrtext.PatternFields(p.Pattern)
-	}
 	key := t.pack.Value(row, "key")
-	c.fold(gen.Calendar(key[strings.LastIndexByte(key, '/')+1:]))
+	c.compile(gen.Calendar(key[strings.LastIndexByte(key, '/')+1:]))
 	return c
 }
 
-func (c *textCalendar) fold(cal gen.Calendar) {
-	f := &c.folded
+func (c *textCalendar) compile(cal gen.Calendar) {
+	built := map[string][]nameMatch{}
 	names := func(set map[string]string, keys []string, leap string) []nameMatch {
+		id := fmt.Sprintf("%p %q %q", set, keys, leap)
+		if list, ok := built[id]; ok {
+			return list
+		}
 		var list []nameMatch
 		for _, k := range keys {
 			// A key the locale has no name for is written as nothing (CLDR 48.0.0 coptic era 0 in many locales).
@@ -201,51 +202,58 @@ func (c *textCalendar) fold(cal gen.Calendar) {
 			}
 		}
 		slices.SortStableFunc(list, func(a, b nameMatch) int { return len(b.text) - len(a.text) })
+		built[id] = list
 		return list
 	}
 	sorted := func(set map[string]string) []string { return slices.Sorted(maps.Keys(set)) }
-	for i, fields := range c.fields {
-		for _, field := range fields {
-			pf := parseField{PatternField: field}
-			pf.Literal = foldText(field.Literal)
+	leapParts := func(pattern string) [2]string {
+		before, after, _ := strings.Cut(pattern, "{0}")
+		return [2]string{before, after}
+	}
+	for i, p := range c.Patterns {
+		for _, field := range cldrtext.PatternFields(p.Pattern) {
+			tf := textField{PatternField: field, folded: foldText(field.Literal)}
 			standAlone := field.Letter == 'c' || field.Letter == 'L'
 			switch field.Letter {
 			case 'G':
-				pf.names = names(c.Eras[eraWidths[min(field.Count, 5)]], eraKeys(cal), "")
+				tf.set = c.Eras[eraWidths[min(field.Count, 5)]]
+				tf.names = names(tf.set, eraKeys(cal), "")
 			case 'U':
-				set := c.Cyclic[nameWidths[min(field.Count, 5)]]
-				pf.names = names(set, sorted(set), "")
+				tf.set = c.Cyclic[nameWidths[min(field.Count, 5)]]
+				tf.names = names(tf.set, sorted(tf.set), "")
 			case 'E', 'c':
 				k := "format-" + nameWidths[min(field.Count, 6)]
 				if standAlone {
 					k = "stand-alone-" + nameWidths[min(field.Count, 6)]
 				}
-				pf.names = names(c.Days[k], sorted(c.Days[k]), "")
+				tf.set = c.Days[k]
+				tf.names = names(tf.set, sorted(tf.set), "")
 			case 'M', 'L':
+				if field.Count <= 2 {
+					tf.leap = leapParts(c.Leap["numeric-all"])
+					break
+				}
 				k := "format-" + nameWidths[min(field.Count, 5)]
 				if standAlone {
 					k = "stand-alone-" + nameWidths[min(field.Count, 5)]
 				}
-				pf.names = names(c.Months[k], sorted(c.Months[k]), c.Leap[k])
+				tf.set, tf.leap = c.Months[k], leapParts(c.Leap[k])
+				tf.names = names(tf.set, sorted(tf.set), c.Leap[k])
 			}
-			numbers := c.Patterns[i].Numbers
-			if pf.system = numbers[string(field.Letter)]; pf.system == "" {
-				pf.system = numbers[""]
+			if tf.system = p.Numbers[string(field.Letter)]; tf.system == "" {
+				tf.system = p.Numbers[""]
 			}
-			pf.digits = c.digits
-			if utf8.RuneCountInString(pf.system) == 10 {
-				pf.digits = nil
-				for _, r := range pf.system {
-					pf.digits = append(pf.digits, string(r))
-				}
+			copy(tf.digits[:], c.digits)
+			if utf8.RuneCountInString(tf.system) == 10 {
+				copy(tf.digits[:], []rune(tf.system))
 			}
-			f.fields[i] = append(f.fields[i], pf)
+			c.fields[i] = append(c.fields[i], tf)
 		}
 	}
-	f.minus = foldText(c.minus)
+	c.foldedMinus = foldText(c.minus)
 	if lp := c.Leap["numeric-all"]; lp != "" {
 		before, after, _ := strings.Cut(foldText(lp), "{0}")
-		f.leapMonth = []string{before, after}
+		c.foldedLeap = []string{before, after}
 	}
 }
 
@@ -302,27 +310,23 @@ var nameWidths = map[int]string{1: "abbreviated", 2: "abbreviated", 3: "abbrevia
 var eraWidths = map[int]string{1: "eraAbbr", 2: "eraAbbr", 3: "eraAbbr", 4: "eraNames", 5: "eraNarrow"}
 
 func (c *textCalendar) format(style int, d textDate) (string, bool) {
-	var b strings.Builder
-	b.Grow(3 * len(c.Patterns[style].Pattern))
-	ok := true
-	num := func(n, width int, system string, field byte) string {
-		s, good := c.number(n, width, system, field)
-		ok = ok && good
-		return s
-	}
-	numbers := c.Patterns[style].Numbers
-	for _, f := range c.fields[style] {
-		system := numbers[string(f.Letter)]
-		if system == "" {
-			system = numbers[""]
-		}
+	var buf [128]byte
+	b, ok := c.appendFormat(buf[:0], style, d)
+	return string(b), ok
+}
+
+func (c *textCalendar) appendFormat(b []byte, style int, d textDate) ([]byte, bool) {
+	ok, good := true, true
+	for i := range c.fields[style] {
+		f := &c.fields[style][i]
 		switch f.Letter {
 		case 0:
-			b.WriteString(f.Literal)
+			b = append(b, f.Literal...)
 		case 'G':
-			b.WriteString(c.Eras[eraWidths[min(f.Count, 5)]][d.eraKey])
+			b = append(b, f.set[d.eraKey]...)
 		case 'Y':
-			b.WriteString(num(c.weekYear(d), f.Count, system, f.Letter))
+			b, good = c.appendNumber(b, c.weekYear(d), f)
+			ok = ok && good
 		case 'y':
 			y := d.eraYear
 			if d.cal == gen.CalendarChinese {
@@ -330,58 +334,44 @@ func (c *textCalendar) format(style int, d textDate) (string, bool) {
 			}
 			if f.Count == 2 {
 				// ICU 78.3 SimpleDateFormat keeps the sign of a negative year and its last two digits.
-				b.WriteString(num(y%100, 2, system, f.Letter))
-			} else {
-				b.WriteString(num(y, f.Count, system, f.Letter))
+				y %= 100
 			}
+			b, good = c.appendNumber(b, y, f)
+			ok = ok && good
 		case 'r':
-			b.WriteString(num(d.m.year, f.Count, system, f.Letter))
+			b, good = c.appendNumber(b, d.m.year, f)
+			ok = ok && good
 		case 'U':
-			b.WriteString(c.Cyclic[nameWidths[min(f.Count, 5)]][strconv.Itoa(mod(d.m.year-4, 60)+1)])
+			b = append(b, f.set[strconv.Itoa(mod(d.m.year-4, 60)+1)]...)
 		case 'M', 'L':
-			b.WriteString(c.month(f, d, system, num))
-		case 'd':
-			b.WriteString(num(d.day, f.Count, system, f.Letter))
-		case 'E', 'c':
-			k := "format-" + nameWidths[min(f.Count, 6)]
-			if f.Letter == 'c' {
-				k = "stand-alone-" + nameWidths[min(f.Count, 6)]
+			n, leap, _ := parseMonthCode(d.m.code)
+			leap = leap && d.cal != gen.CalendarHebrew
+			if leap {
+				b = append(b, f.leap[0]...)
 			}
-			b.WriteString(c.Days[k][weekdayKeys[d.weekday]])
+			switch {
+			case f.Count > 2 && d.cal == gen.CalendarHebrew:
+				b = append(b, f.set[hebrewMonthKey(d.m)]...)
+			case f.Count > 2:
+				b = append(b, f.set[strconv.Itoa(n)]...)
+			case d.cal == gen.CalendarChinese:
+				b, good = c.appendNumber(b, n, f)
+				ok = ok && good
+			default:
+				b, good = c.appendNumber(b, d.m.ordinal, f)
+				ok = ok && good
+			}
+			if leap {
+				b = append(b, f.leap[1]...)
+			}
+		case 'd':
+			b, good = c.appendNumber(b, d.day, f)
+			ok = ok && good
+		case 'E', 'c':
+			b = append(b, f.set[weekdayKeys[d.weekday]]...)
 		}
 	}
-	return b.String(), ok
-}
-
-func (c *textCalendar) month(f cldrtext.PatternField, d textDate, system string, num func(n, width int, system string, field byte) string) string {
-	n, leap, _ := parseMonthCode(d.m.code)
-	if d.cal == gen.CalendarHebrew {
-		leap = false
-	}
-	if f.Count <= 2 {
-		v := d.m.ordinal
-		if d.cal == gen.CalendarChinese {
-			v = n
-		}
-		text := num(v, f.Count, system, 'M')
-		if leap {
-			text = strings.Replace(c.Leap["numeric-all"], "{0}", text, 1)
-		}
-		return text
-	}
-	k := "format-" + nameWidths[min(f.Count, 5)]
-	if f.Letter == 'L' {
-		k = "stand-alone-" + nameWidths[min(f.Count, 5)]
-	}
-	key := strconv.Itoa(n)
-	if d.cal == gen.CalendarHebrew {
-		key = hebrewMonthKey(d.m)
-	}
-	text := c.Months[k][key]
-	if leap {
-		text = strings.Replace(c.Leap[k], "{0}", text, 1)
-	}
-	return text
+	return b, ok
 }
 
 // hebrewMonthKey gives the CLDR 48.0.0 key of a Hebrew month: 1 to 13 from Tishri with 6 for Adar I, 7 for Adar,
@@ -400,47 +390,37 @@ func hebrewMonthKey(m month) string {
 	return strconv.Itoa(n)
 }
 
-func (c *textCalendar) number(n, width int, system string, field byte) (string, bool) {
-	switch system {
+func (c *textCalendar) appendNumber(b []byte, n int, f *textField) ([]byte, bool) {
+	switch f.system {
 	case "hanidays":
-		return haniDay(n), true
+		return append(b, haniDay(n)...), true
 	case "jpanyear":
 		if n == 1 {
-			return "元", true
+			return append(b, "元"...), true
 		}
-		return strconv.Itoa(n), true
+		return strconv.AppendInt(b, int64(n), 10), true
 	case "hebr":
 		// ICU 78.3 SimpleDateFormat drops the thousands of a Hebrew year from 5001 to 5999 (HEBREW_CAL_CUR_MILLENIUM).
-		if field == 'y' && n > 5000 && n < 6000 {
+		if f.Letter == 'y' && n > 5000 && n < 6000 {
 			n -= 5000
 		}
-		return hebrewNumeral(n)
+		return appendHebrewNumeral(b, n)
 	case "romanlow":
-		return romanLower(n), true
+		return append(b, romanLower(n)...), true
 	}
-	digits := c.digits
-	if utf8.RuneCountInString(system) == 10 {
-		digits = digits[:0:0]
-		for _, r := range system {
-			digits = append(digits, string(r))
-		}
-	}
-	neg := n < 0
-	if neg {
+	if n < 0 {
+		b = append(b, c.minus...)
 		n = -n
 	}
-	s := strconv.Itoa(n)
-	for len(s) < width {
-		s = "0" + s
+	var ascii [20]byte
+	s := strconv.AppendInt(ascii[:0], int64(n), 10)
+	for range f.Count - len(s) {
+		b = utf8.AppendRune(b, f.digits[0])
 	}
-	var b strings.Builder
-	if neg {
-		b.WriteString(c.minus)
+	for _, d := range s {
+		b = utf8.AppendRune(b, f.digits[d-'0'])
 	}
-	for i := range len(s) {
-		b.WriteString(digits[s[i]-'0'])
-	}
-	return b.String(), true
+	return b, true
 }
 
 type TextContext struct {

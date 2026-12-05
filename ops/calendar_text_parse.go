@@ -14,35 +14,70 @@ import (
 // foldText leaves out marks of text direction (Unicode category Cf, https://www.unicode.org/reports/tr44/),
 // writes any space as U+0020 and letters in lower case.
 func foldText(s string) string {
+	plain := true
+	for i := range len(s) {
+		if c := s[i]; c >= utf8.RuneSelf || c >= 'A' && c <= 'Z' || c != ' ' && spaceByte(c) {
+			plain = false
+			break
+		}
+	}
+	if plain {
+		return s
+	}
 	var b strings.Builder
+	b.Grow(len(s))
 	for _, r := range s {
-		switch {
-		case unicode.Is(unicode.Cf, r):
-		case unicode.IsSpace(r):
-			b.WriteByte(' ')
-		default:
-			b.WriteRune(unicode.ToLower(r))
+		if r, keep := foldRune(r); keep {
+			b.WriteRune(r)
 		}
 	}
 	return b.String()
 }
 
-func foldedEqual(a, b string) bool {
-	a = strings.TrimFunc(a, func(r rune) bool { return unicode.IsSpace(r) || unicode.Is(unicode.Cf, r) })
-	for _, r := range a {
+func spaceByte(c byte) bool { return c == ' ' || c >= '\t' && c <= '\r' }
+
+func foldRune(r rune) (folded rune, keep bool) {
+	switch {
+	case r == ' ' || r >= '\t' && r <= '\r':
+		return ' ', true
+	case r >= 'A' && r <= 'Z':
+		return r + 'a' - 'A', true
+	case r < utf8.RuneSelf:
+		return r, true
+	case unicode.IsLetter(r):
+		return unicode.ToLower(r), true
+	case unicode.Is(unicode.Cf, r):
+		return 0, false
+	case unicode.IsSpace(r):
+		return ' ', true
+	}
+	return unicode.ToLower(r), true
+}
+
+func foldedEqual(a []byte, b string) bool {
+	if string(a) == b {
+		return true
+	}
+	leading := true
+	for len(a) > 0 {
+		r, n := utf8.DecodeRune(a)
+		a = a[n:]
+		r, keep := foldRune(r)
 		switch {
-		case unicode.Is(unicode.Cf, r):
+		case !keep || leading && r == ' ':
 			continue
-		case unicode.IsSpace(r):
-			r = ' '
-		default:
-			r = unicode.ToLower(r)
+		case b == "":
+			if r != ' ' {
+				return false
+			}
+			continue
 		}
-		br, n := utf8.DecodeRuneInString(b)
-		if n == 0 || br != r {
+		leading = false
+		br, m := utf8.DecodeRuneInString(b)
+		if br != r {
 			return false
 		}
-		b = b[n:]
+		b = b[m:]
 	}
 	return b == ""
 }
@@ -111,7 +146,8 @@ var hebrewLetterValues = func() map[rune]int {
 // hebrewNumeral writes the sum back as the same text.
 func hebrewNumbers(s string, values, lengths []int) ([]int, []int) {
 	try := func(n, length int) {
-		if text, ok := hebrewNumeral(n); ok && text == s[:length] {
+		var buf [64]byte
+		if text, ok := appendHebrewNumeral(buf[:0], n); ok && string(text) == s[:length] {
 			values, lengths = append(values, n), append(lengths, length)
 		}
 	}
@@ -152,7 +188,7 @@ func reversed(s []int) []int {
 	return s
 }
 
-func (p *parser) numbers(s string, field parseField, values, lengths []int) ([]int, []int) {
+func (p *parser) numbers(s string, field *textField, values, lengths []int) ([]int, []int) {
 	system := field.system
 	if system == "jpanyear" {
 		if strings.HasPrefix(s, "元") {
@@ -172,23 +208,20 @@ func (p *parser) numbers(s string, field parseField, values, lengths []int) ([]i
 		}
 		return values, lengths
 	}
-	digits := field.digits
 	neg := 0
-	if m := p.c.folded.minus; m != "" && strings.HasPrefix(s, m) {
+	if m := p.c.foldedMinus; m != "" && strings.HasPrefix(s, m) {
 		neg = len(m)
 	}
 	n, used := 0, neg
 	for used < len(s) {
 		d := -1
-		for i, dg := range digits {
-			if strings.HasPrefix(s[used:], dg) {
-				d, used = i, used+len(dg)
-				break
-			}
+		r, size := utf8.DecodeRuneInString(s[used:])
+		if i := slices.Index(field.digits[:], r); i >= 0 {
+			d = i
+		} else if r >= '0' && r <= '9' {
+			d = int(r - '0')
 		}
-		if d < 0 && s[used] >= '0' && s[used] <= '9' {
-			d, used = int(s[used]-'0'), used+1
-		}
+		used += size
 		if d < 0 || n > 1e6 {
 			break
 		}
@@ -204,15 +237,15 @@ func (p *parser) numbers(s string, field parseField, values, lengths []int) ([]i
 	return values, lengths
 }
 
-func (p *parser) match(fields []parseField, s string, f parsedFields, done func(parsedFields) bool) bool {
+func (p *parser) match(fields []textField, s string, f parsedFields, done func(parsedFields) bool) bool {
 	if len(fields) == 0 {
 		return strings.TrimSpace(s) == "" && done(f)
 	}
-	field, rest := fields[0], fields[1:]
+	field, rest := &fields[0], fields[1:]
 	var valueBuf, lengthBuf [16]int
 	switch field.Letter {
 	case 0:
-		lit := field.Literal
+		lit := field.folded
 		if strings.HasPrefix(s, lit) || s == "" && strings.TrimSpace(lit) == "" {
 			if s == "" {
 				return p.match(rest, s, f, done)
@@ -273,7 +306,7 @@ func (p *parser) match(fields []parseField, s string, f parsedFields, done func(
 			leap           bool
 		}
 		tries := [2]try{{"", "", false}}
-		if lp := p.c.folded.leapMonth; lp != nil {
+		if lp := p.c.foldedLeap; lp != nil {
 			tries[1] = try{lp[0], lp[1], true}
 		}
 		for i, t := range tries {
@@ -321,22 +354,22 @@ func (p *parser) match(fields []parseField, s string, f parsedFields, done func(
 	return false
 }
 
-func (x TextContext) years(f parsedFields, style int) (years []int, incomplete bool) {
+func (x TextContext) years(f parsedFields, style int) (years [3]int, n int, incomplete bool) {
 	cal := x.cal
 	switch {
 	case cal == gen.CalendarChinese && f.relSet:
-		return []int{f.related}, false
+		return [3]int{f.related}, 1, false
 	case cal == gen.CalendarChinese:
-		return nil, true
+		return years, 0, true
 	case f.weekSet:
 		y := f.weekYear
 		if cal == gen.CalendarBuddhist || cal == gen.CalendarRoc || cal == gen.CalendarJapanese {
 			off := map[gen.Calendar]int{gen.CalendarBuddhist: 543, gen.CalendarRoc: -1911}[cal]
 			y += off
 		}
-		return []int{y - 1, y, y + 1}, false
+		return [3]int{y - 1, y, y + 1}, 3, false
 	case !f.yearSet || f.twoDigit:
-		return nil, true
+		return years, 0, true
 	}
 	y := f.year
 	numbers := x.c.Patterns[style].Numbers
@@ -345,23 +378,23 @@ func (x TextContext) years(f parsedFields, style int) (years []int, incomplete b
 	}
 	switch {
 	case cal == gen.CalendarJapanese && f.eraKey == "":
-		return nil, true
+		return years, 0, true
 	case cal == gen.CalendarJapanese:
 		k, _ := strconv.Atoi(f.eraKey)
 		if k < 232 || k > 236 {
-			return nil, false
+			return years, 0, false
 		}
-		return []int{japaneseEras[236-k].offset + y - 1}, false
+		return [3]int{japaneseEras[236-k].offset + y - 1}, 1, false
 	case f.eraKey == "0" && (cal == gen.CalendarRoc || cal == gen.CalendarCoptic):
-		return []int{1 - y}, false
+		return [3]int{1 - y}, 1, false
 	case f.eraKey == "0" && cal == gen.CalendarEthiopic:
-		return []int{y - 5500}, false
+		return [3]int{y - 5500}, 1, false
 	case f.eraKey == "" && (cal == gen.CalendarRoc || cal == gen.CalendarCoptic):
-		return []int{y, 1 - y}, false
+		return [3]int{y, 1 - y}, 2, false
 	case f.eraKey == "" && cal == gen.CalendarEthiopic:
-		return []int{y, y - 5500}, false
+		return [3]int{y, y - 5500}, 2, false
 	}
-	return []int{y}, false
+	return [3]int{y}, 1, false
 }
 
 func (x TextContext) monthCodeOf(f parsedFields, year int) (string, bool) {
@@ -411,17 +444,19 @@ func ParseCalendarDate(x TextContext, v string) gen.ParsedCalendarDate {
 		style, day, year int
 		code             string
 	}
-	var readings []reading
+	var first reading
+	found, differ := false, false
+	buf := make([]byte, 0, 128)
 	incomplete := false
 	for style := range 4 {
 		p := &parser{cal: x.cal, c: x.c, style: style, text: text}
-		p.match(x.c.folded.fields[style], text, parsedFields{}, func(f parsedFields) bool {
-			years, inc := x.years(f, style)
+		p.match(x.c.fields[style], text, parsedFields{}, func(f parsedFields) bool {
+			years, n, inc := x.years(f, style)
 			if inc {
 				incomplete = true
 				return false
 			}
-			for _, year := range years {
+			for _, year := range years[:n] {
 				code, ok := x.monthCodeOf(f, year)
 				if !ok {
 					continue
@@ -435,22 +470,25 @@ func ParseCalendarDate(x TextContext, v string) gen.ParsedCalendarDate {
 				if pr != "" {
 					continue
 				}
-				if back, ok := x.c.format(style, d); ok && foldedEqual(back, text) {
-					readings = append(readings, reading{style, day, m.year, code})
+				if buf, ok = x.c.appendFormat(buf[:0], style, d); ok && foldedEqual(buf, text) {
+					if !found {
+						first, found = reading{style, day, m.year, code}, true
+					}
+					differ = differ || day != first.day
 				}
 			}
 			return false
 		})
 	}
 	switch {
-	case len(readings) == 0 && incomplete:
+	case !found && incomplete:
 		return fail(ProblemIncomplete)
-	case len(readings) == 0:
+	case !found:
 		return fail(ProblemDate)
-	case incomplete || slices.ContainsFunc(readings, func(o reading) bool { return o.day != readings[0].day }):
+	case incomplete || differ:
 		return fail(ProblemIncomplete)
 	}
-	g := readings[0]
+	g := first
 	era, eraYear, _ := eraOf(x.cal, g.day, g.year)
 	r.Valid = true
 	r.Style = gen.NewOptParsedCalendarDateStyle(gen.ParsedCalendarDateStyle([]string{"full", "long", "medium", "short"}[g.style]))

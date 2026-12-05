@@ -46,48 +46,53 @@ var (
 // (״) before the last of several, thousands first with a geresh, whole thousands from 3000 as a number of
 // thousands (ICU 78.3 writes 5000 as ה׳ אלפים); ok is false outside that range.
 func hebrewNumeral(n int) (string, bool) {
+	b, ok := appendHebrewNumeral(nil, n)
+	return string(b), ok
+}
+
+func appendHebrewNumeral(b []byte, n int) ([]byte, bool) {
 	if s, ok := hebrewSpecial[n]; ok {
-		return s, true
+		return append(b, s...), true
 	}
 	switch {
 	case n < 1 || n > 999999:
-		return "", false
+		return b, false
 	case n == 1000:
-		return "אלף", true
+		return append(b, "אלף"...), true
 	case n == 2000:
-		return "אלפיים", true
+		return append(b, "אלפיים"...), true
 	case n%1000 == 0:
-		s, _ := hebrewNumeral(n / 1000)
-		return s + " אלפים", true
+		b, _ = appendHebrewNumeral(b, n/1000)
+		return append(b, " אלפים"...), true
 	case n > 1000:
 		k := n / 1000
-		thousands, _ := hebrewNumeral(k)
+		b, _ = appendHebrewNumeral(b, k)
 		// CLDR 48.0.0 RBNF %%hebrew-thousands adds a geresh to 10 to 400 unless they are whole tens or hundreds, and to all
 		// above.
 		if k >= 10 && (k > 400 || k%10 != 0 && k < 100 || k%100 != 0 && k >= 100) {
-			thousands += "׳"
+			b = append(b, "׳"...)
 		}
-		rest, _ := hebrewNumeral(n % 1000)
-		return thousands + rest, true
+		return appendHebrewNumeral(b, n%1000)
 	}
 	hundreds, rest := hebrewHundreds[n/100], n%100
-	var letters string
+	if rest == 15 || rest == 16 {
+		return append(append(b, hundreds...), hebrewSpecial[rest]...), true
+	}
+	var buf [16]byte
+	letters := append(buf[:0], hundreds...)
 	switch {
-	case rest == 15 || rest == 16:
-		return hundreds + hebrewSpecial[rest], true
-	case rest == 0:
-		letters = hundreds
 	case rest == 80 && hundreds != "":
 		// CLDR 48.0.0 RBNF %%hebrew-0-99 writes a final pe for 80 after hundreds.
-		letters = hundreds + "ף"
-	default:
-		letters = hundreds + hebrewTens[rest/10] + hebrewUnits[rest%10]
+		letters = append(letters, "ף"...)
+	case rest != 0:
+		letters = append(append(letters, hebrewTens[rest/10]...), hebrewUnits[rest%10]...)
 	}
-	r := []rune(letters)
-	if len(r) == 1 {
-		return letters + "׳", true
+	// Every Hebrew letter takes two bytes in UTF-8 (U+05D0 to U+05EA, https://www.unicode.org/charts/PDF/U0590.pdf).
+	if len(letters) == 2 {
+		return append(append(b, letters...), "׳"...), true
 	}
-	return string(r[:len(r)-1]) + "״" + string(r[len(r)-1]), true
+	last := len(letters) - 2
+	return append(append(append(b, letters[:last]...), "״"...), letters[last:]...), true
 }
 
 var romanLower = func() func(int) string {
