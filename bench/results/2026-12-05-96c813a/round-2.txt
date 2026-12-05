@@ -1,0 +1,21 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 96c813a; 2026-12-05T16:39:34Z
+# parts: 公共假日, 交易日; load: false; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/公共假日/c0-12              	  249260	        32.00 B/value	         2.000 allocs/value	       427.7 cpu-ns/value	       416.1 ns/value
+BenchmarkCheck/公共假日/c0-12              	  254126	        32.00 B/value	         2.000 allocs/value	       435.6 cpu-ns/value	       425.2 ns/value
+BenchmarkCheck/公共假日/c0-12              	  238136	        32.00 B/value	         2.000 allocs/value	       438.9 cpu-ns/value	       427.6 ns/value
+BenchmarkCheck/公共假日/c0-12              	  255204	        32.00 B/value	         2.000 allocs/value	       438.8 cpu-ns/value	       428.2 ns/value
+BenchmarkCheck/公共假日/c0-12              	  241874	        32.00 B/value	         2.000 allocs/value	       443.1 cpu-ns/value	       432.3 ns/value
+BenchmarkCheck/交易日/c0-12               	 1000364	        32.00 B/value	         2.000 allocs/value	       308.8 cpu-ns/value	       298.4 ns/value
+BenchmarkCheck/交易日/c0-12               	  993652	        32.00 B/value	         2.000 allocs/value	       304.4 cpu-ns/value	       293.5 ns/value
+BenchmarkCheck/交易日/c0-12               	  975106	        32.00 B/value	         2.000 allocs/value	       310.3 cpu-ns/value	       299.1 ns/value
+BenchmarkCheck/交易日/c0-12               	 1000724	        32.00 B/value	         2.000 allocs/value	       309.6 cpu-ns/value	       299.0 ns/value
+BenchmarkCheck/交易日/c0-12               	  867116	        32.00 B/value	         2.000 allocs/value	       307.8 cpu-ns/value	       296.8 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	23.351s
+# other programs used 1.54 cores during the round
