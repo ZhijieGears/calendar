@@ -1,0 +1,30 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit b5165b3; 2026-12-05T16:26:31Z
+# parts: 重复规则展开; load: false; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/重复规则展开/c0-12                  	    1450	      3153 B/value	        46.50 allocs/value	     15853 cpu-ns/value	     13930 ns/value
+BenchmarkCheck/重复规则展开/c0-12                  	    1527	      2662 B/value	        43.02 allocs/value	     15201 cpu-ns/value	     13463 ns/value
+BenchmarkCheck/重复规则展开/c0-12                  	    1737	      2662 B/value	        43.02 allocs/value	     14682 cpu-ns/value	     12968 ns/value
+BenchmarkCheck/重复规则展开/c0-12                  	    1627	      2662 B/value	        43.02 allocs/value	     15083 cpu-ns/value	     13380 ns/value
+BenchmarkCheck/重复规则展开/c0-12                  	    1717	      2662 B/value	        43.02 allocs/value	     15159 cpu-ns/value	     13452 ns/value
+BenchmarkCheck/重复规则展开/c1-12                  	      15	   5404786 B/value	      3575 allocs/value	   3451805 cpu-ns/value	   1242661 ns/value
+BenchmarkCheck/重复规则展开/c1-12                  	      15	   5404778 B/value	      3575 allocs/value	   3500474 cpu-ns/value	   1256855 ns/value
+BenchmarkCheck/重复规则展开/c1-12                  	      16	   5404776 B/value	      3575 allocs/value	   3533577 cpu-ns/value	   1247871 ns/value
+BenchmarkCheck/重复规则展开/c1-12                  	      18	   5404778 B/value	      3575 allocs/value	   3461589 cpu-ns/value	   1223017 ns/value
+BenchmarkCheck/重复规则展开/c1-12                  	      16	   5404781 B/value	      3575 allocs/value	   3505332 cpu-ns/value	   1257432 ns/value
+BenchmarkCheck/重复规则展开/c2-12                  	    1071	     21770 B/value	       150.8 allocs/value	     35459 cpu-ns/value	     21272 ns/value
+BenchmarkCheck/重复规则展开/c2-12                  	    1062	     21814 B/value	       150.9 allocs/value	     35522 cpu-ns/value	     20557 ns/value
+BenchmarkCheck/重复规则展开/c2-12                  	    1000	     21795 B/value	       150.9 allocs/value	     34477 cpu-ns/value	     20492 ns/value
+BenchmarkCheck/重复规则展开/c2-12                  	    1167	     21798 B/value	       150.9 allocs/value	     34996 cpu-ns/value	     20318 ns/value
+BenchmarkCheck/重复规则展开/c2-12                  	    1072	     21804 B/value	       150.9 allocs/value	     35389 cpu-ns/value	     20928 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	17.588s
+footprint baseline heap_bytes 787656
+footprint own heap_bytes 1207800
+footprint rrule-go heap_bytes 837848
+footprint stephens-rrule heap_bytes 821968
+# other programs used 1.59 cores during the round
