@@ -1,0 +1,24 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 3420389; 2026-12-05T05:05:59Z
+# parts: 朝鲜历; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/朝鲜历/c0-12            	     996	        48.02 B/value	         4.000 allocs/value	       267.6 cpu-ns/value	       240.1 ns/value
+BenchmarkCheck/朝鲜历/c0-12            	     966	        48.02 B/value	         4.000 allocs/value	       270.2 cpu-ns/value	       242.4 ns/value
+BenchmarkCheck/朝鲜历/c0-12            	     975	        48.02 B/value	         4.000 allocs/value	       273.7 cpu-ns/value	       245.4 ns/value
+BenchmarkCheck/朝鲜历/c0-12            	    1008	        48.02 B/value	         4.000 allocs/value	       266.7 cpu-ns/value	       238.4 ns/value
+BenchmarkCheck/朝鲜历/c0-12            	     956	        48.02 B/value	         4.000 allocs/value	       268.6 cpu-ns/value	       240.9 ns/value
+BenchmarkCheck/朝鲜历/c1-12            	      94	        36.01 B/value	         2.999 allocs/value	      2509 cpu-ns/value	      2480 ns/value
+BenchmarkCheck/朝鲜历/c1-12            	      92	        36.00 B/value	         2.999 allocs/value	      2526 cpu-ns/value	      2503 ns/value
+BenchmarkCheck/朝鲜历/c1-12            	      92	        36.00 B/value	         2.999 allocs/value	      2566 cpu-ns/value	      2541 ns/value
+BenchmarkCheck/朝鲜历/c1-12            	      93	        36.01 B/value	         2.999 allocs/value	      2569 cpu-ns/value	      2538 ns/value
+BenchmarkCheck/朝鲜历/c1-12            	      96	        36.01 B/value	         2.999 allocs/value	      2536 cpu-ns/value	      2508 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	11.712s
+footprint baseline heap_bytes 795528
+footprint own heap_bytes 1212512
+footprint go-klc heap_bytes 789840
+# other programs used 1.22 cores during the round (limit 12.00)
