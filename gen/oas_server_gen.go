@@ -67,6 +67,20 @@ type Handler interface {
 	//
 	// POST /shifts/expand
 	ExpandShifts(ctx context.Context, req *ShiftRequest) (*ExpandShiftsOK, error)
+	// FormatCalendarDate implements formatCalendarDate operation.
+	//
+	// Writes each date in the calendar with the full, long, medium or short date format of the locale,
+	// from the calendar-text data package (CLDR, the patterns, names and numbering systems of each locale
+	// and calendar). The text is what ICU 78 writes with the same CLDR release (Intl.DateTimeFormat with
+	// dateStyle) for the same calendar date, but for the short coptic and ethiopic formats of zh-Hans-HK,
+	// zh-Hans-MO and zh-Hans-SG, which follow CLDR's own resolution (the locale's generic pattern) where
+	// ICU takes zh's. The locale is a BCP 47 tag whose extensions and variants are not read; without data
+	// for it, likely subtags are added and parents taken as UTS #35 part 1 section 4.4 does (zh-TW reads
+	// zh-Hant, en-AU reads en-001 for what it lacks), down to root (und). Calendars and ranges are those
+	// of toCalendarDate, except that japanese text starts on 1873-01-01 (the eras the Gear counts in).
+	//
+	// POST /calendar-text/format
+	FormatCalendarDate(ctx context.Context, req *FormatCalendarDateRequest) (*FormatCalendarDateOK, error)
 	// FromCalendarDate implements fromCalendarDate operation.
 	//
 	// The calendars and ranges of toCalendarDate.
@@ -88,6 +102,16 @@ type Handler interface {
 	//
 	// POST /vcard/from-jcard
 	GenerateVCard(ctx context.Context, req *JCalRequest) (*GenerateVCardOK, error)
+	// ParseCalendarDate implements parseCalendarDate operation.
+	//
+	// Reads text written in any of the four date formats of the locale for the calendar (what
+	// formatCalendarDate writes). Names are compared without regard to case, any space for any space;
+	// marks of text direction may be left out. A year the text does not fix is not guessed: a two-digit
+	// year, a Chinese year given only by its place in the 60-year cycle, or a text two of the formats read
+	// as different dates, is incomplete.
+	//
+	// POST /calendar-text/parse
+	ParseCalendarDate(ctx context.Context, req *ParseCalendarDateRequest) (*ParseCalendarDateOK, error)
 	// ParseICalendar implements parseICalendar operation.
 	//
 	// Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF

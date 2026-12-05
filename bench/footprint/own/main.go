@@ -6,13 +6,22 @@ import (
 	"github.com/ZhijieGears/calendar/gen"
 	"github.com/ZhijieGears/calendar/ops"
 
-	"github.com/ZhijieGears/calendar/bench/tzpack"
+	"github.com/ZhijieGears/calendar/bench/packs"
 
 	"github.com/ZhijieGears/calendar/bench/footprint/measure"
 )
 
 func main() {
-	zones := tzpack.Open("..")
+	zones := packs.Zones("..")
+	texts := packs.Texts("..")
+	var textContexts []ops.TextContext
+	for _, c := range [][2]string{{"hebrew", "he"}, {"chinese", "zh"}, {"japanese", "ja"}, {"persian", "fa"}, {"islamic-umalqura", "ar-SA"}} {
+		x, err := texts.Context(gen.Calendar(c[0]), c[1])
+		if err != nil {
+			panic(err)
+		}
+		textContexts = append(textContexts, x)
+	}
 	conversion := ops.NewZoneConversion(zones, &gen.ConvertTimeZoneRequest{From: gen.NewOptString("Europe/Madrid"), To: "Asia/Shanghai"})
 	rules := ops.NewPeriodRules(&gen.PeriodRequest{Unit: gen.PeriodRequestUnitFiscalQuarter})
 	add := gen.AddRequest{Unit: gen.AddRequestUnitBusinessDay, Amount: 3}
@@ -45,5 +54,8 @@ func main() {
 		}
 		ops.ExpandRecurrence(zones, gen.Recurrence{Recurrence: "DTSTART;TZID=Europe/Madrid:" + strings.ReplaceAll(v, "-", "") + "T100000\nRRULE:FREQ=WEEKLY;COUNT=10"})
 		ops.ConvertTimeZone(conversion, v+"T02:30:00")
+		for _, x := range textContexts {
+			ops.ParseCalendarDate(x, ops.FormatCalendarDate(x, gen.FormatCalendarDateRequestStyleLong, v).Text.Value)
+		}
 	})
 }

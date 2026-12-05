@@ -1,0 +1,1990 @@
+{
+ "operation": "formatCalendarDate",
+ "note": "Expected text from ICU 78.3 (Node 24.21.0 Intl.DateTimeFormat with dateStyle, time zone UTC) over CLDR 48, the release the calendar-text package is built from: every calendar in English and a locale of its own, each style; eras before and after their starts, Japanese gannen (jpanyear), Hebrew numerals in he (hebr: 15 and 16, Adar I and Adar II, the thousands ICU drops from 5001 to 5999 and writes elsewhere), Chinese leap months and day names (hanidays, hanidec in ja), Lower Roman months in haw (romanlow), native digits and minus signs; tags that reach their data through likely subtags or a shorter tag (zh-TW, zh-CN, ja-JP, he-IL, fa-IR, ar-MA); Japanese before 1873, an impossible date, an empty value and a year past 9999.",
+ "cases": [
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, December 5, 2569 BE"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "December 5, 2569 BE"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Dec 5, 2569 BE"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "12/5/2569 BE"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "th",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "วันเสาร์ที่ 5 ธันวาคม พ.ศ. 2569"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "th",
+    "style": "full"
+   },
+   "value": "1949-10-01",
+   "valid": true,
+   "problems": [],
+   "text": "วันเสาร์ที่ 1 ตุลาคม พ.ศ. 2492"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "th",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "5 ธันวาคม 2569"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "th",
+    "style": "long"
+   },
+   "value": "1949-10-01",
+   "valid": true,
+   "problems": [],
+   "text": "1 ตุลาคม 2492"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "th",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "5 ธ.ค. 2569"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "th",
+    "style": "medium"
+   },
+   "value": "1949-10-01",
+   "valid": true,
+   "problems": [],
+   "text": "1 ต.ค. 2492"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "th",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "5/12/69"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "th",
+    "style": "short"
+   },
+   "value": "1949-10-01",
+   "valid": true,
+   "problems": [],
+   "text": "1/10/92"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "haw",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "5 Kek. 2569 BE"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, December 5, 115 Minguo"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "December 5, 115 Minguo"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Dec 5, 115 Minguo"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "12/5/115 Minguo"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "民國115年12月5日 星期六"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "full"
+   },
+   "value": "1912-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "民國1年1月1日 星期一"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "民國115年12月5日"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "long"
+   },
+   "value": "1912-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "民國1年1月1日"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "民國115年12月5日"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "medium"
+   },
+   "value": "1912-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "民國1年1月1日"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "民國115/12/5"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "short"
+   },
+   "value": "1912-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "民國1/1/1"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "long"
+   },
+   "value": "1911-12-31",
+   "valid": true,
+   "problems": [],
+   "text": "民國前1年12月31日"
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-Hant",
+    "style": "long"
+   },
+   "value": "1900-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "民國前12年1月1日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, December 5, 8 Reiwa"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "December 5, 8 Reiwa"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Dec 5, 8 Reiwa"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "12/5/8 R"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "令和8年12月5日土曜日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "full"
+   },
+   "value": "2019-05-01",
+   "valid": true,
+   "problems": [],
+   "text": "令和元年5月1日水曜日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "令和8年12月5日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "2019-05-01",
+   "valid": true,
+   "problems": [],
+   "text": "令和元年5月1日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "令和8年12月5日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "medium"
+   },
+   "value": "2019-05-01",
+   "valid": true,
+   "problems": [],
+   "text": "令和元年5月1日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "R8/12/5"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "short"
+   },
+   "value": "2019-05-01",
+   "valid": true,
+   "problems": [],
+   "text": "R1/5/1"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "2019-04-30",
+   "valid": true,
+   "problems": [],
+   "text": "平成31年4月30日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "1989-01-07",
+   "valid": true,
+   "problems": [],
+   "text": "昭和64年1月7日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "1989-01-08",
+   "valid": true,
+   "problems": [],
+   "text": "平成元年1月8日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "1926-12-25",
+   "valid": true,
+   "problems": [],
+   "text": "昭和元年12月25日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "1912-07-30",
+   "valid": true,
+   "problems": [],
+   "text": "大正元年7月30日"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "1873-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "明治6年1月1日"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, Hator 26, 1743 AM"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Hator 26, 1743 AM"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Hator 26, 1743 AM"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "3/26/1743 AM"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "0284-08-29",
+   "valid": true,
+   "problems": [],
+   "text": "Tout 1, 1 AM"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "0005-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "Toba 8, 280 "
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "ar-EG",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "السبت، ٢٦ هاتور ١٧٤٣ AM"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "ar-EG",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٦ هاتور ١٧٤٣ AM"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "ar-EG",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٦‏/٠٣‏/١٧٤٣ AM"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "ar-EG",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٦‏/٣‏/١٧٤٣ AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, Hedar 26, 2019 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Hedar 26, 2019 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Hedar 26, 2019 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "3/26/2019 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "0008-08-27",
+   "valid": true,
+   "problems": [],
+   "text": "Meskerem 1, 1 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "0005-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "Ter 8, 5497 AA"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "am",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "ቅዳሜ፣ 26 ኅዳር 2019 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "am",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "26 ኅዳር 2019 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "am",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "26 ኅዳር 2019 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "am",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "26/03/2019 AM"
+  },
+  {
+   "params": {
+    "calendar": "ethioaa",
+    "locale": "am",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "ቅዳሜ፣ 26 ኅዳር 7519 AA"
+  },
+  {
+   "params": {
+    "calendar": "ethioaa",
+    "locale": "am",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "26 ኅዳር 7519 AA"
+  },
+  {
+   "params": {
+    "calendar": "ethioaa",
+    "locale": "am",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "26 ኅዳር 7519 AA"
+  },
+  {
+   "params": {
+    "calendar": "ethioaa",
+    "locale": "am",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "26/03/7519 AA"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, Agrahayana 14, 1948 Śaka"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Agrahayana 14, 1948 Śaka"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Agrahayana 14, 1948 Śaka"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "9/14/1948 Śaka"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "hi",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "शनिवार, 14 अग्रहायण 1948 शक"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "hi",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "14 अग्रहायण 1948 शक"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "hi",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "14 अग्रहायण 1948 शक"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "hi",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "14/9/1948 शक"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "ar",
+    "style": "long"
+   },
+   "value": "0005-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "11 Pausa ‎-74 Śaka"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, Jumada II 24, 1448 AH"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Jumada II 24, 1448 AH"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Jum. II 24, 1448 AH"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "6/24/1448 AH"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "ar",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "السبت، 24 جمادى الآخرة 1448 هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "ar",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "24 جمادى الآخرة 1448 هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "ar",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "24 جمادى الآخرة 1448 هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "ar",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "24‏/6‏/1448 هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-tbla",
+    "locale": "ar-SA",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "السبت، ٢٥ جمادى الآخرة ١٤٤٨ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-tbla",
+    "locale": "ar-SA",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-tbla",
+    "locale": "ar-SA",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-tbla",
+    "locale": "ar-SA",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٥‏/٦‏/١٤٤٨ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, Jumada II 25, 1448 AH"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Jumada II 25, 1448 AH"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Jum. II 25, 1448 AH"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "6/25/1448 AH"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "ar-SA",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "السبت، ٢٥ جمادى الآخرة ١٤٤٨ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "ar-SA",
+    "style": "full"
+   },
+   "value": "2025-03-01",
+   "valid": true,
+   "problems": [],
+   "text": "السبت، ١ رمضان ١٤٤٦ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "ar-SA",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "ar-SA",
+    "style": "long"
+   },
+   "value": "2025-03-01",
+   "valid": true,
+   "problems": [],
+   "text": "١ رمضان ١٤٤٦ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "ar-SA",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "ar-SA",
+    "style": "medium"
+   },
+   "value": "2025-03-01",
+   "valid": true,
+   "problems": [],
+   "text": "١ رمضان ١٤٤٦ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "ar-SA",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "٢٥‏/٦‏/١٤٤٨ هـ"
+  },
+  {
+   "params": {
+    "calendar": "islamic-umalqura",
+    "locale": "ar-SA",
+    "style": "short"
+   },
+   "value": "2025-03-01",
+   "valid": true,
+   "problems": [],
+   "text": "١‏/٩‏/١٤٤٦ هـ"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, Azar 14, 1405 AP"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Azar 14, 1405 AP"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Azar 14, 1405 AP"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "9/14/1405 AP"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "۱۴۰۵ آذر ۱۴, شنبه"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "full"
+   },
+   "value": "2025-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "۱۴۰۴ فروردین ۱, جمعه"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "۱۴ آذر ۱۴۰۵"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "long"
+   },
+   "value": "2025-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "۱ فروردین ۱۴۰۴"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "۱۴ آذر ۱۴۰۵"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "medium"
+   },
+   "value": "2025-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "۱ فروردین ۱۴۰۴"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "۱۴۰۵/۹/۱۴"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "short"
+   },
+   "value": "2025-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "۱۴۰۴/۱/۱"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, 25 Kislev 5787"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2024-02-10",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, 1 Adar I 5784"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2024-03-11",
+   "valid": true,
+   "problems": [],
+   "text": "Monday, 1 Adar II 5784"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "25 Kislev 5787"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2024-02-10",
+   "valid": true,
+   "problems": [],
+   "text": "1 Adar I 5784"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2024-03-11",
+   "valid": true,
+   "problems": [],
+   "text": "1 Adar II 5784"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "25 Kislev 5787"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2024-02-10",
+   "valid": true,
+   "problems": [],
+   "text": "1 Adar I 5784"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2024-03-11",
+   "valid": true,
+   "problems": [],
+   "text": "1 Adar II 5784"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "25 Kislev 5787"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2024-02-10",
+   "valid": true,
+   "problems": [],
+   "text": "1 Adar I 5784"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2024-03-11",
+   "valid": true,
+   "problems": [],
+   "text": "1 Adar II 5784"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "יום שבת, כ״ה בכסלו תשפ״ז"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "כ״ה בכסלו תשפ״ז"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "כ״ה בכסלו תשפ״ז"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "כ״ה בכסלו תשפ״ז"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2024-02-10",
+   "valid": true,
+   "problems": [],
+   "text": "א׳ באדר א׳ תשפ״ד"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2024-03-11",
+   "valid": true,
+   "problems": [],
+   "text": "א׳ באדר ב׳ תשפ״ד"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2024-04-23",
+   "valid": true,
+   "problems": [],
+   "text": "ט״ו בניסן תשפ״ד"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2024-04-24",
+   "valid": true,
+   "problems": [],
+   "text": "ט״ז בניסן תשפ״ד"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "1239-09-01",
+   "valid": true,
+   "problems": [],
+   "text": "כ״ג באלול ד׳תתקצ״ט"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "1240-09-05",
+   "valid": true,
+   "problems": [],
+   "text": "י׳ באלול ה׳ אלפים"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "1240-09-25",
+   "valid": true,
+   "problems": [],
+   "text": "א׳ בתשרי א׳"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2240-09-01",
+   "valid": true,
+   "problems": [],
+   "text": "י״ד באלול ו׳ אלפים"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2240-10-01",
+   "valid": true,
+   "problems": [],
+   "text": "ט״ו בתשרי ו׳א׳"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "3000-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "ב׳ בטבת ו׳תש״ס"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "medium"
+   },
+   "value": "2024-02-10",
+   "valid": true,
+   "problems": [],
+   "text": "א׳ באדר א׳ תשפ״ד"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "medium"
+   },
+   "value": "2024-03-11",
+   "valid": true,
+   "problems": [],
+   "text": "א׳ באדר ב׳ תשפ״ד"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Saturday, Tenth Month 27, 2026(bing-wu)"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "en",
+    "style": "full"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "Wednesday, Second Monthbis 1, 2023(gui-mao)"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Tenth Month 27, 2026(bing-wu)"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "Second Monthbis 1, 2023(gui-mao)"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "Mo10 27, 2026"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "en",
+    "style": "medium"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "Mo2bis 1, 2023"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "10/27/2026"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "en",
+    "style": "short"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "2bis/1/2023"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年十月廿七星期六"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "full"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "2023癸卯年闰二月初一星期三"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年十月廿七"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "2023癸卯年闰二月初一"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "2026年十月廿七"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "medium"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "2023年闰二月初一"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "2026/10/27"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "short"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "2023/闰2/1"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2026-11-20",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年十月十二"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2026-11-29",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年十月廿一"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2026-12-14",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年十一月初六"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2026-12-17",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年十一月初九"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2027-01-07",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年十一月三十"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh",
+    "style": "long"
+   },
+   "value": "2027-01-20",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年腊月十三"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "ja",
+    "style": "full"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "丙午年十月二七日土曜日"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "丙午年十月二七日"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "ja",
+    "style": "medium"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "丙午年十月二七日"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "ja",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "丙午-10-27"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh-Hant",
+    "style": "long"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "2023癸卯年閏二月初一"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "bs",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "27.10.43."
+  },
+  {
+   "params": {
+    "calendar": "roc",
+    "locale": "zh-TW",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "民國115年12月5日"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "zh-CN",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "2026丙午年十月廿七"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja-JP",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "令和8年12月5日"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he-IL",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "כ״ה בכסלו תשפ״ז"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa-IR",
+    "style": "long"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "۱۴ آذر ۱۴۰۵"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "ar-MA",
+    "style": "short"
+   },
+   "value": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "text": "24‏/6‏/1448 هـ"
+  },
+  {
+   "params": {
+    "calendar": "japanese",
+    "locale": "ja",
+    "style": "long"
+   },
+   "value": "1872-12-31",
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "long"
+   },
+   "value": "2026-02-30",
+   "valid": false,
+   "problems": [
+    "date"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "long"
+   },
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "fa",
+    "style": "long"
+   },
+   "value": "10000-01-01",
+   "valid": false,
+   "problems": [
+    "date"
+   ]
+  }
+ ]
+}

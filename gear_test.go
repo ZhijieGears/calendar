@@ -19,19 +19,39 @@ import (
 	"github.com/ZhijieGears/calendar/data"
 )
 
-func dataDir(t *testing.T) string {
-	t.Helper()
-	t.Setenv("XDG_CACHE_HOME", t.TempDir())
-	dir := t.TempDir()
-	if err := build.Run(Manifest, data.Recipes, []string{"build", "tzdb", filepath.Join("tests", "data", "tz"), dir}, io.Discard); err != nil {
-		t.Fatal(err)
-	}
-	return dir
+var dataDir string
+
+var packageSources = map[string]string{
+	"tzdb":          filepath.Join("tests", "data", "tz"),
+	"calendar-text": filepath.Join("data", "calendar-text", "sources"),
+}
+
+func TestMain(m *testing.M) {
+	os.Exit(func() int {
+		cache, err := os.MkdirTemp("", "calendar-cache")
+		if err != nil {
+			panic(err)
+		}
+		defer func() { _ = os.RemoveAll(cache) }()
+		if err := os.Setenv("XDG_CACHE_HOME", cache); err != nil {
+			panic(err)
+		}
+		if dataDir, err = os.MkdirTemp("", "calendar-data"); err != nil {
+			panic(err)
+		}
+		defer func() { _ = os.RemoveAll(dataDir) }()
+		for name, src := range packageSources {
+			if err := build.Run(Manifest, data.Recipes, []string{"build", name, src, dataDir}, io.Discard); err != nil {
+				panic(err)
+			}
+		}
+		return m.Run()
+	}())
 }
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	return serverWith(t, dataDir(t))
+	return serverWith(t, dataDir)
 }
 
 func serverWith(t *testing.T, dir string) *httptest.Server {
@@ -228,12 +248,20 @@ func TestManifest(t *testing.T) {
 	}
 }
 
-func TestWithoutTimeZoneData(t *testing.T) {
+func TestCalendarTextPackageIsTheReleasedOne(t *testing.T) {
+	if err := build.Run(Manifest, data.Recipes, []string{"release", "calendar-text", filepath.Join(dataDir, "calendar-text.gpk")}, io.Discard); err != nil {
+		t.Error(err)
+	}
+}
+
+func TestWithoutData(t *testing.T) {
 	s := serverWith(t, t.TempDir())
 	for path, body := range map[string]any{
 		"/time-zones/convert":    map[string]any{"from": "Europe/Madrid", "to": "UTC", "values": []string{"2026-01-01T10:00:00"}},
 		"/recurrence/expand":     map[string]any{"values": []any{map[string]any{"recurrence": "DTSTART:20260101T090000"}}},
 		"/relative-time/resolve": map[string]any{"language": "zh", "reference": "2026-12-02T10:15:00", "time_zone": "Asia/Shanghai", "values": []string{"明天"}},
+		"/calendar-text/format":  map[string]any{"calendar": "hebrew", "locale": "he", "style": "long", "values": []string{"2026-12-05"}},
+		"/calendar-text/parse":   map[string]any{"calendar": "hebrew", "locale": "he", "values": []string{"ה׳ בכסלו תשפ״ז"}},
 	} {
 		code, _, b := post(t, s.URL+path, body)
 		if code != 503 || !strings.Contains(string(b), gearkit.CodeDataMissing) {
@@ -243,5 +271,30 @@ func TestWithoutTimeZoneData(t *testing.T) {
 	code, _, _ := post(t, s.URL+"/solar-terms", map[string]any{"values": []int{2026}})
 	if code != 200 {
 		t.Errorf("solar terms without data: %d", code)
+	}
+}
+
+func TestCalendarTextLocale(t *testing.T) {
+	s := testServer(t)
+	// UTS #35 part 1 section 4.4: likely subtags before a shorter tag, the likely script left out as CLDR names its
+	// locales, parentLocales, extensions and variants left out, root last.
+	for tag, want := range map[string]string{
+		"zh-TW":        "zh-Hant",
+		"zh-Hans-CN":   "zh",
+		"zh-HK":        "zh-Hant-HK",
+		"ja-JP":        "ja",
+		"en-AU":        "en-AU",
+		"en-Latn-AU":   "en-AU",
+		"sr-ME":        "sr-Latn-ME",
+		"de_CH":        "de-CH",
+		"de-CH-1996":   "de-CH",
+		"ar-u-nu-latn": "ar",
+		"xx":           "und",
+	} {
+		code, _, body := post(t, s.URL+"/calendar-text/format", map[string]any{"calendar": "persian", "locale": tag, "style": "long", "values": []string{"2026-12-05"}})
+		var got struct{ Locale string }
+		if err := json.Unmarshal(body, &got); code != 200 || err != nil || got.Locale != want {
+			t.Errorf("%s: %d %s, want locale %s", tag, code, body, want)
+		}
 	}
 }

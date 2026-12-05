@@ -1,7 +1,42 @@
 package data
 
-import "github.com/ZhijieGears/gearkit/go/datapack/build"
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/gearkit/go/datapack/build"
+)
 
 var Recipes = map[string]build.Recipe{
-	"tzdb": tzdb,
+	"tzdb":          tzdb,
+	"calendar-text": calendarText,
+}
+
+func Pack(table, dir string) ([]byte, error) {
+	r, ok := Recipes[table]
+	if !ok {
+		return nil, fmt.Errorf("no recipe for %s", table)
+	}
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = root.Close() }()
+	j, err := root.ReadFile("sources.json")
+	if err != nil {
+		return nil, err
+	}
+	var recorded []datapack.Source
+	if err := json.Unmarshal(j, &recorded); err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Join(dir, "sources.json"), err)
+	}
+	meta, rows, err := r.Build(root, recorded)
+	if err != nil {
+		return nil, err
+	}
+	meta.Name, meta.Snapshot = table, r.Snapshot
+	return datapack.Build(meta, rows)
 }

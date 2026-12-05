@@ -18,6 +18,7 @@ var Manifest []byte
 type Gear struct {
 	tables *datapack.Set
 	zones  *ops.TimeZones
+	texts  *ops.CalendarTexts
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -30,6 +31,11 @@ func New(dataDir string) (*Gear, error) {
 	g := &Gear{tables: s}
 	if p, err := s.Get("tzdb"); err == nil {
 		g.zones = ops.NewTimeZones(p)
+	}
+	if p, err := s.Get("calendar-text"); err == nil {
+		if g.texts, err = ops.NewCalendarTexts(p); err != nil {
+			return nil, err
+		}
 	}
 	return g, nil
 }
@@ -139,6 +145,44 @@ func (g *Gear) ConvertTimeZone(_ context.Context, req *gen.ConvertTimeZoneReques
 	return &gen.ConvertTimeZoneOK{Release: zones.Release(), Results: each(req.Values, func(v string) gen.ConvertTimeZoneResult {
 		return ops.ConvertTimeZone(c, v)
 	})}, nil
+}
+
+func (g *Gear) calendarTexts() (*ops.CalendarTexts, error) {
+	if g.texts == nil {
+		_, err := g.tables.Get("calendar-text")
+		return nil, err
+	}
+	return g.texts, nil
+}
+
+func (g *Gear) FormatCalendarDate(_ context.Context, req *gen.FormatCalendarDateRequest) (*gen.FormatCalendarDateOK, error) {
+	texts, err := g.calendarTexts()
+	if err != nil {
+		return nil, err
+	}
+	x, err := texts.Context(req.Calendar, string(req.Locale))
+	if err != nil {
+		return nil, err
+	}
+	out := &gen.FormatCalendarDateOK{Locale: x.Locale(), Results: each(req.Values, func(v string) gen.CalendarTextResult {
+		return ops.FormatCalendarDate(x, req.Style, v)
+	})}
+	return out, nil
+}
+
+func (g *Gear) ParseCalendarDate(_ context.Context, req *gen.ParseCalendarDateRequest) (*gen.ParseCalendarDateOK, error) {
+	texts, err := g.calendarTexts()
+	if err != nil {
+		return nil, err
+	}
+	x, err := texts.Context(req.Calendar, string(req.Locale))
+	if err != nil {
+		return nil, err
+	}
+	out := &gen.ParseCalendarDateOK{Locale: x.Locale(), Results: each(req.Values, func(v string) gen.ParsedCalendarDate {
+		return ops.ParseCalendarDate(x, v)
+	})}
+	return out, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

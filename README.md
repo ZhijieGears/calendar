@@ -32,7 +32,7 @@
 
 香港天文台与按天文算法现算的库只在少数几天上不同（2057 年九月初一；1912、1913、1917、1927、1928、1979 年各一个节气），都是朔或交节的时刻在午夜前后；这里一律照香港天文台的表；紫金山天文台（GB/T 33661-2017 的起草单位）的《中国天文年历》每年只载当年，网上找不到这些年份的数据，这几天还没有与它核对。
 
-不用模型、基础服务或别的 Gear；数据包只有下面的时区库。农历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
+不用模型、基础服务或别的 Gear；数据包有两个：下面的时区库 `tzdb` 与日期文本 `calendar-text`。农历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
 
 ## 账期与周期
 
@@ -46,6 +46,19 @@
 
 - `expandRecurrence`：展开一组 iCalendar 的重复规则（RFC 5545 的 `DTSTART`、`RRULE`、`RDATE`、`EXDATE` 内容行）。带 `TZID` 的按当地时间展开：每周一 10:00 跨过夏令时还是 10:00；当天不存在的时刻往后挪一个跳变的长度，出现两次的取第一次（RFC 5545 第 3.3.5 节）。`DTSTART` 总是第一次，也计入 `COUNT`。`from`、`to` 是 `DTSTART` 时区里的当地时间；最多给 `limit` 个，还有更多时 `more` 为真。
 - `expandShifts`：一个循环的班次代码（`D`、`N`、空串……由调用方定）从锚定日起排到每一天，锚定日以前也按同一个循环倒推。
+
+## 日期文本
+
+- `formatCalendarDate`：公历日期按一个语言区域（BCP 47）的 full、long、medium 或 short 格式写成某个历法的日期文本，如 `2026丙午年十月廿七`、`令和元年5月1日`、`כ״ה בכסלו תשפ״ז`。
+- `parseCalendarDate`：读回这样的文本，给出历法的年、纪元、月份代码、日与公历日期，并注明是哪种格式。名字不分大小写，任何空白相当，文字方向标记可有可无。年份定不下来的不猜，报 `incomplete`：两位数的年、只有干支的农历年，以及两种格式读成不同日子的文本（ca 的 `5/5/16 AM` 在 medium 是 16 年，在 short 是不知世纪的两位年）。
+
+格式、月名、星期、纪元、干支与数字都来自数据包 `calendar-text`。它由 `data/` 的配方从 cldr-json 48.0.0 的 npm 包（Unicode License v3）构建，只留格式用到的名字，766 个语言区域、13 种历法共约 1.2 MB；没有装它时这两个操作报 `data_missing`（503）。语言区域照 UTS #35 第 1 部分第 4.4 节回退：先补全可能的子标签，再找父区域，最后是 root（`zh-TW` 用 `zh-Hant`，`xx` 用 root）；扩展与变体不读。算法数字照 CLDR RBNF 自己写，包括希伯来字母数字（5001–5999 年省去千位，与 ICU 一样）、农历的日（`初一`、`廿七`）、日本的元年与小写罗马数字。
+
+与 ICU 78.3 比对过：641 个 ICU 也有的语言区域 × 13 种历法 × 4 种格式 × 13 个日期，写出的文字全部相同；ICU 写的文字，除了年份定不下来的，都能读回原来的日子。只有两处不同：
+- 乌姆库拉历在 ICU 的表与这里不同的日子，文字也不同。
+- zh-Hans-HK、zh-Hans-MO、zh-Hans-SG 的科普特历与埃塞俄比亚历 short：CLDR 自己按该语言区域的 generic 格式解析，ICU 取 zh 的；这里照 CLDR。
+
+日本历从 1873 年起写，与日本年号的范围一样。
 
 ## 时区
 
@@ -114,6 +127,7 @@
 - 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`）。约 14 µs，直接调它约 21 µs：它每次解析 `TZID` 都用 `time.LoadLocation` 从磁盘读一遍时区，这里的时区从数据包读一次后缓存。`stephens2424/rrule` 在 52 个用例上错 16 个。
 - iCalendar 与 vCard：自己写；没有做 jCal、jCard 的 Go 库，读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子。这几个库只读进自己的模型再写回，量到的仍比自己的快：iCalendar 上 `emersion/go-ical` 快 2.6–3.1 倍、`arran4/golang-ical` 快 1.6–1.9 倍，vCard 上 `emersion/go-vcard` 快 1.7–1.9 倍；自己的还要生成并读回 jCal、jCard。
 - 时区换算：自己判断当地时刻的不存在与重复，约 0.89 µs；直接用标准库 `time` 约 0.58 µs，但在 33 个用例里错 5 个：`time.Date` 在跳变处不保证取哪个时刻（实际不存在的往前挪、出现两次的取第二次），也不报告，时区库又随部署机器而不是数据包。多出的约 0.3 µs 是查跳变前后两天的时区变化，在目标以内。
+- 非公历的日期文本：自己写。没有 Go 库能按 CLDR 的各语言区域写或读非公历的日期：`go-playground/locales` 与 `goodsign/monday` 只有公历；`blekksprut.net/gengou` 只会写 ja 的一种格式，176 个用例里过 10 个；`dromara/carbon` 的农历与 `yaa110/go-persian-calendar` 各只有一种语言的固定写法；ICU4C 要 cgo 与约 30 MB 的数据。
 - 佛历、民国纪年、日本年号、科普特历、埃塞俄比亚历、印度国定历、天文纪元表格历：自己写，约 0.19–0.29 µs。只有两种有 Go 库：`blekksprut.net/gengou` 只给年号文字、不能换回公历，1873 年以前给旧年号，约 0.37 µs；`lgirma/ethiopian-calendar` 只有一种计年，纪元前后算错，约 0.35 µs。
 - 相对时间：自己写；`olebedev/when` 读中文时崩溃，`markusmobius/go-dateparser` 三种语言都读不了大部分用例（约 100 µs，常驻多约 4 MiB），另外两个库只有英语。
 

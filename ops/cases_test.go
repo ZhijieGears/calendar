@@ -145,6 +145,14 @@ var run = map[string]func(t testing.TB, c map[string]any, _ json.RawMessage) mar
 		r := ConvertTimeZone(NewZoneConversion(testZones(t), &req), str(c["value"]))
 		return &r
 	},
+	"format-calendar-date.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
+		r := FormatCalendarDate(testTextContext(t, c), gen.FormatCalendarDateRequestStyle(str(param(c, "style"))), str(c["value"]))
+		return &r
+	},
+	"parse-calendar-date.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
+		r := ParseCalendarDate(testTextContext(t, c), str(c["value"]))
+		return &r
+	},
 	"solar-terms.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		r := SolarTerms(decode[int](t, c["value"]))
 		return &r

@@ -4,12 +4,10 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -104,26 +102,4 @@ func keys(m map[string]string) []string {
 		out = append(out, k)
 	}
 	return out
-}
-
-func BuildTZDB(dir string) ([]byte, error) {
-	root, err := os.OpenRoot(dir)
-	if err != nil {
-		return nil, err
-	}
-	defer func() { _ = root.Close() }()
-	j, err := root.ReadFile("sources.json")
-	if err != nil {
-		return nil, err
-	}
-	var recorded []datapack.Source
-	if err := json.Unmarshal(j, &recorded); err != nil {
-		return nil, fmt.Errorf("%s: %w", filepath.Join(dir, "sources.json"), err)
-	}
-	meta, rows, err := buildTZDB(root, recorded)
-	if err != nil {
-		return nil, err
-	}
-	meta.Name, meta.Snapshot = "tzdb", true
-	return datapack.Build(meta, rows)
 }

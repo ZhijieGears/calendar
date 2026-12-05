@@ -7,10 +7,10 @@ import (
 	"github.com/ZhijieGears/calendar/gen"
 	"github.com/ZhijieGears/calendar/ops"
 
-	"github.com/ZhijieGears/calendar/bench/tzpack"
+	"github.com/ZhijieGears/calendar/bench/packs"
 )
 
-var zones = sync.OnceValue(func() *ops.TimeZones { return tzpack.Open(root()) })
+var zones = sync.OnceValue(func() *ops.TimeZones { return packs.Zones(root()) })
 
 func zoneInputs() []Input {
 	var out []Input

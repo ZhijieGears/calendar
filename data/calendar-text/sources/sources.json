@@ -1,0 +1,80 @@
+[
+ {
+  "file": "cldr-cal-buddhist-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-buddhist-full/-/cldr-cal-buddhist-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "11c5c2ff601aa589f4388b31b50383c639486b5da64ec8190cc535fc963a1551"
+ },
+ {
+  "file": "cldr-cal-chinese-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-chinese-full/-/cldr-cal-chinese-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "372f50fe7d2367fc1c63d6790d81f60baab81f6be803eaa6cbbfd238de9e8a4b"
+ },
+ {
+  "file": "cldr-cal-coptic-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-coptic-full/-/cldr-cal-coptic-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "00118341e78efa7da11748b8ca371d485d58458814d255444d54299d6bbe7e4b"
+ },
+ {
+  "file": "cldr-cal-dangi-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-dangi-full/-/cldr-cal-dangi-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "ce43a6f8b003dd2f0f62e0cf19cb5ae45cf6b312a6f861e90b57d04976ff47e7"
+ },
+ {
+  "file": "cldr-cal-ethiopic-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-ethiopic-full/-/cldr-cal-ethiopic-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "ab252046ebc10afabf4c2cb726eddfbb6f644634b41f6824c6a8f69af9dc5e7d"
+ },
+ {
+  "file": "cldr-cal-hebrew-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-hebrew-full/-/cldr-cal-hebrew-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "4347471dc51e2c030ce4320bff544c5b095ceffbeffb4d366842bc9c12a58814"
+ },
+ {
+  "file": "cldr-cal-indian-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-indian-full/-/cldr-cal-indian-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "1de3a887fac7a94415c81ac0ac13a316dcf251df64edd5d6b32fb8b66b5917ea"
+ },
+ {
+  "file": "cldr-cal-islamic-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-islamic-full/-/cldr-cal-islamic-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "cdd60e1b41dcb990a80b62289d227cddfba8d923a1a0484ff8cbcece72d3a2c8"
+ },
+ {
+  "file": "cldr-cal-japanese-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-japanese-full/-/cldr-cal-japanese-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "2fc26a62893ea1ae7846cedf08f032f277df29c57643ae9cb15c916e09762246"
+ },
+ {
+  "file": "cldr-cal-persian-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-persian-full/-/cldr-cal-persian-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "97b9a54af31e1de6cc2b77f004568ffe8d48a62b4d5c399940ad6ba280315af5"
+ },
+ {
+  "file": "cldr-cal-roc-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-cal-roc-full/-/cldr-cal-roc-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "b3627ef6f0981486d9dcda537855ef1cb16ab1cda27b1280e989b10c05f0452a"
+ },
+ {
+  "file": "cldr-core.tgz",
+  "url": "https://registry.npmjs.org/cldr-core/-/cldr-core-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "3b739a175e47e50905050a34612584fd5590c9352b11f36e3498eacff1c9aa94"
+ },
+ {
+  "file": "cldr-numbers-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-numbers-full/-/cldr-numbers-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "d3d12515b0f6f7c4b5f82586b52b16164a0cffbf4d45a9f2bd894380a96b1cb3"
+ }
+]

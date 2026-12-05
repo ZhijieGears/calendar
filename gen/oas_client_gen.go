@@ -86,6 +86,20 @@ type Invoker interface {
 	//
 	// POST /shifts/expand
 	ExpandShifts(ctx context.Context, request *ShiftRequest) (*ExpandShiftsOK, error)
+	// FormatCalendarDate invokes formatCalendarDate operation.
+	//
+	// Writes each date in the calendar with the full, long, medium or short date format of the locale,
+	// from the calendar-text data package (CLDR, the patterns, names and numbering systems of each locale
+	// and calendar). The text is what ICU 78 writes with the same CLDR release (Intl.DateTimeFormat with
+	// dateStyle) for the same calendar date, but for the short coptic and ethiopic formats of zh-Hans-HK,
+	// zh-Hans-MO and zh-Hans-SG, which follow CLDR's own resolution (the locale's generic pattern) where
+	// ICU takes zh's. The locale is a BCP 47 tag whose extensions and variants are not read; without data
+	// for it, likely subtags are added and parents taken as UTS #35 part 1 section 4.4 does (zh-TW reads
+	// zh-Hant, en-AU reads en-001 for what it lacks), down to root (und). Calendars and ranges are those
+	// of toCalendarDate, except that japanese text starts on 1873-01-01 (the eras the Gear counts in).
+	//
+	// POST /calendar-text/format
+	FormatCalendarDate(ctx context.Context, request *FormatCalendarDateRequest) (*FormatCalendarDateOK, error)
 	// FromCalendarDate invokes fromCalendarDate operation.
 	//
 	// The calendars and ranges of toCalendarDate.
@@ -107,6 +121,16 @@ type Invoker interface {
 	//
 	// POST /vcard/from-jcard
 	GenerateVCard(ctx context.Context, request *JCalRequest) (*GenerateVCardOK, error)
+	// ParseCalendarDate invokes parseCalendarDate operation.
+	//
+	// Reads text written in any of the four date formats of the locale for the calendar (what
+	// formatCalendarDate writes). Names are compared without regard to case, any space for any space;
+	// marks of text direction may be left out. A year the text does not fix is not guessed: a two-digit
+	// year, a Chinese year given only by its place in the 60-year cycle, or a text two of the formats read
+	// as different dates, is incomplete.
+	//
+	// POST /calendar-text/parse
+	ParseCalendarDate(ctx context.Context, request *ParseCalendarDateRequest) (*ParseCalendarDateOK, error)
 	// ParseICalendar invokes parseICalendar operation.
 	//
 	// Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF
@@ -688,6 +712,97 @@ func (c *Client) sendExpandShifts(ctx context.Context, request *ShiftRequest) (r
 	return result, nil
 }
 
+// FormatCalendarDate invokes formatCalendarDate operation.
+//
+// Writes each date in the calendar with the full, long, medium or short date format of the locale,
+// from the calendar-text data package (CLDR, the patterns, names and numbering systems of each locale
+// and calendar). The text is what ICU 78 writes with the same CLDR release (Intl.DateTimeFormat with
+// dateStyle) for the same calendar date, but for the short coptic and ethiopic formats of zh-Hans-HK,
+// zh-Hans-MO and zh-Hans-SG, which follow CLDR's own resolution (the locale's generic pattern) where
+// ICU takes zh's. The locale is a BCP 47 tag whose extensions and variants are not read; without data
+// for it, likely subtags are added and parents taken as UTS #35 part 1 section 4.4 does (zh-TW reads
+// zh-Hant, en-AU reads en-001 for what it lacks), down to root (und). Calendars and ranges are those
+// of toCalendarDate, except that japanese text starts on 1873-01-01 (the eras the Gear counts in).
+//
+// POST /calendar-text/format
+func (c *Client) FormatCalendarDate(ctx context.Context, request *FormatCalendarDateRequest) (*FormatCalendarDateOK, error) {
+	res, err := c.sendFormatCalendarDate(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendFormatCalendarDate(ctx context.Context, request *FormatCalendarDateRequest) (res *FormatCalendarDateOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("formatCalendarDate"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/calendar-text/format"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, FormatCalendarDateOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/calendar-text/format"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeFormatCalendarDateRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeFormatCalendarDateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // FromCalendarDate invokes fromCalendarDate operation.
 //
 // The calendars and ranges of toCalendarDate.
@@ -933,6 +1048,93 @@ func (c *Client) sendGenerateVCard(ctx context.Context, request *JCalRequest) (r
 
 	stage = "DecodeResponse"
 	result, err := decodeGenerateVCardResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ParseCalendarDate invokes parseCalendarDate operation.
+//
+// Reads text written in any of the four date formats of the locale for the calendar (what
+// formatCalendarDate writes). Names are compared without regard to case, any space for any space;
+// marks of text direction may be left out. A year the text does not fix is not guessed: a two-digit
+// year, a Chinese year given only by its place in the 60-year cycle, or a text two of the formats read
+// as different dates, is incomplete.
+//
+// POST /calendar-text/parse
+func (c *Client) ParseCalendarDate(ctx context.Context, request *ParseCalendarDateRequest) (*ParseCalendarDateOK, error) {
+	res, err := c.sendParseCalendarDate(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendParseCalendarDate(ctx context.Context, request *ParseCalendarDateRequest) (res *ParseCalendarDateOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseCalendarDate"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/calendar-text/parse"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ParseCalendarDateOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/calendar-text/parse"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeParseCalendarDateRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeParseCalendarDateResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

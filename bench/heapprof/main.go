@@ -12,12 +12,12 @@ import (
 	"github.com/ZhijieGears/calendar/gen"
 	"github.com/ZhijieGears/calendar/ops"
 
-	"github.com/ZhijieGears/calendar/bench/tzpack"
+	"github.com/ZhijieGears/calendar/bench/packs"
 )
 
 func main() {
 	v := "2026-01-01"
-	zones := tzpack.Open("..")
+	zones := packs.Zones("..")
 	conversion := ops.NewZoneConversion(zones, &gen.ConvertTimeZoneRequest{From: gen.NewOptString("Europe/Madrid"), To: "Asia/Shanghai"})
 	rules := ops.NewPeriodRules(&gen.PeriodRequest{Unit: gen.PeriodRequestUnitFiscalQuarter})
 	add := gen.AddRequest{Unit: gen.AddRequestUnitBusinessDay, Amount: 3}

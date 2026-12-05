@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.8.0
+  version: 0.9.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -437,6 +437,67 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/ConvertTimeZoneResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /calendar-text/format:
+    post:
+      operationId: formatCalendarDate
+      summary: Gregorian dates as the date text of a calendar in a locale
+      description: |
+        Writes each date in the calendar with the full, long, medium or short date format of the locale, from the
+        calendar-text data package (CLDR, the patterns, names and numbering systems of each locale and calendar).
+        The text is what ICU 78 writes with the same CLDR release (Intl.DateTimeFormat with dateStyle) for the same
+        calendar date, but for the short coptic and ethiopic formats of zh-Hans-HK, zh-Hans-MO and zh-Hans-SG, which
+        follow CLDR's own resolution (the locale's generic pattern) where ICU takes zh's. The locale is a BCP 47 tag
+        whose extensions and variants are not read; without data for it, likely subtags are added and parents taken as
+        UTS #35 part 1 section 4.4 does (zh-TW reads zh-Hant, en-AU reads en-001 for what it lacks), down to root
+        (und). Calendars and ranges are those of toCalendarDate, except that japanese text starts on 1873-01-01 (the
+        eras the Gear counts in).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FormatCalendarDateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [locale, results]
+                properties:
+                  locale: {type: string, description: The CLDR locale whose data was used}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CalendarTextResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /calendar-text/parse:
+    post:
+      operationId: parseCalendarDate
+      summary: Date text of a calendar in a locale to calendar and Gregorian dates
+      description: |
+        Reads text written in any of the four date formats of the locale for the calendar (what formatCalendarDate
+        writes). Names are compared without regard to case, any space for any space; marks of text direction may be
+        left out. A year the text does not fix is not guessed: a two-digit year, a Chinese year given only by its place
+        in the 60-year cycle, or a text two of the formats read as different dates, is incomplete.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ParseCalendarDateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [locale, results]
+                properties:
+                  locale: {type: string, description: The CLDR locale whose data was used}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ParsedCalendarDate'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -477,10 +538,11 @@ components:
         iCalendar or vCard value that is not of its type is read as type unknown with its text, as RFC 7265 and
         RFC 7095 section 5.1 do for a type that is not known.
         expression: not a relative time expression this operation reads in that language.
+        incomplete: the text does not fix the date (a two-digit year, a place in the 60-year cycle only, or formats that read it differently).
         era: an era the calendar does not have, an era year that does not fall in the era on the date given, a year
         and an era year that disagree, or neither a year nor an era.
         date_time: not a date-time in a form the operation reads, or not a moment of the Gregorian calendar.
-      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression, date_time, era]
+      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression, date_time, era, incomplete]
     Calendar:
       type: string
       enum: [chinese, hebrew, islamic-umalqura, islamic-civil, islamic-tbla, persian, buddhist, roc, japanese, coptic, ethiopic, ethioaa, indian]
@@ -874,3 +936,53 @@ components:
           type: string
           enum: [gap, overlap]
           description: Set when the value was a wall clock in a gap or an overlap of from
+    TextLocale: {type: string, maxLength: 35, pattern: '^[A-Za-z]{2,8}([-_][A-Za-z0-9]{1,8})*$', description: "A BCP 47 language tag, such as zh-Hant-TW or ar-EG"}
+    FormatCalendarDateRequest:
+      type: object
+      required: [calendar, locale, style, values]
+      properties:
+        calendar: {$ref: '#/components/schemas/Calendar'}
+        locale: {$ref: '#/components/schemas/TextLocale'}
+        style: {type: string, enum: [full, long, medium, short]}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 32}
+    CalendarTextResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        text: {type: string}
+    ParseCalendarDateRequest:
+      type: object
+      required: [calendar, locale, values]
+      properties:
+        calendar: {$ref: '#/components/schemas/Calendar'}
+        locale: {$ref: '#/components/schemas/TextLocale'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 200}
+    ParsedCalendarDate:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        style: {type: string, enum: [full, long, medium, short], description: The date format the text matched}
+        year: {type: integer}
+        era: {type: string}
+        era_year: {type: integer}
+        month_code: {type: string}
+        day: {type: integer}
+        date: {type: string, format: date, description: The Gregorian date}

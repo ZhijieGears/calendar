@@ -759,6 +759,54 @@ func (s *CalendarDateResultZodiac) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/CalendarTextResult
+type CalendarTextResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	Text     OptString      `json:"text"`
+}
+
+// GetValue returns the value of Value.
+func (s *CalendarTextResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *CalendarTextResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *CalendarTextResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetText returns the value of Text.
+func (s *CalendarTextResult) GetText() OptString {
+	return s.Text
+}
+
+// SetValue sets the value of Value.
+func (s *CalendarTextResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *CalendarTextResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *CalendarTextResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetText sets the value of Text.
+func (s *CalendarTextResult) SetText(val OptString) {
+	s.Text = val
+}
+
 type ConvertTimeZoneOK struct {
 	// The tzdb release of the data package.
 	Release string                  `json:"release"`
@@ -1139,6 +1187,135 @@ func (s *ExpandShiftsOK) GetResults() []ShiftResult {
 // SetResults sets the value of Results.
 func (s *ExpandShiftsOK) SetResults(val []ShiftResult) {
 	s.Results = val
+}
+
+type FormatCalendarDateOK struct {
+	// The CLDR locale whose data was used.
+	Locale  string               `json:"locale"`
+	Results []CalendarTextResult `json:"results"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *FormatCalendarDateOK) GetLocale() string {
+	return s.Locale
+}
+
+// GetResults returns the value of Results.
+func (s *FormatCalendarDateOK) GetResults() []CalendarTextResult {
+	return s.Results
+}
+
+// SetLocale sets the value of Locale.
+func (s *FormatCalendarDateOK) SetLocale(val string) {
+	s.Locale = val
+}
+
+// SetResults sets the value of Results.
+func (s *FormatCalendarDateOK) SetResults(val []CalendarTextResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/FormatCalendarDateRequest
+type FormatCalendarDateRequest struct {
+	Calendar Calendar                       `json:"calendar"`
+	Locale   TextLocale                     `json:"locale"`
+	Style    FormatCalendarDateRequestStyle `json:"style"`
+	Values   []string                       `json:"values"`
+}
+
+// GetCalendar returns the value of Calendar.
+func (s *FormatCalendarDateRequest) GetCalendar() Calendar {
+	return s.Calendar
+}
+
+// GetLocale returns the value of Locale.
+func (s *FormatCalendarDateRequest) GetLocale() TextLocale {
+	return s.Locale
+}
+
+// GetStyle returns the value of Style.
+func (s *FormatCalendarDateRequest) GetStyle() FormatCalendarDateRequestStyle {
+	return s.Style
+}
+
+// GetValues returns the value of Values.
+func (s *FormatCalendarDateRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetCalendar sets the value of Calendar.
+func (s *FormatCalendarDateRequest) SetCalendar(val Calendar) {
+	s.Calendar = val
+}
+
+// SetLocale sets the value of Locale.
+func (s *FormatCalendarDateRequest) SetLocale(val TextLocale) {
+	s.Locale = val
+}
+
+// SetStyle sets the value of Style.
+func (s *FormatCalendarDateRequest) SetStyle(val FormatCalendarDateRequestStyle) {
+	s.Style = val
+}
+
+// SetValues sets the value of Values.
+func (s *FormatCalendarDateRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+type FormatCalendarDateRequestStyle string
+
+const (
+	FormatCalendarDateRequestStyleFull   FormatCalendarDateRequestStyle = "full"
+	FormatCalendarDateRequestStyleLong   FormatCalendarDateRequestStyle = "long"
+	FormatCalendarDateRequestStyleMedium FormatCalendarDateRequestStyle = "medium"
+	FormatCalendarDateRequestStyleShort  FormatCalendarDateRequestStyle = "short"
+)
+
+// AllValues returns all FormatCalendarDateRequestStyle values.
+func (FormatCalendarDateRequestStyle) AllValues() []FormatCalendarDateRequestStyle {
+	return []FormatCalendarDateRequestStyle{
+		FormatCalendarDateRequestStyleFull,
+		FormatCalendarDateRequestStyleLong,
+		FormatCalendarDateRequestStyleMedium,
+		FormatCalendarDateRequestStyleShort,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s FormatCalendarDateRequestStyle) MarshalText() ([]byte, error) {
+	switch s {
+	case FormatCalendarDateRequestStyleFull:
+		return []byte(s), nil
+	case FormatCalendarDateRequestStyleLong:
+		return []byte(s), nil
+	case FormatCalendarDateRequestStyleMedium:
+		return []byte(s), nil
+	case FormatCalendarDateRequestStyleShort:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *FormatCalendarDateRequestStyle) UnmarshalText(data []byte) error {
+	switch FormatCalendarDateRequestStyle(data) {
+	case FormatCalendarDateRequestStyleFull:
+		*s = FormatCalendarDateRequestStyleFull
+		return nil
+	case FormatCalendarDateRequestStyleLong:
+		*s = FormatCalendarDateRequestStyleLong
+		return nil
+	case FormatCalendarDateRequestStyleMedium:
+		*s = FormatCalendarDateRequestStyleMedium
+		return nil
+	case FormatCalendarDateRequestStyleShort:
+		*s = FormatCalendarDateRequestStyleShort
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type FromCalendarDateOK struct {
@@ -1647,6 +1824,52 @@ func (o OptInt) Or(d int) int {
 	return d
 }
 
+// NewOptParsedCalendarDateStyle returns new OptParsedCalendarDateStyle with value set to v.
+func NewOptParsedCalendarDateStyle(v ParsedCalendarDateStyle) OptParsedCalendarDateStyle {
+	return OptParsedCalendarDateStyle{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptParsedCalendarDateStyle is optional ParsedCalendarDateStyle.
+type OptParsedCalendarDateStyle struct {
+	Value ParsedCalendarDateStyle
+	Set   bool
+}
+
+// IsSet returns true if OptParsedCalendarDateStyle was set.
+func (o OptParsedCalendarDateStyle) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptParsedCalendarDateStyle) Reset() {
+	var v ParsedCalendarDateStyle
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptParsedCalendarDateStyle) SetTo(v ParsedCalendarDateStyle) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptParsedCalendarDateStyle) Get() (v ParsedCalendarDateStyle, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptParsedCalendarDateStyle) Or(d ParsedCalendarDateStyle) ParsedCalendarDateStyle {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptPeriodRequestFiscalYearNamedBy returns new OptPeriodRequestFiscalYearNamedBy with value set to v.
 func NewOptPeriodRequestFiscalYearNamedBy(v PeriodRequestFiscalYearNamedBy) OptPeriodRequestFiscalYearNamedBy {
 	return OptPeriodRequestFiscalYearNamedBy{
@@ -1877,6 +2100,69 @@ func (o OptWorkingDays) Or(d WorkingDays) WorkingDays {
 	return d
 }
 
+type ParseCalendarDateOK struct {
+	// The CLDR locale whose data was used.
+	Locale  string               `json:"locale"`
+	Results []ParsedCalendarDate `json:"results"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *ParseCalendarDateOK) GetLocale() string {
+	return s.Locale
+}
+
+// GetResults returns the value of Results.
+func (s *ParseCalendarDateOK) GetResults() []ParsedCalendarDate {
+	return s.Results
+}
+
+// SetLocale sets the value of Locale.
+func (s *ParseCalendarDateOK) SetLocale(val string) {
+	s.Locale = val
+}
+
+// SetResults sets the value of Results.
+func (s *ParseCalendarDateOK) SetResults(val []ParsedCalendarDate) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ParseCalendarDateRequest
+type ParseCalendarDateRequest struct {
+	Calendar Calendar   `json:"calendar"`
+	Locale   TextLocale `json:"locale"`
+	Values   []string   `json:"values"`
+}
+
+// GetCalendar returns the value of Calendar.
+func (s *ParseCalendarDateRequest) GetCalendar() Calendar {
+	return s.Calendar
+}
+
+// GetLocale returns the value of Locale.
+func (s *ParseCalendarDateRequest) GetLocale() TextLocale {
+	return s.Locale
+}
+
+// GetValues returns the value of Values.
+func (s *ParseCalendarDateRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetCalendar sets the value of Calendar.
+func (s *ParseCalendarDateRequest) SetCalendar(val Calendar) {
+	s.Calendar = val
+}
+
+// SetLocale sets the value of Locale.
+func (s *ParseCalendarDateRequest) SetLocale(val TextLocale) {
+	s.Locale = val
+}
+
+// SetValues sets the value of Values.
+func (s *ParseCalendarDateRequest) SetValues(val []string) {
+	s.Values = val
+}
+
 type ParseICalendarOK struct {
 	Results []JCalResult `json:"results"`
 }
@@ -1903,6 +2189,178 @@ func (s *ParseVCardOK) GetResults() []JCardResult {
 // SetResults sets the value of Results.
 func (s *ParseVCardOK) SetResults(val []JCardResult) {
 	s.Results = val
+}
+
+// Ref: #/components/schemas/ParsedCalendarDate
+type ParsedCalendarDate struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// The date format the text matched.
+	Style     OptParsedCalendarDateStyle `json:"style"`
+	Year      OptInt                     `json:"year"`
+	Era       OptString                  `json:"era"`
+	EraYear   OptInt                     `json:"era_year"`
+	MonthCode OptString                  `json:"month_code"`
+	Day       OptInt                     `json:"day"`
+	// The Gregorian date.
+	Date OptDate `json:"date"`
+}
+
+// GetValue returns the value of Value.
+func (s *ParsedCalendarDate) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *ParsedCalendarDate) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *ParsedCalendarDate) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetStyle returns the value of Style.
+func (s *ParsedCalendarDate) GetStyle() OptParsedCalendarDateStyle {
+	return s.Style
+}
+
+// GetYear returns the value of Year.
+func (s *ParsedCalendarDate) GetYear() OptInt {
+	return s.Year
+}
+
+// GetEra returns the value of Era.
+func (s *ParsedCalendarDate) GetEra() OptString {
+	return s.Era
+}
+
+// GetEraYear returns the value of EraYear.
+func (s *ParsedCalendarDate) GetEraYear() OptInt {
+	return s.EraYear
+}
+
+// GetMonthCode returns the value of MonthCode.
+func (s *ParsedCalendarDate) GetMonthCode() OptString {
+	return s.MonthCode
+}
+
+// GetDay returns the value of Day.
+func (s *ParsedCalendarDate) GetDay() OptInt {
+	return s.Day
+}
+
+// GetDate returns the value of Date.
+func (s *ParsedCalendarDate) GetDate() OptDate {
+	return s.Date
+}
+
+// SetValue sets the value of Value.
+func (s *ParsedCalendarDate) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *ParsedCalendarDate) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *ParsedCalendarDate) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetStyle sets the value of Style.
+func (s *ParsedCalendarDate) SetStyle(val OptParsedCalendarDateStyle) {
+	s.Style = val
+}
+
+// SetYear sets the value of Year.
+func (s *ParsedCalendarDate) SetYear(val OptInt) {
+	s.Year = val
+}
+
+// SetEra sets the value of Era.
+func (s *ParsedCalendarDate) SetEra(val OptString) {
+	s.Era = val
+}
+
+// SetEraYear sets the value of EraYear.
+func (s *ParsedCalendarDate) SetEraYear(val OptInt) {
+	s.EraYear = val
+}
+
+// SetMonthCode sets the value of MonthCode.
+func (s *ParsedCalendarDate) SetMonthCode(val OptString) {
+	s.MonthCode = val
+}
+
+// SetDay sets the value of Day.
+func (s *ParsedCalendarDate) SetDay(val OptInt) {
+	s.Day = val
+}
+
+// SetDate sets the value of Date.
+func (s *ParsedCalendarDate) SetDate(val OptDate) {
+	s.Date = val
+}
+
+// The date format the text matched.
+type ParsedCalendarDateStyle string
+
+const (
+	ParsedCalendarDateStyleFull   ParsedCalendarDateStyle = "full"
+	ParsedCalendarDateStyleLong   ParsedCalendarDateStyle = "long"
+	ParsedCalendarDateStyleMedium ParsedCalendarDateStyle = "medium"
+	ParsedCalendarDateStyleShort  ParsedCalendarDateStyle = "short"
+)
+
+// AllValues returns all ParsedCalendarDateStyle values.
+func (ParsedCalendarDateStyle) AllValues() []ParsedCalendarDateStyle {
+	return []ParsedCalendarDateStyle{
+		ParsedCalendarDateStyleFull,
+		ParsedCalendarDateStyleLong,
+		ParsedCalendarDateStyleMedium,
+		ParsedCalendarDateStyleShort,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ParsedCalendarDateStyle) MarshalText() ([]byte, error) {
+	switch s {
+	case ParsedCalendarDateStyleFull:
+		return []byte(s), nil
+	case ParsedCalendarDateStyleLong:
+		return []byte(s), nil
+	case ParsedCalendarDateStyleMedium:
+		return []byte(s), nil
+	case ParsedCalendarDateStyleShort:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ParsedCalendarDateStyle) UnmarshalText(data []byte) error {
+	switch ParsedCalendarDateStyle(data) {
+	case ParsedCalendarDateStyleFull:
+		*s = ParsedCalendarDateStyleFull
+		return nil
+	case ParsedCalendarDateStyleLong:
+		*s = ParsedCalendarDateStyleLong
+		return nil
+	case ParsedCalendarDateStyleMedium:
+		*s = ParsedCalendarDateStyleMedium
+		return nil
+	case ParsedCalendarDateStyleShort:
+		*s = ParsedCalendarDateStyleShort
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type PeriodOfOK struct {
@@ -2873,6 +3331,8 @@ func (s *SolarTermsResult) SetProblems(val []ValueProblem) {
 func (s *SolarTermsResult) SetTerms(val []SolarTerm) {
 	s.Terms = val
 }
+
+type TextLocale string
 
 // Ref: #/components/schemas/TextRequest
 type TextRequest struct {

@@ -18,6 +18,8 @@ operations:
   generateVCard: {call: request}
   resolveRelativeTime: {call: request}
   convertTimeZone: {call: request}
+  formatCalendarDate: {call: request}
+  parseCalendarDate: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
@@ -30,6 +32,14 @@ data:
     sha256: 33d0aa5f031154482cdb0929f72591c50cb1efdf43b6e7c61734797247f4528b
     license: public domain
     attribution: ""
+  - name: calendar-text
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text.gpk
+    size: 1175584
+    sha256: 12010fde85386c21167ef767b8d2ebea7b107968d4ed209d68ec841f83f945c1
+    license: Unicode-3.0
+    attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
 provided: []
 services: []
 needs: []
