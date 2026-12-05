@@ -1,0 +1,70 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 1643639; 2026-12-05T03:26:34Z
+# parts: 时区换算, 重复规则展开, 相对时间; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/时区换算/c0-12              	   41610	       120.3 B/value	         5.000 allocs/value	       981.5 cpu-ns/value	       906.4 ns/value
+BenchmarkCheck/时区换算/c0-12              	   41115	       120.3 B/value	         5.000 allocs/value	       965.9 cpu-ns/value	       893.9 ns/value
+BenchmarkCheck/时区换算/c0-12              	   39060	       120.3 B/value	         5.000 allocs/value	      1012 cpu-ns/value	       936.4 ns/value
+BenchmarkCheck/时区换算/c0-12              	   41883	       120.3 B/value	         5.000 allocs/value	       955.0 cpu-ns/value	       882.4 ns/value
+BenchmarkCheck/时区换算/c0-12              	   41250	       120.3 B/value	         5.000 allocs/value	       969.5 cpu-ns/value	       893.4 ns/value
+BenchmarkCheck/时区换算/c1-12              	   62311	       253.1 B/value	         6.727 allocs/value	       730.4 cpu-ns/value	       590.8 ns/value
+BenchmarkCheck/时区换算/c1-12              	   63417	       253.1 B/value	         6.727 allocs/value	       695.7 cpu-ns/value	       559.2 ns/value
+BenchmarkCheck/时区换算/c1-12              	   64390	       253.1 B/value	         6.727 allocs/value	       698.6 cpu-ns/value	       563.2 ns/value
+BenchmarkCheck/时区换算/c1-12              	   61494	       253.1 B/value	         6.727 allocs/value	       730.5 cpu-ns/value	       589.3 ns/value
+BenchmarkCheck/时区换算/c1-12              	   64569	       253.1 B/value	         6.727 allocs/value	       729.7 cpu-ns/value	       589.1 ns/value
+BenchmarkCheck/重复规则展开/c0-12                     	    1484	     12531 B/value	        93.54 allocs/value	     22043 cpu-ns/value	     14568 ns/value
+BenchmarkCheck/重复规则展开/c0-12                     	    1725	     12531 B/value	        93.54 allocs/value	     22023 cpu-ns/value	     14492 ns/value
+BenchmarkCheck/重复规则展开/c0-12                     	    1624	     12531 B/value	        93.54 allocs/value	     21282 cpu-ns/value	     13996 ns/value
+BenchmarkCheck/重复规则展开/c0-12                     	    1656	     12531 B/value	        93.54 allocs/value	     21481 cpu-ns/value	     14070 ns/value
+BenchmarkCheck/重复规则展开/c0-12                     	    1720	     12531 B/value	        93.54 allocs/value	     21287 cpu-ns/value	     13875 ns/value
+BenchmarkCheck/重复规则展开/c1-12                     	    1124	     18759 B/value	        96.95 allocs/value	     31793 cpu-ns/value	     20911 ns/value
+BenchmarkCheck/重复规则展开/c1-12                     	    1110	     18759 B/value	        96.95 allocs/value	     32154 cpu-ns/value	     20883 ns/value
+BenchmarkCheck/重复规则展开/c1-12                     	    1069	     18759 B/value	        96.95 allocs/value	     32717 cpu-ns/value	     21578 ns/value
+BenchmarkCheck/重复规则展开/c1-12                     	    1153	     18759 B/value	        96.95 allocs/value	     32047 cpu-ns/value	     20971 ns/value
+BenchmarkCheck/重复规则展开/c1-12                     	    1056	     18759 B/value	        96.95 allocs/value	     32300 cpu-ns/value	     21069 ns/value
+BenchmarkCheck/重复规则展开/c2-12                     	    1008	     22505 B/value	       156.9 allocs/value	     35043 cpu-ns/value	     21688 ns/value
+BenchmarkCheck/重复规则展开/c2-12                     	    1099	     22526 B/value	       156.9 allocs/value	     34354 cpu-ns/value	     21159 ns/value
+BenchmarkCheck/重复规则展开/c2-12                     	    1038	     22521 B/value	       156.9 allocs/value	     34537 cpu-ns/value	     21291 ns/value
+BenchmarkCheck/重复规则展开/c2-12                     	    1123	     22528 B/value	       156.9 allocs/value	     33956 cpu-ns/value	     21180 ns/value
+BenchmarkCheck/重复规则展开/c2-12                     	    1119	     22516 B/value	       156.9 allocs/value	     34886 cpu-ns/value	     21700 ns/value
+BenchmarkCheck/相对时间/c0-12                       	   10000	       328.9 B/value	         7.382 allocs/value	      1470 cpu-ns/value	      1271 ns/value
+BenchmarkCheck/相对时间/c0-12                       	   10000	       327.4 B/value	         7.375 allocs/value	      1469 cpu-ns/value	      1268 ns/value
+BenchmarkCheck/相对时间/c0-12                       	   10000	       327.5 B/value	         7.375 allocs/value	      1486 cpu-ns/value	      1288 ns/value
+BenchmarkCheck/相对时间/c0-12                       	   10000	       327.8 B/value	         7.375 allocs/value	      1513 cpu-ns/value	      1308 ns/value
+BenchmarkCheck/相对时间/c0-12                       	   10000	       327.3 B/value	         7.375 allocs/value	      1507 cpu-ns/value	      1306 ns/value
+BenchmarkCheck/相对时间/c1-12                       	    2294	       736.3 B/value	        12.35 allocs/value	      6418 cpu-ns/value	      5978 ns/value
+BenchmarkCheck/相对时间/c1-12                       	    2407	       734.3 B/value	        12.35 allocs/value	      6487 cpu-ns/value	      6052 ns/value
+BenchmarkCheck/相对时间/c1-12                       	    2396	       735.8 B/value	        12.35 allocs/value	      6416 cpu-ns/value	      5967 ns/value
+BenchmarkCheck/相对时间/c1-12                       	    2439	       734.1 B/value	        12.35 allocs/value	      6434 cpu-ns/value	      5984 ns/value
+BenchmarkCheck/相对时间/c1-12                       	    2330	       736.9 B/value	        12.35 allocs/value	      6426 cpu-ns/value	      5995 ns/value
+BenchmarkCheck/相对时间/c2-12                       	     170	      5555 B/value	        97.22 allocs/value	     87665 cpu-ns/value	     84041 ns/value
+BenchmarkCheck/相对时间/c2-12                       	     178	      4884 B/value	        94.16 allocs/value	     83790 cpu-ns/value	     80554 ns/value
+BenchmarkCheck/相对时间/c2-12                       	     176	      5081 B/value	        94.47 allocs/value	     85173 cpu-ns/value	     81603 ns/value
+BenchmarkCheck/相对时间/c2-12                       	     172	      4979 B/value	        94.35 allocs/value	     84929 cpu-ns/value	     81942 ns/value
+BenchmarkCheck/相对时间/c2-12                       	     174	      4979 B/value	        94.26 allocs/value	     85650 cpu-ns/value	     82414 ns/value
+BenchmarkCheck/相对时间/c3-12                       	   17055	      1219 B/value	        11.41 allocs/value	      1580 cpu-ns/value	       847.2 ns/value
+BenchmarkCheck/相对时间/c3-12                       	   16934	      1219 B/value	        11.41 allocs/value	      1584 cpu-ns/value	       849.6 ns/value
+BenchmarkCheck/相对时间/c3-12                       	   17074	      1219 B/value	        11.41 allocs/value	      1581 cpu-ns/value	       853.3 ns/value
+BenchmarkCheck/相对时间/c3-12                       	   17654	      1219 B/value	        11.41 allocs/value	      1560 cpu-ns/value	       826.5 ns/value
+BenchmarkCheck/相对时间/c3-12                       	   17379	      1219 B/value	        11.41 allocs/value	      1572 cpu-ns/value	       839.4 ns/value
+BenchmarkCheck/相对时间/c4-12                       	    1341	      9545 B/value	       189.2 allocs/value	     16796 cpu-ns/value	     10885 ns/value
+BenchmarkCheck/相对时间/c4-12                       	    1356	      9538 B/value	       189.2 allocs/value	     17104 cpu-ns/value	     11114 ns/value
+BenchmarkCheck/相对时间/c4-12                       	    1371	      9543 B/value	       189.2 allocs/value	     16586 cpu-ns/value	     10680 ns/value
+BenchmarkCheck/相对时间/c4-12                       	    1336	      9536 B/value	       189.2 allocs/value	     16699 cpu-ns/value	     10805 ns/value
+BenchmarkCheck/相对时间/c4-12                       	    1365	      9545 B/value	       189.2 allocs/value	     16591 cpu-ns/value	     10719 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	59.694s
+footprint baseline heap_bytes 787120
+footprint own heap_bytes 1131992
+footprint go-time heap_bytes 792872
+footprint rrule-go heap_bytes 837184
+footprint stephens-rrule heap_bytes 821880
+footprint when heap_bytes 1367312
+footprint go-dateparser heap_bytes 4950344
+footprint go-naturaldate heap_bytes 811504
+footprint go-anytime heap_bytes 881432
+# other programs used 1.22 cores during the round (limit 12.00)

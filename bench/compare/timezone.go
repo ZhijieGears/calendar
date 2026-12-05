@@ -73,6 +73,6 @@ func goTimeZone(in Input) func() string {
 var zoneParts = []Part{
 	{"时区换算", zoneInputs, []Candidate{
 		{Own, ownZone, "own"},
-		{"Go time", goTimeZone, "go-time"},
+		{"Go 标准库 time", goTimeZone, "go-time"},
 	}},
 }
