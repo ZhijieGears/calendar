@@ -71,8 +71,8 @@ functions:
       note: 公历日期按一个语言区域的 full、long、medium、short 写成某个历法的日期文本（“2026丙午年十月廿七”“令和元年5月1日”“כ״ה בכסלו תשפ״ז”）。格式、月名、星期、纪元、干支与数字来自数据包 calendar-text：从 cldr-json 的 npm 包构建，只留格式用到的名字，766 个语言区域、13 种历法共约 1.2 MB。语言区域照 UTS #35 回退（zh-TW 用 zh-Hant），最后是 root；扩展（-u-nu 等）不读。641 个 ICU 也有的语言区域 × 13 种历法 × 4 种格式 × 13 个日期，与 ICU 78.3 写的全部相同，除了 zh-Hans-HK、zh-Hans-MO、zh-Hans-SG 的科普特历与埃塞俄比亚历 short：CLDR 自己按该语言区域的 generic 格式解析，ICU 取 zh 的，这里照 CLDR。日本历从 1873 年起写；乌姆库拉历与 ICU 的表不同的日子文字也不同（见伊斯兰历（乌姆库拉））
       refs: [{title: CLDR 48 cldr-json（npm 包 cldr-cal-*-full、cldr-numbers-full、cldr-core 48.0.0）, url: https://github.com/unicode-org/cldr-json}, {title: "UTS #35 第 1 部分第 4.4 节（语言区域的回退）与第 4 部分（日期格式的字段）", url: https://www.unicode.org/reports/tr35/}, {title: CLDR 48 RBNF（hebr、hanidays、romanlow 的写法）, url: https://github.com/unicode-org/cldr/tree/release-48/common/rbnf}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
-        - {own: true, lang: go, cases: 176/176, chosen: true, note: 按 CLDR 的格式字段自己写；希伯来字母数字（5001–5999 年省去千位，与 ICU 一样）、农历的日（初一、廿七）、日本的元年、小写罗马数字照 CLDR RBNF 的规则自己写}
-        - {name: blekksprut.net/gengou, project: https://pkg.go.dev/blekksprut.net/gengou, version: v0.1.0, lang: go, license: BSD-2-Clause, cases: 10/176, why: 只会写 ja 的“令和8年12月5日”一种（long 与 medium）}
+        - {own: true, lang: go, cases: 176/176, ns: [408, 408], cpu: [458, 458], alloc: [79, 79], mem: [410760, 409400], chosen: true, note: 按 CLDR 的格式字段自己写；希伯来字母数字（5001–5999 年省去千位，与 ICU 一样）、农历的日（初一、廿七）、日本的元年、小写罗马数字照 CLDR RBNF 的规则自己写}
+        - {name: blekksprut.net/gengou, project: https://pkg.go.dev/blekksprut.net/gengou, version: v0.1.0, lang: go, license: BSD-2-Clause, cases: 10/176, ns: [27, 26], cpu: [37, 36], alloc: [17, 17], mem: [17384, 17384], why: 只会写 ja 的“令和8年12月5日”一种（long 与 medium）}
         - {name: go-playground/locales, project: https://github.com/go-playground/locales, version: v0.14.2, lang: go, license: MIT, why: 从 CLDR 生成的各语言区域格式只有公历}
         - {name: goodsign/monday, project: https://github.com/goodsign/monday, version: v1.0.3, lang: go, license: BSD-2-Clause, why: 只翻译公历的月名与星期}
         - {name: dromara/carbon lunar, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, why: 只有中文农历一种写法（“二零二六年腊月十三”，年份写成汉字），没有干支年，与 CLDR 的 zh 格式不同}
@@ -83,7 +83,7 @@ functions:
       note: 某个语言区域写的历法日期文本读回历法日期与公历日期：四种格式都试，名字不分大小写，任何空白相当，文字方向标记可有可无；每种读法都要能按同一格式写回原文。年份不确定的不猜，报 incomplete：两位数的年、只有干支的农历年、两种格式读成不同日子的（ca 的“5/5/16 AM”在 medium 是 16 年，在 short 是不知世纪的两位年）。用例是“写”的全部 ICU 文本读回原日期，加上大小写、少了方向标记、错的星期、超出月末与年份不确定的
       refs: [{title: CLDR 48 cldr-json（npm 包 cldr-cal-*-full、cldr-numbers-full、cldr-core 48.0.0）, url: https://github.com/unicode-org/cldr-json}, {title: "UTS #35 第 1 部分第 4.4 节（语言区域的回退）与第 4 部分（日期格式的字段）", url: https://www.unicode.org/reports/tr35/}, {title: ICU 78.3（Node.js 24.21.0 的 Intl.DateTimeFormat，算用例结果的参照）, url: https://github.com/unicode-org/icu/releases/tag/release-78.3}]
       candidates:
-        - {own: true, lang: go, cases: 148/148, chosen: true, note: 与“写”共用数据包与字段表}
+        - {own: true, lang: go, cases: 148/148, ns: [3254, 3558], cpu: [3459, 3768], alloc: [302, 302], mem: [410760, 409400], chosen: true, note: 与“写”共用数据包与字段表}
         - {name: markusmobius/go-dateparser, project: https://github.com/markusmobius/go-dateparser, version: v1.4.8, lang: go, license: BSD-3-Clause, why: 只读公历的日期文本}
     - part: 农历
       status: 进行中

@@ -1,0 +1,29 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit ad2c435; 2026-12-05T04:44:36Z
+# parts: 非公历的日期文本（写）, 非公历的日期文本（读）; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/非公历的日期文本（写）/c0-12                            	   16357	        78.95 B/value	         4.432 allocs/value	       468.5 cpu-ns/value	       413.4 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c0-12                            	   16886	        78.95 B/value	         4.432 allocs/value	       455.3 cpu-ns/value	       403.4 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c0-12                            	   16420	        78.95 B/value	         4.432 allocs/value	       461.6 cpu-ns/value	       411.3 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c0-12                            	   16790	        78.95 B/value	         4.432 allocs/value	       458.4 cpu-ns/value	       407.6 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c0-12                            	   16804	        78.95 B/value	         4.432 allocs/value	       454.1 cpu-ns/value	       404.3 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c1-12                            	  251384	        17.01 B/value	         0.4432 allocs/value	        37.16 cpu-ns/value	        26.95 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c1-12                            	  255868	        17.01 B/value	         0.4432 allocs/value	        36.79 cpu-ns/value	        26.60 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c1-12                            	  254916	        17.01 B/value	         0.4432 allocs/value	        36.43 cpu-ns/value	        26.45 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c1-12                            	  259810	        17.01 B/value	         0.4432 allocs/value	        36.77 cpu-ns/value	        26.73 ns/value
+BenchmarkCheck/非公历的日期文本（写）/c1-12                            	  265021	        17.01 B/value	         0.4432 allocs/value	        37.18 cpu-ns/value	        26.97 ns/value
+BenchmarkCheck/非公历的日期文本（读）/c0-12                            	    2499	       302.3 B/value	        15.62 allocs/value	      3463 cpu-ns/value	      3257 ns/value
+BenchmarkCheck/非公历的日期文本（读）/c0-12                            	    2469	       302.3 B/value	        15.61 allocs/value	      3438 cpu-ns/value	      3228 ns/value
+BenchmarkCheck/非公历的日期文本（读）/c0-12                            	    2438	       302.3 B/value	        15.61 allocs/value	      3459 cpu-ns/value	      3254 ns/value
+BenchmarkCheck/非公历的日期文本（读）/c0-12                            	    2467	       302.3 B/value	        15.61 allocs/value	      3422 cpu-ns/value	      3215 ns/value
+BenchmarkCheck/非公历的日期文本（读）/c0-12                            	    2496	       302.3 B/value	        15.61 allocs/value	      3466 cpu-ns/value	      3264 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	19.553s
+footprint baseline heap_bytes 795416
+footprint own heap_bytes 1206176
+footprint gengou heap_bytes 812800
+# other programs used 1.24 cores during the round (limit 12.00)
