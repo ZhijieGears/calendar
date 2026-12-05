@@ -697,7 +697,11 @@ components:
           maxItems: 6
           uniqueItems: true
           items: {$ref: '#/components/schemas/Weekday'}
-          description: Weekdays that are not working days; saturday and sunday when absent
+          description: |
+            Weekdays that are not working days. When absent: the weekend of country (or of its subdivision where
+            that has its own, as Johor MY-01), over the years as its holidays source gives it (the United Arab
+            Emirates rest on Friday and Saturday until 2021, on Saturday and Sunday from 2022), else saturday and
+            sunday. Given, it applies to every year.
         holidays:
           type: array
           maxItems: 10000
@@ -714,8 +718,8 @@ components:
           maxLength: 2
           description: |
             ISO 3166-1 alpha-2 code: the days off (holidays) and make-up working days (working_days) of the
-            country's holidays-country-<CC> data package are added to the ones above; weekend stays the request's
-            (a country whose weekend is not saturday and sunday needs it given). The package covers whole years
+            country's holidays-country-<CC> data package are added to the ones above, with the country's weekend
+            when the request gives none (weekend). The package covers whole years
             (China: 2001 to the year of the latest State Council notice; the others: 2000, or the first year the
             source has whole, to the year the source was retrieved + 2); a business-day count that leaves them
             reports range. A country without a package is an invalid request; a package that is not installed gives
@@ -731,8 +735,8 @@ components:
           description: |
             ISO 10383 MIC of an exchange in country (XSHG): its closed days, from the country's trading-country-<CC>
             data package, are the days off in place of the country's holidays, so business days are its trading days
-            (a half day is a trading day; weekend stays the request's, as for country). Needs country and no
-            subdivision; a MIC the package does not hold, or a country without a trading package, is an invalid
+            (a half day is a trading day; the weekend is the country's when the request gives none). Needs country
+            and no subdivision; a MIC the package does not hold, or a country without a trading package, is an invalid
             request; a package that is not installed gives gear.data_missing. Each market covers whole years (2000,
             or the first year the source has whole, to the year the source was retrieved + 2); a business-day count
             that leaves them reports range.

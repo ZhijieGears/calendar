@@ -52,6 +52,7 @@ type vacanzaEntry struct {
 	First, Last int
 	Rows        [][]string
 	Skipped     []string
+	Weekends    map[string][][2]json.RawMessage
 }
 
 // vacanzaYears is the last year expanded: the year the wheels were retrieved + 2, the span the maintainer set for

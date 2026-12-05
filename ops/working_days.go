@@ -31,24 +31,32 @@ func dayOf(t time.Time) int { return daysFromCivil(t.Year(), int(t.Month()), t.D
 
 // NewWorkingDays takes the weekend, holidays and working days of a request, and the days off and make-up working
 // days of the data package it names (d: the country's holidays, or the market's closed days; nil without either).
-// A day that is both a holiday and a working day is a holiday (contract/openapi.yaml 0.12.0 WorkingDays).
+// Without a weekend in the request the weekend is the country's (DaysOff.weekend, earlier weekends as days off and
+// working days), else saturday and sunday. A day that is both a holiday and a working day is a holiday
+// (contract/openapi.yaml 0.12.0 WorkingDays).
 func NewWorkingDays(o gen.OptWorkingDays, d *DaysOff) WorkingDays {
 	var w WorkingDays
-	weekend := []gen.Weekday{gen.WeekdaySaturday, gen.WeekdaySunday}
-	if o.Set && o.Value.Weekend != nil {
-		weekend = o.Value.Weekend
-	}
-	for _, d := range weekend {
-		w.weekend[weekdays.get()[d]] = true
+	var holidays, working []int
+	switch {
+	case o.Set && o.Value.Weekend != nil:
+		for _, day := range o.Value.Weekend {
+			w.weekend[weekdays.get()[day]] = true
+		}
+	case d != nil:
+		for i := range w.weekend {
+			w.weekend[i] = d.weekend&(1<<i) != 0
+		}
+		holidays, working = slices.Clone(d.weekendOff), slices.Clone(d.weekendOn)
+	default:
+		w.weekend[0], w.weekend[6] = true, true
 	}
 	for _, off := range w.weekend {
 		if !off {
 			w.perWeek++
 		}
 	}
-	var holidays, working []int
 	if d != nil {
-		holidays, working = slices.Clone(d.off), slices.Clone(d.on)
+		holidays, working = append(holidays, d.off...), append(working, d.on...)
 		w.covered, w.first, w.last = true, d.first, d.last
 	}
 	for _, t := range o.Value.Holidays {

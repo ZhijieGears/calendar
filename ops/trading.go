@@ -41,6 +41,7 @@ func NewMarkets(country string, p *datapack.Pack) (*Markets, error) {
 	for _, d := range m.markets {
 		slices.Sort(d.off)
 		d.first, d.last = wholeYears(d.first, d.last)
+		d.withWeekend(weekendOf(country))
 	}
 	return m, nil
 }

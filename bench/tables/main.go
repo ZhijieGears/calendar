@@ -10,6 +10,8 @@
 //	                            (https://www.hebcal.com/hebcal?v=1&cfg=json&year=<year>&maj=on, CC BY 4.0) and writes
 //	                            tests/sources/hebcal-dates.txt
 //	go run ./tables             writes ops/*_data.go from tests/sources (icu-dangi-months.txt says how it was made)
+//	go run ./tables -weekends   writes ops/weekends_data.go from vacanza/holidays 0.110 in data/holidays/sources
+//	                            (data.WeekendTable; runs python3 -I like the data build)
 //
 // Run it from bench/.
 package main
@@ -26,6 +28,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/ZhijieGears/calendar/data"
 )
 
 var termNames = []string{
@@ -337,8 +341,17 @@ func main() {
 	hkoDir := flag.String("hko", "", "directory of the HKO tables")
 	uaq := flag.String("ummalqura", "", "van Gent's islamcalendar_dat.js")
 	heb := flag.String("hebcal", "", "directory of Hebcal's holiday lists")
+	weekends := flag.Bool("weekends", false, "write ops/weekends_data.go")
 	flag.Parse()
 	switch {
+	case *weekends:
+		src, err := data.WeekendTable(filepath.Join("..", "data", "holidays", "sources"))
+		if err != nil {
+			fail(err)
+		}
+		if err := os.WriteFile(filepath.Join("..", "ops", "weekends_data.go"), []byte(src), 0o644); err != nil {
+			fail(err)
+		}
 	case *hkoDir != "":
 		hko(*hkoDir)
 	case *uaq != "":

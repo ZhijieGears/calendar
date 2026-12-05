@@ -3,6 +3,7 @@ package ops
 import (
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 )
@@ -15,6 +16,7 @@ type Holidays struct {
 	first, last  int
 	off, on      map[string][]int
 	subdivisions []string
+	days         map[string]*DaysOff
 }
 
 func NewHolidays(country string, p *datapack.Pack) (*Holidays, error) {
@@ -40,11 +42,30 @@ func NewHolidays(country string, p *datapack.Pack) (*Holidays, error) {
 		return nil, fmt.Errorf("holidays-country-%s has no rows", country)
 	}
 	h.first, h.last = wholeYears(h.first, h.last)
+	h.days = map[string]*DaysOff{}
+	subs := append(weekendSubdivisions(country), "")
 	for sub := range h.off {
-		slices.Sort(h.off[sub])
+		subs = append(subs, sub)
 	}
 	for sub := range h.on {
-		slices.Sort(h.on[sub])
+		subs = append(subs, sub)
+	}
+	for _, sub := range subs {
+		if h.days[sub] != nil {
+			continue
+		}
+		d := &DaysOff{off: slices.Clone(h.off[""]), on: slices.Clone(h.on[""]), first: h.first, last: h.last}
+		key := country
+		if sub != "" {
+			d.off, d.on = append(d.off, h.off[sub]...), append(d.on, h.on[sub]...)
+			if strings.Contains(weekendTable, "\n"+sub+" ") {
+				key = sub
+			}
+		}
+		slices.Sort(d.off)
+		slices.Sort(d.on)
+		d.withWeekend(weekendOf(key))
+		h.days[sub] = d
 	}
 	return h, nil
 }
@@ -55,16 +76,19 @@ func (h *Holidays) Country() string { return h.country }
 // DaysOff gives the nationwide days off and make-up working days, and those of a subdivision (ISO 3166-2) when it is
 // not "".
 func (h *Holidays) DaysOff(subdivision string) *DaysOff {
-	d := &DaysOff{off: slices.Clone(h.off[""]), on: slices.Clone(h.on[""]), first: h.first, last: h.last}
-	if subdivision != "" {
-		d.off, d.on = append(d.off, h.off[subdivision]...), append(d.on, h.on[subdivision]...)
+	if d := h.days[subdivision]; d != nil {
+		return d
 	}
-	return d
+	return h.days[""]
 }
 
 type DaysOff struct {
 	off, on     []int
 	first, last int
+	// weekend is the country's weekend now (bit 0 Sunday) as vacanza/holidays 0.110 gives it; weekendOff and
+	// weekendOn are the days earlier weekends make off or working where it differs (withWeekend).
+	weekend               int
+	weekendOff, weekendOn []int
 }
 
 func wholeYears(first, last int) (int, int) {

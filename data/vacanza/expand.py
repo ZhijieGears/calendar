@@ -2,8 +2,9 @@
 
 EXPAND_MODE=countries|markets EXPAND_LAST=<year> EXPAND_PATH=<wheel dirs, os.pathsep between> python3 -I - < expand.py
 
-Prints one JSON object per line, sorted by code. countries: {"code", "first", "rows": [[date, subdivision,
-name, kind]], "skipped": [subdivision]}; markets: {"code", "first", "rows": [[date, name, kind]]}.
+Prints one JSON object per line, sorted by code. countries: {"code", "first", "last", "rows": [[date,
+subdivision, name, kind]], "skipped": [subdivision], "weekends": {subdivision: [[date, mask]]}}; markets: {"code",
+"first", "last", "rows": [[date, name, kind]]}.
 """
 
 import datetime
@@ -45,9 +46,27 @@ def table(h, first, last):
     for d in days(first, last):
         if d in h:
             out[d.isoformat()] = (h.get(d), "holiday")
-        elif d.weekday() in h.weekend and h.is_working_day(d):
+        elif h.is_weekend(d) and h.is_working_day(d):
             out[d.isoformat()] = ("", "workday")
     return out
+
+
+def weekends(h, first, last):
+    """The weekend from first to last as periods [start date, mask of weekdays, bit 0 Sunday]: each period keeps
+    the weekdays it has seen, and a day whose weekday it has seen otherwise starts the next. holidays 0.110 gives the
+    weekend of a day by HolidayBase._get_weekend, which a few countries override to change it over the years (the
+    United Arab Emirates from 2022); the others have the fixed weekend attribute."""
+    if type(h)._get_weekend is holidays.HolidayBase._get_weekend:
+        return [[datetime.date(first, 1, 1).isoformat(), sum(1 << ((w + 1) % 7) for w in h.weekend)]]
+    periods, seen = [], {}
+    for d in days(first, last):
+        w, off = (d.weekday() + 1) % 7, h.is_weekend(d)
+        if seen.get(w, off) != off or not periods:
+            periods.append([d.isoformat(), 0])
+            seen = {}
+        seen[w] = off
+        periods[-1][1] |= off << w
+    return periods
 
 
 def countries():
@@ -57,17 +76,23 @@ def countries():
         first, end, lang = max(FIRST, cls.start_year), min(last, cls.end_year), cls.default_language
         first = clean_years(lambda y: holidays.country_holidays(code, years=y, language=lang), first, end)
         years = range(first, end + 1)
-        whole = table(holidays.country_holidays(code, years=years, language=lang), first, end)
+        nationwide = holidays.country_holidays(code, years=years, language=lang)
+        whole = table(nationwide, first, end)
         rows = [[d, "", n, k] for d, (n, k) in sorted(whole.items())]
+        week = {"": weekends(nationwide, first, end)}
         skipped = []
         for sub in cls.subdivisions:
             if not (1 <= len(sub) <= 3 and all("A" <= c <= "Z" or "0" <= c <= "9" for c in sub)):
                 skipped.append(sub)
                 continue
-            part = table(holidays.country_holidays(code, subdiv=sub, years=years, language=lang), first, end)
+            local = holidays.country_holidays(code, subdiv=sub, years=years, language=lang)
+            part = table(local, first, end)
             rows += [[d, code + "-" + sub, n, k] for d, (n, k) in sorted(part.items()) if whole.get(d) != (n, k)]
+            if (w := weekends(local, first, end)) != week[""]:
+                week[code + "-" + sub] = w
         rows.sort(key=lambda r: (r[0], r[1]))
-        print(json.dumps({"code": code, "first": first, "last": end, "rows": rows, "skipped": skipped}, ensure_ascii=False))
+        print(json.dumps({"code": code, "first": first, "last": end, "rows": rows, "skipped": skipped, "weekends": week},
+                         ensure_ascii=False))
 
 
 def markets():

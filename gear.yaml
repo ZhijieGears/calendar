@@ -2628,8 +2628,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-AE.gpk
-    size: 37935
-    sha256: 019f764ba724d3fba57d70e2650f65b49451baebe8decc73f09836326890da65
+    size: 11428
+    sha256: ffb53c1851e90c16c4456b51241d5bbe67c65a6b9dfd044f4bb059b732d7ec01
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-AF
@@ -3108,8 +3108,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-DZ.gpk
-    size: 20833
-    sha256: feb6dfbf82923255fd5c5ba4311216f2082fe52fe1286dc1f7a6c8a6a9420eb7
+    size: 9950
+    sha256: eca7efac54205b98c0a73202c86916e705c93d3e360b8ec5f846003aa4f8dd8d
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-EC
@@ -3596,8 +3596,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-KW.gpk
-    size: 21097
-    sha256: e514871b44025eb2886c3bc912f53a58dc8f27aeeb91d95ad1f702b0cd1e1eef
+    size: 11894
+    sha256: 4728553cd6d594c50cabe8fa36417e8816acbc8c95ee4a9513f06a183b1fcfe9
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-KY
@@ -3876,8 +3876,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-MY.gpk
-    size: 256661
-    sha256: 3decaa62a5c185406b41f9d986b1671eeeef02df4c81a12f466727e50ce4cf6c
+    size: 108234
+    sha256: b6d2c44b056893ec680c4d90e331f90c1f21afbe9d42a775ee6ef7e983c71508
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-MZ
@@ -3988,8 +3988,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-OM.gpk
-    size: 27049
-    sha256: 1ba1dab0f85b0f2ea5571cfb65ec74102946d25ade45c3b1dc1b80fc213afd01
+    size: 10958
+    sha256: 02d4175864380a2cb55c0991e180cecda61e514fd4ef4336a00599733176d6bf
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-PA
@@ -4108,8 +4108,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-QA.gpk
-    size: 10941
-    sha256: da37166c87859b9af9dfd0ee4f77012e4f19a26c49b8003f1d1c1300a0b37c0e
+    size: 6538
+    sha256: c638025e5370f34e9b7871c1f100c6c358dc1e527263e422f647aca4e89298ee
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-RE
@@ -4156,8 +4156,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-SA.gpk
-    size: 26263
-    sha256: 7139ee5ad6fb5bc9421af792886195092cbc318bc7ae0bbb386ab3b7bcba4117
+    size: 10052
+    sha256: 1445d6aecf3880e31d31e51090973b11266b5e80176aab32d54d640a594521d8
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-SB
@@ -4180,8 +4180,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-SD.gpk
-    size: 20885
-    sha256: 89641809a1d972452488f7f4630c030ac8b7f460db00213ece1d532c1c990d75
+    size: 11202
+    sha256: 7a4632c4d00fb8d28ce47996739b52efe01c9d69d4bb2ef8d9ed3930d59ebf51
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-SE
@@ -4436,8 +4436,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-TW.gpk
-    size: 15416
-    sha256: 346e28cfd6a36437fe96f8a63f04a48bdf02b61a0fdb6a002dbca43b4813676e
+    size: 14768
+    sha256: 663c789f4d26756bedc11f2badc1ccf6c49fa6632544e606ea503f3c612d951c
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-TZ
@@ -4588,8 +4588,8 @@ data:
     format: 1
     version: "2026.12.05"
     release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-YE.gpk
-    size: 31093
-    sha256: 7a255d73dab5b49c0695d2b0bbb95e7b2d07b3618a4b42875a425f1452bea380
+    size: 15122
+    sha256: 52a4477ce8352f59f2101cb9534a039a4bacf19c0483c55d2ad4fe14fe32e1cd
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
   - name: holidays-country-YT
