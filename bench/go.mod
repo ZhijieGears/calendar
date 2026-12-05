@@ -5,6 +5,7 @@ go 1.27.4
 replace github.com/ZhijieGears/calendar => ../
 
 require (
+	blekksprut.net/gengou v0.1.0
 	github.com/6tail/lunar-go v1.4.7
 	github.com/Lofanmi/chinese-calendar-golang v0.0.0-20250312143717-353343ff62ba
 	github.com/ZhijieGears/calendar v0.0.0
@@ -18,6 +19,7 @@ require (
 	github.com/ijt/go-anytime v1.9.2
 	github.com/jalaali/go-jalaali v0.1.0
 	github.com/jinzhu/now v1.1.5
+	github.com/lgirma/ethiopian-calendar v1.0.2
 	github.com/markusmobius/go-dateparser v1.4.8
 	github.com/mshafiee/jalali v1.1.0
 	github.com/olebedev/when v1.1.0

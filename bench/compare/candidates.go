@@ -202,7 +202,7 @@ var Parts = []Part{
 func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
 
 func init() {
-	Parts = slices.Concat(Parts, periodParts, recurrenceParts, cardParts, relativeParts, zoneParts)
+	Parts = slices.Concat(Parts, periodParts, recurrenceParts, cardParts, relativeParts, zoneParts, eraParts)
 }
 
 func Find(names []string) ([]Part, error) {

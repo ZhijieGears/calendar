@@ -15,6 +15,7 @@ const (
 	ProblemValue    gen.ValueProblem = "value"
 	ProblemPhrase   gen.ValueProblem = "expression"
 	ProblemDateTime gen.ValueProblem = "date_time"
+	ProblemEra      gen.ValueProblem = "era"
 )
 
-var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay, ProblemRule, ProblemZone, ProblemSyntax, ProblemValue, ProblemPhrase, ProblemDateTime}
+var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay, ProblemRule, ProblemZone, ProblemSyntax, ProblemValue, ProblemPhrase, ProblemDateTime, ProblemEra}

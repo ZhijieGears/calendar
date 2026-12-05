@@ -184,6 +184,22 @@ type Invoker interface {
 	// (leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 of the 30-year cycle, epoch Friday 16 July
 	// 622 Julian), 0622-07-19 to 9999-12-31. persian: the Solar Hijri calendar of Iran, years 1206 to 1498
 	// AP (1827-03-22 to 2120-03-20), whose leap years the calendar authority of Iran publishes.
+	// islamic-tbla: the tabular Islamic calendar of islamic-civil with the astronomical epoch, Thursday 15
+	// July 622 Julian, 0622-07-18 to 9999-12-31. buddhist: the Gregorian calendar with years of the
+	// Buddhist era (year = Gregorian year + 543). roc: the Gregorian calendar with years of the Republic
+	// of China (year = Gregorian year - 1911; era broc before year 1). japanese: the Gregorian calendar
+	// with the Japanese eras from Meiji 6 (1873, when Japan adopted the Gregorian calendar): meiji, taisho
+	// from 1912-07-30, showa from 1926-12-25, heisei from 1989-01-08, reiwa from 2019-05-01; before 1873
+	// the era is ce. The year is the Gregorian year. coptic: the Coptic calendar, twelve months of 30 days
+	// and a thirteenth of 5 or 6 (6 in years that leave 3 when divided by 4), epoch 29 August 284 Julian.
+	// ethiopic: the Ethiopian calendar, the months of the Coptic calendar from 29 August 8 Julian (era am,
+	// Amete Mihret; years before 1 in era aa, Amete Alem, 5500 years earlier). ethioaa: the Ethiopian
+	// calendar counted in the Amete Alem era only (year = ethiopic year + 5500). indian: the Indian
+	// national calendar (Saka era): year = Gregorian year - 78 from 22 March (21 March in Gregorian leap
+	// years); Chaitra has 30 days (31 in those years), the next five months 31 and the last six 30. These
+	// eight cover 0001-01-01 to 9999-12-31 unless stated. Dates of the Gregorian calendar and of the
+	// calendars on it (buddhist, roc, japanese) are proleptic Gregorian also before 1582, as in TC39
+	// Temporal.
 	//
 	// POST /calendar-date/from-gregorian
 	ToCalendarDate(ctx context.Context, request *ToCalendarDateRequest) (*ToCalendarDateOK, error)
@@ -1386,6 +1402,22 @@ func (c *Client) sendSolarTerms(ctx context.Context, request *SolarTermsRequest)
 // (leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 of the 30-year cycle, epoch Friday 16 July
 // 622 Julian), 0622-07-19 to 9999-12-31. persian: the Solar Hijri calendar of Iran, years 1206 to 1498
 // AP (1827-03-22 to 2120-03-20), whose leap years the calendar authority of Iran publishes.
+// islamic-tbla: the tabular Islamic calendar of islamic-civil with the astronomical epoch, Thursday 15
+// July 622 Julian, 0622-07-18 to 9999-12-31. buddhist: the Gregorian calendar with years of the
+// Buddhist era (year = Gregorian year + 543). roc: the Gregorian calendar with years of the Republic
+// of China (year = Gregorian year - 1911; era broc before year 1). japanese: the Gregorian calendar
+// with the Japanese eras from Meiji 6 (1873, when Japan adopted the Gregorian calendar): meiji, taisho
+// from 1912-07-30, showa from 1926-12-25, heisei from 1989-01-08, reiwa from 2019-05-01; before 1873
+// the era is ce. The year is the Gregorian year. coptic: the Coptic calendar, twelve months of 30 days
+// and a thirteenth of 5 or 6 (6 in years that leave 3 when divided by 4), epoch 29 August 284 Julian.
+// ethiopic: the Ethiopian calendar, the months of the Coptic calendar from 29 August 8 Julian (era am,
+// Amete Mihret; years before 1 in era aa, Amete Alem, 5500 years earlier). ethioaa: the Ethiopian
+// calendar counted in the Amete Alem era only (year = ethiopic year + 5500). indian: the Indian
+// national calendar (Saka era): year = Gregorian year - 78 from 22 March (21 March in Gregorian leap
+// years); Chaitra has 30 days (31 in those years), the next five months 31 and the last six 30. These
+// eight cover 0001-01-01 to 9999-12-31 unless stated. Dates of the Gregorian calendar and of the
+// calendars on it (buddhist, roc, japanese) are proleptic Gregorian also before 1582, as in TC39
+// Temporal.
 //
 // POST /calendar-date/from-gregorian
 func (c *Client) ToCalendarDate(ctx context.Context, request *ToCalendarDateRequest) (*ToCalendarDateOK, error) {

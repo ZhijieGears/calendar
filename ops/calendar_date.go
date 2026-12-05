@@ -23,12 +23,20 @@ var calendars = map[gen.Calendar]calendar{
 	gen.CalendarChinese:         chinese{},
 	gen.CalendarHebrew:          hebrew{},
 	gen.CalendarIslamicUmalqura: ummalqura{},
-	gen.CalendarIslamicCivil:    islamicCivil{},
+	gen.CalendarIslamicCivil:    islamicCivil,
+	gen.CalendarIslamicTbla:     islamicTBLA,
 	gen.CalendarPersian:         persian{},
+	gen.CalendarBuddhist:        gregorianYears{yearOffset: 543},
+	gen.CalendarRoc:             gregorianYears{yearOffset: -1911},
+	gen.CalendarJapanese:        gregorianYears{},
+	gen.CalendarCoptic:          copticCalendar,
+	gen.CalendarEthiopic:        ethiopicCalendar,
+	gen.CalendarEthioaa:         ethioaaCalendar,
+	gen.CalendarIndian:          indian{},
 }
 
-var monthCodes = func() (out [2][13]string) {
-	for n := 1; n <= 12; n++ {
+var monthCodes = func() (out [2][14]string) {
+	for n := 1; n <= 13; n++ {
 		out[0][n] = fmt.Sprintf("M%02d", n)
 		out[1][n] = out[0][n] + "L"
 	}
@@ -50,7 +58,7 @@ func parseMonthCode(code string) (n int, leap, ok bool) {
 		return 0, false, false
 	}
 	n, ok = digits(code[1:])
-	return n, leap, ok && n >= 1 && n <= 12
+	return n, leap, ok && n >= 1 && (n <= 12 || n == 13 && !leap)
 }
 
 func ToCalendarDate(cal gen.Calendar, value string) gen.CalendarDateResult {
@@ -77,6 +85,10 @@ func ToCalendarDate(cal gen.Calendar, value string) gen.CalendarDateResult {
 	r.Day = gen.NewOptInt(day - m.start + 1)
 	r.DaysInMonth = gen.NewOptInt(m.length)
 	r.MonthsInYear = gen.NewOptInt(m.monthsInYear)
+	if era, eraYear, ok := eraOf(cal, day, m.year); ok {
+		r.Era = gen.NewOptString(era)
+		r.EraYear = gen.NewOptInt(eraYear)
+	}
 	if cal == gen.CalendarChinese {
 		chineseExtras(&r, m, day)
 	}
@@ -85,11 +97,17 @@ func ToCalendarDate(cal gen.Calendar, value string) gen.CalendarDateResult {
 
 func FromCalendarDate(cal gen.Calendar, v gen.CalendarDate) gen.GregorianDateResult {
 	r := gen.GregorianDateResult{Value: v, Problems: []gen.ValueProblem{}}
-	if _, _, ok := parseMonthCode(v.MonthCode); !ok {
+	n, _, ok := parseMonthCode(v.MonthCode)
+	if !ok || n == 13 && !thirteenMonths(cal) {
 		r.Problems = append(r.Problems, ProblemMonth)
 		return r
 	}
-	m, p := calendars[cal].month(v.Year, v.MonthCode)
+	year, ok := calendarYear(cal, v)
+	if !ok {
+		r.Problems = append(r.Problems, ProblemEra)
+		return r
+	}
+	m, p := calendars[cal].month(year, v.MonthCode)
 	switch {
 	case p != "":
 		r.Problems = append(r.Problems, p)
@@ -97,11 +115,40 @@ func FromCalendarDate(cal gen.Calendar, v gen.CalendarDate) gen.GregorianDateRes
 		r.Problems = append(r.Problems, ProblemDay)
 	case !within(calendars[cal], m.start+v.Day-1):
 		r.Problems = append(r.Problems, ProblemRange)
+	case !eraMatches(cal, m.start+v.Day-1, year, v):
+		r.Problems = append(r.Problems, ProblemEra)
 	default:
 		r.Valid = true
 		r.Date = gen.NewOptDate(toTime(m.start + v.Day - 1))
 	}
 	return r
+}
+
+func thirteenMonths(cal gen.Calendar) bool {
+	return cal == gen.CalendarCoptic || cal == gen.CalendarEthiopic || cal == gen.CalendarEthioaa
+}
+
+func calendarYear(cal gen.Calendar, v gen.CalendarDate) (int, bool) {
+	code, codeSet := v.Era.Get()
+	eraYear, eraYearSet := v.EraYear.Get()
+	year, yearSet := v.Year.Get()
+	switch {
+	case codeSet != eraYearSet:
+		return 0, false
+	case !codeSet:
+		return year, yearSet
+	}
+	fromEra, ok := yearOfEra(cal, code, eraYear)
+	return fromEra, ok && (!yearSet || year == fromEra)
+}
+
+func eraMatches(cal gen.Calendar, day, year int, v gen.CalendarDate) bool {
+	code, set := v.Era.Get()
+	if !set {
+		return true
+	}
+	got, eraYear, _ := eraOf(cal, day, year)
+	return got == code && eraYear == v.EraYear.Value
 }
 
 func within(c calendar, day int) bool {

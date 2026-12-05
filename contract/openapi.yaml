@@ -1,16 +1,18 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.7.0
+  version: 0.8.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
     problems found), not an error; errors are only for requests that cannot be processed at all.
 
     Dates are ISO 8601 calendar dates (YYYY-MM-DD) in the proleptic Gregorian calendar. Months of other calendars are
-    named by month codes as in CLDR and TC39 Temporal: M01 to M12 in the order of the calendar's year, with an L
-    suffix for a leap month (M04L is the leap month after the fourth month of a Chinese year; M05L is Adar I of a
-    Hebrew leap year, and M06 is Adar, called Adar II in a leap year).
+    named by month codes as in CLDR and TC39 Temporal: M01 to M12 (M13 for the thirteenth month of the Coptic and
+    Ethiopian calendars) in the order of the calendar's year, with an L suffix for a leap month (M04L is the leap
+    month after the fourth month of a Chinese year; M05L is Adar I of a Hebrew leap year, and M06 is Adar, called
+    Adar II in a leap year). Years are the arithmetic years of TC39 Temporal; eras and era years are those of the
+    TC39 Intl Era and Month Code proposal (https://tc39.es/proposal-intl-era-monthcode/).
   license:
     name: Apache-2.0
 paths:
@@ -28,6 +30,23 @@ paths:
         30-year cycle, epoch Friday 16 July 622 Julian), 0622-07-19 to 9999-12-31.
         persian: the Solar Hijri calendar of Iran, years 1206 to 1498 AP (1827-03-22 to 2120-03-20), whose leap years
         the calendar authority of Iran publishes.
+        islamic-tbla: the tabular Islamic calendar of islamic-civil with the astronomical epoch, Thursday 15 July 622
+        Julian, 0622-07-18 to 9999-12-31.
+        buddhist: the Gregorian calendar with years of the Buddhist era (year = Gregorian year + 543).
+        roc: the Gregorian calendar with years of the Republic of China (year = Gregorian year - 1911; era broc before
+        year 1).
+        japanese: the Gregorian calendar with the Japanese eras from Meiji 6 (1873, when Japan adopted the Gregorian
+        calendar): meiji, taisho from 1912-07-30, showa from 1926-12-25, heisei from 1989-01-08, reiwa from
+        2019-05-01; before 1873 the era is ce. The year is the Gregorian year.
+        coptic: the Coptic calendar, twelve months of 30 days and a thirteenth of 5 or 6 (6 in years that leave 3 when
+        divided by 4), epoch 29 August 284 Julian.
+        ethiopic: the Ethiopian calendar, the months of the Coptic calendar from 29 August 8 Julian (era am, Amete
+        Mihret; years before 1 in era aa, Amete Alem, 5500 years earlier).
+        ethioaa: the Ethiopian calendar counted in the Amete Alem era only (year = ethiopic year + 5500).
+        indian: the Indian national calendar (Saka era): year = Gregorian year - 78 from 22 March (21 March in Gregorian
+        leap years); Chaitra has 30 days (31 in those years), the next five months 31 and the last six 30.
+        These eight cover 0001-01-01 to 9999-12-31 unless stated. Dates of the Gregorian calendar and of the calendars
+        on it (buddhist, roc, japanese) are proleptic Gregorian also before 1582, as in TC39 Temporal.
       requestBody:
         required: true
         content:
@@ -458,11 +477,13 @@ components:
         iCalendar or vCard value that is not of its type is read as type unknown with its text, as RFC 7265 and
         RFC 7095 section 5.1 do for a type that is not known.
         expression: not a relative time expression this operation reads in that language.
+        era: an era the calendar does not have, an era year that does not fall in the era on the date given, a year
+        and an era year that disagree, or neither a year nor an era.
         date_time: not a date-time in a form the operation reads, or not a moment of the Gregorian calendar.
-      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression, date_time]
+      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression, date_time, era]
     Calendar:
       type: string
-      enum: [chinese, hebrew, islamic-umalqura, islamic-civil, persian]
+      enum: [chinese, hebrew, islamic-umalqura, islamic-civil, islamic-tbla, persian, buddhist, roc, japanese, coptic, ethiopic, ethioaa, indian]
       description: Calendar identifiers of CLDR (BCP 47 -u-ca-)
     ToCalendarDateRequest:
       type: object
@@ -476,10 +497,13 @@ components:
           items: {type: string, maxLength: 32, description: A Gregorian date, YYYY-MM-DD}
     CalendarDate:
       type: object
-      required: [year, month_code, day]
+      required: [month_code, day]
+      description: The year is given as year, as era and era_year, or as both when they agree.
       properties:
-        year: {type: integer, description: "Year of the calendar (AM, AH, AP); chinese: the Gregorian year in which the lunar year begins"}
-        month_code: {type: string, maxLength: 4, description: M01 to M12, with L for a leap month}
+        year: {type: integer, description: "The arithmetic year of the calendar; chinese: the Gregorian year in which the lunar year begins"}
+        era: {type: string, maxLength: 16, description: "An era code of the calendar (be, roc, broc, meiji, taisho, showa, heisei, reiwa, ce, am, aa, shaka, ah, ap)"}
+        era_year: {type: integer, description: The year counted in the era}
+        month_code: {type: string, maxLength: 4, description: M01 to M13, with L for a leap month}
         day: {type: integer}
     FromCalendarDateRequest:
       type: object
@@ -500,9 +524,11 @@ components:
         problems:
           type: array
           items: {$ref: '#/components/schemas/ValueProblem'}
-        year: {type: integer, description: "AM, AH or AP; chinese: the Gregorian year in which the lunar year begins"}
-        month_code: {type: string, description: M01 to M12, with L for a leap month}
-        month: {type: integer, description: "Ordinal of the month in its year, from 1 (a Chinese or Hebrew leap year has 13)"}
+        year: {type: integer, description: "The arithmetic year of the calendar; chinese: the Gregorian year in which the lunar year begins"}
+        era: {type: string, description: "The era of the date; absent for chinese"}
+        era_year: {type: integer, description: The year counted in the era}
+        month_code: {type: string, description: M01 to M13, with L for a leap month}
+        month: {type: integer, description: "Ordinal of the month in its year, from 1 (a Chinese or Hebrew leap year has 13, the Coptic and Ethiopian years 13)"}
         day: {type: integer}
         days_in_month: {type: integer}
         months_in_year: {type: integer}

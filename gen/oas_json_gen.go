@@ -586,8 +586,24 @@ func (s *Calendar) Decode(d *jx.Decoder) error {
 		*s = CalendarIslamicUmalqura
 	case CalendarIslamicCivil:
 		*s = CalendarIslamicCivil
+	case CalendarIslamicTbla:
+		*s = CalendarIslamicTbla
 	case CalendarPersian:
 		*s = CalendarPersian
+	case CalendarBuddhist:
+		*s = CalendarBuddhist
+	case CalendarRoc:
+		*s = CalendarRoc
+	case CalendarJapanese:
+		*s = CalendarJapanese
+	case CalendarCoptic:
+		*s = CalendarCoptic
+	case CalendarEthiopic:
+		*s = CalendarEthiopic
+	case CalendarEthioaa:
+		*s = CalendarEthioaa
+	case CalendarIndian:
+		*s = CalendarIndian
 	default:
 		*s = Calendar(v)
 	}
@@ -618,8 +634,22 @@ func (s *CalendarDate) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CalendarDate) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("year")
-		e.Int(s.Year)
+		if s.Year.Set {
+			e.FieldStart("year")
+			s.Year.Encode(e)
+		}
+	}
+	{
+		if s.Era.Set {
+			e.FieldStart("era")
+			s.Era.Encode(e)
+		}
+	}
+	{
+		if s.EraYear.Set {
+			e.FieldStart("era_year")
+			s.EraYear.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("month_code")
@@ -631,10 +661,12 @@ func (s *CalendarDate) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfCalendarDate = [3]string{
+var jsonFieldsNameOfCalendarDate = [5]string{
 	0: "year",
-	1: "month_code",
-	2: "day",
+	1: "era",
+	2: "era_year",
+	3: "month_code",
+	4: "day",
 }
 
 // Decode decodes CalendarDate from json.
@@ -647,19 +679,37 @@ func (s *CalendarDate) Decode(d *jx.Decoder) error {
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "year":
-			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Int()
-				s.Year = int(v)
-				if err != nil {
+				s.Year.Reset()
+				if err := s.Year.Decode(d); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"year\"")
 			}
+		case "era":
+			if err := func() error {
+				s.Era.Reset()
+				if err := s.Era.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"era\"")
+			}
+		case "era_year":
+			if err := func() error {
+				s.EraYear.Reset()
+				if err := s.EraYear.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"era_year\"")
+			}
 		case "month_code":
-			requiredBitSet[0] |= 1 << 1
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				v, err := d.Str()
 				s.MonthCode = string(v)
@@ -671,7 +721,7 @@ func (s *CalendarDate) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"month_code\"")
 			}
 		case "day":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
 				v, err := d.Int()
 				s.Day = int(v)
@@ -692,7 +742,7 @@ func (s *CalendarDate) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00011000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -770,6 +820,18 @@ func (s *CalendarDateResult) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Era.Set {
+			e.FieldStart("era")
+			s.Era.Encode(e)
+		}
+	}
+	{
+		if s.EraYear.Set {
+			e.FieldStart("era_year")
+			s.EraYear.Encode(e)
+		}
+	}
+	{
 		if s.MonthCode.Set {
 			e.FieldStart("month_code")
 			s.MonthCode.Encode(e)
@@ -825,20 +887,22 @@ func (s *CalendarDateResult) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfCalendarDateResult = [13]string{
+var jsonFieldsNameOfCalendarDateResult = [15]string{
 	0:  "value",
 	1:  "valid",
 	2:  "problems",
 	3:  "year",
-	4:  "month_code",
-	5:  "month",
-	6:  "day",
-	7:  "days_in_month",
-	8:  "months_in_year",
-	9:  "cyclic_year",
-	10: "zodiac",
-	11: "text",
-	12: "solar_term",
+	4:  "era",
+	5:  "era_year",
+	6:  "month_code",
+	7:  "month",
+	8:  "day",
+	9:  "days_in_month",
+	10: "months_in_year",
+	11: "cyclic_year",
+	12: "zodiac",
+	13: "text",
+	14: "solar_term",
 }
 
 // Decode decodes CalendarDateResult from json.
@@ -901,6 +965,26 @@ func (s *CalendarDateResult) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"year\"")
+			}
+		case "era":
+			if err := func() error {
+				s.Era.Reset()
+				if err := s.Era.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"era\"")
+			}
+		case "era_year":
+			if err := func() error {
+				s.EraYear.Reset()
+				if err := s.EraYear.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"era_year\"")
 			}
 		case "month_code":
 			if err := func() error {

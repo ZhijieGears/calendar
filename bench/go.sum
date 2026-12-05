@@ -1,3 +1,5 @@
+blekksprut.net/gengou v0.1.0 h1:DwN0q6UWQrDJ6dIZNpA5xtUbvLNedxR5nCzDukz2ud4=
+blekksprut.net/gengou v0.1.0/go.mod h1:AQQGLV4c32ZahHDFGguMDA2m3F4qTnA3qgXJYWWR3r0=
 github.com/6tail/lunar-go v1.4.7 h1:VAakCoxxAMcCRvRpQUyrSSp21LhxCrB3wn+LZMg48CM=
 github.com/6tail/lunar-go v1.4.7/go.mod h1:mMvCby9aWTSmsZjnv+5EOW7taJFV4RsjNcQLRl/3whY=
 github.com/AlekSi/pointer v1.0.0 h1:KWCWzsvFxNLcmM5XmiqHsGTTsuwZMsLFwWF9Y+//bNE=
@@ -51,6 +53,8 @@ github.com/jalaali/go-jalaali v0.1.0 h1:T1duwWUENzyKRH/uixarTCFsmK6maZlN4VaVlfAS
 github.com/jalaali/go-jalaali v0.1.0/go.mod h1:Wqfu7mjUHj9WDzSSPI5KfBclTTEnLveRUFr/ujWnTgE=
 github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
 github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
+github.com/lgirma/ethiopian-calendar v1.0.2 h1:tfXovqsIN1pmaCbjY54Mj1eJUgjkHnTAPaz8zHvcRPY=
+github.com/lgirma/ethiopian-calendar v1.0.2/go.mod h1:vMJXOfluvibfJu1iFe3zNFYmQ4t8bLI1QmJE+dYh8n8=
 github.com/markusmobius/go-dateparser v1.4.8 h1:4jH0NVrWaGRA/Bjcx5NM8Oqs+/4yoW9UXMEhKJqGztc=
 github.com/markusmobius/go-dateparser v1.4.8/go.mod h1:AFKAJe/24XvJ1Eo0o585ymdhZhtbkUyqXjLA2ClnJXM=
 github.com/markusmobius/go-dateutil/v2 v2.9.1 h1:5g4V8s1vg/EAmhu/g14VQcHgocNf8H8VD4IzOfZg+1Y=

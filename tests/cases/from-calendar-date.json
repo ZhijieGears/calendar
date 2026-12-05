@@ -1,6 +1,6 @@
 {
  "operation": "fromCalendarDate",
- "note": "The same sources as to-calendar-date.json: leap months exist only in the years that have them (M02L in Chinese 2023, not 2024; M05L in Hebrew leap years; none in the Islamic and Persian calendars); the 30th of Esfand exists only in Persian leap years (1403 AP, not 1404 AP).",
+ "note": "The same sources as to-calendar-date.json: leap months exist only in the years that have them (M02L in Chinese 2023, not 2024; M05L in Hebrew leap years; none in the Islamic and Persian calendars); the 30th of Esfand exists only in Persian leap years (1403 AP, not 1404 AP). Eras: an era year must fall in its era on the date (Heisei 31 ends on 30 April 2019, Meiji counts from year 6, 1873), year and era year must agree, and the thirteenth month exists only in the Coptic and Ethiopian calendars, with 6 days in years that leave 3 divided by 4 (Coptic 1743, not 1742).",
  "cases": [
   {
    "params": {
@@ -299,6 +299,372 @@
    "valid": false,
    "problems": [
     "range"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "era": "heisei",
+    "era_year": 31,
+    "month_code": "M04",
+    "day": 30
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2019-04-30"
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "era": "heisei",
+    "era_year": 31,
+    "month_code": "M05",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "era"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "era": "reiwa",
+    "era_year": 1,
+    "month_code": "M05",
+    "day": 1
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2019-05-01"
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "year": 2019,
+    "era": "reiwa",
+    "era_year": 1,
+    "month_code": "M05",
+    "day": 1
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2019-05-01"
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "year": 2020,
+    "era": "reiwa",
+    "era_year": 1,
+    "month_code": "M05",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "era"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "era": "meiji",
+    "era_year": 6,
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": true,
+   "problems": [],
+   "date": "1873-01-01"
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "era": "meiji",
+    "era_year": 5,
+    "month_code": "M12",
+    "day": 31
+   },
+   "valid": false,
+   "problems": [
+    "era"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "era": "ce",
+    "era_year": 1872,
+    "month_code": "M12",
+    "day": 31
+   },
+   "valid": true,
+   "problems": [],
+   "date": "1872-12-31"
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "era": "edo",
+    "era_year": 1,
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "era"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "era": "reiwa",
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "era"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "japanese"
+   },
+   "value": {
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "era"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "roc"
+   },
+   "value": {
+    "era": "broc",
+    "era_year": 1,
+    "month_code": "M12",
+    "day": 31
+   },
+   "valid": true,
+   "problems": [],
+   "date": "1911-12-31"
+  },
+  {
+   "params": {
+    "calendar": "roc"
+   },
+   "value": {
+    "year": 115,
+    "month_code": "M12",
+    "day": 5
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2026-12-05"
+  },
+  {
+   "params": {
+    "calendar": "buddhist"
+   },
+   "value": {
+    "era": "be",
+    "era_year": 2569,
+    "month_code": "M12",
+    "day": 5
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2026-12-05"
+  },
+  {
+   "params": {
+    "calendar": "buddhist"
+   },
+   "value": {
+    "year": 2569,
+    "month_code": "M13",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "month"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "coptic"
+   },
+   "value": {
+    "year": 1743,
+    "month_code": "M13",
+    "day": 6
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2027-09-11"
+  },
+  {
+   "params": {
+    "calendar": "coptic"
+   },
+   "value": {
+    "year": 1742,
+    "month_code": "M13",
+    "day": 6
+   },
+   "valid": false,
+   "problems": [
+    "day"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "coptic"
+   },
+   "value": {
+    "year": 1743,
+    "month_code": "M13L",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "month"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "ethiopic"
+   },
+   "value": {
+    "era": "aa",
+    "era_year": 5500,
+    "month_code": "M13",
+    "day": 5
+   },
+   "valid": true,
+   "problems": [],
+   "date": "0008-08-26"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic"
+   },
+   "value": {
+    "era": "am",
+    "era_year": 2019,
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2026-09-11"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic"
+   },
+   "value": {
+    "era": "am",
+    "era_year": 0,
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "era"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "ethioaa"
+   },
+   "value": {
+    "year": 7519,
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2026-09-11"
+  },
+  {
+   "params": {
+    "calendar": "indian"
+   },
+   "value": {
+    "era": "shaka",
+    "era_year": 1946,
+    "month_code": "M01",
+    "day": 31
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2024-04-20"
+  },
+  {
+   "params": {
+    "calendar": "indian"
+   },
+   "value": {
+    "year": 1948,
+    "month_code": "M01",
+    "day": 31
+   },
+   "valid": false,
+   "problems": [
+    "day"
+   ]
+  },
+  {
+   "params": {
+    "calendar": "islamic-tbla"
+   },
+   "value": {
+    "year": 1,
+    "month_code": "M01",
+    "day": 1
+   },
+   "valid": true,
+   "problems": [],
+   "date": "0622-07-18"
+  },
+  {
+   "params": {
+    "calendar": "hebrew"
+   },
+   "value": {
+    "year": 5787,
+    "month_code": "M13",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "month"
    ]
   }
  ]

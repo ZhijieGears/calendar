@@ -4,16 +4,19 @@ import "github.com/ZhijieGears/calendar/gen"
 
 // The tabular Islamic calendar as given by E.M. Reingold and N. Dershowitz, Calendrical Calculations, 4th ed.
 // (2018), chapter 7 (https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/), with the epoch R.D. 227015
-// (Friday 16 July 622, Julian).
+// (Friday 16 July 622, Julian); islamic-tbla takes the astronomical epoch a day earlier (ICU 78
+// IslamicTBLACalendar).
+type islamicTabular struct{ epoch int }
 
-type islamicCivil struct{}
+var (
+	islamicCivil = islamicTabular{epoch: 227015 - rdOffset}
+	islamicTBLA  = islamicTabular{epoch: 227014 - rdOffset}
+)
 
 const rdOffset = 719163
 
-const islamicEpoch = 227015 - rdOffset
-
-func islamicFixed(y, m, d int) int {
-	return d + 29*(m-1) + floorDiv(6*m-1, 11) + (y-1)*354 + floorDiv(3+11*y, 30) + islamicEpoch - 1
+func (c islamicTabular) fixed(y, m, d int) int {
+	return d + 29*(m-1) + floorDiv(6*m-1, 11) + (y-1)*354 + floorDiv(3+11*y, 30) + c.epoch - 1
 }
 
 func islamicMonthLength(y, m int) int {
@@ -23,27 +26,27 @@ func islamicMonthLength(y, m int) int {
 	return 29
 }
 
-func (islamicCivil) bounds() (int, int) { return islamicFixed(1, 1, 1), maxDay }
+func (c islamicTabular) bounds() (int, int) { return c.fixed(1, 1, 1), maxDay }
 
-func (islamicCivil) monthOf(day int) (month, bool) {
-	y := floorDiv(30*(day-islamicEpoch)+10646, 10631)
-	m := floorDiv(11*(day-islamicFixed(y, 1, 1))+330, 325)
+func (c islamicTabular) monthOf(day int) (month, bool) {
+	y := floorDiv(30*(day-c.epoch)+10646, 10631)
+	m := floorDiv(11*(day-c.fixed(y, 1, 1))+330, 325)
 	return month{
-		year: y, ordinal: m, code: monthCode(m, false), start: islamicFixed(y, m, 1),
+		year: y, ordinal: m, code: monthCode(m, false), start: c.fixed(y, m, 1),
 		length: islamicMonthLength(y, m), monthsInYear: 12,
 	}, true
 }
 
-func (islamicCivil) month(year int, code string) (month, gen.ValueProblem) {
+func (c islamicTabular) month(year int, code string) (month, gen.ValueProblem) {
 	n, leap, _ := parseMonthCode(code)
-	if leap {
+	if leap || n > 12 {
 		return month{}, ProblemMonth
 	}
 	if year < 1 || year > 10000 {
 		return month{}, ProblemRange
 	}
 	return month{
-		year: year, ordinal: n, code: code, start: islamicFixed(year, n, 1),
+		year: year, ordinal: n, code: code, start: c.fixed(year, n, 1),
 		length: islamicMonthLength(year, n), monthsInYear: 12,
 	}, ""
 }

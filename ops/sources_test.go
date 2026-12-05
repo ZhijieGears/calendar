@@ -50,7 +50,7 @@ func checkMonthStarts(t *testing.T, cal gen.Calendar, starts [][3]string) {
 		if !got.Valid || got.Year.Value != year || got.MonthCode.Value != code || got.Day.Value != 1 {
 			t.Errorf("%s %s: got %d %s %d %v", cal, date, got.Year.Value, got.MonthCode.Value, got.Day.Value, got.Problems)
 		}
-		back := FromCalendarDate(cal, gen.CalendarDate{Year: year, MonthCode: code, Day: 1})
+		back := FromCalendarDate(cal, gen.CalendarDate{Year: gen.NewOptInt(year), MonthCode: code, Day: 1})
 		if !back.Valid || back.Date.Value.Format("2006-01-02") != date {
 			t.Errorf("%s %d %s 1: got %v %v, want %s", cal, year, code, back.Date.Value, back.Problems, date)
 		}
@@ -106,7 +106,7 @@ func TestPersianAgainstCalendarAuthority(t *testing.T) {
 		year := atoi(t, strings.TrimRight(r[0], "*"))
 		leap := strings.HasSuffix(r[0], "*")
 		checkMonthStarts(t, gen.CalendarPersian, [][3]string{{r[1], strconv.Itoa(year), "M01"}})
-		if got := FromCalendarDate(gen.CalendarPersian, gen.CalendarDate{Year: year, MonthCode: "M12", Day: 30}); got.Valid != leap {
+		if got := FromCalendarDate(gen.CalendarPersian, gen.CalendarDate{Year: gen.NewOptInt(year), MonthCode: "M12", Day: 30}); got.Valid != leap {
 			t.Errorf("%d: 30 Esfand valid %v, leap year %v", year, got.Valid, leap)
 		}
 	}
@@ -119,7 +119,7 @@ func TestHebrewAgainstHebcal(t *testing.T) {
 		if got.Year.Value != year || got.MonthCode.Value != r[2] || got.Day.Value != day {
 			t.Errorf("%s: got %d %s %d, want %s %s %s", r[0], got.Year.Value, got.MonthCode.Value, got.Day.Value, r[1], r[2], r[3])
 		}
-		back := FromCalendarDate(gen.CalendarHebrew, gen.CalendarDate{Year: year, MonthCode: r[2], Day: day})
+		back := FromCalendarDate(gen.CalendarHebrew, gen.CalendarDate{Year: gen.NewOptInt(year), MonthCode: r[2], Day: day})
 		if back.Date.Value.Format("2006-01-02") != r[0] {
 			t.Errorf("%s %s %s: got %v", r[1], r[2], r[3], back.Date.Value)
 		}

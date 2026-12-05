@@ -307,7 +307,23 @@ func (s Calendar) Validate() error {
 		return nil
 	case "islamic-civil":
 		return nil
+	case "islamic-tbla":
+		return nil
 	case "persian":
+		return nil
+	case "buddhist":
+		return nil
+	case "roc":
+		return nil
+	case "japanese":
+		return nil
+	case "coptic":
+		return nil
+	case "ethiopic":
+		return nil
+	case "ethioaa":
+		return nil
+	case "indian":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -320,6 +336,36 @@ func (s *CalendarDate) Validate() error {
 	}
 
 	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.Era.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     16,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "era",
+			Error: err,
+		})
+	}
 	if err := func() error {
 		if err := (validate.String{
 			MinLength:     0,

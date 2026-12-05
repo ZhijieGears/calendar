@@ -291,7 +291,15 @@ const (
 	CalendarHebrew          Calendar = "hebrew"
 	CalendarIslamicUmalqura Calendar = "islamic-umalqura"
 	CalendarIslamicCivil    Calendar = "islamic-civil"
+	CalendarIslamicTbla     Calendar = "islamic-tbla"
 	CalendarPersian         Calendar = "persian"
+	CalendarBuddhist        Calendar = "buddhist"
+	CalendarRoc             Calendar = "roc"
+	CalendarJapanese        Calendar = "japanese"
+	CalendarCoptic          Calendar = "coptic"
+	CalendarEthiopic        Calendar = "ethiopic"
+	CalendarEthioaa         Calendar = "ethioaa"
+	CalendarIndian          Calendar = "indian"
 )
 
 // AllValues returns all Calendar values.
@@ -301,7 +309,15 @@ func (Calendar) AllValues() []Calendar {
 		CalendarHebrew,
 		CalendarIslamicUmalqura,
 		CalendarIslamicCivil,
+		CalendarIslamicTbla,
 		CalendarPersian,
+		CalendarBuddhist,
+		CalendarRoc,
+		CalendarJapanese,
+		CalendarCoptic,
+		CalendarEthiopic,
+		CalendarEthioaa,
+		CalendarIndian,
 	}
 }
 
@@ -316,7 +332,23 @@ func (s Calendar) MarshalText() ([]byte, error) {
 		return []byte(s), nil
 	case CalendarIslamicCivil:
 		return []byte(s), nil
+	case CalendarIslamicTbla:
+		return []byte(s), nil
 	case CalendarPersian:
+		return []byte(s), nil
+	case CalendarBuddhist:
+		return []byte(s), nil
+	case CalendarRoc:
+		return []byte(s), nil
+	case CalendarJapanese:
+		return []byte(s), nil
+	case CalendarCoptic:
+		return []byte(s), nil
+	case CalendarEthiopic:
+		return []byte(s), nil
+	case CalendarEthioaa:
+		return []byte(s), nil
+	case CalendarIndian:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -338,26 +370,66 @@ func (s *Calendar) UnmarshalText(data []byte) error {
 	case CalendarIslamicCivil:
 		*s = CalendarIslamicCivil
 		return nil
+	case CalendarIslamicTbla:
+		*s = CalendarIslamicTbla
+		return nil
 	case CalendarPersian:
 		*s = CalendarPersian
+		return nil
+	case CalendarBuddhist:
+		*s = CalendarBuddhist
+		return nil
+	case CalendarRoc:
+		*s = CalendarRoc
+		return nil
+	case CalendarJapanese:
+		*s = CalendarJapanese
+		return nil
+	case CalendarCoptic:
+		*s = CalendarCoptic
+		return nil
+	case CalendarEthiopic:
+		*s = CalendarEthiopic
+		return nil
+	case CalendarEthioaa:
+		*s = CalendarEthioaa
+		return nil
+	case CalendarIndian:
+		*s = CalendarIndian
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
 
+// The year is given as year, as era and era_year, or as both when they agree.
 // Ref: #/components/schemas/CalendarDate
 type CalendarDate struct {
-	// Year of the calendar (AM, AH, AP); chinese: the Gregorian year in which the lunar year begins.
-	Year int `json:"year"`
-	// M01 to M12.
+	// The arithmetic year of the calendar; chinese: the Gregorian year in which the lunar year begins.
+	Year OptInt `json:"year"`
+	// An era code of the calendar (be, roc, broc, meiji, taisho, showa, heisei, reiwa, ce, am, aa, shaka,
+	// ah, ap).
+	Era OptString `json:"era"`
+	// The year counted in the era.
+	EraYear OptInt `json:"era_year"`
+	// M01 to M13.
 	MonthCode string `json:"month_code"`
 	Day       int    `json:"day"`
 }
 
 // GetYear returns the value of Year.
-func (s *CalendarDate) GetYear() int {
+func (s *CalendarDate) GetYear() OptInt {
 	return s.Year
+}
+
+// GetEra returns the value of Era.
+func (s *CalendarDate) GetEra() OptString {
+	return s.Era
+}
+
+// GetEraYear returns the value of EraYear.
+func (s *CalendarDate) GetEraYear() OptInt {
+	return s.EraYear
 }
 
 // GetMonthCode returns the value of MonthCode.
@@ -371,8 +443,18 @@ func (s *CalendarDate) GetDay() int {
 }
 
 // SetYear sets the value of Year.
-func (s *CalendarDate) SetYear(val int) {
+func (s *CalendarDate) SetYear(val OptInt) {
 	s.Year = val
+}
+
+// SetEra sets the value of Era.
+func (s *CalendarDate) SetEra(val OptString) {
+	s.Era = val
+}
+
+// SetEraYear sets the value of EraYear.
+func (s *CalendarDate) SetEraYear(val OptInt) {
+	s.EraYear = val
 }
 
 // SetMonthCode sets the value of MonthCode.
@@ -391,11 +473,16 @@ type CalendarDateResult struct {
 	Value    string         `json:"value"`
 	Valid    bool           `json:"valid"`
 	Problems []ValueProblem `json:"problems"`
-	// AM, AH or AP; chinese: the Gregorian year in which the lunar year begins.
+	// The arithmetic year of the calendar; chinese: the Gregorian year in which the lunar year begins.
 	Year OptInt `json:"year"`
-	// M01 to M12.
+	// The era of the date; absent for chinese.
+	Era OptString `json:"era"`
+	// The year counted in the era.
+	EraYear OptInt `json:"era_year"`
+	// M01 to M13.
 	MonthCode OptString `json:"month_code"`
-	// Ordinal of the month in its year, from 1 (a Chinese or Hebrew leap year has 13).
+	// Ordinal of the month in its year, from 1 (a Chinese or Hebrew leap year has 13, the Coptic and
+	// Ethiopian years 13).
 	Month        OptInt `json:"month"`
 	Day          OptInt `json:"day"`
 	DaysInMonth  OptInt `json:"days_in_month"`
@@ -428,6 +515,16 @@ func (s *CalendarDateResult) GetProblems() []ValueProblem {
 // GetYear returns the value of Year.
 func (s *CalendarDateResult) GetYear() OptInt {
 	return s.Year
+}
+
+// GetEra returns the value of Era.
+func (s *CalendarDateResult) GetEra() OptString {
+	return s.Era
+}
+
+// GetEraYear returns the value of EraYear.
+func (s *CalendarDateResult) GetEraYear() OptInt {
+	return s.EraYear
 }
 
 // GetMonthCode returns the value of MonthCode.
@@ -493,6 +590,16 @@ func (s *CalendarDateResult) SetProblems(val []ValueProblem) {
 // SetYear sets the value of Year.
 func (s *CalendarDateResult) SetYear(val OptInt) {
 	s.Year = val
+}
+
+// SetEra sets the value of Era.
+func (s *CalendarDateResult) SetEra(val OptString) {
+	s.Era = val
+}
+
+// SetEraYear sets the value of EraYear.
+func (s *CalendarDateResult) SetEraYear(val OptInt) {
+	s.EraYear = val
 }
 
 // SetMonthCode sets the value of MonthCode.
