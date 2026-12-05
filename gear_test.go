@@ -14,11 +14,29 @@ import (
 	"testing"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack/build"
+
+	"github.com/ZhijieGears/calendar/data"
 )
+
+func dataDir(t *testing.T) string {
+	t.Helper()
+	t.Setenv("XDG_CACHE_HOME", t.TempDir())
+	dir := t.TempDir()
+	if err := build.Run(Manifest, data.Recipes, []string{"build", "tzdb", filepath.Join("tests", "data", "tz"), dir}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	return dir
+}
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	h, err := Handler(New())
+	return serverWith(t, dataDir(t))
+}
+
+func serverWith(t *testing.T, dir string) *httptest.Server {
+	t.Helper()
+	h, err := Open(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -175,6 +193,7 @@ func TestRejectedRequests(t *testing.T) {
 		{"icalendar not a string", "/icalendar/to-jcal", map[string]any{"values": []any{[]any{"vcalendar"}}}},
 		{"no reference", "/relative-time/resolve", map[string]any{"language": "zh", "time_zone": "Asia/Shanghai", "values": []string{"明天"}}},
 		{"unknown language", "/relative-time/resolve", map[string]any{"language": "fr", "reference": "2026-12-02T10:15:00", "time_zone": "Europe/Paris", "values": []string{"demain"}}},
+		{"no target time zone", "/time-zones/convert", map[string]any{"from": "Europe/Madrid", "values": []string{"2026-01-01T10:00:00"}}},
 		{"empty pattern", "/shifts/expand", map[string]any{"values": []any{map[string]any{"pattern": []string{}, "anchor": "2026-01-01", "from": "2026-01-01", "to": "2026-01-02"}}}},
 	}
 	for _, c := range cases {
@@ -206,5 +225,23 @@ func TestManifest(t *testing.T) {
 		if !strings.Contains(string(b), op+":") {
 			t.Errorf("manifest does not list %s", op)
 		}
+	}
+}
+
+func TestWithoutTimeZoneData(t *testing.T) {
+	s := serverWith(t, t.TempDir())
+	for path, body := range map[string]any{
+		"/time-zones/convert":    map[string]any{"from": "Europe/Madrid", "to": "UTC", "values": []string{"2026-01-01T10:00:00"}},
+		"/recurrence/expand":     map[string]any{"values": []any{map[string]any{"recurrence": "DTSTART:20260101T090000"}}},
+		"/relative-time/resolve": map[string]any{"language": "zh", "reference": "2026-12-02T10:15:00", "time_zone": "Asia/Shanghai", "values": []string{"明天"}},
+	} {
+		code, _, b := post(t, s.URL+path, body)
+		if code != 503 || !strings.Contains(string(b), gearkit.CodeDataMissing) {
+			t.Errorf("%s: %d %s", path, code, b)
+		}
+	}
+	code, _, _ := post(t, s.URL+"/solar-terms", map[string]any{"values": []int{2026}})
+	if code != 200 {
+		t.Errorf("solar terms without data: %d", code)
 	}
 }

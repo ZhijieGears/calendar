@@ -17,10 +17,19 @@ operations:
   parseVCard: {call: request}
   generateVCard: {call: request}
   resolveRelativeTime: {call: request}
+  convertTimeZone: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
-data: []
+data:
+  - name: tzdb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/tzdb/2026.12.05/tzdb.gpk
+    size: 265758
+    sha256: 33d0aa5f031154482cdb0929f72591c50cb1efdf43b6e7c61734797247f4528b
+    license: public domain
+    attribution: ""
 provided: []
 services: []
 needs: []

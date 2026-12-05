@@ -11,10 +11,14 @@ import (
 
 	"github.com/ZhijieGears/calendar/gen"
 	"github.com/ZhijieGears/calendar/ops"
+
+	"github.com/ZhijieGears/calendar/bench/tzpack"
 )
 
 func main() {
 	v := "2026-01-01"
+	zones := tzpack.Open("..")
+	conversion := ops.NewZoneConversion(zones, &gen.ConvertTimeZoneRequest{From: gen.NewOptString("Europe/Madrid"), To: "Asia/Shanghai"})
 	rules := ops.NewPeriodRules(&gen.PeriodRequest{Unit: gen.PeriodRequestUnitFiscalQuarter})
 	add := gen.AddRequest{Unit: gen.AddRequestUnitBusinessDay, Amount: 3}
 	working := ops.NewWorkingDays(gen.OptWorkingDays{})
@@ -25,7 +29,7 @@ func main() {
 	}
 	contexts := map[gen.RelativeTimeRequestLanguage]ops.RelativeContext{}
 	for lang := range phrases {
-		contexts[lang] = ops.NewRelativeContext(&gen.RelativeTimeRequest{Language: lang, Reference: "2026-12-02T10:15:00", TimeZone: "Asia/Shanghai"})
+		contexts[lang] = ops.NewRelativeContext(&gen.RelativeTimeRequest{Language: lang, Reference: "2026-12-02T10:15:00", TimeZone: "Asia/Shanghai"}, zones)
 	}
 	for _, c := range []gen.Calendar{
 		gen.CalendarChinese, gen.CalendarHebrew, gen.CalendarIslamicUmalqura,
@@ -43,7 +47,8 @@ func main() {
 			ops.ResolveRelativeTime(contexts[lang], p)
 		}
 	}
-	ops.ExpandRecurrence(gen.Recurrence{Recurrence: "DTSTART;TZID=Europe/Madrid:20260101T100000\nRRULE:FREQ=WEEKLY;COUNT=10"})
+	ops.ExpandRecurrence(zones, gen.Recurrence{Recurrence: "DTSTART;TZID=Europe/Madrid:20260101T100000\nRRULE:FREQ=WEEKLY;COUNT=10"})
+	ops.ConvertTimeZone(conversion, v+"T02:30:00")
 	runtime.GC()
 	runtime.GC()
 	f, err := os.Create(os.Args[1])

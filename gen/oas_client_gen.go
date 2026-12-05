@@ -40,6 +40,19 @@ type Invoker interface {
 	//
 	// POST /dates/add
 	AddToDate(ctx context.Context, request *AddRequest) (*AddToDateOK, error)
+	// ConvertTimeZone invokes convertTimeZone operation.
+	//
+	// Each value is a date-time in the RFC 5545 form (19980119T020000, section 3.3.5) or the ISO 8601
+	// extended form (1998-01-19T02:00:00). With a trailing Z or a UTC offset (+01:00, extended form only)
+	// it is a moment; without one it is a wall clock in the time zone from, which is then required. The
+	// result is the same moment as a wall clock in the time zone to. A wall clock that does not exist in
+	// from (a gap, when clocks go forward) is read with the UTC offset before the gap, so that it comes
+	// out later by the length of the gap; one that occurs twice (an overlap, when clocks go back) is the
+	// first of the two. Both follow RFC 5545 section 3.3.5, and adjusted says which one applied. Time
+	// zones are IANA tzdb names, read from the tzdb data package; release is the tzdb release it holds.
+	//
+	// POST /time-zones/convert
+	ConvertTimeZone(ctx context.Context, request *ConvertTimeZoneRequest) (*ConvertTimeZoneOK, error)
 	// CountBetween invokes countBetween operation.
 	//
 	// The inverse of addToDate: the count n such that adding n to start reaches end. Business days: the
@@ -298,6 +311,96 @@ func (c *Client) sendAddToDate(ctx context.Context, request *AddRequest) (res *A
 
 	stage = "DecodeResponse"
 	result, err := decodeAddToDateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConvertTimeZone invokes convertTimeZone operation.
+//
+// Each value is a date-time in the RFC 5545 form (19980119T020000, section 3.3.5) or the ISO 8601
+// extended form (1998-01-19T02:00:00). With a trailing Z or a UTC offset (+01:00, extended form only)
+// it is a moment; without one it is a wall clock in the time zone from, which is then required. The
+// result is the same moment as a wall clock in the time zone to. A wall clock that does not exist in
+// from (a gap, when clocks go forward) is read with the UTC offset before the gap, so that it comes
+// out later by the length of the gap; one that occurs twice (an overlap, when clocks go back) is the
+// first of the two. Both follow RFC 5545 section 3.3.5, and adjusted says which one applied. Time
+// zones are IANA tzdb names, read from the tzdb data package; release is the tzdb release it holds.
+//
+// POST /time-zones/convert
+func (c *Client) ConvertTimeZone(ctx context.Context, request *ConvertTimeZoneRequest) (*ConvertTimeZoneOK, error) {
+	res, err := c.sendConvertTimeZone(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendConvertTimeZone(ctx context.Context, request *ConvertTimeZoneRequest) (res *ConvertTimeZoneOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("convertTimeZone"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/time-zones/convert"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ConvertTimeZoneOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/time-zones/convert"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeConvertTimeZoneRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeConvertTimeZoneResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

@@ -112,7 +112,7 @@ var run = map[string]func(t testing.TB, c map[string]any, _ json.RawMessage) mar
 		return &r
 	},
 	"expand-recurrence.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
-		r := ExpandRecurrence(decode[gen.Recurrence](t, c["value"]))
+		r := ExpandRecurrence(testZones(t), decode[gen.Recurrence](t, c["value"]))
 		return &r
 	},
 	"expand-shifts.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
@@ -137,7 +137,12 @@ var run = map[string]func(t testing.TB, c map[string]any, _ json.RawMessage) mar
 	},
 	"resolve-relative-time.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		req := decode[gen.RelativeTimeRequest](t, request(c))
-		r := ResolveRelativeTime(NewRelativeContext(&req), str(c["value"]))
+		r := ResolveRelativeTime(NewRelativeContext(&req, testZones(t)), str(c["value"]))
+		return &r
+	},
+	"convert-time-zone.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
+		req := decode[gen.ConvertTimeZoneRequest](t, request(c))
+		r := ConvertTimeZone(NewZoneConversion(testZones(t), &req), str(c["value"]))
 		return &r
 	},
 	"solar-terms.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {

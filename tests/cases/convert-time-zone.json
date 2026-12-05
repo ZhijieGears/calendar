@@ -1,0 +1,614 @@
+{
+ "operation": "convertTimeZone",
+ "note": "Expected readings from Python's zoneinfo (fold 0, which follows RFC 5545 section 3.3.5 in gaps and overlaps) over tzdata 2026c, the release in tests/data/tz; the RFC 5545 section 3.3.5 examples; changes in New York, Madrid, Lord Howe, Samoa's skipped day, Ireland's negative DST, local mean times with seconds, offsets and links.",
+ "cases": [
+  {
+   "params": {
+    "to": "America/New_York"
+   },
+   "value": "19980119T070000Z",
+   "valid": true,
+   "problems": [],
+   "instant": "1998-01-19T07:00:00Z",
+   "local": "1998-01-19T02:00:00",
+   "offset": "-05:00",
+   "abbreviation": "EST",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "value": "19980119T020000",
+   "valid": true,
+   "problems": [],
+   "instant": "1998-01-19T07:00:00Z",
+   "local": "1998-01-19T07:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Europe/Paris",
+    "from": "America/New_York"
+   },
+   "value": "19970714T133000",
+   "valid": true,
+   "problems": [],
+   "instant": "1997-07-14T17:30:00Z",
+   "local": "1997-07-14T19:30:00",
+   "offset": "+02:00",
+   "abbreviation": "CEST",
+   "dst": true
+  },
+  {
+   "params": {
+    "to": "America/New_York"
+   },
+   "value": "19970714T173000Z",
+   "valid": true,
+   "problems": [],
+   "instant": "1997-07-14T17:30:00Z",
+   "local": "1997-07-14T13:30:00",
+   "offset": "-04:00",
+   "abbreviation": "EDT",
+   "dst": true
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "value": "20070311T023000",
+   "valid": true,
+   "problems": [],
+   "instant": "2007-03-11T07:30:00Z",
+   "local": "2007-03-11T07:30:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false,
+   "adjusted": "gap"
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "value": "20071104T013000",
+   "valid": true,
+   "problems": [],
+   "instant": "2007-11-04T05:30:00Z",
+   "local": "2007-11-04T05:30:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false,
+   "adjusted": "overlap"
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "value": "20071104T005959",
+   "valid": true,
+   "problems": [],
+   "instant": "2007-11-04T04:59:59Z",
+   "local": "2007-11-04T04:59:59",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "value": "20071104T020000",
+   "valid": true,
+   "problems": [],
+   "instant": "2007-11-04T07:00:00Z",
+   "local": "2007-11-04T07:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "value": "20070311T020000",
+   "valid": true,
+   "problems": [],
+   "instant": "2007-03-11T07:00:00Z",
+   "local": "2007-03-11T07:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false,
+   "adjusted": "gap"
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "value": "20070311T030000",
+   "valid": true,
+   "problems": [],
+   "instant": "2007-03-11T07:00:00Z",
+   "local": "2007-03-11T07:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Asia/Shanghai",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-03-29T02:30:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-03-29T01:30:00Z",
+   "local": "2026-03-29T09:30:00",
+   "offset": "+08:00",
+   "abbreviation": "CST",
+   "dst": false,
+   "adjusted": "gap"
+  },
+  {
+   "params": {
+    "to": "Asia/Shanghai",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-10-25T02:30:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-10-25T00:30:00Z",
+   "local": "2026-10-25T08:30:00",
+   "offset": "+08:00",
+   "abbreviation": "CST",
+   "dst": false,
+   "adjusted": "overlap"
+  },
+  {
+   "params": {
+    "to": "Europe/Madrid",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-10-25T02:30:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-10-25T00:30:00Z",
+   "local": "2026-10-25T02:30:00",
+   "offset": "+02:00",
+   "abbreviation": "CEST",
+   "dst": true,
+   "adjusted": "overlap"
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "2100-03-28T02:30:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2100-03-28T01:30:00Z",
+   "local": "2100-03-28T01:30:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false,
+   "adjusted": "gap"
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Australia/Lord_Howe"
+   },
+   "value": "2026-10-04T02:15:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-10-03T15:45:00Z",
+   "local": "2026-10-03T15:45:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false,
+   "adjusted": "gap"
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Australia/Lord_Howe"
+   },
+   "value": "2026-04-05T01:45:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-04-04T14:45:00Z",
+   "local": "2026-04-04T14:45:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false,
+   "adjusted": "overlap"
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Pacific/Apia"
+   },
+   "value": "2011-12-30T12:00:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2011-12-30T22:00:00Z",
+   "local": "2011-12-30T22:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false,
+   "adjusted": "gap"
+  },
+  {
+   "params": {
+    "to": "Pacific/Apia",
+    "from": "Pacific/Apia"
+   },
+   "value": "2011-12-29T23:59:59",
+   "valid": true,
+   "problems": [],
+   "instant": "2011-12-30T09:59:59Z",
+   "local": "2011-12-29T23:59:59",
+   "offset": "-10:00",
+   "abbreviation": "-10",
+   "dst": true
+  },
+  {
+   "params": {
+    "to": "Europe/Dublin"
+   },
+   "value": "2026-01-15T12:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-01-15T12:00:00Z",
+   "local": "2026-01-15T12:00:00",
+   "offset": "+00:00",
+   "abbreviation": "GMT",
+   "dst": true
+  },
+  {
+   "params": {
+    "to": "Europe/Dublin"
+   },
+   "value": "2026-07-15T12:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-15T12:00:00Z",
+   "local": "2026-07-15T13:00:00",
+   "offset": "+01:00",
+   "abbreviation": "IST",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Europe/London"
+   },
+   "value": "2026-07-15T12:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-15T12:00:00Z",
+   "local": "2026-07-15T13:00:00",
+   "offset": "+01:00",
+   "abbreviation": "BST",
+   "dst": true
+  },
+  {
+   "params": {
+    "to": "Asia/Kolkata"
+   },
+   "value": "1850-01-01T00:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "1850-01-01T00:00:00Z",
+   "local": "1850-01-01T05:53:28",
+   "offset": "+05:53:28",
+   "abbreviation": "LMT",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "America/New_York"
+   },
+   "value": "1850-01-01T00:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "1850-01-01T00:00:00Z",
+   "local": "1849-12-31T19:03:58",
+   "offset": "-04:56:02",
+   "abbreviation": "LMT",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Asia/Tokyo"
+   },
+   "value": "2026-07-01T12:00:00+05:30",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-01T06:30:00Z",
+   "local": "2026-07-01T15:30:00",
+   "offset": "+09:00",
+   "abbreviation": "JST",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "America/Sao_Paulo"
+   },
+   "value": "2026-07-01T12:00:00-03:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-01T15:00:00Z",
+   "local": "2026-07-01T12:00:00",
+   "offset": "-03:00",
+   "abbreviation": "-03",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Asia/Calcutta"
+   },
+   "value": "2026-07-01T12:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-01T12:00:00Z",
+   "local": "2026-07-01T17:30:00",
+   "offset": "+05:30",
+   "abbreviation": "IST",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Pacific/Kiritimati"
+   },
+   "value": "2026-07-01T12:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-01T12:00:00Z",
+   "local": "2026-07-02T02:00:00",
+   "offset": "+14:00",
+   "abbreviation": "+14",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Pacific/Kiritimati"
+   },
+   "value": "2026-12-31T23:30:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-12-31T23:30:00Z",
+   "local": "2027-01-01T13:30:00",
+   "offset": "+14:00",
+   "abbreviation": "+14",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Asia/Kathmandu"
+   },
+   "value": "2026-07-01T12:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-01T12:00:00Z",
+   "local": "2026-07-01T17:45:00",
+   "offset": "+05:45",
+   "abbreviation": "+0545",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "America/St_Johns",
+    "from": "Asia/Shanghai"
+   },
+   "value": "2026-07-01T12:00:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-01T04:00:00Z",
+   "local": "2026-07-01T01:30:00",
+   "offset": "-02:30",
+   "abbreviation": "NDT",
+   "dst": true
+  },
+  {
+   "params": {
+    "to": "UTC"
+   },
+   "value": "2026-07-01T12:00:00Z",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-01T12:00:00Z",
+   "local": "2026-07-01T12:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Etc/GMT+5",
+    "from": "Etc/GMT-3"
+   },
+   "value": "2026-07-01T12:00:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-07-01T09:00:00Z",
+   "local": "2026-07-01T04:00:00",
+   "offset": "-05:00",
+   "abbreviation": "-05",
+   "dst": false
+  },
+  {
+   "params": {
+    "to": "Europe/Madrid",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-03-29T02:30:00+01:00",
+   "valid": true,
+   "problems": [],
+   "instant": "2026-03-29T01:30:00Z",
+   "local": "2026-03-29T03:30:00",
+   "offset": "+02:00",
+   "abbreviation": "CEST",
+   "dst": true
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-02-29T10:00:00",
+   "valid": false,
+   "problems": [
+    "date_time"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "20260101T240000",
+   "valid": false,
+   "problems": [
+    "date_time"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-01-01T10:00:00.5",
+   "valid": false,
+   "problems": [
+    "date_time"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-01-01 10:00:00",
+   "valid": false,
+   "problems": [
+    "date_time"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "20260101T100000+0100",
+   "valid": false,
+   "problems": [
+    "date_time"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-01-01T10:00",
+   "valid": false,
+   "problems": [
+    "date_time"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "value": "2026-01-01",
+   "valid": false,
+   "problems": [
+    "date_time"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC"
+   },
+   "value": "2026-01-01T10:00:00",
+   "valid": false,
+   "problems": [
+    "time_zone"
+   ]
+  },
+  {
+   "params": {
+    "to": "Mars/Olympus_Mons"
+   },
+   "value": "2026-01-01T10:00:00Z",
+   "valid": false,
+   "problems": [
+    "time_zone"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Local"
+   },
+   "value": "2026-01-01T10:00:00",
+   "valid": false,
+   "problems": [
+    "time_zone"
+   ]
+  },
+  {
+   "params": {
+    "to": "europe/madrid"
+   },
+   "value": "2026-01-01T10:00:00Z",
+   "valid": false,
+   "problems": [
+    "time_zone"
+   ]
+  },
+  {
+   "params": {
+    "to": "UTC",
+    "from": "Asia/Tokyo"
+   },
+   "value": "0001-01-01T00:00:00",
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "params": {
+    "to": "Asia/Tokyo"
+   },
+   "value": "9999-12-31T23:00:00Z",
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  }
+ ]
+}

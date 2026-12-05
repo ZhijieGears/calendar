@@ -4,7 +4,7 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)；用例与表依据的公开资料：[`tests/sources/`](tests/sources/)。
-- Go：`github.com/ZhijieGears/calendar`；`calendar.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- Go：`github.com/ZhijieGears/calendar`；`calendar.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`calendar.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-calendar serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 日期一律是公历（前推公历）的 `YYYY-MM-DD`。别的历法的月份用 CLDR 与 TC39 Temporal 的月份代码：按该历法一年里的顺序 `M01` 至 `M12`，闰月加 `L`（农历闰四月是 `M04L`；希伯来历闰年的亚达一月是 `M05L`，`M06` 是亚达月，闰年里即亚达二月）。
@@ -25,7 +25,7 @@
 
 香港天文台与按天文算法现算的库只在少数几天上不同（2057 年九月初一；1912、1913、1917、1927、1928、1979 年各一个节气），都是朔或交节的时刻在午夜前后；这里一律照香港天文台的表；紫金山天文台（GB/T 33661-2017 的起草单位）的《中国天文年历》每年只载当年，网上找不到这些年份的数据，这几天还没有与它核对。
 
-不用模型、数据包、基础服务或别的 Gear。农历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
+不用模型、基础服务或别的 Gear；数据包只有下面的时区库。农历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
 
 ## 账期与周期
 
@@ -40,7 +40,11 @@
 - `expandRecurrence`：展开一组 iCalendar 的重复规则（RFC 5545 的 `DTSTART`、`RRULE`、`RDATE`、`EXDATE` 内容行）。带 `TZID` 的按当地时间展开：每周一 10:00 跨过夏令时还是 10:00；当天不存在的时刻往后挪一个跳变的长度，出现两次的取第一次（RFC 5545 第 3.3.5 节）。`DTSTART` 总是第一次，也计入 `COUNT`。`from`、`to` 是 `DTSTART` 时区里的当地时间；最多给 `limit` 个，还有更多时 `more` 为真。
 - `expandShifts`：一个循环的班次代码（`D`、`N`、空串……由调用方定）从锚定日起排到每一天，锚定日以前也按同一个循环倒推。
 
-带时区的结果取决于时区数据包：IANA 时区库（公有领域）要做成数据包（gears.md 第 3.3 节），它的格式还没发布；在那之前时区名由 Go 的 `time.LoadLocation` 按部署机器上的时区库解析，结果随那里的版本变。`resolveRelativeTime` 的 `time_zone` 也一样。
+## 时区
+
+`convertTimeZone` 把一批日期时间换成 `to` 时区的当地时间。值可以是 RFC 5545 的写法（`19980119T020000`）或 ISO 8601 的扩展写法（`1998-01-19T02:00:00`）；带 `Z` 或 UTC 偏移（`+01:00`，只用扩展写法）的是一个确定的时刻，不带的是 `from` 时区的当地时间。结果给出 UTC 的时刻、`to` 的当地时间、偏移、时区库的缩写与是否算夏令时。`from` 里不存在的当地时刻（拨快时跳过的）按跳变前的偏移读，结果往后挪一个跳变的长度；出现两次的（拨慢时重复的）取第一次；两者都照 RFC 5545 第 3.3.5 节，`adjusted` 写明是 `gap` 还是 `overlap`。响应的 `release` 是所用时区库的版本（如 `2026f`）。
+
+时区名都从数据包 `tzdb` 解析，`expandRecurrence` 的 `TZID` 与 `resolveRelativeTime` 的 `time_zone` 也一样；没有装数据包时这三个操作报 `data_missing`（503）。`tzdb` 由 `data/` 的配方从 IANA 时区库的最新版（`tzdata-latest.tar.gz`，公有领域）构建：`data/tz` 用 Go 把源文件编成每个时区与别名一份 TZif（RFC 8536），做法照 Go 自带的 zoneinfo（含 `backzone`，按 `zone.tab` 取舍），与 Go 1.27.4 带的 2026c 在 1800–2200 年的每个跳变上一致（`data/tz` 的测试）。不调用 zic：zic 各版本写出的字节不同，CI 重建时校验和会对不上。
 
 ## iCalendar 与 vCard
 

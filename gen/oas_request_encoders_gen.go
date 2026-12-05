@@ -24,6 +24,20 @@ func encodeAddToDateRequest(
 	return nil
 }
 
+func encodeConvertTimeZoneRequest(
+	req *ConvertTimeZoneRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeCountBetweenRequest(
 	req *BetweenRequest,
 	r *http.Request,

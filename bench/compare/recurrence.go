@@ -48,7 +48,7 @@ func answerOccurrences(occ []string, more bool) string {
 func ownRecurrence(in Input) func() string {
 	v := gen.Recurrence{Recurrence: in.Value, Limit: gen.NewOptInt(limitOf(in))}
 	return func() string {
-		r := ops.ExpandRecurrence(v)
+		r := ops.ExpandRecurrence(zones(), v)
 		return answerOccurrences(r.Occurrences, r.More.Value)
 	}
 }

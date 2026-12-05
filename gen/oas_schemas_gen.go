@@ -652,6 +652,222 @@ func (s *CalendarDateResultZodiac) UnmarshalText(data []byte) error {
 	}
 }
 
+type ConvertTimeZoneOK struct {
+	// The tzdb release of the data package.
+	Release string                  `json:"release"`
+	Results []ConvertTimeZoneResult `json:"results"`
+}
+
+// GetRelease returns the value of Release.
+func (s *ConvertTimeZoneOK) GetRelease() string {
+	return s.Release
+}
+
+// GetResults returns the value of Results.
+func (s *ConvertTimeZoneOK) GetResults() []ConvertTimeZoneResult {
+	return s.Results
+}
+
+// SetRelease sets the value of Release.
+func (s *ConvertTimeZoneOK) SetRelease(val string) {
+	s.Release = val
+}
+
+// SetResults sets the value of Results.
+func (s *ConvertTimeZoneOK) SetResults(val []ConvertTimeZoneResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ConvertTimeZoneRequest
+type ConvertTimeZoneRequest struct {
+	// The IANA time zone of the values that have no UTC offset.
+	From OptString `json:"from"`
+	// The IANA time zone of the results.
+	To     string   `json:"to"`
+	Values []string `json:"values"`
+}
+
+// GetFrom returns the value of From.
+func (s *ConvertTimeZoneRequest) GetFrom() OptString {
+	return s.From
+}
+
+// GetTo returns the value of To.
+func (s *ConvertTimeZoneRequest) GetTo() string {
+	return s.To
+}
+
+// GetValues returns the value of Values.
+func (s *ConvertTimeZoneRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetFrom sets the value of From.
+func (s *ConvertTimeZoneRequest) SetFrom(val OptString) {
+	s.From = val
+}
+
+// SetTo sets the value of To.
+func (s *ConvertTimeZoneRequest) SetTo(val string) {
+	s.To = val
+}
+
+// SetValues sets the value of Values.
+func (s *ConvertTimeZoneRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/ConvertTimeZoneResult
+type ConvertTimeZoneResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// The moment in UTC, YYYY-MM-DDTHH:MM:SSZ.
+	Instant OptString `json:"instant"`
+	// The wall clock in the time zone to, YYYY-MM-DDTHH:MM:SS.
+	Local OptString `json:"local"`
+	// The UTC offset of local, +hh:mm, or +hh:mm:ss for the local mean times before standard time.
+	Offset OptString `json:"offset"`
+	// The tzdb abbreviation of local.
+	Abbreviation OptString `json:"abbreviation"`
+	// Whether tzdb counts local as daylight saving time.
+	Dst OptBool `json:"dst"`
+	// Set when the value was a wall clock in a gap or an overlap of from.
+	Adjusted OptConvertTimeZoneResultAdjusted `json:"adjusted"`
+}
+
+// GetValue returns the value of Value.
+func (s *ConvertTimeZoneResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *ConvertTimeZoneResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *ConvertTimeZoneResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetInstant returns the value of Instant.
+func (s *ConvertTimeZoneResult) GetInstant() OptString {
+	return s.Instant
+}
+
+// GetLocal returns the value of Local.
+func (s *ConvertTimeZoneResult) GetLocal() OptString {
+	return s.Local
+}
+
+// GetOffset returns the value of Offset.
+func (s *ConvertTimeZoneResult) GetOffset() OptString {
+	return s.Offset
+}
+
+// GetAbbreviation returns the value of Abbreviation.
+func (s *ConvertTimeZoneResult) GetAbbreviation() OptString {
+	return s.Abbreviation
+}
+
+// GetDst returns the value of Dst.
+func (s *ConvertTimeZoneResult) GetDst() OptBool {
+	return s.Dst
+}
+
+// GetAdjusted returns the value of Adjusted.
+func (s *ConvertTimeZoneResult) GetAdjusted() OptConvertTimeZoneResultAdjusted {
+	return s.Adjusted
+}
+
+// SetValue sets the value of Value.
+func (s *ConvertTimeZoneResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *ConvertTimeZoneResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *ConvertTimeZoneResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetInstant sets the value of Instant.
+func (s *ConvertTimeZoneResult) SetInstant(val OptString) {
+	s.Instant = val
+}
+
+// SetLocal sets the value of Local.
+func (s *ConvertTimeZoneResult) SetLocal(val OptString) {
+	s.Local = val
+}
+
+// SetOffset sets the value of Offset.
+func (s *ConvertTimeZoneResult) SetOffset(val OptString) {
+	s.Offset = val
+}
+
+// SetAbbreviation sets the value of Abbreviation.
+func (s *ConvertTimeZoneResult) SetAbbreviation(val OptString) {
+	s.Abbreviation = val
+}
+
+// SetDst sets the value of Dst.
+func (s *ConvertTimeZoneResult) SetDst(val OptBool) {
+	s.Dst = val
+}
+
+// SetAdjusted sets the value of Adjusted.
+func (s *ConvertTimeZoneResult) SetAdjusted(val OptConvertTimeZoneResultAdjusted) {
+	s.Adjusted = val
+}
+
+// Set when the value was a wall clock in a gap or an overlap of from.
+type ConvertTimeZoneResultAdjusted string
+
+const (
+	ConvertTimeZoneResultAdjustedGap     ConvertTimeZoneResultAdjusted = "gap"
+	ConvertTimeZoneResultAdjustedOverlap ConvertTimeZoneResultAdjusted = "overlap"
+)
+
+// AllValues returns all ConvertTimeZoneResultAdjusted values.
+func (ConvertTimeZoneResultAdjusted) AllValues() []ConvertTimeZoneResultAdjusted {
+	return []ConvertTimeZoneResultAdjusted{
+		ConvertTimeZoneResultAdjustedGap,
+		ConvertTimeZoneResultAdjustedOverlap,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ConvertTimeZoneResultAdjusted) MarshalText() ([]byte, error) {
+	switch s {
+	case ConvertTimeZoneResultAdjustedGap:
+		return []byte(s), nil
+	case ConvertTimeZoneResultAdjustedOverlap:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ConvertTimeZoneResultAdjusted) UnmarshalText(data []byte) error {
+	switch ConvertTimeZoneResultAdjusted(data) {
+	case ConvertTimeZoneResultAdjustedGap:
+		*s = ConvertTimeZoneResultAdjustedGap
+		return nil
+	case ConvertTimeZoneResultAdjustedOverlap:
+		*s = ConvertTimeZoneResultAdjustedOverlap
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 type CountBetweenOK struct {
 	Results []CountResult `json:"results"`
 }
@@ -1180,6 +1396,52 @@ func (o OptCalendarDateResultZodiac) Get() (v CalendarDateResultZodiac, ok bool)
 
 // Or returns value if set, or given parameter if does not.
 func (o OptCalendarDateResultZodiac) Or(d CalendarDateResultZodiac) CalendarDateResultZodiac {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptConvertTimeZoneResultAdjusted returns new OptConvertTimeZoneResultAdjusted with value set to v.
+func NewOptConvertTimeZoneResultAdjusted(v ConvertTimeZoneResultAdjusted) OptConvertTimeZoneResultAdjusted {
+	return OptConvertTimeZoneResultAdjusted{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptConvertTimeZoneResultAdjusted is optional ConvertTimeZoneResultAdjusted.
+type OptConvertTimeZoneResultAdjusted struct {
+	Value ConvertTimeZoneResultAdjusted
+	Set   bool
+}
+
+// IsSet returns true if OptConvertTimeZoneResultAdjusted was set.
+func (o OptConvertTimeZoneResultAdjusted) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptConvertTimeZoneResultAdjusted) Reset() {
+	var v ConvertTimeZoneResultAdjusted
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptConvertTimeZoneResultAdjusted) SetTo(v ConvertTimeZoneResultAdjusted) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptConvertTimeZoneResultAdjusted) Get() (v ConvertTimeZoneResultAdjusted, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptConvertTimeZoneResultAdjusted) Or(d ConvertTimeZoneResultAdjusted) ConvertTimeZoneResultAdjusted {
 	if v, ok := o.Get(); ok {
 		return v
 	}

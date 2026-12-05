@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
@@ -12,12 +11,7 @@ import (
 var version = "dev"
 
 func main() {
-	h, err := calendar.Handler(calendar.New())
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
 	os.Exit(gearkit.Main(gearkit.Gear{
-		Name: "calendar", Version: version, Manifest: calendar.Manifest, Handler: h,
+		Name: "calendar", Version: version, Manifest: calendar.Manifest, Open: calendar.Open,
 	}, os.Args[1:], os.Stdout, os.Stderr))
 }

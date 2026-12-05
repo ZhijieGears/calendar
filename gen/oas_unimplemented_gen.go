@@ -29,6 +29,22 @@ func (UnimplementedHandler) AddToDate(ctx context.Context, req *AddRequest) (r *
 	return r, ht.ErrNotImplemented
 }
 
+// ConvertTimeZone implements convertTimeZone operation.
+//
+// Each value is a date-time in the RFC 5545 form (19980119T020000, section 3.3.5) or the ISO 8601
+// extended form (1998-01-19T02:00:00). With a trailing Z or a UTC offset (+01:00, extended form only)
+// it is a moment; without one it is a wall clock in the time zone from, which is then required. The
+// result is the same moment as a wall clock in the time zone to. A wall clock that does not exist in
+// from (a gap, when clocks go forward) is read with the UTC offset before the gap, so that it comes
+// out later by the length of the gap; one that occurs twice (an overlap, when clocks go back) is the
+// first of the two. Both follow RFC 5545 section 3.3.5, and adjusted says which one applied. Time
+// zones are IANA tzdb names, read from the tzdb data package; release is the tzdb release it holds.
+//
+// POST /time-zones/convert
+func (UnimplementedHandler) ConvertTimeZone(ctx context.Context, req *ConvertTimeZoneRequest) (r *ConvertTimeZoneOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CountBetween implements countBetween operation.
 //
 // The inverse of addToDate: the count n such that adding n to start reaches end. Business days: the

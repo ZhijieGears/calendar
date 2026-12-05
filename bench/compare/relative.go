@@ -50,7 +50,7 @@ func (s relativeSetting) format(t time.Time, want string) string {
 
 func ownRelative(in Input) func() string {
 	req := request[gen.RelativeTimeRequest](in)
-	c := ops.NewRelativeContext(&req)
+	c := ops.NewRelativeContext(&req, zones())
 	return func() string { return ops.ResolveRelativeTime(c, in.Value).Start.Value }
 }
 

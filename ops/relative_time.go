@@ -30,13 +30,13 @@ type RelativeContext struct {
 	problem   gen.ValueProblem
 }
 
-func NewRelativeContext(req *gen.RelativeTimeRequest) RelativeContext {
+func NewRelativeContext(req *gen.RelativeTimeRequest, zones *TimeZones) RelativeContext {
 	c := RelativeContext{lang: req.Language, weekStart: 1}
 	if ws, ok := req.WeekStart.Get(); ok {
 		c.weekStart = weekdays[ws]
 	}
-	loc, err := time.LoadLocation(req.TimeZone)
-	if err != nil || req.TimeZone == "" || req.TimeZone == "Local" {
+	loc, ok := zones.Location(req.TimeZone)
+	if !ok {
 		c.problem = ProblemZone
 		return c
 	}

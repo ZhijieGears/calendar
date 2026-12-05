@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 
 	"github.com/ZhijieGears/calendar/gen"
 	"github.com/ZhijieGears/calendar/ops"
@@ -14,11 +15,40 @@ import (
 //go:embed gear.yaml
 var Manifest []byte
 
-type Gear struct{}
+type Gear struct {
+	tables *datapack.Set
+	zones  *ops.TimeZones
+}
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New() *Gear { return &Gear{} }
+func New(dataDir string) (*Gear, error) {
+	s, err := datapack.Load(dataDir, Manifest)
+	if err != nil {
+		return nil, err
+	}
+	g := &Gear{tables: s}
+	if p, err := s.Get("tzdb"); err == nil {
+		g.zones = ops.NewTimeZones(p)
+	}
+	return g, nil
+}
+
+func Open(dataDir string) (http.Handler, error) {
+	g, err := New(dataDir)
+	if err != nil {
+		return nil, err
+	}
+	return Handler(g)
+}
+
+func (g *Gear) timeZones() (*ops.TimeZones, error) {
+	if g.zones == nil {
+		_, err := g.tables.Get("tzdb")
+		return nil, err
+	}
+	return g.zones, nil
+}
 
 func each[V, R any](values []V, f func(V) R) []R {
 	out := make([]R, len(values))
@@ -62,7 +92,13 @@ func (g *Gear) CountBetween(_ context.Context, req *gen.BetweenRequest) (*gen.Co
 }
 
 func (g *Gear) ExpandRecurrence(_ context.Context, req *gen.RecurrenceRequest) (*gen.ExpandRecurrenceOK, error) {
-	return &gen.ExpandRecurrenceOK{Results: each(req.Values, ops.ExpandRecurrence)}, nil
+	zones, err := g.timeZones()
+	if err != nil {
+		return nil, err
+	}
+	return &gen.ExpandRecurrenceOK{Results: each(req.Values, func(v gen.Recurrence) gen.RecurrenceResult {
+		return ops.ExpandRecurrence(zones, v)
+	})}, nil
 }
 
 func (g *Gear) ExpandShifts(_ context.Context, req *gen.ShiftRequest) (*gen.ExpandShiftsOK, error) {
@@ -86,8 +122,23 @@ func (g *Gear) GenerateVCard(_ context.Context, req *gen.JCalRequest) (*gen.Gene
 }
 
 func (g *Gear) ResolveRelativeTime(_ context.Context, req *gen.RelativeTimeRequest) (*gen.ResolveRelativeTimeOK, error) {
-	c := ops.NewRelativeContext(req)
+	zones, err := g.timeZones()
+	if err != nil {
+		return nil, err
+	}
+	c := ops.NewRelativeContext(req, zones)
 	return &gen.ResolveRelativeTimeOK{Results: each(req.Values, func(v string) gen.RelativeTimeResult { return ops.ResolveRelativeTime(c, v) })}, nil
+}
+
+func (g *Gear) ConvertTimeZone(_ context.Context, req *gen.ConvertTimeZoneRequest) (*gen.ConvertTimeZoneOK, error) {
+	zones, err := g.timeZones()
+	if err != nil {
+		return nil, err
+	}
+	c := ops.NewZoneConversion(zones, req)
+	return &gen.ConvertTimeZoneOK{Release: zones.Release(), Results: each(req.Values, func(v string) gen.ConvertTimeZoneResult {
+		return ops.ConvertTimeZone(c, v)
+	})}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

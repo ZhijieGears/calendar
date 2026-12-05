@@ -59,11 +59,11 @@ func wallClock(t time.Time, loc *time.Location) time.Time {
 // parseTimes reads the DATE and DATE-TIME values of a property (RFC 5545 sections 3.3.4 and 3.3.5) as wall
 // clocks; def is the kind of DTSTART, used for values without TZID, and a UTC value or a value in another zone of a
 // zoned set is moved to its wall clock in the zone of DTSTART.
-func parseTimes(p property, def timeValue) ([]time.Time, timeValue, gen.ValueProblem) {
+func parseTimes(p property, def timeValue, zones *TimeZones) ([]time.Time, timeValue, gen.ValueProblem) {
 	kind := def
 	if tz, ok := p.param("TZID"); ok {
-		loc, err := time.LoadLocation(tz)
-		if err != nil || tz == "" || tz == "Local" {
+		loc, ok := zones.Location(tz)
+		if !ok {
 			return nil, kind, ProblemZone
 		}
 		kind = timeValue{kindZoned, loc}
@@ -117,7 +117,7 @@ func parseBound(s string) (time.Time, bool) {
 	return t, err == nil
 }
 
-func recurrenceSet(text string) (*rrule.Set, timeValue, gen.ValueProblem) {
+func recurrenceSet(text string, zones *TimeZones) (*rrule.Set, timeValue, gen.ValueProblem) {
 	var props []property
 	for _, l := range unfold(text) {
 		if strings.TrimSpace(l) == "" {
@@ -137,7 +137,7 @@ func recurrenceSet(text string) (*rrule.Set, timeValue, gen.ValueProblem) {
 				return nil, kind, ProblemRule
 			}
 			var problem gen.ValueProblem
-			start, kind, problem = parseTimes(p, timeValue{kindFloating, time.UTC})
+			start, kind, problem = parseTimes(p, timeValue{kindFloating, time.UTC}, zones)
 			if problem != "" {
 				return nil, kind, problem
 			}
@@ -180,7 +180,7 @@ func recurrenceSet(text string) (*rrule.Set, timeValue, gen.ValueProblem) {
 			}
 			set.RRule(r)
 		case "RDATE", "EXDATE":
-			ts, _, problem := parseTimes(p, kind)
+			ts, _, problem := parseTimes(p, kind, zones)
 			if problem != "" {
 				return nil, kind, problem
 			}
@@ -198,13 +198,13 @@ func recurrenceSet(text string) (*rrule.Set, timeValue, gen.ValueProblem) {
 	return set, kind, ""
 }
 
-func ExpandRecurrence(v gen.Recurrence) gen.RecurrenceResult {
+func ExpandRecurrence(zones *TimeZones, v gen.Recurrence) gen.RecurrenceResult {
 	r := gen.RecurrenceResult{Value: v, Problems: []gen.ValueProblem{}}
 	if strings.TrimSpace(v.Recurrence) == "" {
 		r.Problems = append(r.Problems, ProblemEmpty)
 		return r
 	}
-	set, kind, p := recurrenceSet(v.Recurrence)
+	set, kind, p := recurrenceSet(v.Recurrence, zones)
 	if p != "" {
 		r.Problems = append(r.Problems, p)
 		return r

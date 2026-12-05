@@ -7,6 +7,7 @@ type OperationName = string
 
 const (
 	AddToDateOperation           OperationName = "AddToDate"
+	ConvertTimeZoneOperation     OperationName = "ConvertTimeZone"
 	CountBetweenOperation        OperationName = "CountBetween"
 	ExpandRecurrenceOperation    OperationName = "ExpandRecurrence"
 	ExpandShiftsOperation        OperationName = "ExpandShifts"
