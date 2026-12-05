@@ -127,9 +127,12 @@
 - 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`）。约 14 µs，直接调它约 21 µs：它每次解析 `TZID` 都用 `time.LoadLocation` 从磁盘读一遍时区，这里的时区从数据包读一次后缓存。`stephens2424/rrule` 在 52 个用例上错 16 个。
 - iCalendar 与 vCard：自己写；没有做 jCal、jCard 的 Go 库，读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子。这几个库只读进自己的模型再写回，量到的仍比自己的快：iCalendar 上 `emersion/go-ical` 快 2.6–3.1 倍、`arran4/golang-ical` 快 1.6–1.9 倍，vCard 上 `emersion/go-vcard` 快 1.7–1.9 倍；自己的还要生成并读回 jCal、jCard。
 - 时区换算：自己判断当地时刻的不存在与重复，约 0.89 µs；直接用标准库 `time` 约 0.58 µs，但在 33 个用例里错 5 个：`time.Date` 在跳变处不保证取哪个时刻（实际不存在的往前挪、出现两次的取第二次），也不报告，时区库又随部署机器而不是数据包。多出的约 0.3 µs 是查跳变前后两天的时区变化，在目标以内。
-- 非公历的日期文本：自己写。没有 Go 库能按 CLDR 的各语言区域写或读非公历的日期：`go-playground/locales` 与 `goodsign/monday` 只有公历；`blekksprut.net/gengou` 只会写 ja 的一种格式，176 个用例里过 10 个；`dromara/carbon` 的农历与 `yaa110/go-persian-calendar` 各只有一种语言的固定写法；ICU4C 要 cgo 与约 30 MB 的数据。
+- 非公历的日期文本：自己写，写约 0.21 µs、读约 1.84 µs。没有 Go 库能按 CLDR 的各语言区域写或读非公历的日期：`go-playground/locales` 与 `goodsign/monday` 只有公历；`blekksprut.net/gengou` 只会写 ja 的一种格式，176 个用例里过 10 个；`dromara/carbon` 的农历与 `yaa110/go-persian-calendar` 各只有一种语言的固定写法；ICU4C 要 cgo 与约 30 MB 的数据。
 - 佛历、民国纪年、日本年号、科普特历、埃塞俄比亚历、印度国定历、天文纪元表格历：自己写，约 0.19–0.29 µs。只有两种有 Go 库：`blekksprut.net/gengou` 只给年号文字、不能换回公历，1873 年以前给旧年号，约 0.37 µs；`lgirma/ethiopian-calendar` 只有一种计年，纪元前后算错，约 0.35 µs。
-- 提交 ad2c435 量了非公历的日期文本（原始输出在 [`bench/results/2026-12-05-ad2c435/`](bench/results/2026-12-05-ad2c435/)）：常驻内存比基线多 409–411 KB，超过 384 KiB（393 KB）的目标。`bench/footprint/own` 这时还调 5 个语言区域与历法的写和读，每个用到的组合常驻约 13 KB（名字表与编好的格式字段）。放宽目标还是压缩，待维护者决定。
+- 非公历的日期文本量了两次（原始输出在 [`bench/results/2026-12-05-ad2c435/`](bench/results/2026-12-05-ad2c435/) 与 [`bench/results/2026-12-05-bf83c45/`](bench/results/2026-12-05-bf83c45/)，另一个会话的程序约占 1.2–1.5 个核）：
+  - 提交 ad2c435：写每个值 0.41 µs、79 B；读 3.25–3.56 µs、302 B，超过 2 µs 的目标。剖析显示多出的部分不是读本身必需的：每个可能的读法都要写一遍原文来核对，每次都新建字符串；每个字段每次都要查数字体系、拼键找名字表。
+  - 提交 bf83c45 把每个语言区域与历法的格式字段在第一次用到时编译一次（数字体系、各位数字、名字表、闰月前后的文字），写改为追加到复用的缓冲区：写 0.21 µs、29 B，读 1.84 µs、45 B，都达到目标。行为不变：用例与对 ICU 78.3 的全量比对结果都与改之前相同。
+  - 常驻内存比基线多 410–416 KB，超过 384 KiB（393 KB）的目标。`bench/footprint/own` 这时还调 5 个语言区域与历法的写和读，每个用到的组合常驻约 13 KB（名字表与编好的格式字段）。放宽目标还是压缩，待维护者决定。
 - 相对时间：自己写；`olebedev/when` 读中文时崩溃，`markusmobius/go-dateparser` 三种语言都读不了大部分用例（约 100 µs，常驻多约 4 MiB），另外两个库只有英语。
 
 ## 版本
