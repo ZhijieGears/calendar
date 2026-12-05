@@ -71,7 +71,6 @@ func vacanzaYears(recorded []datapack.Source) (int, error) {
 	return y + 2, nil
 }
 
-// runVacanza runs expand.py once in a mode for the readers (units) of a build that share it.
 var runVacanza = func() func(*os.Root, []datapack.Source, string, int) (map[string]vacanzaEntry, error) {
 	var steps shared[map[string]vacanzaEntry]
 	return func(sources *os.Root, recorded []datapack.Source, mode string, readers int) (map[string]vacanzaEntry, error) {

@@ -875,7 +875,7 @@ functions:
         - {name: rickar/cal, project: https://github.com/rickar/cal, version: v2.1.35, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: 60 多个国家与地区的假日规则, released: "2026-11-28", commits: 28, license_use: project, deploy: Go 库，进程内，纯 Go，每个国家一个包, vulns: none}, cases: 13/13, ns: [10112, 10013], cpu: [10862, 10730], alloc: [976, 976], mem: [0, 0], why: 全部用例通过，逐日判断，慢约 35 倍且耗时随 N 增长；第 0 个工作日要自己往后滚}
   重复规则展开（RRULE）与班次日历:
     - part: 重复规则展开
-      status: 进行中
+      status: 已发布
       note: DTSTART、RRULE、RDATE、EXDATE；带时区的按当地时间展开，不存在的时刻往后挪、出现两次的取第一次，DTSTART 总是第一次并计入 COUNT；时区来自数据包 tzdb
       refs: [{title: RFC 5545 第 3.3.10、3.8.5 节, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: python-dateutil 4.0.0（算用例结果的参照）, url: https://pypi.org/project/python-dateutil/}]
       strong: 用例全过（55/55）；每组规则 13.2–13.6 µs、分配约 2.7 KB，比用 rrule-go 展开时（约 14 µs、12.5 KB）少分配约五分之四；rrule-go 直接用 47/55、每组 1.24–1.26 ms、分配约 5.4 MB（它把 MONTHLY;BYDAY=1TU,FR 读成“第一个周二且是周五”，没有一天合格，一直找到 9999 年，单这一条约 72 ms），stephens2424/rrule 36/55、约 21 µs
