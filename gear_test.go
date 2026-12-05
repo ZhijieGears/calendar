@@ -3,6 +3,7 @@ package calendar
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"io"
 	"log/slog"
 	"net/http"
@@ -14,6 +15,7 @@ import (
 	"testing"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 
 	"github.com/ZhijieGears/calendar/data"
@@ -21,9 +23,11 @@ import (
 
 var dataDir string
 
+// The packages built from their archived sources are the released ones (TestPackagesAreTheReleasedOnes); tzdb,
+// built from the latest tzdata, is installed as released (launchpad docs/platform/gears.md section 3.3).
 var packageSources = map[string]string{
-	"tzdb":          filepath.Join("tests", "data", "tz"),
 	"calendar-text": filepath.Join("data", "calendar-text", "sources"),
+	"holidays":      filepath.Join("data", "holidays", "sources"),
 }
 
 func TestMain(m *testing.M) {
@@ -45,18 +49,49 @@ func TestMain(m *testing.M) {
 				panic(err)
 			}
 		}
+		if err := installTZDB(dataDir); err != nil {
+			panic(err)
+		}
 		return m.Run()
 	}())
 }
 
-func testServer(t *testing.T) *httptest.Server {
-	t.Helper()
-	return serverWith(t, dataDir)
+// installTZDB installs the released tzdb package alone (gearkit v0.4.2 datapack.Fetch).
+func installTZDB(dir string) error {
+	m, err := datapack.ParseManifest(Manifest)
+	if err != nil {
+		return err
+	}
+	for _, d := range m.Data {
+		if d.Name != "tzdb" {
+			continue
+		}
+		f, err := datapack.Fetch(d.Release, d.SHA256)
+		if err != nil {
+			return err
+		}
+		b, err := os.ReadFile(f)
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(filepath.Join(dir, d.FileName()), b, 0o600)
+	}
+	return errors.New("gear.yaml lists no tzdb")
 }
 
-func serverWith(t *testing.T, dir string) *httptest.Server {
+var loadModes = []struct {
+	name string
+	c    gearkit.Config
+}{{"eager", gearkit.LoadModes()["eager"]}, {"lazy", gearkit.LoadModes()["lazy"]}}
+
+func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	h, err := Open(dir)
+	return serverWith(t, dataDir, loadModes[0].c)
+}
+
+func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
+	t.Helper()
+	h, err := Open(dir, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -117,8 +152,15 @@ func post(t *testing.T, url string, body any) (int, string, []byte) {
 	return resp.StatusCode, resp.Header.Get("Content-Type"), out
 }
 
+// The cases run with every unit loaded at start-up and with every unit loaded on first use (launchpad
+// docs/platform/performance.md section 2).
 func TestCasesOverHTTP(t *testing.T) {
-	s := testServer(t)
+	for _, m := range loadModes {
+		t.Run(m.name, func(t *testing.T) { casesOverHTTP(t, serverWith(t, dataDir, m.c)) })
+	}
+}
+
+func casesOverHTTP(t *testing.T, s *httptest.Server) {
 	paths := paths(t)
 	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
 	ops := map[string]bool{}
@@ -208,6 +250,18 @@ func TestRejectedRequests(t *testing.T) {
 			"unit": "business_day", "values": []any{map[string]string{"start": "2026-01-01", "end": "2026-01-02"}},
 			"working_days": map[string]any{"holidays": []string{"2026-02-30"}},
 		}},
+		{"country without holidays package", "/dates/add", map[string]any{
+			"unit": "business_day", "amount": 1, "values": []string{"2026-01-01"}, "working_days": map[string]any{"country": "XX"},
+		}},
+		{"subdivision of another country", "/dates/add", map[string]any{
+			"unit": "business_day", "amount": 1, "values": []string{"2026-01-01"}, "working_days": map[string]any{"country": "CN", "subdivision": "ES-MD"},
+		}},
+		{"subdivision without country", "/dates/between", map[string]any{
+			"unit": "business_day", "values": []any{map[string]string{"start": "2026-01-01", "end": "2026-01-02"}},
+			"working_days": map[string]any{"subdivision": "CN-BJ"},
+		}},
+		{"locale not a language tag", "/calendar-text/format", map[string]any{"calendar": "hebrew", "locale": "h", "style": "long", "values": []string{"2026-12-05"}}},
+		{"locale with an empty subtag", "/calendar-text/parse", map[string]any{"calendar": "hebrew", "locale": "he--IL", "values": []string{"x"}}},
 		{"limit too large", "/recurrence/expand", map[string]any{"values": []any{map[string]any{"recurrence": "DTSTART:20260101T090000", "limit": 10001}}}},
 		{"jcal not a list", "/icalendar/from-jcal", map[string]any{"values": []any{"BEGIN:VCALENDAR"}}},
 		{"icalendar not a string", "/icalendar/to-jcal", map[string]any{"values": []any{[]any{"vcalendar"}}}},
@@ -248,20 +302,25 @@ func TestManifest(t *testing.T) {
 	}
 }
 
-func TestCalendarTextPackageIsTheReleasedOne(t *testing.T) {
-	if err := build.Run(Manifest, data.Recipes, []string{"release", "calendar-text", filepath.Join(dataDir, "calendar-text.gpk")}, io.Discard); err != nil {
-		t.Error(err)
+func TestPackagesAreTheReleasedOnes(t *testing.T) {
+	for name := range packageSources {
+		if err := build.Run(Manifest, data.Recipes, []string{"release", name, dataDir}, io.Discard); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
 	}
 }
 
 func TestWithoutData(t *testing.T) {
-	s := serverWith(t, t.TempDir())
+	s := serverWith(t, t.TempDir(), loadModes[0].c)
 	for path, body := range map[string]any{
 		"/time-zones/convert":    map[string]any{"from": "Europe/Madrid", "to": "UTC", "values": []string{"2026-01-01T10:00:00"}},
 		"/recurrence/expand":     map[string]any{"values": []any{map[string]any{"recurrence": "DTSTART:20260101T090000"}}},
 		"/relative-time/resolve": map[string]any{"language": "zh", "reference": "2026-12-02T10:15:00", "time_zone": "Asia/Shanghai", "values": []string{"明天"}},
 		"/calendar-text/format":  map[string]any{"calendar": "hebrew", "locale": "he", "style": "long", "values": []string{"2026-12-05"}},
 		"/calendar-text/parse":   map[string]any{"calendar": "hebrew", "locale": "he", "values": []string{"ה׳ בכסלו תשפ״ז"}},
+		"/dates/add": map[string]any{
+			"unit": "business_day", "amount": 1, "values": []string{"2026-01-01"}, "working_days": map[string]any{"country": "CN"},
+		},
 	} {
 		code, _, b := post(t, s.URL+path, body)
 		if code != 503 || !strings.Contains(string(b), gearkit.CodeDataMissing) {

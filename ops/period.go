@@ -20,7 +20,7 @@ func NewPeriodRules(req *gen.PeriodRequest) PeriodRules {
 		namedByEnd: req.FiscalYearNamedBy.Value == gen.PeriodRequestFiscalYearNamedByEnd,
 	}
 	if req.WeekStart.Set {
-		r.weekStart = weekdays[req.WeekStart.Value]
+		r.weekStart = weekdays.get()[req.WeekStart.Value]
 	}
 	if s := req.FiscalYearStart.Value; len(s) == 5 {
 		r.fiscalMonth, _ = digits(s[:2])

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.10.0
+  version: 0.11.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -154,7 +154,9 @@ paths:
         Business days: amount N > 0 is the N-th working day after the date, the date itself not counted; N < 0 the
         N-th before it; 0 is the date if it is a working day, else the next working day. A working day is a day
         whose weekday is not in weekend, or that is in working_days (a weekend day made a working day, 调休), and
-        that is not in holidays. The caller passes the holidays; this Gear holds no holiday data.
+        that is not in holidays. With working_days.country, the days off and make-up working days of that
+        country's holidays-country-<CC> package (and of working_days.subdivision) join the holidays and working
+        days the caller passes; a count that leaves the years the package covers reports range.
       requestBody:
         required: true
         content:
@@ -181,8 +183,7 @@ paths:
         The inverse of addToDate: the count n such that adding n to start reaches end. Business days: the working
         days after start up to and including end; when end is before start, minus the working days from end up to
         the day before start (so that start plus that many business days is end when end is a working day). Whole
-        months and years are
-        the largest n for which start plus n, counted as in addToDate with end_of_month same_day, does not pass end.
+        months and years are the largest n for which start plus n, counted as in addToDate with end_of_month same_day, does not pass end.
       requestBody:
         required: true
         content:
@@ -531,7 +532,8 @@ components:
         "the value cannot be used for another reason".
         empty: the value is empty.
         date: not a date in the form YYYY-MM-DD, or not a day of the Gregorian calendar.
-        range: outside the range the operation covers (dates: 0001-01-01 to 9999-12-31).
+        range: outside the range the operation covers (dates: 0001-01-01 to 9999-12-31; business days with a
+        country: the years its holidays package covers).
         month: the month code does not exist in that year of that calendar.
         day: the day does not exist in that month.
         rule: a recurrence set that RFC 5545 does not allow or this Gear does not read (a missing DTSTART, two
@@ -706,6 +708,20 @@ components:
           maxItems: 10000
           items: {type: string, format: date}
           description: Days that are working days although their weekday is in weekend
+        country:
+          type: string
+          minLength: 2
+          maxLength: 2
+          description: |
+            ISO 3166-1 alpha-2 code: the days off (holidays) and make-up working days (working_days) of the
+            country's holidays-country-<CC> data package are added to the ones above. The package covers whole
+            years (China: 2001 to the year of the latest State Council notice); a business-day count that leaves
+            them reports range. A country without a package is an invalid request; a package that is not installed
+            gives gear.data_missing.
+        subdivision:
+          type: string
+          maxLength: 6
+          description: ISO 3166-2 code of a subdivision of country (ES-MD); its own days off and make-up working days are added too
     AddRequest:
       type: object
       required: [unit, amount, values]
@@ -941,7 +957,7 @@ components:
           type: string
           enum: [gap, overlap]
           description: Set when the value was a wall clock in a gap or an overlap of from
-    TextLocale: {type: string, maxLength: 35, pattern: '^[A-Za-z]{2,8}([-_][A-Za-z0-9]{1,8})*$', description: "A BCP 47 language tag, such as zh-Hant-TW or ar-EG"}
+    TextLocale: {type: string, maxLength: 35, description: "A BCP 47 language tag, such as zh-Hant-TW or ar-EG: a language subtag of 2 to 8 letters, then subtags of 1 to 8 letters or digits after - or _; anything else is an invalid request"}
     FormatCalendarDateRequest:
       type: object
       required: [calendar, locale, style, values]

@@ -1,6 +1,6 @@
 {
  "operation": "addToDate",
- "note": "Months and years count from date to date and end on the last day of the month when it has no such day (中华人民共和国民法典 第二百零二条; Código Civil art. 5.1): 2026-01-31 plus one month is 2026-02-28, 2024-02-29 plus one year is 2025-02-28. end_of_month last_day keeps the last day of a month on the last day. Business days use the 2025 public holidays and working weekends of China (国务院办公厅关于2025年部分节假日安排的通知, 国办发明电〔2024〕12号, https://www.gov.cn/zhengce/content/202411/content_6986382.htm): the Friday before the Spring Festival plus one business day is the working Sunday 2025-01-26, plus three is 2025-02-05 after the holiday; a Friday-Saturday weekend (Saudi Arabia) and the default Saturday-Sunday weekend. Expected values come from counting day by day.",
+ "note": "Months and years count from date to date and end on the last day of the month when it has no such day (中华人民共和国民法典 第二百零二条; Código Civil art. 5.1): 2026-01-31 plus one month is 2026-02-28, 2024-02-29 plus one year is 2025-02-28. end_of_month last_day keeps the last day of a month on the last day. Business days use the 2025 public holidays and working weekends of China (国务院办公厅关于2025年部分节假日安排的通知, 国办发明电〔2024〕12号, https://www.gov.cn/zhengce/content/202411/content_6986382.htm): the Friday before the Spring Festival plus one business day is the working Sunday 2025-01-26, plus three is 2025-02-05 after the holiday; a Friday-Saturday weekend (Saudi Arabia) and the default Saturday-Sunday weekend. Expected values come from counting day by day. With country CN the days come from the holidays-country-CN package (State Council notices): the same 2025 Spring Festival from the package; 2020's Spring Festival extended to 2020-02-02 (国办发明电〔2020〕1号), so 2020-02-01 is no longer a working Saturday; a holiday the caller adds wins over the package's working Sunday 2026-01-04; a subdivision adds nothing China's package does not have; counts that leave 2001–2027 report range.",
  "cases": [
   {
    "params": {
@@ -656,6 +656,103 @@
    "valid": false,
    "problems": [
     "date"
+   ]
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "CN"
+    }
+   },
+   "value": "2025-01-24",
+   "valid": true,
+   "problems": [],
+   "date": "2025-01-26"
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "amount": 3,
+    "working_days": {
+     "country": "CN"
+    }
+   },
+   "value": "2025-01-24",
+   "valid": true,
+   "problems": [],
+   "date": "2025-02-05"
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "CN"
+    }
+   },
+   "value": "2020-01-23",
+   "valid": true,
+   "problems": [],
+   "date": "2020-02-03"
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "CN",
+     "holidays": [
+      "2026-01-04"
+     ]
+    }
+   },
+   "value": "2026-01-02",
+   "valid": true,
+   "problems": [],
+   "date": "2026-01-05"
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "CN",
+     "subdivision": "CN-BJ"
+    }
+   },
+   "value": "2027-02-04",
+   "valid": true,
+   "problems": [],
+   "date": "2027-02-14"
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "amount": 2,
+    "working_days": {
+     "country": "CN"
+    }
+   },
+   "value": "2027-12-30",
+   "valid": false,
+   "problems": [
+    "range"
+   ]
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "amount": -1,
+    "working_days": {
+     "country": "CN"
+    }
+   },
+   "value": "2001-01-02",
+   "valid": false,
+   "problems": [
+    "range"
    ]
   }
  ]

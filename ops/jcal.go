@@ -38,7 +38,7 @@ func textual(forward func(string) (string, bool), back func(string) string) valu
 
 func same(s string) string { return s }
 
-func duration(s string) (string, bool) { return s, reDuration.MatchString(s) }
+func duration(s string) (string, bool) { return s, reDuration.get().MatchString(s) }
 
 var (
 	booleanType = valueType{toJSON: boolJSON, toText: boolText}
@@ -52,7 +52,7 @@ var (
 		toText: func(v any) (string, bool) { return numberText(v, false) },
 		list:   true,
 	}
-	durationType = textual(duration, same)
+	durationType = once[valueType]{build: func() valueType { return textual(duration, same) }}
 )
 
 // RFC 7265 section 3.6.9: a period is an array of its start and its end or duration.
@@ -75,7 +75,7 @@ var periodType = valueType{
 			return "", false
 		}
 		start, ok1 := textual(icalDateTime, basicDateTime).toText(pair[0])
-		end, ok2 := durationType.toText(pair[1])
+		end, ok2 := durationType.get().toText(pair[1])
 		if s, isString := pair[1].(string); isString && !strings.Contains(s, "P") {
 			end, ok2 = textual(icalDateTime, basicDateTime).toText(pair[1])
 		}
@@ -84,10 +84,12 @@ var periodType = valueType{
 	list: true,
 }
 
-var recurNumbers = map[string]bool{
-	"bysecond": true, "byminute": true, "byhour": true, "bymonthday": true, "byyearday": true,
-	"byweekno": true, "bymonth": true, "bysetpos": true,
-}
+var recurNumbers = once[map[string]bool]{build: func() map[string]bool {
+	return map[string]bool{
+		"bysecond": true, "byminute": true, "byhour": true, "bymonthday": true, "byyearday": true,
+		"byweekno": true, "bymonth": true, "bysetpos": true,
+	}
+}}
 
 // RFC 7265 section 3.6.10: a recurrence rule is an object of its rule parts.
 var recurType = valueType{
@@ -108,7 +110,7 @@ var recurType = valueType{
 				}
 			case key == "count" || key == "interval":
 				value, ok = integerType.toJSON(v)
-			case recurNumbers[key] || key == "byday":
+			case recurNumbers.get()[key] || key == "byday":
 				var list []any
 				for _, item := range strings.Split(v, ",") {
 					var x any = item
@@ -163,7 +165,7 @@ var recurType = valueType{
 					if s, _ := item.(string); !strings.Contains(s, "T") {
 						t, ok = textual(icalDate, basicDate).toText(item)
 					}
-				case m.key == "count" || m.key == "interval" || recurNumbers[m.key]:
+				case m.key == "count" || m.key == "interval" || recurNumbers.get()[m.key]:
 					t, ok = integerType.toText(item)
 				default:
 					t, ok = item.(string)
@@ -190,69 +192,73 @@ type cardFormat struct {
 }
 
 // RFC 5545 sections 3.7 and 3.8 (and RFC 7986 section 5) give the default value type of each property.
-var icalendar = &cardFormat{
-	root: "VCALENDAR",
-	defaults: map[string]string{
-		"CALSCALE": "text", "METHOD": "text", "PRODID": "text", "VERSION": "text", "ATTACH": "uri",
-		"CATEGORIES": "text", "CLASS": "text", "COMMENT": "text", "DESCRIPTION": "text", "GEO": "float",
-		"LOCATION": "text", "PERCENT-COMPLETE": "integer", "PRIORITY": "integer", "RESOURCES": "text",
-		"STATUS": "text", "SUMMARY": "text", "COMPLETED": "date-time", "DTEND": "date-time", "DUE": "date-time",
-		"DTSTART": "date-time", "DURATION": "duration", "FREEBUSY": "period", "TRANSP": "text", "TZID": "text",
-		"TZNAME": "text", "TZOFFSETFROM": "utc-offset", "TZOFFSETTO": "utc-offset", "TZURL": "uri",
-		"ATTENDEE": "cal-address", "CONTACT": "text", "ORGANIZER": "cal-address", "RECURRENCE-ID": "date-time",
-		"RELATED-TO": "text", "URL": "uri", "UID": "text", "EXDATE": "date-time", "EXRULE": "recur",
-		"RDATE": "date-time", "RRULE": "recur", "ACTION": "text", "REPEAT": "integer", "TRIGGER": "duration",
-		"CREATED": "date-time", "DTSTAMP": "date-time", "LAST-MODIFIED": "date-time", "SEQUENCE": "integer",
-		"REQUEST-STATUS": "text", "NAME": "text", "REFRESH-INTERVAL": "duration", "SOURCE": "uri",
-		"COLOR": "text", "IMAGE": "uri", "CONFERENCE": "uri",
-	},
-	types: map[string]valueType{
-		"binary": plainType, "boolean": booleanType, "cal-address": plainType,
-		"date":       textual(icalDate, basicDate),
-		"date-time":  textual(icalDateTime, basicDateTime),
-		"duration":   durationType,
-		"float":      floatType,
-		"integer":    integerType,
-		"period":     periodType,
-		"recur":      recurType,
-		"time":       textual(icalTime, basicTime),
-		"uri":        plainType,
-		"utc-offset": textual(func(s string) (string, bool) { return utcOffset(s, false) }, basicTime),
-	},
-	multi:      map[string]bool{"CATEGORIES": true, "RESOURCES": true},
-	structured: map[string]bool{"GEO": true, "REQUEST-STATUS": true},
-}
+var icalendar = once[*cardFormat]{build: func() *cardFormat {
+	return &cardFormat{
+		root: "VCALENDAR",
+		defaults: map[string]string{
+			"CALSCALE": "text", "METHOD": "text", "PRODID": "text", "VERSION": "text", "ATTACH": "uri",
+			"CATEGORIES": "text", "CLASS": "text", "COMMENT": "text", "DESCRIPTION": "text", "GEO": "float",
+			"LOCATION": "text", "PERCENT-COMPLETE": "integer", "PRIORITY": "integer", "RESOURCES": "text",
+			"STATUS": "text", "SUMMARY": "text", "COMPLETED": "date-time", "DTEND": "date-time", "DUE": "date-time",
+			"DTSTART": "date-time", "DURATION": "duration", "FREEBUSY": "period", "TRANSP": "text", "TZID": "text",
+			"TZNAME": "text", "TZOFFSETFROM": "utc-offset", "TZOFFSETTO": "utc-offset", "TZURL": "uri",
+			"ATTENDEE": "cal-address", "CONTACT": "text", "ORGANIZER": "cal-address", "RECURRENCE-ID": "date-time",
+			"RELATED-TO": "text", "URL": "uri", "UID": "text", "EXDATE": "date-time", "EXRULE": "recur",
+			"RDATE": "date-time", "RRULE": "recur", "ACTION": "text", "REPEAT": "integer", "TRIGGER": "duration",
+			"CREATED": "date-time", "DTSTAMP": "date-time", "LAST-MODIFIED": "date-time", "SEQUENCE": "integer",
+			"REQUEST-STATUS": "text", "NAME": "text", "REFRESH-INTERVAL": "duration", "SOURCE": "uri",
+			"COLOR": "text", "IMAGE": "uri", "CONFERENCE": "uri",
+		},
+		types: map[string]valueType{
+			"binary": plainType, "boolean": booleanType, "cal-address": plainType,
+			"date":       textual(icalDate, basicDate),
+			"date-time":  textual(icalDateTime, basicDateTime),
+			"duration":   durationType.get(),
+			"float":      floatType,
+			"integer":    integerType,
+			"period":     periodType,
+			"recur":      recurType,
+			"time":       textual(icalTime, basicTime),
+			"uri":        plainType,
+			"utc-offset": textual(func(s string) (string, bool) { return utcOffset(s, false) }, basicTime),
+		},
+		multi:      map[string]bool{"CATEGORIES": true, "RESOURCES": true},
+		structured: map[string]bool{"GEO": true, "REQUEST-STATUS": true},
+	}
+}}
 
 // RFC 6350 section 6 gives the default value type of each property.
-var vcard = &cardFormat{
-	root:  "VCARD",
-	vcard: true,
-	defaults: map[string]string{
-		"SOURCE": "uri", "KIND": "text", "XML": "text", "FN": "text", "N": "text", "NICKNAME": "text",
-		"PHOTO": "uri", "BDAY": "date-and-or-time", "ANNIVERSARY": "date-and-or-time", "GENDER": "text",
-		"ADR": "text", "TEL": "text", "EMAIL": "text", "IMPP": "uri", "LANG": "language-tag", "TZ": "text",
-		"GEO": "uri", "TITLE": "text", "ROLE": "text", "LOGO": "uri", "ORG": "text", "MEMBER": "uri",
-		"RELATED": "uri", "CATEGORIES": "text", "NOTE": "text", "PRODID": "text", "REV": "timestamp",
-		"SOUND": "uri", "UID": "uri", "CLIENTPIDMAP": "text", "URL": "uri", "VERSION": "text", "KEY": "uri",
-		"FBURL": "uri", "CALADRURI": "uri", "CALURI": "uri",
-	},
-	types: map[string]valueType{
-		"uri":              plainType,
-		"date":             textual(vcardDate, basicDate),
-		"time":             textual(func(s string) (string, bool) { return vcardTime(s, false) }, basicTime),
-		"date-time":        textual(vcardDateTime, basicDateTime),
-		"date-and-or-time": textual(vcardDateAndOrTime, basicDateTime),
-		"timestamp":        textual(vcardTimestamp, basicDateTime),
-		"boolean":          booleanType,
-		"integer":          integerType,
-		"float":            floatType,
-		"utc-offset":       textual(func(s string) (string, bool) { return utcOffset(s, true) }, basicTime),
-		"language-tag":     textual(func(s string) (string, bool) { return s, reTag.MatchString(s) }, same),
-	},
-	multi:       map[string]bool{"NICKNAME": true, "CATEGORIES": true},
-	structured:  map[string]bool{"N": true, "ADR": true, "GENDER": true, "ORG": true, "CLIENTPIDMAP": true},
-	splitQuoted: map[string]bool{"TYPE": true, "SORT-AS": true},
-}
+var vcard = once[*cardFormat]{build: func() *cardFormat {
+	return &cardFormat{
+		root:  "VCARD",
+		vcard: true,
+		defaults: map[string]string{
+			"SOURCE": "uri", "KIND": "text", "XML": "text", "FN": "text", "N": "text", "NICKNAME": "text",
+			"PHOTO": "uri", "BDAY": "date-and-or-time", "ANNIVERSARY": "date-and-or-time", "GENDER": "text",
+			"ADR": "text", "TEL": "text", "EMAIL": "text", "IMPP": "uri", "LANG": "language-tag", "TZ": "text",
+			"GEO": "uri", "TITLE": "text", "ROLE": "text", "LOGO": "uri", "ORG": "text", "MEMBER": "uri",
+			"RELATED": "uri", "CATEGORIES": "text", "NOTE": "text", "PRODID": "text", "REV": "timestamp",
+			"SOUND": "uri", "UID": "uri", "CLIENTPIDMAP": "text", "URL": "uri", "VERSION": "text", "KEY": "uri",
+			"FBURL": "uri", "CALADRURI": "uri", "CALURI": "uri",
+		},
+		types: map[string]valueType{
+			"uri":              plainType,
+			"date":             textual(vcardDate, basicDate),
+			"time":             textual(func(s string) (string, bool) { return vcardTime(s, false) }, basicTime),
+			"date-time":        textual(vcardDateTime, basicDateTime),
+			"date-and-or-time": textual(vcardDateAndOrTime, basicDateTime),
+			"timestamp":        textual(vcardTimestamp, basicDateTime),
+			"boolean":          booleanType,
+			"integer":          integerType,
+			"float":            floatType,
+			"utc-offset":       textual(func(s string) (string, bool) { return utcOffset(s, true) }, basicTime),
+			"language-tag":     textual(func(s string) (string, bool) { return s, reTag.get().MatchString(s) }, same),
+		},
+		multi:       map[string]bool{"NICKNAME": true, "CATEGORIES": true},
+		structured:  map[string]bool{"N": true, "ADR": true, "GENDER": true, "ORG": true, "CLIENTPIDMAP": true},
+		splitQuoted: map[string]bool{"TYPE": true, "SORT-AS": true},
+	}
+}}
 
 func (f *cardFormat) valueType(typ string) valueType {
 	if t, ok := f.types[typ]; ok {

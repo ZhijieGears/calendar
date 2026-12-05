@@ -48,7 +48,7 @@ func TestBusinessDaysAgainstDayByDay(t *testing.T) {
 		w.Weekend = []gen.Weekday{}
 		for _, d := range all[:rng.IntN(7)] {
 			w.Weekend = append(w.Weekend, d)
-			weekend[weekdays[d]] = true
+			weekend[weekdays.get()[d]] = true
 		}
 		holidays, working := map[int]bool{}, map[int]bool{}
 		for range rng.IntN(40) {
@@ -62,7 +62,7 @@ func TestBusinessDaysAgainstDayByDay(t *testing.T) {
 			w.WorkingDays = append(w.WorkingDays, toTime(d))
 		}
 		isWorking := func(d int) bool { return referenceWorking(d, weekend, holidays, working) }
-		cal := NewWorkingDays(gen.NewOptWorkingDays(w))
+		cal := NewWorkingDays(gen.NewOptWorkingDays(w), nil)
 		for range 50 {
 			day, n := base+rng.IntN(400), rng.IntN(121)-60
 			req := gen.AddRequest{Unit: gen.AddRequestUnitBusinessDay, Amount: n}

@@ -25,7 +25,7 @@ func main() {
 	conversion := ops.NewZoneConversion(zones, &gen.ConvertTimeZoneRequest{From: gen.NewOptString("Europe/Madrid"), To: "Asia/Shanghai"})
 	rules := ops.NewPeriodRules(&gen.PeriodRequest{Unit: gen.PeriodRequestUnitFiscalQuarter})
 	add := gen.AddRequest{Unit: gen.AddRequestUnitBusinessDay, Amount: 3}
-	working := ops.NewWorkingDays(gen.OptWorkingDays{})
+	working := ops.NewWorkingDays(gen.OptWorkingDays{}, nil)
 	phrases := map[gen.RelativeTimeRequestLanguage][]string{
 		gen.RelativeTimeRequestLanguageZh: {"下周三下午3点", "3天后", "月底前", "明年年底", "下午3:30", "这个月"},
 		gen.RelativeTimeRequestLanguageEs: {"el próximo miércoles a las 10", "dentro de 3 días", "hace 2 horas", "3 días después", "en media hora", "a finales de mes", "este mes", "el lunes pasado", "este lunes", "el lunes de esta semana"},

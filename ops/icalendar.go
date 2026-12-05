@@ -24,7 +24,7 @@ func bytesOf(objects []jx.Raw) [][]byte {
 
 func ParseICalendar(v string) gen.JCalResult {
 	r := gen.JCalResult{Value: v, Problems: []gen.ValueProblem{}}
-	objects, p := icalendar.toJSON(v)
+	objects, p := icalendar.get().toJSON(v)
 	if p != "" {
 		r.Problems = append(r.Problems, p)
 		return r
@@ -35,7 +35,7 @@ func ParseICalendar(v string) gen.JCalResult {
 
 func ParseVCard(v string) gen.JCardResult {
 	r := gen.JCardResult{Value: v, Problems: []gen.ValueProblem{}}
-	objects, p := vcard.toJSON(v)
+	objects, p := vcard.get().toJSON(v)
 	if p != "" {
 		r.Problems = append(r.Problems, p)
 		return r
@@ -55,6 +55,6 @@ func generate(f *cardFormat, v []jx.Raw) gen.TextResult {
 	return r
 }
 
-func GenerateICalendar(v []jx.Raw) gen.TextResult { return generate(icalendar, v) }
+func GenerateICalendar(v []jx.Raw) gen.TextResult { return generate(icalendar.get(), v) }
 
-func GenerateVCard(v []jx.Raw) gen.TextResult { return generate(vcard, v) }
+func GenerateVCard(v []jx.Raw) gen.TextResult { return generate(vcard.get(), v) }

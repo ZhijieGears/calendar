@@ -4,7 +4,7 @@ import "github.com/ZhijieGears/calendar/gen"
 
 type persian struct{}
 
-var persianYearStarts = func() []int {
+var persianYearStarts = once[[]int]{build: func() []int {
 	start, _ := parseDate(persianStart)
 	out := make([]int, len(persianLeap)+1)
 	for i := range persianLeap {
@@ -13,7 +13,7 @@ var persianYearStarts = func() []int {
 	}
 	out[len(persianLeap)] = start
 	return out
-}()
+}}
 
 func persianMonthLength(i, m int) int {
 	switch {
@@ -27,21 +27,21 @@ func persianMonthLength(i, m int) int {
 
 func persianMonthStart(i, m int) int {
 	if m <= 7 {
-		return persianYearStarts[i] + 31*(m-1)
+		return persianYearStarts.get()[i] + 31*(m-1)
 	}
-	return persianYearStarts[i] + 186 + 30*(m-7)
+	return persianYearStarts.get()[i] + 186 + 30*(m-7)
 }
 
 func (persian) bounds() (int, int) {
-	return persianYearStarts[0], persianYearStarts[len(persianLeap)] - 1
+	return persianYearStarts.get()[0], persianYearStarts.get()[len(persianLeap)] - 1
 }
 
 func (persian) monthOf(day int) (month, bool) {
 	i := 0
-	for i+1 < len(persianLeap) && persianYearStarts[i+1] <= day {
+	for i+1 < len(persianLeap) && persianYearStarts.get()[i+1] <= day {
 		i++
 	}
-	doy := day - persianYearStarts[i]
+	doy := day - persianYearStarts.get()[i]
 	m := doy/31 + 1
 	if doy >= 186 {
 		m = (doy-186)/30 + 7

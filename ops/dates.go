@@ -38,7 +38,12 @@ func AddToDate(req *gen.AddRequest, w WorkingDays, value string) gen.DateResult 
 	case gen.AddRequestUnitYear:
 		day = addMonths(day, 12*req.Amount, lastDay)
 	case gen.AddRequestUnitBusinessDay:
+		start := day
 		day = w.add(day, req.Amount)
+		if !w.Covers(start, day) {
+			r.Problems = append(r.Problems, ProblemRange)
+			return r
+		}
 	}
 	if !inRange(day) {
 		r.Problems = append(r.Problems, ProblemRange)
@@ -77,6 +82,10 @@ func CountBetween(unit gen.BetweenRequestUnit, w WorkingDays, v gen.DateRange) g
 	case gen.BetweenRequestUnitDay:
 		n = end - start
 	case gen.BetweenRequestUnitBusinessDay:
+		if !w.Covers(start, end) {
+			r.Problems = append(r.Problems, ProblemRange)
+			return r
+		}
 		n = w.between(start, end)
 	case gen.BetweenRequestUnitMonth:
 		n = wholeMonths(start, end)

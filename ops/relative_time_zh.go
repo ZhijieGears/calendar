@@ -18,39 +18,51 @@ func zhNumber(s string) (int, bool) {
 	case len(r) == 1 && r[0] == '十':
 		return 10, true
 	case len(r) == 1:
-		n, ok := zhDigits[r[0]]
+		n, ok := zhDigits.get()[r[0]]
 		return n, ok
 	case len(r) == 2 && r[0] == '十':
-		n, ok := zhDigits[r[1]]
+		n, ok := zhDigits.get()[r[1]]
 		return 10 + n, ok && n > 0
 	case len(r) == 2 && r[1] == '十':
-		n, ok := zhDigits[r[0]]
+		n, ok := zhDigits.get()[r[0]]
 		return 10 * n, ok && n > 1
 	case len(r) == 3 && r[1] == '十':
-		a, ok1 := zhDigits[r[0]]
-		b, ok2 := zhDigits[r[2]]
+		a, ok1 := zhDigits.get()[r[0]]
+		b, ok2 := zhDigits.get()[r[2]]
 		return 10*a + b, ok1 && ok2 && a > 1 && b > 0
 	}
 	return 0, false
 }
 
-var zhDigits = map[rune]int{'零': 0, '〇': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9}
+var zhDigits = once[map[rune]int]{build: func() map[rune]int {
+	return map[rune]int{'零': 0, '〇': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9}
+}}
 
 const zhNum = `([0-9]+|[零〇一二两三四五六七八九十]+)`
 
 var (
-	zhAmountRe  = lazy(`^(?:`+zhNum+`|(半))个?(天|日|周|星期|礼拜|月|年|小时|钟头|分钟|分)(后|以后|之后|前|以前|之前)$`, "后", "前")
-	zhUnits     = map[string]unit{"天": unitDay, "日": unitDay, "周": unitWeek, "星期": unitWeek, "礼拜": unitWeek, "月": unitMonth, "年": unitYear, "小时": unitHour, "钟头": unitHour, "分钟": unitMinute, "分": unitMinute}
-	zhDays      = map[string]int{"今天": 0, "今日": 0, "明天": 1, "明日": 1, "后天": 2, "大后天": 3, "昨天": -1, "昨日": -1, "前天": -2, "大前天": -3}
-	zhWeekdayRe = lazy(`^(这个?|本|下下个?|下个?|上上个?|上个?)?(?:周|星期|礼拜)([一二三四五六日天])$`, "周", "星期", "礼拜")
-	zhWeekRe    = lazy(`^(这个?|本|下下个?|下个?|上上个?|上个?)(周|星期|礼拜|周末|月|季度|季)$`, "周", "星期", "礼拜", "月", "季")
-	zhWeekdays  = map[string]int{"日": 0, "天": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6}
-	zhYears     = map[string]int{"今年": 0, "明年": 1, "后年": 2, "去年": -1, "前年": -2}
-	zhMonthPart = lazy(`^(本月|这个月|下个?月|上个?月)?(月初|上旬|月中|中旬|月底|月末|下旬)$`, "月", "旬")
-	zhYearPart  = lazy(`^(今年|明年|去年)?(年初|年底|年末)$`, "年")
-	zhTimeRe    = lazy(`^(凌晨|早上|早晨|上午|中午|下午|傍晚|晚上|夜里)?`+zhNum+`(?:点|时)(?:(半)|(一刻)|(三刻)|`+zhNum+`分?)?$`, "点", "时")
-	zhClockRe   = lazy(`^(凌晨|早上|早晨|上午|中午|下午|傍晚|晚上|夜里)?([0-9]{1,2}):([0-9]{2})$`, ":")
-	zhShorthand = strings.NewReplacer("今早", "今天早上", "今晚", "今天晚上", "明早", "明天早上", "明晚", "明天晚上", "昨晚", "昨天晚上")
+	zhAmountRe = &lazyRegexp{expr: `^(?:` + zhNum + `|(半))个?(天|日|周|星期|礼拜|月|年|小时|钟头|分钟|分)(后|以后|之后|前|以前|之前)$`, needs: []string{"后", "前"}}
+	zhUnits    = once[map[string]unit]{build: func() map[string]unit {
+		return map[string]unit{"天": unitDay, "日": unitDay, "周": unitWeek, "星期": unitWeek, "礼拜": unitWeek, "月": unitMonth, "年": unitYear, "小时": unitHour, "钟头": unitHour, "分钟": unitMinute, "分": unitMinute}
+	}}
+	zhDays = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"今天": 0, "今日": 0, "明天": 1, "明日": 1, "后天": 2, "大后天": 3, "昨天": -1, "昨日": -1, "前天": -2, "大前天": -3}
+	}}
+	zhWeekdayRe = &lazyRegexp{expr: `^(这个?|本|下下个?|下个?|上上个?|上个?)?(?:周|星期|礼拜)([一二三四五六日天])$`, needs: []string{"周", "星期", "礼拜"}}
+	zhWeekRe    = &lazyRegexp{expr: `^(这个?|本|下下个?|下个?|上上个?|上个?)(周|星期|礼拜|周末|月|季度|季)$`, needs: []string{"周", "星期", "礼拜", "月", "季"}}
+	zhWeekdays  = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"日": 0, "天": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6}
+	}}
+	zhYears = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"今年": 0, "明年": 1, "后年": 2, "去年": -1, "前年": -2}
+	}}
+	zhMonthPart = &lazyRegexp{expr: `^(本月|这个月|下个?月|上个?月)?(月初|上旬|月中|中旬|月底|月末|下旬)$`, needs: []string{"月", "旬"}}
+	zhYearPart  = &lazyRegexp{expr: `^(今年|明年|去年)?(年初|年底|年末)$`, needs: []string{"年"}}
+	zhTimeRe    = &lazyRegexp{expr: `^(凌晨|早上|早晨|上午|中午|下午|傍晚|晚上|夜里)?` + zhNum + `(?:点|时)(?:(半)|(一刻)|(三刻)|` + zhNum + `分?)?$`, needs: []string{"点", "时"}}
+	zhClockRe   = &lazyRegexp{expr: `^(凌晨|早上|早晨|上午|中午|下午|傍晚|晚上|夜里)?([0-9]{1,2}):([0-9]{2})$`, needs: []string{":"}}
+	zhShorthand = once[*strings.Replacer]{build: func() *strings.Replacer {
+		return strings.NewReplacer("今早", "今天早上", "今晚", "今天晚上", "明早", "明天早上", "明晚", "明天晚上", "昨晚", "昨天晚上")
+	}}
 )
 
 func zhOffset(p string) int {
@@ -83,7 +95,7 @@ func zhAmount(c RelativeContext, s string) (span, bool) {
 	if m == nil {
 		return span{}, false
 	}
-	u := zhUnits[m[3]]
+	u := zhUnits.get()[m[3]]
 	n := 0
 	if m[2] == "半" {
 		if u != unitHour {
@@ -103,14 +115,14 @@ func zhAmount(c RelativeContext, s string) (span, bool) {
 }
 
 func zhDay(c RelativeContext, s string) (span, bool) {
-	if n, ok := zhDays[s]; ok {
+	if n, ok := zhDays.get()[s]; ok {
 		return days(c.refDay+n, c.refDay+n), true
 	}
-	if n, ok := zhYears[s]; ok {
+	if n, ok := zhYears.get()[s]; ok {
 		return days(yearOf(c.refDay, n)), true
 	}
 	if m := zhWeekdayRe.FindStringSubmatch(s); m != nil {
-		wd := zhWeekdays[m[2]]
+		wd := zhWeekdays.get()[m[2]]
 		if m[1] == "" {
 			return c.weekdayNext(wd, false), true
 		}
@@ -146,7 +158,7 @@ func zhDay(c RelativeContext, s string) (span, bool) {
 		return monthPart(first, last, part), true
 	}
 	if m := zhYearPart.FindStringSubmatch(s); m != nil {
-		first, last := yearOf(c.refDay, zhYears[m[1]])
+		first, last := yearOf(c.refDay, zhYears.get()[m[1]])
 		if m[2] == "年初" {
 			return days(first, first+30), true
 		}
@@ -239,7 +251,7 @@ func zhPoint(c RelativeContext, s string) (span, bool) {
 }
 
 var zhGrammar = grammar(func(c RelativeContext, s string) (span, bool) {
-	s = zhShorthand.Replace(s)
+	s = zhShorthand.get().Replace(s)
 	if out, ok := zhAmount(c, s); ok {
 		return out, true
 	}

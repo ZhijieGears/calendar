@@ -157,8 +157,8 @@ func NewZoneConversion(zones *TimeZones, req *gen.ConvertTimeZoneRequest) ZoneCo
 }
 
 var (
-	firstMoment = time.Date(1, 1, 1, 0, 0, 0, 0, time.UTC)
-	lastMoment  = time.Date(9999, 12, 31, 23, 59, 59, 0, time.UTC)
+	firstMoment = once[time.Time]{build: func() time.Time { return time.Date(1, 1, 1, 0, 0, 0, 0, time.UTC) }}
+	lastMoment  = once[time.Time]{build: func() time.Time { return time.Date(9999, 12, 31, 23, 59, 59, 0, time.UTC) }}
 )
 
 func ConvertTimeZone(c ZoneConversion, v string) gen.ConvertTimeZoneResult {
@@ -189,7 +189,7 @@ func ConvertTimeZone(c ZoneConversion, v string) gen.ConvertTimeZoneResult {
 	}
 	local := t.In(c.to)
 	wallTo := time.Date(local.Year(), local.Month(), local.Day(), local.Hour(), local.Minute(), local.Second(), 0, time.UTC)
-	if t.Before(firstMoment) || t.After(lastMoment) || wallTo.Before(firstMoment) || wallTo.After(lastMoment) {
+	if t.Before(firstMoment.get()) || t.After(lastMoment.get()) || wallTo.Before(firstMoment.get()) || wallTo.After(lastMoment.get()) {
 		return fail(ProblemRange)
 	}
 	name, off := local.Zone()

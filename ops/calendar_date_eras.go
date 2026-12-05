@@ -39,7 +39,7 @@ func eraOf(cal gen.Calendar, day, year int) (code string, eraYear int, ok bool) 
 		}
 		return "roc", year, true
 	case gen.CalendarJapanese:
-		for _, e := range japaneseEras {
+		for _, e := range japaneseEras.get() {
 			if day >= e.since {
 				return e.code, year - e.offset + 1, true
 			}
@@ -52,13 +52,15 @@ func eraOf(cal gen.Calendar, day, year int) (code string, eraYear int, ok bool) 
 // The start dates are those of CLDR 48 supplemental calendarData, japanese eras 232 to 236
 // (https://github.com/unicode-org/cldr/blob/release-48/common/supplemental/supplementalData.xml); Meiji counts from
 // 1873, when Japan took up the Gregorian calendar, as in the TC39 proposal (https://tc39.es/proposal-intl-era-monthcode/).
-var japaneseEras = []japaneseEra{
-	{"reiwa", 2019, daysFromCivil(2019, 5, 1)},
-	{"heisei", 1989, daysFromCivil(1989, 1, 8)},
-	{"showa", 1926, daysFromCivil(1926, 12, 25)},
-	{"taisho", 1912, daysFromCivil(1912, 7, 30)},
-	{"meiji", 1868, daysFromCivil(1873, 1, 1)},
-}
+var japaneseEras = once[[]japaneseEra]{build: func() []japaneseEra {
+	return []japaneseEra{
+		{"reiwa", 2019, daysFromCivil(2019, 5, 1)},
+		{"heisei", 1989, daysFromCivil(1989, 1, 8)},
+		{"showa", 1926, daysFromCivil(1926, 12, 25)},
+		{"taisho", 1912, daysFromCivil(1912, 7, 30)},
+		{"meiji", 1868, daysFromCivil(1873, 1, 1)},
+	}
+}}
 
 func yearOfEra(cal gen.Calendar, code string, eraYear int) (int, bool) {
 	switch {
@@ -67,7 +69,7 @@ func yearOfEra(cal gen.Calendar, code string, eraYear int) (int, bool) {
 	case cal == gen.CalendarRoc && code == "broc":
 		return 1 - eraYear, true
 	case cal == gen.CalendarJapanese:
-		for _, e := range japaneseEras {
+		for _, e := range japaneseEras.get() {
 			if e.code == code {
 				return e.offset + eraYear - 1, true
 			}

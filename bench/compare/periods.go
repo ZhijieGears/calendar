@@ -62,6 +62,14 @@ func unitIn(units ...string) func(map[string]any) bool {
 	}
 }
 
+// callerDays keeps the business-day cases whose days off the caller gives: the cases naming a country read the
+// holidays package (contract/openapi.yaml 0.11.0 WorkingDays.country), which rickar/cal v2.1.35 has no package for
+// (no cn), so they stay out of the comparison.
+func callerDays(p map[string]any) bool {
+	w, _ := p["working_days"].(map[string]any)
+	return unitIn("business_day")(p) && w["country"] == nil
+}
+
 func request[T any](in Input) T {
 	r := map[string]any{"values": []string{in.Value}}
 	for k, v := range in.Params {
@@ -133,7 +141,7 @@ func nowPeriod(in Input) func() string {
 
 func ownAdd(in Input) func() string {
 	req := request[gen.AddRequest](in)
-	w := ops.NewWorkingDays(req.WorkingDays)
+	w := ops.NewWorkingDays(req.WorkingDays, nil)
 	return func() string { return ops.AddToDate(&req, w, in.Value).Date.Value.Format(time.DateOnly) }
 }
 
@@ -217,7 +225,7 @@ var periodParts = []Part{
 		{"dromara/carbon", carbonAdd, "carbon"},
 		{"Go 标准库 time.AddDate", stdlibAdd, "baseline"},
 	}},
-	{"工作日", opInputs("add-to-date.json", unitIn("business_day"), func(c map[string]any) string { return str(c["date"]) }), []Candidate{
+	{"工作日", opInputs("add-to-date.json", callerDays, func(c map[string]any) string { return str(c["date"]) }), []Candidate{
 		{Own, ownAdd, "own"},
 		{"rickar/cal", rickarAdd, "rickar-cal"},
 	}},

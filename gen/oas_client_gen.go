@@ -35,8 +35,10 @@ type Invoker interface {
 	// 2026-03-31). Business days: amount N > 0 is the N-th working day after the date, the date itself not
 	// counted; N < 0 the N-th before it; 0 is the date if it is a working day, else the next working day.
 	// A working day is a day whose weekday is not in weekend, or that is in working_days (a weekend day
-	// made a working day, 调休), and that is not in holidays. The caller passes the holidays; this Gear
-	// holds no holiday data.
+	// made a working day, 调休), and that is not in holidays. With working_days.country, the days off
+	// and make-up working days of that country's holidays-country- package (and of
+	// working_days.subdivision) join the holidays and working days the caller passes; a count that leaves
+	// the years the package covers reports range.
 	//
 	// POST /dates/add
 	AddToDate(ctx context.Context, request *AddRequest) (*AddToDateOK, error)
@@ -281,8 +283,10 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 // 2026-03-31). Business days: amount N > 0 is the N-th working day after the date, the date itself not
 // counted; N < 0 the N-th before it; 0 is the date if it is a working day, else the next working day.
 // A working day is a day whose weekday is not in weekend, or that is in working_days (a weekend day
-// made a working day, 调休), and that is not in holidays. The caller passes the holidays; this Gear
-// holds no holiday data.
+// made a working day, 调休), and that is not in holidays. With working_days.country, the days off
+// and make-up working days of that country's holidays-country- package (and of
+// working_days.subdivision) join the holidays and working days the caller passes; a count that leaves
+// the years the package covers reports range.
 //
 // POST /dates/add
 func (c *Client) AddToDate(ctx context.Context, request *AddRequest) (*AddToDateOK, error) {

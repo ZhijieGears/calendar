@@ -27,45 +27,62 @@ func wordNumber(s string, words map[string]int, tens map[string]int, joiners []s
 }
 
 var (
-	esWords = map[string]int{
-		"cero": 0, "un": 1, "una": 1, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7,
-		"ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15,
-		"dieciseis": 16, "diecisiete": 17, "dieciocho": 18, "diecinueve": 19, "veinte": 20, "veintiun": 21,
-		"veintiuno": 21, "veintiuna": 21, "veintidos": 22, "veintitres": 23, "veinticuatro": 24, "veinticinco": 25,
-		"veintiseis": 26, "veintisiete": 27, "veintiocho": 28, "veintinueve": 29,
-	}
-	esTens = map[string]int{"treinta": 30, "cuarenta": 40, "cincuenta": 50, "sesenta": 60, "setenta": 70, "ochenta": 80, "noventa": 90}
+	esWords = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{
+			"cero": 0, "un": 1, "una": 1, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7,
+			"ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15,
+			"dieciseis": 16, "diecisiete": 17, "dieciocho": 18, "diecinueve": 19, "veinte": 20, "veintiun": 21,
+			"veintiuno": 21, "veintiuna": 21, "veintidos": 22, "veintitres": 23, "veinticuatro": 24, "veinticinco": 25,
+			"veintiseis": 26, "veintisiete": 27, "veintiocho": 28, "veintinueve": 29,
+		}
+	}}
+	esTens = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"treinta": 30, "cuarenta": 40, "cincuenta": 50, "sesenta": 60, "setenta": 70, "ochenta": 80, "noventa": 90}
+	}}
 )
 
-func esNumber(s string) (int, bool) { return wordNumber(s, esWords, esTens, []string{" y "}) }
+func esNumber(s string) (int, bool) {
+	return wordNumber(s, esWords.get(), esTens.get(), []string{" y "})
+}
 
 const (
 	esNum  = `([0-9]+|[a-z]+(?: y [a-z]+)?)`
 	esUnit = `(dias?|semanas?|mes|meses|anos?|horas?|minutos?)`
 )
 
+const esDayName = `(lunes|martes|miercoles|jueves|viernes|sabado|domingo)`
+
 var (
-	esUnits = map[string]unit{"dia": unitDay, "semana": unitWeek, "mes": unitMonth, "ano": unitYear, "hora": unitHour, "minuto": unitMinute}
+	esUnits = once[map[string]unit]{build: func() map[string]unit {
+		return map[string]unit{"dia": unitDay, "semana": unitWeek, "mes": unitMonth, "ano": unitYear, "hora": unitHour, "minuto": unitMinute}
+	}}
 	esAfter = []*lazyRegexp{
-		lazy(`^(?:dentro de|en) `+esNum+` `+esUnit+`$`, "dentro de ", "en "),
-		lazy(`^`+esNum+` `+esUnit+` (?:despues|mas tarde)$`, "despues", "mas tarde"),
+		{expr: `^(?:dentro de|en) ` + esNum + ` ` + esUnit + `$`, needs: []string{"dentro de ", "en "}},
+		{expr: `^` + esNum + ` ` + esUnit + ` (?:despues|mas tarde)$`, needs: []string{"despues", "mas tarde"}},
 	}
-	esAgo       = lazy(`^hace `+esNum+` `+esUnit+`$`, "hace ")
-	esHalfHour  = lazy(`^(?:dentro de|en) media hora$`, "media hora")
-	esDays      = map[string]int{"hoy": 0, "manana": 1, "pasado manana": 2, "ayer": -1, "anteayer": -2, "antes de ayer": -2, "antier": -2}
-	esWeekdays  = map[string]int{"domingo": 0, "lunes": 1, "martes": 2, "miercoles": 3, "jueves": 4, "viernes": 5, "sabado": 6}
-	esDayName   = `(lunes|martes|miercoles|jueves|viernes|sabado|domingo)`
+	esAgo      = &lazyRegexp{expr: `^hace ` + esNum + ` ` + esUnit + `$`, needs: []string{"hace "}}
+	esHalfHour = &lazyRegexp{expr: `^(?:dentro de|en) media hora$`, needs: []string{"media hora"}}
+	esDays     = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"hoy": 0, "manana": 1, "pasado manana": 2, "ayer": -1, "anteayer": -2, "antes de ayer": -2, "antier": -2}
+	}}
+	esWeekdays = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"domingo": 0, "lunes": 1, "martes": 2, "miercoles": 3, "jueves": 4, "viernes": 5, "sabado": 6}
+	}}
 	esDayNames  = []string{"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
-	esBare      = lazy(`^(?:el )?`+esDayName+`$`, esDayNames...)
-	esThis      = lazy(`^este `+esDayName+`$`, esDayNames...)
-	esComing    = lazy(`^(?:el )?(?:proximo `+esDayName+`|`+esDayName+` (?:que viene|proximo))$`, esDayNames...)
-	esPast      = lazy(`^(?:el )?`+esDayName+` pasado$`, esDayNames...)
-	esOfWeek    = lazy(`^(?:el )?`+esDayName+` de (esta semana|la semana que viene|la proxima semana|la semana pasada)$`, esDayNames...)
-	esPeriodRe  = lazy(`^(?:(?:este|esta) (semana|mes|trimestre|ano|fin de semana)|(?:el|la) (semana|mes|trimestre|ano|fin de semana) (que viene|proxim[oa]|pasad[oa])|(?:el|la) proxim[oa] (semana|mes|trimestre|ano|fin de semana)|(?:el )?(fin de semana))$`, "semana", "mes", "trimestre", "ano")
-	esMonthPart = lazy(`^(?:a )?(principios|mediados|finales|fin|final) de(?:l)? (mes|este mes|mes que viene|proximo mes|mes pasado|ano|este ano|ano que viene|proximo ano|ano pasado)$`, " de")
-	esTimeRe    = lazy(`^(?:a )?(?:las |la )?` + esNum + `(?::([0-9]{2})| y media| y cuarto| menos cuarto)?(?: en punto)?(?: de la (manana|tarde|noche|madrugada))?$`)
-	esYears     = map[string]int{"ano": 0, "este ano": 0, "ano que viene": 1, "proximo ano": 1, "ano pasado": -1}
-	esMonths    = map[string]int{"mes": 0, "este mes": 0, "mes que viene": 1, "proximo mes": 1, "mes pasado": -1}
+	esBare      = &lazyRegexp{expr: `^(?:el )?` + esDayName + `$`, needs: esDayNames}
+	esThis      = &lazyRegexp{expr: `^este ` + esDayName + `$`, needs: esDayNames}
+	esComing    = &lazyRegexp{expr: `^(?:el )?(?:proximo ` + esDayName + `|` + esDayName + ` (?:que viene|proximo))$`, needs: esDayNames}
+	esPast      = &lazyRegexp{expr: `^(?:el )?` + esDayName + ` pasado$`, needs: esDayNames}
+	esOfWeek    = &lazyRegexp{expr: `^(?:el )?` + esDayName + ` de (esta semana|la semana que viene|la proxima semana|la semana pasada)$`, needs: esDayNames}
+	esPeriodRe  = &lazyRegexp{expr: `^(?:(?:este|esta) (semana|mes|trimestre|ano|fin de semana)|(?:el|la) (semana|mes|trimestre|ano|fin de semana) (que viene|proxim[oa]|pasad[oa])|(?:el|la) proxim[oa] (semana|mes|trimestre|ano|fin de semana)|(?:el )?(fin de semana))$`, needs: []string{"semana", "mes", "trimestre", "ano"}}
+	esMonthPart = &lazyRegexp{expr: `^(?:a )?(principios|mediados|finales|fin|final) de(?:l)? (mes|este mes|mes que viene|proximo mes|mes pasado|ano|este ano|ano que viene|proximo ano|ano pasado)$`, needs: []string{" de"}}
+	esTimeRe    = &lazyRegexp{expr: `^(?:a )?(?:las |la )?` + esNum + `(?::([0-9]{2})| y media| y cuarto| menos cuarto)?(?: en punto)?(?: de la (manana|tarde|noche|madrugada))?$`}
+	esYears     = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"ano": 0, "este ano": 0, "ano que viene": 1, "proximo ano": 1, "ano pasado": -1}
+	}}
+	esMonths = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"mes": 0, "este mes": 0, "mes que viene": 1, "proximo mes": 1, "mes pasado": -1}
+	}}
 )
 
 func singular(u string) string {
@@ -93,7 +110,7 @@ func esAmount(c RelativeContext, s string) (span, bool) {
 		sign = -1
 	}
 	n, ok := esNumber(m[1])
-	u, known := esUnits[singular(m[2])]
+	u, known := esUnits.get()[singular(m[2])]
 	if !ok || !known {
 		return span{}, false
 	}
@@ -126,27 +143,27 @@ func (c RelativeContext) period(kind string, n int) span {
 }
 
 func esDay(c RelativeContext, s string) (span, bool) {
-	if n, ok := esDays[s]; ok {
+	if n, ok := esDays.get()[s]; ok {
 		return days(c.refDay+n, c.refDay+n), true
 	}
 	if m := esBare.FindStringSubmatch(s); m != nil {
-		return c.weekdayNext(esWeekdays[m[1]], false), true
+		return c.weekdayNext(esWeekdays.get()[m[1]], false), true
 	}
 	if m := esThis.FindStringSubmatch(s); m != nil {
-		return c.weekdayIn(esWeekdays[m[1]], 0), true
+		return c.weekdayIn(esWeekdays.get()[m[1]], 0), true
 	}
 	if m := esComing.FindStringSubmatch(s); m != nil {
-		return c.weekdayNext(esWeekdays[m[1]+m[2]], true), true
+		return c.weekdayNext(esWeekdays.get()[m[1]+m[2]], true), true
 	}
 	if m := esPast.FindStringSubmatch(s); m != nil {
-		return c.weekdayLast(esWeekdays[m[1]]), true
+		return c.weekdayLast(esWeekdays.get()[m[1]]), true
 	}
 	if m := esOfWeek.FindStringSubmatch(s); m != nil {
 		n := map[string]int{"esta semana": 0, "la semana pasada": -1}[m[2]]
 		if strings.Contains(m[2], "viene") || strings.Contains(m[2], "proxima") {
 			n = 1
 		}
-		return c.weekdayIn(esWeekdays[m[1]], n), true
+		return c.weekdayIn(esWeekdays.get()[m[1]], n), true
 	}
 	if m := esPeriodRe.FindStringSubmatch(s); m != nil {
 		switch {
@@ -164,11 +181,11 @@ func esDay(c RelativeContext, s string) (span, bool) {
 		if m[1] == "finales" || m[1] == "fin" || m[1] == "final" {
 			part = 2
 		}
-		if n, ok := esMonths[m[2]]; ok {
+		if n, ok := esMonths.get()[m[2]]; ok {
 			first, last := monthOf(c.refDay, n)
 			return monthPart(first, last, part), true
 		}
-		first, last := yearOf(c.refDay, esYears[m[2]])
+		first, last := yearOf(c.refDay, esYears.get()[m[2]])
 		switch part {
 		case 0:
 			return days(first, first+30), true

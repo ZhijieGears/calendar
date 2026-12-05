@@ -3533,6 +3533,15 @@ type WorkingDays struct {
 	Holidays []time.Time `json:"holidays"`
 	// Days that are working days although their weekday is in weekend.
 	WorkingDays []time.Time `json:"working_days"`
+	// ISO 3166-1 alpha-2 code: the days off (holidays) and make-up working days (working_days) of the
+	// country's holidays-country- data package are added to the ones above. The package covers whole years
+	// (China: 2001 to the year of the latest State Council notice); a business-day count that leaves them
+	// reports range. A country without a package is an invalid request; a package that is not installed
+	// gives gear.data_missing.
+	Country OptString `json:"country"`
+	// ISO 3166-2 code of a subdivision of country (ES-MD); its own days off and make-up working days are
+	// added too.
+	Subdivision OptString `json:"subdivision"`
 }
 
 // GetWeekend returns the value of Weekend.
@@ -3550,6 +3559,16 @@ func (s *WorkingDays) GetWorkingDays() []time.Time {
 	return s.WorkingDays
 }
 
+// GetCountry returns the value of Country.
+func (s *WorkingDays) GetCountry() OptString {
+	return s.Country
+}
+
+// GetSubdivision returns the value of Subdivision.
+func (s *WorkingDays) GetSubdivision() OptString {
+	return s.Subdivision
+}
+
 // SetWeekend sets the value of Weekend.
 func (s *WorkingDays) SetWeekend(val []Weekday) {
 	s.Weekend = val
@@ -3563,4 +3582,14 @@ func (s *WorkingDays) SetHolidays(val []time.Time) {
 // SetWorkingDays sets the value of WorkingDays.
 func (s *WorkingDays) SetWorkingDays(val []time.Time) {
 	s.WorkingDays = val
+}
+
+// SetCountry sets the value of Country.
+func (s *WorkingDays) SetCountry(val OptString) {
+	s.Country = val
+}
+
+// SetSubdivision sets the value of Subdivision.
+func (s *WorkingDays) SetSubdivision(val OptString) {
+	s.Subdivision = val
 }

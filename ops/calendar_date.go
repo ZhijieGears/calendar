@@ -1,8 +1,6 @@
 package ops
 
 import (
-	"fmt"
-
 	"github.com/ZhijieGears/calendar/gen"
 )
 
@@ -19,30 +17,26 @@ type calendar interface {
 	bounds() (first, last int)
 }
 
-var calendars = map[gen.Calendar]calendar{
-	gen.CalendarChinese:         chineseCalendar,
-	gen.CalendarDangi:           dangiCalendar,
-	gen.CalendarHebrew:          hebrew{},
-	gen.CalendarIslamicUmalqura: ummalqura{},
-	gen.CalendarIslamicCivil:    islamicCivil,
-	gen.CalendarIslamicTbla:     islamicTBLA,
-	gen.CalendarPersian:         persian{},
-	gen.CalendarBuddhist:        gregorianYears{yearOffset: 543},
-	gen.CalendarRoc:             gregorianYears{yearOffset: -1911},
-	gen.CalendarJapanese:        gregorianYears{},
-	gen.CalendarCoptic:          copticCalendar,
-	gen.CalendarEthiopic:        ethiopicCalendar,
-	gen.CalendarEthioaa:         ethioaaCalendar,
-	gen.CalendarIndian:          indian{},
-}
-
-var monthCodes = func() (out [2][14]string) {
-	for n := 1; n <= 13; n++ {
-		out[0][n] = fmt.Sprintf("M%02d", n)
-		out[1][n] = out[0][n] + "L"
+var calendars = once[map[gen.Calendar]calendar]{build: func() map[gen.Calendar]calendar {
+	return map[gen.Calendar]calendar{
+		gen.CalendarChinese:         chineseCalendar.get(),
+		gen.CalendarDangi:           dangiCalendar.get(),
+		gen.CalendarHebrew:          hebrew{},
+		gen.CalendarIslamicUmalqura: ummalqura{},
+		gen.CalendarIslamicCivil:    islamicCivil,
+		gen.CalendarIslamicTbla:     islamicTBLA,
+		gen.CalendarPersian:         persian{},
+		gen.CalendarBuddhist:        gregorianYears{yearOffset: 543},
+		gen.CalendarRoc:             gregorianYears{yearOffset: -1911},
+		gen.CalendarJapanese:        gregorianYears{},
+		gen.CalendarCoptic:          copticCalendar,
+		gen.CalendarEthiopic:        ethiopicCalendar,
+		gen.CalendarEthioaa:         ethioaaCalendar,
+		gen.CalendarIndian:          indian{},
 	}
-	return out
-}()
+}}
+
+var monthCodes = [2][14]string{{"", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13"}, {"", "M01L", "M02L", "M03L", "M04L", "M05L", "M06L", "M07L", "M08L", "M09L", "M10L", "M11L", "M12L", "M13L"}}
 
 func monthCode(n int, leap bool) string {
 	if leap {
@@ -69,7 +63,7 @@ func ToCalendarDate(cal gen.Calendar, value string) gen.CalendarDateResult {
 		r.Problems = append(r.Problems, p)
 		return r
 	}
-	c := calendars[cal]
+	c := calendars.get()[cal]
 	if !within(c, day) {
 		r.Problems = append(r.Problems, ProblemRange)
 		return r
@@ -111,13 +105,13 @@ func FromCalendarDate(cal gen.Calendar, v gen.CalendarDate) gen.GregorianDateRes
 		r.Problems = append(r.Problems, ProblemEra)
 		return r
 	}
-	m, p := calendars[cal].month(year, v.MonthCode)
+	m, p := calendars.get()[cal].month(year, v.MonthCode)
 	switch {
 	case p != "":
 		r.Problems = append(r.Problems, p)
 	case v.Day < 1 || v.Day > m.length:
 		r.Problems = append(r.Problems, ProblemDay)
-	case !within(calendars[cal], m.start+v.Day-1):
+	case !within(calendars.get()[cal], m.start+v.Day-1):
 		r.Problems = append(r.Problems, ProblemRange)
 	case !eraMatches(cal, m.start+v.Day-1, year, v):
 		r.Problems = append(r.Problems, ProblemEra)

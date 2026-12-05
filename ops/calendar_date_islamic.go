@@ -53,7 +53,7 @@ func (c islamicTabular) month(year int, code string) (month, gen.ValueProblem) {
 
 type ummalqura struct{}
 
-var ummalquraYearStarts = func() []int {
+var ummalquraYearStarts = once[[]int]{build: func() []int {
 	start, _ := parseDate(ummalquraStart)
 	out := make([]int, len(ummalquraMonths)+1)
 	for i, months := range ummalquraMonths {
@@ -64,20 +64,20 @@ var ummalquraYearStarts = func() []int {
 	}
 	out[len(ummalquraMonths)] = start
 	return out
-}()
+}}
 
 func ummalquraLength(months string, k int) int { return int(months[k]-'a') + 28 }
 
 func (ummalqura) bounds() (int, int) {
-	return ummalquraYearStarts[0], ummalquraYearStarts[len(ummalquraMonths)] - 1
+	return ummalquraYearStarts.get()[0], ummalquraYearStarts.get()[len(ummalquraMonths)] - 1
 }
 
 func (ummalqura) monthOf(day int) (month, bool) {
 	i := 0
-	for i+1 < len(ummalquraMonths) && ummalquraYearStarts[i+1] <= day {
+	for i+1 < len(ummalquraMonths) && ummalquraYearStarts.get()[i+1] <= day {
 		i++
 	}
-	start := ummalquraYearStarts[i]
+	start := ummalquraYearStarts.get()[i]
 	for k := range 12 {
 		l := ummalquraLength(ummalquraMonths[i], k)
 		if day < start+l {
@@ -97,7 +97,7 @@ func (ummalqura) month(year int, code string) (month, gen.ValueProblem) {
 	if i < 0 || i >= len(ummalquraMonths) {
 		return month{}, ProblemRange
 	}
-	start := ummalquraYearStarts[i]
+	start := ummalquraYearStarts.get()[i]
 	for k := range n - 1 {
 		start += ummalquraLength(ummalquraMonths[i], k)
 	}

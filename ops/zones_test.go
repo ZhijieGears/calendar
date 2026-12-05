@@ -1,6 +1,7 @@
 package ops
 
 import (
+	"fmt"
 	"path/filepath"
 	"sync"
 	"testing"
@@ -12,11 +13,11 @@ import (
 )
 
 var tzdbPack = sync.OnceValues(func() (*datapack.Pack, error) {
-	b, err := data.Pack("tzdb", filepath.Join("..", "tests", "data", "tz"))
+	b, err := data.Packs("tzdb", filepath.Join("..", "tests", "data", "tz"))
 	if err != nil {
 		return nil, err
 	}
-	return datapack.Parse(b)
+	return datapack.Parse(b["tzdb"])
 })
 
 func testZones(t testing.TB) *TimeZones {
@@ -28,25 +29,32 @@ func testZones(t testing.TB) *TimeZones {
 	return NewTimeZones(p)
 }
 
-var calendarTextPack = sync.OnceValues(func() (*datapack.Pack, error) {
-	b, err := data.Pack("calendar-text", filepath.Join("..", "data", "calendar-text", "sources"))
+var calendarTextPacks = sync.OnceValues(func() (map[string]*datapack.Pack, error) {
+	built, err := data.Packs("calendar-text", filepath.Join("..", "data", "calendar-text", "sources"))
 	if err != nil {
 		return nil, err
 	}
-	return datapack.Parse(b)
+	out := map[string]*datapack.Pack{}
+	for name, b := range built {
+		if out[name], err = datapack.Parse(b); err != nil {
+			return nil, err
+		}
+	}
+	return out, nil
 })
 
 func testTexts(t testing.TB) *CalendarTexts {
 	t.Helper()
-	p, err := calendarTextPack()
+	packs, err := calendarTextPacks()
 	if err != nil {
 		t.Fatal(err)
 	}
-	texts, err := NewCalendarTexts(p)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return texts
+	return NewCalendarTexts(func(name string) (*datapack.Pack, error) {
+		if p, ok := packs[name]; ok {
+			return p, nil
+		}
+		return nil, fmt.Errorf("%w: %s", datapack.ErrUnknown, name)
+	})
 }
 
 func testTextContext(t testing.TB, c map[string]any) TextContext {
@@ -56,4 +64,31 @@ func testTextContext(t testing.TB, c map[string]any) TextContext {
 		t.Fatal(err)
 	}
 	return x
+}
+
+var holidayPacks = sync.OnceValues(func() (map[string][]byte, error) {
+	return data.Packs("holidays", filepath.Join("..", "data", "holidays", "sources"))
+})
+
+// testHolidays builds the holidays of the country a request names from the archived sources (data/holidays/sources,
+// gearkit v0.4.2 build.Recipe).
+func testHolidays(t testing.TB, o gen.OptWorkingDays) *Holidays {
+	t.Helper()
+	if !o.Set || !o.Value.Country.Set {
+		return nil
+	}
+	packs, err := holidayPacks()
+	if err != nil {
+		t.Fatal(err)
+	}
+	cc := o.Value.Country.Value
+	p, err := datapack.Parse(packs[datapack.CountryPackage("holidays", cc)])
+	if err != nil {
+		t.Fatal(err)
+	}
+	h, err := NewHolidays(cc, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return h
 }

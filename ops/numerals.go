@@ -39,7 +39,9 @@ var (
 	hebrewTens  = []string{"", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"}
 	// The hundreds before the last two digits (CLDR 48.0.0 RBNF %%hebrew-item-hundreds).
 	hebrewHundreds = []string{"", "ק", "ר", "ש", "ת", "תק", "תר", "תש", "תת", "תתק"}
-	hebrewSpecial  = map[int]string{15: "ט״ו", 16: "ט״ז", 298: "רח״צ", 304: "ד״ש", 344: "שד״מ", 698: "תרח״צ", 744: "תשד״מ"}
+	hebrewSpecial  = once[map[int]string]{build: func() map[int]string {
+		return map[int]string{15: "ט״ו", 16: "ט״ז", 298: "רח״צ", 304: "ד״ש", 344: "שד״מ", 698: "תרח״צ", 744: "תשד״מ"}
+	}}
 )
 
 // hebrewNumeral writes 1 to 999999 as CLDR 48.0.0 RBNF %hebrew does: geresh (׳) after a single letter, gershayim
@@ -51,7 +53,7 @@ func hebrewNumeral(n int) (string, bool) {
 }
 
 func appendHebrewNumeral(b []byte, n int) ([]byte, bool) {
-	if s, ok := hebrewSpecial[n]; ok {
+	if s, ok := hebrewSpecial.get()[n]; ok {
 		return append(b, s...), true
 	}
 	switch {
@@ -76,7 +78,7 @@ func appendHebrewNumeral(b []byte, n int) ([]byte, bool) {
 	}
 	hundreds, rest := hebrewHundreds[n/100], n%100
 	if rest == 15 || rest == 16 {
-		return append(append(b, hundreds...), hebrewSpecial[rest]...), true
+		return append(append(b, hundreds...), hebrewSpecial.get()[rest]...), true
 	}
 	var buf [16]byte
 	letters := append(buf[:0], hundreds...)
@@ -95,8 +97,8 @@ func appendHebrewNumeral(b []byte, n int) ([]byte, bool) {
 	return append(append(append(b, letters[:last]...), "״"...), letters[last:]...), true
 }
 
-var romanLower = func() func(int) string {
+var romanLower = once[func(int) string]{build: func() func(int) string {
 	ones := []string{"", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"}
 	tens := []string{"", "x", "xx", "xxx", "xl", "l", "lx", "lxx", "lxxx", "xc"}
 	return func(n int) string { return tens[n/10%10] + ones[n%10] }
-}()
+}}

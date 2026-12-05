@@ -12,34 +12,50 @@ type WorkingDays struct {
 	weekend [7]bool
 	perWeek int
 	off, on []int
+	// covered is the span a country's holidays package covers; a business-day count outside it reports range
+	// (contract/openapi.yaml 0.11.0, problem range).
+	covered     bool
+	first, last int
 }
 
-var weekdays = map[gen.Weekday]int{
-	gen.WeekdaySunday: 0, gen.WeekdayMonday: 1, gen.WeekdayTuesday: 2, gen.WeekdayWednesday: 3,
-	gen.WeekdayThursday: 4, gen.WeekdayFriday: 5, gen.WeekdaySaturday: 6,
-}
+var weekdays = once[map[gen.Weekday]int]{build: func() map[gen.Weekday]int {
+	return map[gen.Weekday]int{
+		gen.WeekdaySunday: 0, gen.WeekdayMonday: 1, gen.WeekdayTuesday: 2, gen.WeekdayWednesday: 3,
+		gen.WeekdayThursday: 4, gen.WeekdayFriday: 5, gen.WeekdaySaturday: 6,
+	}
+}}
 
 func weekday(day int) int { return mod(day+4, 7) }
 
 func dayOf(t time.Time) int { return daysFromCivil(t.Year(), int(t.Month()), t.Day()) }
 
-func NewWorkingDays(o gen.OptWorkingDays) WorkingDays {
+// NewWorkingDays takes the weekend, holidays and working days of a request, and the days off and make-up working
+// days of the country's holidays package when the request names one (h, nil otherwise). A day that is both a
+// holiday and a working day is a holiday (contract/openapi.yaml 0.11.0 WorkingDays).
+func NewWorkingDays(o gen.OptWorkingDays, h *Holidays) WorkingDays {
 	var w WorkingDays
 	weekend := []gen.Weekday{gen.WeekdaySaturday, gen.WeekdaySunday}
 	if o.Set && o.Value.Weekend != nil {
 		weekend = o.Value.Weekend
 	}
 	for _, d := range weekend {
-		w.weekend[weekdays[d]] = true
+		w.weekend[weekdays.get()[d]] = true
 	}
 	for _, off := range w.weekend {
 		if !off {
 			w.perWeek++
 		}
 	}
-	holidays := make([]int, len(o.Value.Holidays))
-	for i, t := range o.Value.Holidays {
-		holidays[i] = dayOf(t)
+	var holidays, working []int
+	if h != nil {
+		holidays, working = h.days(o.Value.Subdivision.Value)
+		w.covered, w.first, w.last = true, h.first, h.last
+	}
+	for _, t := range o.Value.Holidays {
+		holidays = append(holidays, dayOf(t))
+	}
+	for _, t := range o.Value.WorkingDays {
+		working = append(working, dayOf(t))
 	}
 	slices.Sort(holidays)
 	holidays = slices.Compact(holidays)
@@ -48,14 +64,20 @@ func NewWorkingDays(o gen.OptWorkingDays) WorkingDays {
 			w.off = append(w.off, d)
 		}
 	}
-	for _, t := range o.Value.WorkingDays {
-		if d := dayOf(t); w.weekend[weekday(d)] && countIn(holidays, d, d) == 0 {
+	for _, d := range working {
+		if w.weekend[weekday(d)] && countIn(holidays, d, d) == 0 {
 			w.on = append(w.on, d)
 		}
 	}
 	slices.Sort(w.on)
 	w.on = slices.Compact(w.on)
 	return w
+}
+
+// Covers reports whether a business-day count from a to b (in either order) stays in the years the country's
+// holidays package covers; without a country every day is covered (contract/openapi.yaml 0.11.0, problem range).
+func (w WorkingDays) Covers(a, b int) bool {
+	return !w.covered || min(a, b) >= w.first && max(a, b) <= w.last
 }
 
 func countIn(sorted []int, a, b int) int {

@@ -5,15 +5,21 @@ import (
 )
 
 var (
-	enWords = map[string]int{
-		"zero": 0, "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
-		"eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
-		"sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
-	}
-	enTens = map[string]int{"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+	enWords = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{
+			"zero": 0, "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+			"eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+			"sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+		}
+	}}
+	enTens = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+	}}
 )
 
-func enNumber(s string) (int, bool) { return wordNumber(s, enWords, enTens, []string{"-", " "}) }
+func enNumber(s string) (int, bool) {
+	return wordNumber(s, enWords.get(), enTens.get(), []string{"-", " "})
+}
 
 const (
 	enNum     = `([0-9]+|[a-z]+(?:[- ][a-z]+)?)`
@@ -22,20 +28,26 @@ const (
 )
 
 var (
-	enUnits = map[string]unit{"day": unitDay, "week": unitWeek, "month": unitMonth, "year": unitYear, "hour": unitHour, "minute": unitMinute, "min": unitMinute}
+	enUnits = once[map[string]unit]{build: func() map[string]unit {
+		return map[string]unit{"day": unitDay, "week": unitWeek, "month": unitMonth, "year": unitYear, "hour": unitHour, "minute": unitMinute, "min": unitMinute}
+	}}
 	enAfter = []*lazyRegexp{
-		lazy(`^(?:in|after) `+enNum+` `+enUnit+`$`, "in ", "after "),
-		lazy(`^`+enNum+` `+enUnit+` (?:later|from now)$`, "later", "from now"),
+		{expr: `^(?:in|after) ` + enNum + ` ` + enUnit + `$`, needs: []string{"in ", "after "}},
+		{expr: `^` + enNum + ` ` + enUnit + ` (?:later|from now)$`, needs: []string{"later", "from now"}},
 	}
-	enAgo       = lazy(`^`+enNum+` `+enUnit+` ago$`, " ago")
-	enHalfHour  = lazy(`^in half an hour$`, "half an hour")
-	enDays      = map[string]int{"today": 0, "tomorrow": 1, "the day after tomorrow": 2, "yesterday": -1, "the day before yesterday": -2}
-	enWeekdays  = map[string]int{"sunday": 0, "monday": 1, "tuesday": 2, "wednesday": 3, "thursday": 4, "friday": 5, "saturday": 6}
-	enWeekdayRe = lazy(`^(?:on )?(this |next |last )?`+enDayName+`$`, "day")
-	enPeriodRe  = lazy(`^(?:the )?(this|next|last)? ?(week|month|quarter|year|weekend)$`, "week", "month", "quarter", "year")
-	enPartRe    = lazy(`^(?:at )?(?:the )?(beginning|start|middle|end) of (?:the )?(this |next |last )?(month|year)$`, " of ")
-	enTimeRe    = lazy(`^(?:at )?` + enNum + `(?::([0-9]{2}))?(?: ?(am|pm|a\.m\.|p\.m\.)| o'clock)?(?: (in the morning|in the afternoon|in the evening|at night|tonight))?$`)
-	enShorthand = map[string]string{"tonight": "today at 8 pm"}
+	enAgo      = &lazyRegexp{expr: `^` + enNum + ` ` + enUnit + ` ago$`, needs: []string{" ago"}}
+	enHalfHour = &lazyRegexp{expr: `^in half an hour$`, needs: []string{"half an hour"}}
+	enDays     = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"today": 0, "tomorrow": 1, "the day after tomorrow": 2, "yesterday": -1, "the day before yesterday": -2}
+	}}
+	enWeekdays = once[map[string]int]{build: func() map[string]int {
+		return map[string]int{"sunday": 0, "monday": 1, "tuesday": 2, "wednesday": 3, "thursday": 4, "friday": 5, "saturday": 6}
+	}}
+	enWeekdayRe = &lazyRegexp{expr: `^(?:on )?(this |next |last )?` + enDayName + `$`, needs: []string{"day"}}
+	enPeriodRe  = &lazyRegexp{expr: `^(?:the )?(this|next|last)? ?(week|month|quarter|year|weekend)$`, needs: []string{"week", "month", "quarter", "year"}}
+	enPartRe    = &lazyRegexp{expr: `^(?:at )?(?:the )?(beginning|start|middle|end) of (?:the )?(this |next |last )?(month|year)$`, needs: []string{" of "}}
+	enTimeRe    = &lazyRegexp{expr: `^(?:at )?` + enNum + `(?::([0-9]{2}))?(?: ?(am|pm|a\.m\.|p\.m\.)| o'clock)?(?: (in the morning|in the afternoon|in the evening|at night|tonight))?$`}
+	enShorthand = once[map[string]string]{build: func() map[string]string { return map[string]string{"tonight": "today at 8 pm"} }}
 )
 
 func enAmount(c RelativeContext, s string) (span, bool) {
@@ -55,7 +67,7 @@ func enAmount(c RelativeContext, s string) (span, bool) {
 		sign = -1
 	}
 	n, ok := enNumber(m[1])
-	u, known := enUnits[strings.TrimSuffix(m[2], "s")]
+	u, known := enUnits.get()[strings.TrimSuffix(m[2], "s")]
 	if !ok || !known {
 		return span{}, false
 	}
@@ -73,11 +85,11 @@ func enOffset(word string) int {
 }
 
 func enDay(c RelativeContext, s string) (span, bool) {
-	if n, ok := enDays[s]; ok {
+	if n, ok := enDays.get()[s]; ok {
 		return days(c.refDay+n, c.refDay+n), true
 	}
 	if m := enWeekdayRe.FindStringSubmatch(s); m != nil {
-		wd := enWeekdays[m[2]]
+		wd := enWeekdays.get()[m[2]]
 		switch strings.TrimSpace(m[1]) {
 		case "":
 			return c.weekdayNext(wd, false), true
@@ -139,7 +151,7 @@ func enTime(s string) (int, int, bool) {
 }
 
 func enPoint(c RelativeContext, s string) (span, bool) {
-	if full, ok := enShorthand[s]; ok {
+	if full, ok := enShorthand.get()[s]; ok {
 		s = full
 	}
 	if d, ok := enDay(c, s); ok {

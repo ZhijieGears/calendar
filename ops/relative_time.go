@@ -33,7 +33,7 @@ type RelativeContext struct {
 func NewRelativeContext(req *gen.RelativeTimeRequest, zones *TimeZones) RelativeContext {
 	c := RelativeContext{lang: req.Language, weekStart: 1}
 	if ws, ok := req.WeekStart.Get(); ok {
-		c.weekStart = weekdays[ws]
+		c.weekStart = weekdays.get()[ws]
 	}
 	loc, ok := zones.Location(req.TimeZone)
 	if !ok {
@@ -231,11 +231,13 @@ func (c RelativeContext) normalize(s string) string {
 	return strings.Join(strings.FieldsFunc(s, asciiSpace), " ")
 }
 
-var grammars = map[gen.RelativeTimeRequestLanguage]grammar{
-	gen.RelativeTimeRequestLanguageZh: zhGrammar,
-	gen.RelativeTimeRequestLanguageEs: esGrammar,
-	gen.RelativeTimeRequestLanguageEn: enGrammar,
-}
+var grammars = once[map[gen.RelativeTimeRequestLanguage]grammar]{build: func() map[gen.RelativeTimeRequestLanguage]grammar {
+	return map[gen.RelativeTimeRequestLanguage]grammar{
+		gen.RelativeTimeRequestLanguageZh: zhGrammar,
+		gen.RelativeTimeRequestLanguageEs: esGrammar,
+		gen.RelativeTimeRequestLanguageEn: enGrammar,
+	}
+}}
 
 func ResolveRelativeTime(c RelativeContext, v string) gen.RelativeTimeResult {
 	r := gen.RelativeTimeResult{Value: v, Problems: []gen.ValueProblem{}}
@@ -248,7 +250,7 @@ func ResolveRelativeTime(c RelativeContext, v string) gen.RelativeTimeResult {
 		r.Problems = append(r.Problems, ProblemEmpty)
 		return r
 	}
-	g := grammars[c.lang]
+	g := grammars.get()[c.lang]
 	out, ok := g.parse(c, s)
 	if !ok {
 		r.Problems = append(r.Problems, ProblemPhrase)

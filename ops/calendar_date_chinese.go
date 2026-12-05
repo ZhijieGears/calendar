@@ -46,8 +46,8 @@ func newLunisolar(table []uint32) lunisolar {
 }
 
 var (
-	chineseCalendar = newLunisolar(chineseYears[:])
-	dangiCalendar   = newLunisolar(dangiYears[:])
+	chineseCalendar = once[lunisolar]{build: func() lunisolar { return newLunisolar(chineseYears[:]) }}
+	dangiCalendar   = once[lunisolar]{build: func() lunisolar { return newLunisolar(dangiYears[:]) }}
 )
 
 func (c lunisolar) bounds() (int, int) {

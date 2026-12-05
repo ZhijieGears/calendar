@@ -1,6 +1,6 @@
 {
  "operation": "countBetween",
- "note": "The inverse of add-to-date.json, with the same rules and the same 2025 holidays of China; whole years from 2024-02-29 to 2025-02-28 are one (民法典 第二百零二条). Expected values come from counting day by day.",
+ "note": "The inverse of add-to-date.json, with the same rules and the same 2025 holidays of China; whole years from 2024-02-29 to 2025-02-28 are one (民法典 第二百零二条). Expected values come from counting day by day. With country CN the 2025 Spring Festival comes from the holidays-country-CN package: three business days from 2025-01-24 to 2025-02-05 (the working Sunday 2025-01-26, 2025-01-27 and 2025-02-05), minus three back; a count into 2028, past the latest notice, reports range.",
  "cases": [
   {
    "params": {
@@ -274,6 +274,52 @@
    "valid": false,
    "problems": [
     "date"
+   ]
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "working_days": {
+     "country": "CN"
+    }
+   },
+   "value": {
+    "start": "2025-01-24",
+    "end": "2025-02-05"
+   },
+   "valid": true,
+   "problems": [],
+   "count": 3
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "working_days": {
+     "country": "CN"
+    }
+   },
+   "value": {
+    "start": "2025-02-05",
+    "end": "2025-01-24"
+   },
+   "valid": true,
+   "problems": [],
+   "count": -3
+  },
+  {
+   "params": {
+    "unit": "business_day",
+    "working_days": {
+     "country": "CN"
+    }
+   },
+   "value": {
+    "start": "2027-12-01",
+    "end": "2028-01-10"
+   },
+   "valid": false,
+   "problems": [
+    "range"
    ]
   }
  ]

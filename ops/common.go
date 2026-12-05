@@ -114,4 +114,5 @@ func isASCII(s string) bool {
 	return true
 }
 
-var minDay, maxDay = daysFromCivil(1, 1, 1), daysFromCivil(9999, 12, 31)
+// 0001-01-01 and 9999-12-31 as days since 1970-01-01 (daysFromCivil).
+const minDay, maxDay = -719162, 2932896

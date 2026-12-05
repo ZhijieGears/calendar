@@ -131,10 +131,12 @@ func unescapeText(s string) string {
 	return b.String()
 }
 
-var textEscaper = strings.NewReplacer(`\`, `\\`, ";", `\;`, ",", `\,`, "\n", `\n`, "\r", "")
+var textEscaper = once[*strings.Replacer]{build: func() *strings.Replacer {
+	return strings.NewReplacer(`\`, `\\`, ";", `\;`, ",", `\,`, "\n", `\n`, "\r", "")
+}}
 
 func escapeText(s string) string {
-	return textEscaper.Replace(s)
+	return textEscaper.get().Replace(s)
 }
 
 func twoDigits(s string, limit int) bool {
@@ -160,21 +162,23 @@ func validTime(h, m, s string) bool {
 }
 
 var (
-	reDuration = regexp.MustCompile(`^[+-]?P(\d+W|\d+D(T(\d+H(\d+M(\d+S)?)?|\d+M(\d+S)?|\d+S))?|T(\d+H(\d+M(\d+S)?)?|\d+M(\d+S)?|\d+S))$`)
-	reFloat    = regexp.MustCompile(`^[+-]?\d+(\.\d+)?$`)
-	reInteger  = regexp.MustCompile(`^[+-]?\d+$`)
-	reTag      = regexp.MustCompile(`^[A-Za-z0-9-]+$`)
+	reDuration = once[*regexp.Regexp]{build: func() *regexp.Regexp {
+		return regexp.MustCompile(`^[+-]?P(\d+W|\d+D(T(\d+H(\d+M(\d+S)?)?|\d+M(\d+S)?|\d+S))?|T(\d+H(\d+M(\d+S)?)?|\d+M(\d+S)?|\d+S))$`)
+	}}
+	reFloat   = once[*regexp.Regexp]{build: func() *regexp.Regexp { return regexp.MustCompile(`^[+-]?\d+(\.\d+)?$`) }}
+	reInteger = once[*regexp.Regexp]{build: func() *regexp.Regexp { return regexp.MustCompile(`^[+-]?\d+$`) }}
+	reTag     = once[*regexp.Regexp]{build: func() *regexp.Regexp { return regexp.MustCompile(`^[A-Za-z0-9-]+$`) }}
 )
 
 func numberJSON(s string, integer bool) (any, bool) {
 	if integer {
-		if !reInteger.MatchString(s) {
+		if !reInteger.get().MatchString(s) {
 			return nil, false
 		}
 		n, err := strconv.ParseInt(s, 10, 32)
 		return json.Number(strconv.FormatInt(n, 10)), err == nil
 	}
-	if !reFloat.MatchString(s) {
+	if !reFloat.get().MatchString(s) {
 		return nil, false
 	}
 	f, err := strconv.ParseFloat(s, 64)

@@ -3,10 +3,14 @@ package calendar
 import (
 	"context"
 	_ "embed"
+	"errors"
+	"fmt"
 	"net/http"
+	"strings"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ogen-go/ogen/ogenerrors"
 
 	"github.com/ZhijieGears/calendar/gen"
 	"github.com/ZhijieGears/calendar/ops"
@@ -16,44 +20,133 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	tables *datapack.Set
-	zones  *ops.TimeZones
-	texts  *ops.CalendarTexts
+	data     *datapack.Set
+	zones    func() (zones, error)
+	texts    *ops.CalendarTexts
+	holidays map[string]func() (holidays, error)
+}
+
+// zones and holidays carry datapack.ErrMissing when their package is not installed: an operation that needs it
+// answers gear.data_missing, the others work (launchpad docs/platform/gears.md section 3.3).
+type zones struct {
+	z       *ops.TimeZones
+	missing error
+}
+
+type holidays struct {
+	h       *ops.Holidays
+	missing error
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New(dataDir string) (*Gear, error) {
-	s, err := datapack.Load(dataDir, Manifest)
-	if err != nil {
-		return nil, err
-	}
-	g := &Gear{tables: s}
-	if p, err := s.Get("tzdb"); err == nil {
-		g.zones = ops.NewTimeZones(p)
-	}
-	if p, err := s.Get("calendar-text"); err == nil {
-		if g.texts, err = ops.NewCalendarTexts(p); err != nil {
-			return nil, err
-		}
-	}
-	return g, nil
-}
-
-func Open(dataDir string) (http.Handler, error) {
-	g, err := New(dataDir)
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
 	if err != nil {
 		return nil, err
 	}
 	return Handler(g)
 }
 
+// New opens the Gear on a data directory; its load units (launchpad docs/platform/performance.md section 2) are the
+// data packages, the time zones and each country's holidays read from them, and the tables of ops.Units.
+func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
+	units := gearkit.NewUnits(c)
+	data, err := units.Data(dataDir, Manifest)
+	if err != nil {
+		return nil, nil, err
+	}
+	g := &Gear{data: data, texts: ops.NewCalendarTexts(data.Get), holidays: map[string]func() (holidays, error){}}
+	g.zones = gearkit.Unit(units, "tzdb", func() (zones, error) {
+		p, err := data.Get("tzdb")
+		if errors.Is(err, datapack.ErrMissing) {
+			return zones{missing: err}, nil
+		}
+		if err != nil {
+			return zones{}, err
+		}
+		return zones{z: ops.NewTimeZones(p)}, nil
+	})
+	m, err := datapack.ParseManifest(Manifest)
+	if err != nil {
+		return nil, nil, err
+	}
+	for _, d := range m.Data {
+		cc, ok := strings.CutPrefix(d.Name, datapack.CountryPackage("holidays", ""))
+		if !ok {
+			continue
+		}
+		g.holidays[cc] = gearkit.Unit(units, d.Name, func() (holidays, error) {
+			p, err := data.Get(d.Name)
+			if errors.Is(err, datapack.ErrMissing) {
+				return holidays{missing: err}, nil
+			}
+			if err != nil {
+				return holidays{}, err
+			}
+			h, err := ops.NewHolidays(cc, p)
+			return holidays{h: h}, err
+		})
+	}
+	for _, u := range ops.Units() {
+		gearkit.Unit(units, u.Name, func() (struct{}, error) {
+			u.Load()
+			return struct{}{}, nil
+		})
+	}
+	if err := units.Start(); err != nil {
+		return nil, nil, err
+	}
+	return g, units, nil
+}
+
+// invalid makes err an invalid request (gear.invalid_request, 400), for what the contract describes but does not
+// check: ogen v1.27.0 reports the errors of an ogenerrors.Error with its code.
+func invalid(err error) error { return &ogenerrors.DecodeRequestError{Err: err} }
+
 func (g *Gear) timeZones() (*ops.TimeZones, error) {
-	if g.zones == nil {
-		_, err := g.tables.Get("tzdb")
+	z, err := g.zones()
+	if err != nil {
 		return nil, err
 	}
-	return g.zones, nil
+	if z.missing != nil {
+		return nil, z.missing
+	}
+	return z.z, nil
+}
+
+// workingDays reads the holidays of the country a request names (contract/openapi.yaml 0.11.0 WorkingDays.country).
+func (g *Gear) workingDays(o gen.OptWorkingDays) (ops.WorkingDays, error) {
+	if !o.Set || !o.Value.Country.Set {
+		if o.Set && o.Value.Subdivision.Set {
+			return ops.WorkingDays{}, invalid(errors.New("working_days.subdivision without working_days.country"))
+		}
+		return ops.NewWorkingDays(o, nil), nil
+	}
+	cc := o.Value.Country.Value
+	load, ok := g.holidays[cc]
+	if !ok {
+		return ops.WorkingDays{}, invalid(fmt.Errorf("no holidays package for country %q", cc))
+	}
+	if sub := o.Value.Subdivision; sub.Set && !validSubdivision(cc, sub.Value) {
+		return ops.WorkingDays{}, invalid(fmt.Errorf("%q is not an ISO 3166-2 code of %s", sub.Value, cc))
+	}
+	h, err := load()
+	if err != nil {
+		return ops.WorkingDays{}, err
+	}
+	if h.missing != nil {
+		return ops.WorkingDays{}, h.missing
+	}
+	return ops.NewWorkingDays(o, h.h), nil
+}
+
+// validSubdivision checks the form of an ISO 3166-2 code: the country, a hyphen and 1 to 3 letters or digits.
+func validSubdivision(cc, code string) bool {
+	rest, ok := strings.CutPrefix(code, cc+"-")
+	return ok && len(rest) >= 1 && len(rest) <= 3 && !strings.ContainsFunc(rest, func(r rune) bool {
+		return (r < 'A' || r > 'Z') && (r < '0' || r > '9')
+	})
 }
 
 func each[V, R any](values []V, f func(V) R) []R {
@@ -86,12 +179,18 @@ func (g *Gear) PeriodOf(_ context.Context, req *gen.PeriodRequest) (*gen.PeriodO
 }
 
 func (g *Gear) AddToDate(_ context.Context, req *gen.AddRequest) (*gen.AddToDateOK, error) {
-	w := ops.NewWorkingDays(req.WorkingDays)
+	w, err := g.workingDays(req.WorkingDays)
+	if err != nil {
+		return nil, err
+	}
 	return &gen.AddToDateOK{Results: each(req.Values, func(v string) gen.DateResult { return ops.AddToDate(req, w, v) })}, nil
 }
 
 func (g *Gear) CountBetween(_ context.Context, req *gen.BetweenRequest) (*gen.CountBetweenOK, error) {
-	w := ops.NewWorkingDays(req.WorkingDays)
+	w, err := g.workingDays(req.WorkingDays)
+	if err != nil {
+		return nil, err
+	}
 	return &gen.CountBetweenOK{Results: each(req.Values, func(v gen.DateRange) gen.CountResult {
 		return ops.CountBetween(req.Unit, w, v)
 	})}, nil
@@ -147,20 +246,15 @@ func (g *Gear) ConvertTimeZone(_ context.Context, req *gen.ConvertTimeZoneReques
 	})}, nil
 }
 
-func (g *Gear) calendarTexts() (*ops.CalendarTexts, error) {
-	if g.texts == nil {
-		_, err := g.tables.Get("calendar-text")
-		return nil, err
+func (g *Gear) textContext(cal gen.Calendar, locale gen.TextLocale) (ops.TextContext, error) {
+	if !ops.ValidLocale(string(locale)) {
+		return ops.TextContext{}, invalid(fmt.Errorf("locale %q is not a BCP 47 language tag", locale))
 	}
-	return g.texts, nil
+	return g.texts.Context(cal, string(locale))
 }
 
 func (g *Gear) FormatCalendarDate(_ context.Context, req *gen.FormatCalendarDateRequest) (*gen.FormatCalendarDateOK, error) {
-	texts, err := g.calendarTexts()
-	if err != nil {
-		return nil, err
-	}
-	x, err := texts.Context(req.Calendar, string(req.Locale))
+	x, err := g.textContext(req.Calendar, req.Locale)
 	if err != nil {
 		return nil, err
 	}
@@ -171,11 +265,7 @@ func (g *Gear) FormatCalendarDate(_ context.Context, req *gen.FormatCalendarDate
 }
 
 func (g *Gear) ParseCalendarDate(_ context.Context, req *gen.ParseCalendarDateRequest) (*gen.ParseCalendarDateOK, error) {
-	texts, err := g.calendarTexts()
-	if err != nil {
-		return nil, err
-	}
-	x, err := texts.Context(req.Calendar, string(req.Locale))
+	x, err := g.textContext(req.Calendar, req.Locale)
 	if err != nil {
 		return nil, err
 	}

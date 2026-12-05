@@ -4,7 +4,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"sync"
 	"unicode"
 	"unicode/utf8"
 
@@ -120,14 +119,14 @@ func newNumeralTable(from, to int, write func(int) string) numeralTable {
 	return t
 }
 
-var numeralTables = sync.OnceValue(func() map[string]numeralTable {
+var numeralTables = once[map[string]numeralTable]{build: func() map[string]numeralTable {
 	return map[string]numeralTable{
 		"hanidays": newNumeralTable(1, 31, haniDay),
-		"romanlow": newNumeralTable(1, 13, romanLower),
+		"romanlow": newNumeralTable(1, 13, romanLower.get()),
 	}
-})
+}}
 
-var hebrewLetterValues = func() map[rune]int {
+var hebrewLetterValues = once[map[rune]int]{build: func() map[rune]int {
 	out := map[rune]int{'ף': 80}
 	for i, l := range hebrewUnits[1:] {
 		out[[]rune(l)[0]] = i + 1
@@ -139,7 +138,7 @@ var hebrewLetterValues = func() map[rune]int {
 		out[[]rune(l)[0]] = (i + 1) * 100
 	}
 	return out
-}()
+}}
 
 // hebrewNumbers reads the Hebrew numerals (CLDR 48.0.0 RBNF %hebrew) that start s: each prefix is summed letter by
 // letter (a geresh before further letters closes the thousands; " אלפים" multiplies by a thousand) and kept when
@@ -163,7 +162,7 @@ func hebrewNumbers(s string, values, lengths []int) ([]int, []int) {
 	thousands, sum := 0, 0
 	for i, r := range s {
 		end := i + utf8.RuneLen(r)
-		switch v, ok := hebrewLetterValues[r]; {
+		switch v, ok := hebrewLetterValues.get()[r]; {
 		case ok:
 			sum += v
 			try(thousands+sum, end)
@@ -200,7 +199,7 @@ func (p *parser) numbers(s string, field *textField, values, lengths []int) ([]i
 		return hebrewNumbers(s, values, lengths)
 	}
 	if system == "hanidays" || system == "romanlow" {
-		table := numeralTables()[system]
+		table := numeralTables.get()[system]
 		for n := min(len(s), table.longest); n > 0; n-- {
 			if v, ok := table.values[s[:n]]; ok {
 				values, lengths = append(values, v), append(lengths, n)
@@ -384,7 +383,7 @@ func (x TextContext) years(f parsedFields, style int) (years [3]int, n int, inco
 		if k < 232 || k > 236 {
 			return years, 0, false
 		}
-		return [3]int{japaneseEras[236-k].offset + y - 1}, 1, false
+		return [3]int{japaneseEras.get()[236-k].offset + y - 1}, 1, false
 	case f.eraKey == "0" && (cal == gen.CalendarRoc || cal == gen.CalendarCoptic):
 		return [3]int{1 - y}, 1, false
 	case f.eraKey == "0" && cal == gen.CalendarEthiopic:
@@ -461,7 +460,7 @@ func ParseCalendarDate(x TextContext, v string) gen.ParsedCalendarDate {
 				if !ok {
 					continue
 				}
-				m, pr := calendars[x.cal].month(year, code)
+				m, pr := calendars.get()[x.cal].month(year, code)
 				if pr != "" || f.day < 1 || f.day > m.length {
 					continue
 				}
@@ -497,7 +496,7 @@ func ParseCalendarDate(x TextContext, v string) gen.ParsedCalendarDate {
 		r.Era, r.EraYear = gen.NewOptString(era), gen.NewOptInt(eraYear)
 	}
 	r.MonthCode = gen.NewOptString(g.code)
-	m, _ := calendars[x.cal].month(g.year, g.code)
+	m, _ := calendars.get()[x.cal].month(g.year, g.code)
 	r.Day = gen.NewOptInt(g.day - m.start + 1)
 	r.Date = gen.NewOptDate(toTime(g.day))
 	return r

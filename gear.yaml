@@ -32,14 +32,2598 @@ data:
     sha256: 33d0aa5f031154482cdb0929f72591c50cb1efdf43b6e7c61734797247f4528b
     license: public domain
     attribution: ""
-  - name: calendar-text
+  - name: calendar-text-common
     format: 1
     version: "2026.12.05"
-    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text.gpk
-    size: 1175584
-    sha256: 12010fde85386c21167ef767b8d2ebea7b107968d4ed209d68ec841f83f945c1
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-common.gpk
+    size: 8551
+    sha256: 92363d4a0ac4003865c5d59598b1001f62d1e590f51a3af6b61bb61172562258
     license: Unicode-3.0
-    attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-aa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-aa.gpk
+    size: 10576
+    sha256: 57f38c2cc94704eff7a63d08faeeb3ac0f45415776c39b417c51b719e93bd221
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ab
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ab.gpk
+    size: 8616
+    sha256: 1ce13e91dec589983ddb4244ad36661e4b0c0a8eec4e083e13130881a8e5093f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-af
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-af.gpk
+    size: 10281
+    sha256: 60463ef11e649820676eed5e69e1267d953cfd30f5caf8e44c17beea58f5c639
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-agq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-agq.gpk
+    size: 9539
+    sha256: 2d40118a6570caae3db3fc265294621e4b115420a17a238a2e6b4f17d366f285
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ak
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ak.gpk
+    size: 9367
+    sha256: 0b9a67fa4259863fc3ad0782b985039820143c1e4bb26cbf956c1e3c12e391d6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-am
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-am.gpk
+    size: 9628
+    sha256: d58fba5e2f23faaa97a4f4802e7d3acf8d9ac3ebc574a8421cfe729aae52eb09
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-an
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-an.gpk
+    size: 8616
+    sha256: 7e38de6bcc54de32effdae17d362ce580c06041f8fba7e1c6827142c6780f31d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ann
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ann.gpk
+    size: 8636
+    sha256: 42755a4f27e005be597305ae14f237989d365492d1ae7123fafc586bc94e453c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-apc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-apc.gpk
+    size: 8636
+    sha256: 7fbf74833be27188b7fb58b943ca7b79d6151042b5778e8ce0a59bee6695f316
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ar
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ar.gpk
+    size: 36215
+    sha256: 6b88770bd2139ac2d6bbbb85236020de90afafff8ed29be0421e6f42add000b5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-arn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-arn.gpk
+    size: 8636
+    sha256: 1c93a1d578c4c3d6969f15259710434cd18b473c1a663f7d8099a16ddc3fc601
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-as
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-as.gpk
+    size: 9616
+    sha256: f1b66f501f285c5fa70e3ebd9d95be441909a9fd9ff7a966e8e884fe44298e2e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-asa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-asa.gpk
+    size: 9302
+    sha256: 56c8bd1b24315b86fc6ac8fd455986075c1890e738de96b9b385910061ad866f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ast
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ast.gpk
+    size: 9505
+    sha256: 103a82a57bed8b94d61f1814df881d13028aa1e59a77018d08e6a0959809911c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-az
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-az.gpk
+    size: 16816
+    sha256: c47cb5657053e85448fd06c48931fa17a3e991282e5390dcdbc6c42affe69fa8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ba
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ba.gpk
+    size: 9280
+    sha256: 4af9141c62669c56a52f715df7dfca570ee2b4a082140be24b9282b810a9ba41
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bal
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bal.gpk
+    size: 11612
+    sha256: 25328dfc015b2fdb8204d872ef2c56c785fb448962e0e18f9ad79503660ec663
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bas
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bas.gpk
+    size: 9373
+    sha256: 7cbc72ab09ab92684352bb1922c117fa7e1b9c7371e5e78d11f393464da3627a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-be
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-be.gpk
+    size: 9668
+    sha256: b85d6e4e637ad2a025d7e08a5e852c00ec1c0a133880216c3a9d1e32ec7ae4a7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bem
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bem.gpk
+    size: 9321
+    sha256: adca7b8dbbb03e10ea51652425ff955ac5ff5aea985325f5b26b8b8009b1f0b7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bew
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bew.gpk
+    size: 8636
+    sha256: b24ca1e41283d573746d1716e2d05e3b77d6d50f4a2b7b257037e969ff223331
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bez
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bez.gpk
+    size: 9494
+    sha256: f085c393a09a16c78cc2633c97251de01f56099d7b5594add3523360976e5dd8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bg.gpk
+    size: 8010
+    sha256: ff55557691bb7d6dbe584cd312b8b88d7227f45fcbcacb6b169f30492c2c5db8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bgc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bgc.gpk
+    size: 9369
+    sha256: ad6fb370164a609a66ff46358413ee8710938b7220362217e456f600dd4107b5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bgn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bgn.gpk
+    size: 12628
+    sha256: ce781734b32fe62e33a0a743212357617270e4518d6f110e976a644eb9315fab
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bho
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bho.gpk
+    size: 9366
+    sha256: 8d5db8dc1698ba2354205113cb5bf43124fee4bb27cbd070dab29795383e02da
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-blo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-blo.gpk
+    size: 9179
+    sha256: 2929aae6632f8e7d186c724706bffb14333ae62b8688f8ce7e5ed20079e80055
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-blt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-blt.gpk
+    size: 8714
+    sha256: 90305d632c494b9e725b6492cc8299178d678d6a9a37a3c4f4cf35deb99382f4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bm
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bm.gpk
+    size: 10914
+    sha256: 7c388b3b2e938c5159c289049213bf6334fad78b99e3811c7d8481356bb2fed6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bn.gpk
+    size: 13162
+    sha256: 1180515b50d47b2e2d099de7427c1abfb57d7bf38e1f5a607e7952fa76bb839f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bo.gpk
+    size: 10637
+    sha256: 13edb72048246255ba234aba81f8eb6d0ece9bc9c8ebef9e3e98a9bfd6fa0359
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bqi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bqi.gpk
+    size: 8636
+    sha256: 264be23038531411680f0ad3e382c863fd60810750de66f383aa6e82ed64e534
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-br
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-br.gpk
+    size: 9949
+    sha256: b16c22f06ddff244ef35ec010257d360f5f34b4c4bb966c76340c9c7601aa9c3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-brx
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-brx.gpk
+    size: 9801
+    sha256: a2021fb9e5ce0c4e492eb71669e170f333faf598ecf0529b9562ba3fc9aa082c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bs
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bs.gpk
+    size: 13323
+    sha256: 04be3d2061673046e0f8acb9eee5a7ba92e1d3bad8ffac31598b5100028a0f81
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bss
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bss.gpk
+    size: 8636
+    sha256: 71426ff29250575e7a6f20c993ae8dadfb51278b7503f48911dacc0c409fcd86
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-bua
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-bua.gpk
+    size: 9657
+    sha256: 8feb3ceeff4a1dfaf57ef0240aeb24eceeea27718ab449c487675c3e39d33d42
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-byn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-byn.gpk
+    size: 8714
+    sha256: 6e93acf6cce16fada54db6fb90773df5a17a84bfd2400dd583c503154db47dab
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ca
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ca.gpk
+    size: 12636
+    sha256: 9ffe7c19fee420f420170be37bcb4734cf5562f65f33f28ca00ba2981096c73f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cad
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cad.gpk
+    size: 9295
+    sha256: e0506d7af4e401fd0c7cb8519366eb0b319f01c4ef69d7d252f68b39784b827d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cch
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cch.gpk
+    size: 8636
+    sha256: bd02eb07d37d740599533393b840209b653bb4c66d7670862b1543aaa1e720a4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ccp
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ccp.gpk
+    size: 11689
+    sha256: 48a11ba6c07b6fc0df5ef6ef603a83c135ed6b9303d233bf54ecacfbd203e124
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ce
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ce.gpk
+    size: 9097
+    sha256: 83db1f45c85a11dd67d8e6c8631323f1a7262911fd662f63a0786afe3b0917f0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ceb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ceb.gpk
+    size: 9305
+    sha256: f33083d6d7f85bac9e2f9cfb42abc952c1410cc824abb07df7469412144b507f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cgg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cgg.gpk
+    size: 9384
+    sha256: 2c700fbf5b147e23d06c303935bfe5609b6a0df40413fd31ae834433eca94a78
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cho
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cho.gpk
+    size: 8636
+    sha256: c151d622405aff9cf30f60853f287c94b424df6a6f27204f3115db117c58c595
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-chr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-chr.gpk
+    size: 9478
+    sha256: 955cf9e8849f8c2de6f3e84f53becb042f20b6e7072d7406b4fe3e3c9c3d7a77
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cic
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cic.gpk
+    size: 9161
+    sha256: 49f1c9910e5a964bf1ff80f8bf22d70d059ab47b5abbf596f81a79c791076503
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ckb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ckb.gpk
+    size: 10884
+    sha256: 605c213fc5ef8feaef260a794234d0c41a9515508ea6cce10c3c958c1f100283
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-co
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-co.gpk
+    size: 8616
+    sha256: 0929b202040e2841e7fc13844ccd98a590bdf0b169264ae4aff0dcbbd956752c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cop
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cop.gpk
+    size: 8636
+    sha256: 5c3ecdb4c49bada13d1b6eeecf87a2849f59b18f8128cddd714a7a3ced7043d9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cs
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cs.gpk
+    size: 6913
+    sha256: e0a7801a6ba5eb89115a085c34a3323bebc0de0a3125f53dbae55e0f8955d393
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-csw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-csw.gpk
+    size: 9571
+    sha256: 1eeebb1f13c879547d173035a4a253b61ab9b829239ae6c6f726eb6bd7be1c74
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cu.gpk
+    size: 8693
+    sha256: 491f52008c89bdbfb4047e515edf922c956de912e2a95b646dba19fb9b056e2c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cv.gpk
+    size: 12606
+    sha256: d903b3796c5fe782f846f19a198f3127fa3807f98fa97fcc8ccf71cd1b8b4196
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-cy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-cy.gpk
+    size: 9310
+    sha256: b65adfbdfc004911e7fdda786203af3b9a084cd079c4c17dfcc0778893f82b14
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-da
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-da.gpk
+    size: 10061
+    sha256: f52035774cc71ebb34ef23280396cc2d5390f8c4db3f3ad17edba8d9eb20441b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-dav
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-dav.gpk
+    size: 9484
+    sha256: 99540622a3ff097e1bc4f074b0cb05cc3628624470d76b3bad6b5b10ba8147d3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-de
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-de.gpk
+    size: 13950
+    sha256: ca34e2bce0c8ee3c791528669a2b90752af844ec7b402944376a113695625918
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-dje
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-dje.gpk
+    size: 9380
+    sha256: adb834a24d7d269a34a5f49ca02243645597a7af5ea47b21868914f395231f7d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-doi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-doi.gpk
+    size: 9739
+    sha256: bb1627e1b3b429ba3ef716030d00ed5e67ac0e64987a1d94b8de8cd7cab6a5a7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-dsb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-dsb.gpk
+    size: 8015
+    sha256: 2b10504b3de8e8de7d3c8980093b1114c33ce4eedcabf55139f737662cc04f75
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-dua
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-dua.gpk
+    size: 9360
+    sha256: 3a184325f79bd7c1586c5579d47c34119e24e28b05c28c96c0b9186b44b89122
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-dv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-dv.gpk
+    size: 8616
+    sha256: 0c4133eed4911a36449b917adc277ab6d349fcbd6d22432bfdd197d128be725b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-dyo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-dyo.gpk
+    size: 9358
+    sha256: 4d5c8f9a82f6d79e0a8d8fa3f2e2931ab4b356c29a061ff730e8f915765e45fb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-dz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-dz.gpk
+    size: 9571
+    sha256: a86298215c16b607b809743904b38ba3aa6e1174f9ff9bfd3347ecea08d0d5a6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ebu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ebu.gpk
+    size: 9439
+    sha256: aeb2f3703afc29a34e8bb1ec233a0d147d3478c40ad28a99f0286f0642eba766
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ee
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ee.gpk
+    size: 10282
+    sha256: bbfbd54732bcf8ced6815c5d4336acf31d2d174976451cf6f2ba1721b2f8ec33
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-el
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-el.gpk
+    size: 12419
+    sha256: a931e1276c6872eae231523ca4171670b90492c24b821bc9cc67bceb035573fa
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-en
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-en.gpk
+    size: 145997
+    sha256: f51ec3245c4afe26ae163fb5930091eacbdd8c1cef7c5e3b3a9c4a95a21da5df
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-eo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-eo.gpk
+    size: 8994
+    sha256: ac0df7b60bb6f63cd763cb39ef010b4272e8a156f02397406a1c40ae21c579bd
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-es
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-es.gpk
+    size: 41176
+    sha256: b02c3edbff8128575f96a07a8c75671820b6e5b9227c98823531715ef29173fb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-et
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-et.gpk
+    size: 8227
+    sha256: c5c069915bdbfed4ebe2e332f9d63d21ac6705657711118ff13d8d8df9584bfd
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-eu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-eu.gpk
+    size: 9072
+    sha256: 7e282c058e4621232546f0920d975b8e01ae9c9752e50355dc499ee452688097
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ewo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ewo.gpk
+    size: 9443
+    sha256: 9b647465c94f1344cd638a9e79cb9f04d56e8e107c11ef6403f1da5a74706c0b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-fa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-fa.gpk
+    size: 12231
+    sha256: 360bc9d35bd9e070eedc4a582775359d1b98e1f46d5b73f926b6e7ce8cbf2d62
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ff
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ff.gpk
+    size: 46863
+    sha256: 97e7469eb57c5721d9afe2cf66b4f3dff32d472a47e67658d41fceae656d9dd0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-fi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-fi.gpk
+    size: 7214
+    sha256: 1747f24d29bcbfb54840b38f2595c7f0a7f71b1d3d1b62eb8ee9a27bfcde3409
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-fil
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-fil.gpk
+    size: 9358
+    sha256: 8e89c5119f23626a067a10068d9dea702c9c7780018af6d407791d2a5a88020e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-fo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-fo.gpk
+    size: 10297
+    sha256: 42712b785465552d01243d36350b40decfebddaa576ff134e2308a96c9e2394b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-fr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-fr.gpk
+    size: 55879
+    sha256: a88c2560ef85a73fb1f819da34501003ebdff62ad43d8e50b547d56826bf102a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-frr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-frr.gpk
+    size: 8636
+    sha256: 1e1f4e0d217106187759377f2214b4274b1fa6e894c92c7823fa81eee8920410
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-fur
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-fur.gpk
+    size: 8016
+    sha256: 83b437e3b4427e4040c39b7ae89e4d16b231dda70beb285ad742ad091d6a9e81
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-fy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-fy.gpk
+    size: 9416
+    sha256: aa66f516438ced21c374e30a8620d3f95b6f6a252afbf2ee5e56f4426404e40c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ga
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ga.gpk
+    size: 10335
+    sha256: c0013eaa5f2fe1f59f3879689f713e9118f4da996e1fd70514e8b2e29a846176
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-gaa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-gaa.gpk
+    size: 9038
+    sha256: 5177666e67b8709903c76cd2cc28b2a0de2b0e95ea4915e36e61b45229bdd99c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-gd
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-gd.gpk
+    size: 9674
+    sha256: 9de4bbf15a40e2b21a1fe34e9cdaf2514200ad0a677a216af309db08594f6bd2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-gez
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-gez.gpk
+    size: 9630
+    sha256: 9f36fab52a341fc573b1e8cfeab4208333bebcf02ef3ec66eb2c6daab8f43fb7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-gl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-gl.gpk
+    size: 9327
+    sha256: cf27f180fceb7cd48c7cd99b57443a703d5e4456e70e61c964f2c7979ac1aa11
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-gn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-gn.gpk
+    size: 9072
+    sha256: bd538183519cd01379b54ef70105891c802f796c0ab7313154fcdc566c61fb4b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-gsw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-gsw.gpk
+    size: 10404
+    sha256: 13aa6c28d6a19028c02594bb3006f5d56ef00353a8f2233273d8152a1949a38f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-gu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-gu.gpk
+    size: 11348
+    sha256: 8e993ff9f4ed845816152209329ddc99e875446f5c47d8373e474c21ff932a96
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-guz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-guz.gpk
+    size: 9308
+    sha256: 654b98c7b6c001df30b7512369b0d4a0ea8d723610a63db78a5b65db388cb281
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-gv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-gv.gpk
+    size: 9081
+    sha256: 8c62c1951f4924c2b09b4d92b860859239cdad174c2f85fee04a3f267b59b38f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ha
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ha.gpk
+    size: 14474
+    sha256: 4fb18ea8fe977c3870ac3d346bf4bcac9e99a0afa734378b747cb548af2b71fb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-haw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-haw.gpk
+    size: 9355
+    sha256: 34f34906c21214a9d5e6a8d2e1eeea8f1f03e13b455f95e892b7fe3661216bcd
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-he
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-he.gpk
+    size: 10094
+    sha256: 02788435873949a2f63f216f915bbd022167673332f5c71121f357a6a17ca825
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-hi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-hi.gpk
+    size: 19353
+    sha256: c5c7187e7c3314f36acee9b84d53eb272a0571f865d8f40107f6afe58112ea5f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-hnj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-hnj.gpk
+    size: 10426
+    sha256: 01975da5a4fcdad96fb984eb4e24cac7b7b0e84a4a0b0178764fd3b1083dc974
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-hr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-hr.gpk
+    size: 9276
+    sha256: 5cd06ac847514be7db9389c04334912473e32a5da6520e4aa10513ca8bb1c109
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-hsb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-hsb.gpk
+    size: 8014
+    sha256: 0c6e14cb576b1352e05b8b7463fffad530387d44f6a4f23ce8c594fa48913479
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ht
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ht.gpk
+    size: 11412
+    sha256: 472909063f2f9f225ddacc0434bdc671760a663835dc5766e675ae9a6f0e9d44
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-hu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-hu.gpk
+    size: 9719
+    sha256: 23a36edc0200915f705c77ea4693f885998cddb0f9976f317c72b53b47eb53a0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-hy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-hy.gpk
+    size: 9508
+    sha256: f0cf324e7203232d25f8dbdd9d1d2f00cea75fcffb528095e1f389aa63fe378c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ia
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ia.gpk
+    size: 9303
+    sha256: 5c9c5ded3190b1be10cce90e4d7c26dfea128c26e27cee86387bd7f8d47bee43
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-id
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-id.gpk
+    size: 9446
+    sha256: 39fd325ba6ed78f179cac3e3bc337349215a511667f3272897953da97b3abff8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ie
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ie.gpk
+    size: 8989
+    sha256: b420e8df74f390cfab62641bf45c8cc85c29e906b60ca746daa7951561aaf230
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ig
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ig.gpk
+    size: 9316
+    sha256: 292bec36f994566cd4cf4daa469551e1494ff4b657dcc43a66620161b61dd649
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ii
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ii.gpk
+    size: 9040
+    sha256: 9b90eadec352ba8d552083ff57a54007842d542977864db3e98bf6b279c96390
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-io
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-io.gpk
+    size: 8617
+    sha256: b67dfde717eeea9544ad75e429b275d3e49040831dffc4b0a15ff69cf9db3825
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-is
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-is.gpk
+    size: 8049
+    sha256: 2a3124f139383b4a9e9670e8cee7bb71905591d515908a85009f66870c54e7ff
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-it
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-it.gpk
+    size: 12350
+    sha256: 0839c209a9ea71558e446681015a2f0ca042acc09ebe847991719c796b4b4eaa
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-iu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-iu.gpk
+    size: 10455
+    sha256: 36d2f49965c05cd1cc99f2f8491c78cee364c59dc960d442c4f3def88ed88c43
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ja
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ja.gpk
+    size: 6866
+    sha256: 42ec52a8f7bf751d71e382c926702518112d10c8bda1f5883873fbcc0cefd4f2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-jbo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-jbo.gpk
+    size: 8637
+    sha256: 7c29b0b9ac507c69ed1f8087e335cd20704990e6136906b0b617143ecd877c0e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-jgo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-jgo.gpk
+    size: 9361
+    sha256: 2dc235bc088531314608cfc252263e2eab5ab998ee040e81c508d68bbbd1d2d1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-jmc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-jmc.gpk
+    size: 9307
+    sha256: bc01dc964057551a31397c4ec877c3c7b773979ee79c7fd272fe8b195b60c508
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-jv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-jv.gpk
+    size: 9232
+    sha256: 8bbb93e6616652c002fddcf8a4323b1cd26a1338c38087e613fa271546dc938f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ka
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ka.gpk
+    size: 9659
+    sha256: 0b7e34c959a1dba7ac409800ff9044937c8ed07614dd4c1ef05167046771db01
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kaa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kaa.gpk
+    size: 11364
+    sha256: f1c0bfaf83722a51b8cbc98215d495311c99640f5058a3fad919c84b7a610065
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kab
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kab.gpk
+    size: 9290
+    sha256: f76ff5609bec85152b05ac326411afbbb295240fcb1413d45dca83d3abfc0ac0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kaj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kaj.gpk
+    size: 8636
+    sha256: 3b68be4d27d4d3db56025cbc04dbfd1536a65c0c04e4984dc69a76c1c3ccff7e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kam
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kam.gpk
+    size: 9438
+    sha256: 2eeea12a886ee7c6e8499136f4f1a14602021a213ea02295dfd6e21c1b8ec8ea
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kcg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kcg.gpk
+    size: 8636
+    sha256: 6652ffd7e39a7a749e9cd596a5fcea60f5ef27f406227b2ef5d534fc6a22b05f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kde
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kde.gpk
+    size: 9555
+    sha256: eb013c57d2fef531f3b9d3b4b998698413c21f630eda1f9805680700e8b67c03
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kea
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kea.gpk
+    size: 9337
+    sha256: 83339faba759602f583c717bd617b2ca5b0ca9e95b6b012ade5f7a205f45345e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kek
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kek.gpk
+    size: 9114
+    sha256: d645ae09c63998f6be237c6d85a08b68b38e5e7da3c91817f8252db0e3f7552d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ken
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ken.gpk
+    size: 8636
+    sha256: 7a1eaf589bc1983c10c0948e175b1982277dc2c2cb05ffd1e603690c8a04e67c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kgp
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kgp.gpk
+    size: 9375
+    sha256: 39052702438b68c37a0b8826ce4bacc28fddf7a5ce19582c8a35e9bc6ce73657
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-khq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-khq.gpk
+    size: 9302
+    sha256: 0fc06fde17b65a562aa6fc2ce5f23848e837aa965598e004ee0a4249dc113777
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ki
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ki.gpk
+    size: 9395
+    sha256: e9d14fe039baec664c8a58ff8f424eb8b2ed22d5c1fdcb98bd96d3d8ca81dd12
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kk.gpk
+    size: 15846
+    sha256: 672d219a78aba0f99dce5eb9334829dbf1a71b5907bdeba3cf79b2bf48b8bdb5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kkj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kkj.gpk
+    size: 9422
+    sha256: fb38eb6a5ed6457f34c19aca38882050d827619e0ad60a4dc84d9c5d5bc03019
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kl.gpk
+    size: 9041
+    sha256: 3c34b5f409aa0c2f367f28bd4dcd85bdeb0697d2cc3d99c6c037b3ee9a035a32
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kln
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kln.gpk
+    size: 9343
+    sha256: ff11098dffbd8f300755a51d51abaa26186521508d9bb512a8c65eda0edec186
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-km
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-km.gpk
+    size: 9592
+    sha256: 0bb2e3ee8aeb5c0f1f3ed6080e2347bfcee9abda178ea2c29c29593a510db08b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kn.gpk
+    size: 11259
+    sha256: b46e64aab7452502ec287926ca67833ef7ee4bf2e50d2a848ebb4f207504ea69
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ko
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ko.gpk
+    size: 8241
+    sha256: 5723304b6ed934960c450fa9d8b9faf6fc3233763bf28cd68c0bd65266e4c8db
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kok
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kok.gpk
+    size: 13390
+    sha256: 7b268ebd520ab7b5f42118192637b263082190cc21037674ec99aebfeb738895
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kpe
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kpe.gpk
+    size: 9630
+    sha256: cbf46eb78dd362654eabb2289f52e61bc813fe1a73df6a1ba38f7357e561befa
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ks
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ks.gpk
+    size: 13372
+    sha256: ef8e64baf5a4a693d9b865458cadfbb0c40114fd595a7e63d6266ed7829810f4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ksb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ksb.gpk
+    size: 9305
+    sha256: 43bd5ba3b883385771ffdb7116acab53ad8e62eacd5a00345e6c5c9050bd8229
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ksf
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ksf.gpk
+    size: 9480
+    sha256: b1f6f0ff6d8795992d75323f7b86fb467197e3bb1797e70bb95d39cbfed95a1e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ksh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ksh.gpk
+    size: 9432
+    sha256: 4c806fad93776f1265d2331f5110916a2f548c47b82c9ad5ca7d3e7583767f97
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ku
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ku.gpk
+    size: 16428
+    sha256: 104cc185ddb84ce156d60b63dab7f76034125ade836f15d04ac66806cfc15f7e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kw.gpk
+    size: 9019
+    sha256: 2e8f8f9f040cf9bf380bd97ff1880e8a118aa2d301c1df34aa812dbd0e0afbd3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-kxv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-kxv.gpk
+    size: 16322
+    sha256: 32418fef862a2e827aa9ff0e141eaebf19dc9579cef088eee17b906a68dd7569
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ky
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ky.gpk
+    size: 8421
+    sha256: 199dd1b25a63d5763097fc569e82160df50d84c9b3afa96617b19dbe22855833
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-la
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-la.gpk
+    size: 8616
+    sha256: f45ac4ec11ba54021b1694fb0856180a0ea7c78981f69c5c880491eeebf416da
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lag
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lag.gpk
+    size: 9406
+    sha256: 845b620086a17fb8aa2491a4fe59e685eab456ee7856ba94981881dfa7387a48
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lb.gpk
+    size: 7828
+    sha256: cf009e65558b67e8cce3d4f3ad855933d48cac134f45e362062df3c5220a75af
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lg.gpk
+    size: 9301
+    sha256: 21dc24d22cadec6b35ee8a23cc2057866eab59efd33016eefaaa2bd65750632a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lij
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lij.gpk
+    size: 9115
+    sha256: 07ad09183c99502c6cfd9eb1fcfa0533669ad67fca7e70052400dac061fb7ded
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lkt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lkt.gpk
+    size: 9377
+    sha256: 6c083951c5265e0826d6f64d20e571c8e78839aa77defe53e8d07125ab386776
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lld
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lld.gpk
+    size: 9413
+    sha256: 95ff7b2e70787e4dd66383b32c5eb4fe43876ca8b576df30234ef8772a24281b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lmo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lmo.gpk
+    size: 9022
+    sha256: 025f356b83f1e298cc6fe067d449f9538e8f98f69dc26c059f3a1c3cf40c808a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ln
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ln.gpk
+    size: 12442
+    sha256: 4d425beb9cab564c8469198dad45df3addbd05f363b90f76f2c1b8f97300e616
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lo.gpk
+    size: 11844
+    sha256: 488c4cd864cc7e17f3aa4d041a89ecde5587c3d5640f46cb152b4421f4e929b5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lrc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lrc.gpk
+    size: 10124
+    sha256: 49c48f884d13e71488e1b14c34f7948ab7a9f49ca672edabb960578742afbfe1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lt.gpk
+    size: 9015
+    sha256: c31d5ce56e8448ce59f3b85ce760ad840a1af4c9858647950a10a44e56544c31
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ltg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ltg.gpk
+    size: 8636
+    sha256: 848ae22f03c4382dc3861443931e56ee6700806e0fa3d380b424394ceca4d442
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lu.gpk
+    size: 9309
+    sha256: 2c0d27212fa25b361354b50f82b09c070677e1eca057fcb97a52710557da5251
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-luo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-luo.gpk
+    size: 9417
+    sha256: 4ab8d8b294238e7553a589063637c691748bd181d1150a0d6f0b493ea2cea7b5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-luy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-luy.gpk
+    size: 9317
+    sha256: 60ac632863e4390f3c58a36f70aa55552f83cb65587b4bd3f6cf51f588e53244
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lv.gpk
+    size: 9590
+    sha256: fb4e0e19df6d15282c89464415408e2e481cc884f217d0799e3ca387cb0e4c27
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-lzz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-lzz.gpk
+    size: 8720
+    sha256: 3e04e24fabb46d2dc2ed58c73df81ed6ea930af7ed58409a2f3e1596c31615d3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mai
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mai.gpk
+    size: 9426
+    sha256: b366e47f0ca33f2217603435f5ff930dce5ddf121e0c46a07fc8f8ad37fad10d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mas
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mas.gpk
+    size: 10417
+    sha256: 9b7b2febb23b1bdeaf5afd0a10603dc2f20650e0826531e2590997ac037d2eb9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mdf
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mdf.gpk
+    size: 8636
+    sha256: 1cdd255808e676e8b32e8e273e49b18ac99c91c2d03b95e39fb987caa792981a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mer
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mer.gpk
+    size: 9306
+    sha256: 67fe6b2f5e921e8cf1689ac953379c5a4de70f1ab800976b155a0d8c8ccc977e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mfe
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mfe.gpk
+    size: 9271
+    sha256: 2bb9433b3aeb5f18048d33eefa1c67f93cb4792b02f76db73ccf7af6a878a3a4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mg.gpk
+    size: 9288
+    sha256: 6e1169f749628ca7e642f31367ec7ee186ca1b8f6a56e53f5ace74e5726fcf6a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mgh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mgh.gpk
+    size: 9432
+    sha256: 6d2864d1d552097be30331be63c043f8d251398e4efe20b126f4bc3e13151ec0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mgo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mgo.gpk
+    size: 9182
+    sha256: 7071db52a03f79509a66a937acc0c78fb5362f18375501e200c9bd50ee70100b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mhn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mhn.gpk
+    size: 8636
+    sha256: 48550cd48001e82e90f379203310f60a72a132a5130959ec7c890499f415839b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mi.gpk
+    size: 9288
+    sha256: f34f7f71472f23b2f0b9bca650f5a40927492a2198ad4143b70f1f145d01163a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mic
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mic.gpk
+    size: 8636
+    sha256: 70d8ba72a1ee463155e0fa362fce0c02556ea5a727d526f50881e5f37b18c97f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mk.gpk
+    size: 8652
+    sha256: d67b5c5389fdf1a98c6fb1227699241ba639deb832d663716542796efe2b1d47
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ml
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ml.gpk
+    size: 11523
+    sha256: b1590dd693ccc80d7d1b19cc702b0cd9a56949c01f329198619e9ae5d9df130e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mn.gpk
+    size: 13163
+    sha256: 88e9f7f41e1ea619172f141503cbaf8acf8bf45204b629d0f56594fef166fbde
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mni
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mni.gpk
+    size: 12452
+    sha256: 090c57ebf2170cdddfec1a4a05751b6b430887373397176c3ae4cbb2bc72f622
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-moh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-moh.gpk
+    size: 8636
+    sha256: 2de7738ec74e0d9e90a114bee26d66a016acb7e4f6b9cf984ef0c34a4e750e3c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mr.gpk
+    size: 11341
+    sha256: 2c8a39454dbe3acf7f1e1edbecf79c67c149234cccff22afd0a74f8b8526280c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ms
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ms.gpk
+    size: 16528
+    sha256: e86157c85a332ef81b8323645bfc027e268c23c9a99a015897d61cb3ada21b10
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mt.gpk
+    size: 9313
+    sha256: 59f761d40db3cfb32c4aac3a4b564ad1ff62422e3482e2b4ddaa9d75254c8573
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mua
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mua.gpk
+    size: 9396
+    sha256: c98327c8c007ef5d158246d557532385ff5ff736643f6e81201e401c33a93817
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mus
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mus.gpk
+    size: 9162
+    sha256: 9f8821e07cce2a7914c8e497e0e2ad46bebf8e1d9d723ce1975139bbd2bb20ac
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mww
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mww.gpk
+    size: 9688
+    sha256: 3f370394b4a7a439847a70ff3a3fecc3a150568d732553d56ef5b308312a99c1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-my
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-my.gpk
+    size: 9602
+    sha256: 69279020fed9c3e7f77d2fd6afa805b74f2b2c9e0d3650e57c6b988240b54fd7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-myv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-myv.gpk
+    size: 8636
+    sha256: 2c13864f7286e37d19abc440e05d0f8fccfbe1138a5343a7a3a9844f7e165dcb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-mzn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-mzn.gpk
+    size: 9102
+    sha256: fae85c02c478f022430504a0a164adb7fb7d120172eee57b60f888d2468458be
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-naq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-naq.gpk
+    size: 9417
+    sha256: c3770346bdf8fe09f470be7ab625bd677f51a574258d60878671307fc3c591be
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nb.gpk
+    size: 11059
+    sha256: 28423134dc0f527069b2125dd61f79b54451c66b57a85040a4c7f8964afc6037
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nd
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nd.gpk
+    size: 9304
+    sha256: 440db20d8160db902aa09dd0787a5581e4c6fb6f0ae0ec4380e0cefb26d3fff5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nds
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nds.gpk
+    size: 10035
+    sha256: 9c6e810861f3ef1e657628f1dfa8ec17b5110fa07d1df328088f9512ddd8df98
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ne
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ne.gpk
+    size: 10461
+    sha256: 1a5dcd3ea8d4832d4b876b1f15c60ca6d5c1d0a53f6bea6d50b0aa36664123ff
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nl.gpk
+    size: 15448
+    sha256: a3d7450d1405b9e0d59bc60cddb878d37d2570e0c8f7a3e99bbcba70cbc62a79
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nmg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nmg.gpk
+    size: 9441
+    sha256: 92aeea7d40119a3596b38886da734e0ff63d1baeba4b9b98c1a3e47baffc8c03
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nn.gpk
+    size: 10209
+    sha256: 35a64ba1088c2fb53610c03ad28a97fcf96d2ed25e0049dbee7f64346d3320e4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nnh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nnh.gpk
+    size: 9741
+    sha256: 27695e8af5889685697de69f86f8a96fdaa72f661c25f430b1c69a929f5a3f40
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-no
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-no.gpk
+    size: 9144
+    sha256: 2a69efb21a24a0a0c397134ce1e8211ec6fb2be651ccd610d0ed570f34806c3d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nqo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nqo.gpk
+    size: 9239
+    sha256: b38360b84ee7412d4419a64f864caa11f26625455b7152820f63c7769401a2c8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nr.gpk
+    size: 8616
+    sha256: 03c15833b9028b65fee89ded6a6c24142ce013c25bc9dff552b6f42fa518e3f7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nso
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nso.gpk
+    size: 9012
+    sha256: 873e2013ac051761b0ab329a336a964280fbe58a5a8dd3e6a61491ceb63259aa
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nus
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nus.gpk
+    size: 9376
+    sha256: 4691f4fd58caa455b8e2a7474f9636336f1a3a82deff74d4c789f65a2f1dfe27
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nv.gpk
+    size: 8616
+    sha256: 57bb9816ab2bbf8adc910486738686b441b9df56823de14bf018de075a0fa7ca
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ny
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ny.gpk
+    size: 8616
+    sha256: 6e4d321cba83a623c6196dd8e9da020cab4f4b557fccdf500f8e5b75688da44d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-nyn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-nyn.gpk
+    size: 9384
+    sha256: a80e62d4fe9507b4515e5abc7f31ee0c3cba0ac8bf0c028d279172c9af0e4abf
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-oc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-oc.gpk
+    size: 10073
+    sha256: ff8347d1b9b1b162e77f5a0ef388d315f5b7bcd181642276d567137bbbf5cdae
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-oka
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-oka.gpk
+    size: 9630
+    sha256: 975cecd9dc05d6c43858a8d5a3726c3df036ad35462ce8c5616fbf4280aca758
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-om
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-om.gpk
+    size: 10287
+    sha256: 208b3810e5b1a795a21e732f8b698a3691239711f3497a085746caacd4447f59
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-or
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-or.gpk
+    size: 9969
+    sha256: 78491d8aaffbf90388fd6c98418884b25f40b7bbeecedf1a5674faff44ef1827
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-os
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-os.gpk
+    size: 10475
+    sha256: 8a235dd6f29a872bbba8e5f3ad6d5568bf8541d7ac8320c19f6ba96b9ecbef23
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-osa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-osa.gpk
+    size: 10083
+    sha256: db2d6a31d5397d215a06f0b9496fc1792595d7641d79effe40b53690b6f1624c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-pa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-pa.gpk
+    size: 16282
+    sha256: 6c48227ca2cbc7f7d8633fe625a0fe09caa63a3db10d8c16ae8b634ffb12e395
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-pap
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-pap.gpk
+    size: 10057
+    sha256: 68b9091b9c5ee116f36187f60e4218b636758547b9b2626b637ece66af8b4204
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-pcm
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-pcm.gpk
+    size: 9366
+    sha256: c448bb15cc31d9dd7c7676a464598f6d1531a577a68e932c7e07ab9c7e64ee33
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-pi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-pi.gpk
+    size: 9952
+    sha256: d7443cf37502c812a0d02c4be1e6688ebf6c62024adad06eb6b174cf9b36ea2e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-pis
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-pis.gpk
+    size: 9003
+    sha256: c0f78d76db83f1bbacb23c8af79de1166f3fde93db4640066afcba1d5f0bba55
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-pl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-pl.gpk
+    size: 9037
+    sha256: 011a8f5769dc88af5368bc90a92141c5652791afe12c839934d32b002e5b5122
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-pms
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-pms.gpk
+    size: 9018
+    sha256: 00e7dbd5ab6fc18e416176cc6ec6b137618584889f042c88322a136e5c6f30f6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-prg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-prg.gpk
+    size: 9065
+    sha256: 8555ad6350f7f1de0ab3ac5a48f3b806f22833dd4fb86821b613e7497db4244c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ps
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ps.gpk
+    size: 11169
+    sha256: 97acaead55e29b07e58b9ae815877bcb8f547f70731395d797ee2fcc576e798f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-pt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-pt.gpk
+    size: 22180
+    sha256: 59f714ce6a5d22460cc74948b947b0efdc51741aa4e41695486d2998bee044ff
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-qu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-qu.gpk
+    size: 11242
+    sha256: 0f3b61af86c937f10acf800c508c2122b7a5e17de906f4a50477a9240a53505b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-quc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-quc.gpk
+    size: 8636
+    sha256: 4ac082fa321afa32f0c7c320a0bb81f96adc984c909b9295c523253cecd741f9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-raj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-raj.gpk
+    size: 9357
+    sha256: ba00c31a60f084d0fd27e5156f7adcfb61c3ff85199eac9016ebc16a9ba1c72e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-rhg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-rhg.gpk
+    size: 10722
+    sha256: 3d3e3f7496e52cbffd86fa8e2d67699aae70fca1ecd9ff612726931bf5a18138
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-rif
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-rif.gpk
+    size: 8636
+    sha256: db817c9bb225fb21da7358f86f46fc483e69638a1adb24d52c56f209839449c6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-rm
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-rm.gpk
+    size: 9350
+    sha256: a13254654bf08bcd4d44df8669331c23f416e3e5500baefd5b924ca3a973ae07
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-rn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-rn.gpk
+    size: 9344
+    sha256: 341106c769c7c7e2286384c8e5ba67871a96fca76c930264d8d127ce30a7b1b6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ro
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ro.gpk
+    size: 9002
+    sha256: e479688ef908ca27dc9e14dff15d2622d32ba76efd94b0354b6852b2d7d6540e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-rof
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-rof.gpk
+    size: 9408
+    sha256: 29ebd1ea40e38139a23e8f4d9320d354eb08be9b211116fcaee2fde383305e40
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ru
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ru.gpk
+    size: 14848
+    sha256: 7214a001a117786c8c04f38dec59f5d6f785f879b0a82b29252e9cb6479ddde5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-rw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-rw.gpk
+    size: 9336
+    sha256: 7a2b85a7b25b389750a9fa370c77728c7fcbd9c297efed08fe3876c3b423fa3d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-rwk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-rwk.gpk
+    size: 9307
+    sha256: d76d77ba021f8a7459698cd44ef04b101b6e8cef4495d96448d850cc5c21f123
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sa.gpk
+    size: 9524
+    sha256: f1b6f02dfd833ec787e290a65cce29ec2c1dae754fd52debb5df38a107cba36a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sah
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sah.gpk
+    size: 9579
+    sha256: 17f7749cc077e3b52a592c4b8d79519ac50cea62745498f2a9dbbbaec36e0a6d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-saq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-saq.gpk
+    size: 9440
+    sha256: d09ba891456be04fe9787ad814408499ea8bbc5a6437d2aba6de7aac3f948cd9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sat
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sat.gpk
+    size: 11538
+    sha256: 070b642fe20a1f42128ecbfbd6944071460cffb77a489dfeb9ac01c81588c091
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sbp
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sbp.gpk
+    size: 9335
+    sha256: 58adde96f950fa01a2ff00ccf061ca6f597661051dec94d510416f741106df31
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sc.gpk
+    size: 9404
+    sha256: a18dbd598ce68dd1cba66f59910abe6520b4bf75cfc839c50c12d330e4e2eb84
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-scn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-scn.gpk
+    size: 9331
+    sha256: 6e6518d54a937d3bf97102ed65cffb8d5189955478e99fe58a021ec8accfe9ad
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sd
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sd.gpk
+    size: 13941
+    sha256: 2db86a193c67f8abdebd55688d37e30aac58cdeb79de4f43ac0f69a72e565e95
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sdh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sdh.gpk
+    size: 9642
+    sha256: 6209219868238ab09608ec97c080880df702d2b0bdeaadea4a84d24907196df7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-se
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-se.gpk
+    size: 12373
+    sha256: 775ce27970edb6cff32a76db3fa73b437d0317a9ca850d19c05d3b1dcf12592e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-seh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-seh.gpk
+    size: 9329
+    sha256: 7489029eb49c14ee9a719770f83b5d80371e0636e62163bbfde334a49f674889
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ses
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ses.gpk
+    size: 9303
+    sha256: 7b3d45a52c7295bb226dcc87a1b79c03b5beb585e38cd162616d0161bbbbf8a1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sg.gpk
+    size: 9324
+    sha256: e76114e43e792f00c98cbe3638c6296c3f77afda90d97ddd284b1614d86543d6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sgs
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sgs.gpk
+    size: 8636
+    sha256: 52bcde86062ea096628edd6bfff2a4277a468be98926d37c82b66a23645210aa
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-shi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-shi.gpk
+    size: 12162
+    sha256: c5df92724c3fd92988cb5448cae124455842af9846ddce701ffec0607f7c6f30
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-shn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-shn.gpk
+    size: 14605
+    sha256: 276c9323afebbd32658f22b16c3b6a4797e59dfa387a463bb37588aec33d66f1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-si
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-si.gpk
+    size: 9308
+    sha256: 6bbb672344bfa98a3569de4e81cb767ec47bbf51b31b9785500b65fce5a52c2b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sid
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sid.gpk
+    size: 8636
+    sha256: b3ffbd97dd542867e78f5a1d1e8a6e9ddceb623fec3a81722ba6d82686a7da73
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sk.gpk
+    size: 6636
+    sha256: f620e1a4124a06c77b4d30f0d1ecd22c6b3017642db8826b21083c94fed083d4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-skr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-skr.gpk
+    size: 8636
+    sha256: a3916e429105aa39bc540f7a7637264f765dbf16c8ff7b47e3b068aa419755c8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sl.gpk
+    size: 9332
+    sha256: 958448f0dc7cca67369fd38ef6f6d8de87b1cd060313417fbb2e41875a4e3fbf
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sma
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sma.gpk
+    size: 9630
+    sha256: 665d139f904fb771501087aa93ea57f759907d4e6d2c0e924e76a0db0f2103a2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-smj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-smj.gpk
+    size: 9630
+    sha256: b13b4f2a753e62b45e07e251081d368d0bb80f09ec25fa8589049fbadef176fb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-smn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-smn.gpk
+    size: 8275
+    sha256: 7ce61bb3d350d0ba210ef9e24fa21b1d441fe8ca4da99f93c023e45853f38f9a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sms
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sms.gpk
+    size: 8636
+    sha256: 9dcff079527954e028c5c962be363ffcbfa2c2ef2625ba23716cf67bda14dc0d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sn.gpk
+    size: 9293
+    sha256: 2f667b0755e81a89ec209a4595421e87fbb161474fea142519757a0cf9269afd
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-so
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-so.gpk
+    size: 12554
+    sha256: cdacf0f3f7f01d517d504e523bdb8f375180f21a7c3fa4dd12919ea5a6163122
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sq.gpk
+    size: 10224
+    sha256: 4053fd4fedc87b45ca84d8fe628ed4c4432d9704ef8a7ac1762055a297463337
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sr.gpk
+    size: 21131
+    sha256: 221d923d5e2631c9d212c9f047b7b640b97a85a5f22e6da0d0af1c99570aebee
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ss
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ss.gpk
+    size: 9596
+    sha256: 42ddc11aabf74e1d2fd4bf9c528550b754f6c11aa7c653f370d3418d7f3580ec
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ssy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ssy.gpk
+    size: 8636
+    sha256: 1ac93e9948394cb23d3098016fdad882c6fe1ac38924648f86c6a9a0f9517f82
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-st
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-st.gpk
+    size: 9973
+    sha256: 6a053d0d5c6efe96bd821c2fba75078a48dc3009936264b0e8354a03967fcc2e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-su
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-su.gpk
+    size: 10287
+    sha256: 2bcc88fb280cce3754d052cff9d30cef040368da5f8b86652d1fe342a77df28a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-suz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-suz.gpk
+    size: 10758
+    sha256: d720d0051ef20e7d425e3e5f9d7e473a2c17ae525404cfb5d68cbc2c1c9539de
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sv.gpk
+    size: 12911
+    sha256: a8b902e9d4a42dda8d54da42e903969c7141b600ac5d5130a38ec99d5515546b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-sw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-sw.gpk
+    size: 12299
+    sha256: 941af8f7b40741cffe8f991a699669488eb64006ee24e5b51df97da7152706ba
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-syr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-syr.gpk
+    size: 10531
+    sha256: 17a47eb81f6aa812163e2b4e9c43303637438940c579ae787057ee0753b7b20d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-szl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-szl.gpk
+    size: 9068
+    sha256: 3a3ee538f447f5ef7c12a5e836b9c55045682c24a3b43f2a9fd5ea40d9daa090
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ta
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ta.gpk
+    size: 14094
+    sha256: 1e038daf655da84a54634eef934e03105192077156e4374c5a765f9efd3b1794
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-te
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-te.gpk
+    size: 11379
+    sha256: 158fba20ee168445ffc469f60e8158bb9a818bfbb1eed9f78bc7802129e607d8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-teo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-teo.gpk
+    size: 10325
+    sha256: 16010876a36df089dc53e0758b08356adf80952a796ebe3924fdb1243c725f56
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tg.gpk
+    size: 9743
+    sha256: 09c013cfe7699f0bf02c7c0a84651f4f2510a972185ff670c8963545e8e004c4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-th
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-th.gpk
+    size: 14471
+    sha256: 133802defd205d25cbaa238cb81fbd007c9b26002b1e605720be4af4d99fff39
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ti
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ti.gpk
+    size: 10587
+    sha256: aead78659aa2ac3fb7692d1e0c108d2344892d63a1b13444255adfe5b7a524d8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tig
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tig.gpk
+    size: 8636
+    sha256: c1405ec29eb4a70a6d4d758175d11422655440c0db43b3918ace133809fc2701
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tk.gpk
+    size: 9376
+    sha256: 98334e3ba6fedda9868eb4384005bb0a7e59933f10f05dbf035bdee68db7cbc9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tn.gpk
+    size: 9991
+    sha256: 82f7afaed6acdf732829c9ad10aff73cbbf9cf7510810c98beed583bc3a5ba58
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-to
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-to.gpk
+    size: 9310
+    sha256: b7e9af3b7e9b8d524bbfab6e8033f01f1b7713802621c2f6078fcb619ed4a9ba
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tok
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tok.gpk
+    size: 9212
+    sha256: e9c5a4a4042f7a95aa920bcdfe17a9d9d01622b01e62bb8eaab473a0be1c43c3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tpi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tpi.gpk
+    size: 9001
+    sha256: f0f7f243da1ee36cf11360679e5fec63a64162ea7d7ee5dfe64fce0629f49079
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tr.gpk
+    size: 10313
+    sha256: 573ad3ec2433bfb53edfb3559b6db4e98bcc79bfa6c9f2c6b33c0fcc324af70a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-trv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-trv.gpk
+    size: 8636
+    sha256: af27445ce188c6b675c0300975652177d0605544d08b58cdb88977fb1f5fd134
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-trw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-trw.gpk
+    size: 8636
+    sha256: c99f63e9e8d557f4934d576d2367851232153cb21624707a074c21b3d30cff43
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ts
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ts.gpk
+    size: 9028
+    sha256: efcc1fe16855ded5dc5c3b88db6de26c10fe5f7c99d68ca0e9a1fa25e18795f2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tt.gpk
+    size: 8126
+    sha256: dc429237245d73aad0c1e1935351079333caaf91bca8963d10b608c47d162b4d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-twq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-twq.gpk
+    size: 9302
+    sha256: 709b01973d41025a7c5a273c57bc36f07ecb4793322496b7f121108e930b47ba
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tyv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tyv.gpk
+    size: 9161
+    sha256: 1878fb2c2cef5f4da837ae252dc264df18af05da3dfd4df095a5e62708dea1ca
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-tzm
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-tzm.gpk
+    size: 9300
+    sha256: 25f386dff392f7d970165f228acc9e976c6ecb582a7de256d6d566dc43252b66
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ug
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ug.gpk
+    size: 10282
+    sha256: 765eb2df69a2f05ad0ac1e058c7dcfea29c09c46664d6b4dfe04b79c71349d40
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-uk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-uk.gpk
+    size: 10187
+    sha256: a45b9f2cedf8ce2d2cdb5712a27b76af5e8c8a0b9dc28009a3257140a589b99c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ur
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ur.gpk
+    size: 11168
+    sha256: 8db2d50c2d538bc5124e05f700a7def3065fc876a3b9b636c73f5340f6ff0bea
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-uz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-uz.gpk
+    size: 15232
+    sha256: f87d7aa3ccc0169bf2f2afe420c7db20cb76bc199963fa50fa3f63172ae4e32b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-vai
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-vai.gpk
+    size: 12120
+    sha256: 5998da34fed805309e34ce9b7b5cd111689fceb47ab4fa930701f00ec7e3b633
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-ve
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-ve.gpk
+    size: 8616
+    sha256: bea26bab3537abdc5be9addae25d7c11537cc69f747bd8d11e29c06ca046bfd3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-vec
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-vec.gpk
+    size: 9290
+    sha256: ab4bf8bc3fd7394ee35bbd41631bdafa63423ac08f7d2bb23f3cabc7b242c6d1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-vi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-vi.gpk
+    size: 8705
+    sha256: 1e95323f6dc13562e0a1600b66d18ef5ef9cb4f30c7d772ebba628bc84d7eb8c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-vmw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-vmw.gpk
+    size: 9053
+    sha256: 3d92f6668ad1036b12972d5842f019808a2407ac144366fe409e3ae40cf4f68e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-vo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-vo.gpk
+    size: 8617
+    sha256: d5fbfe7585317deb44f113027974e63e0ebea8aa6d4e55954c70ef877a9a3667
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-vun
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-vun.gpk
+    size: 9307
+    sha256: 46ba06ca0efcf1395d15e5bea8070da825c5aebf1c4f306365ea57c723bd3eda
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-wa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-wa.gpk
+    size: 8616
+    sha256: d97477e4ca54f1425d1674508e7963827f7f5e96f9c0ff10307d71fa38931695
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-wae
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-wae.gpk
+    size: 9026
+    sha256: 4482f2ca2d5437b8bca2ad06e344db01f41e725efe8e80caf2a9f7b1d3837227
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-wal
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-wal.gpk
+    size: 8636
+    sha256: 540324aaf08e7adfc15e941c860cf5b6f20c1b0e7d7749aa6291a03694a90d15
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-wbp
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-wbp.gpk
+    size: 8636
+    sha256: 756513ae9fd08744daebf639b24793d4be51a70c7f23bea9c67d541fa1b2c8a3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-wo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-wo.gpk
+    size: 9357
+    sha256: 2330d2aaac0eb5d2a85d466c0f05af563a88f69eb3c6da8c3a72ca4b1b8076d7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-xh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-xh.gpk
+    size: 9293
+    sha256: 3d9830d6ee4cf1e09c1a5e776f33bc4a664420b697d1c25abdc8b01d98c5b475
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-xnr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-xnr.gpk
+    size: 9410
+    sha256: cbb8a483da286ea000603ef76b08a2f0fdb6547b872be4c08f5e7e2b4f2f3af9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-xog
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-xog.gpk
+    size: 9320
+    sha256: bf4181ecacf7d7454405aeb6da9da0d87956967c262b15c2a1c63173dfa473ec
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-yav
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-yav.gpk
+    size: 9490
+    sha256: 406e2ae8b7a715571615effa372d3b46c5e9e03ada6499f682b67ab82720647c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-yi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-yi.gpk
+    size: 9175
+    sha256: 080a0be96f05c8b7bc2234e6bbaa8eff28e6d7d11673b494e4d893c9d3143802
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-yo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-yo.gpk
+    size: 7627
+    sha256: b083075f5888ad8c2f409d638077445870341a4875c53780dedc0ed4e8e11ee4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-yrl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-yrl.gpk
+    size: 11603
+    sha256: 4d7ac7532bf18e66c41abe643df6dab511dce749889fe87fbaddb1bb45096d61
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-yue
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-yue.gpk
+    size: 11556
+    sha256: b5e91d45b9d55f108e8c3384bedc4142d1fadf2895bb0bda69f542deb03cacf1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-za
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-za.gpk
+    size: 9120
+    sha256: 3c9a8b98373423de99efe7f8cb8e575d6a50aeb69159160de354c4bec62c5b5e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-zgh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-zgh.gpk
+    size: 9577
+    sha256: 1f29e96c285dcd9c94072412792369e24138c53156ffd2735b0319eb766488df
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-zh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-zh.gpk
+    size: 24747
+    sha256: df1ae9485c5f8cdbe0de61058ed9592dacf604f36af4399663868039a42e4d31
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: calendar-text-lang-zu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05/calendar-text-lang-zu.gpk
+    size: 8995
+    sha256: 370f25e8edd0207ec619016d6ccb76610e3f93a4f381176a6dbe90039185fcd4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: holidays-country-CN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05/holidays-country-CN.gpk
+    size: 29024
+    sha256: 216d585dfb5c2fbe9de233b86f1856d9f4abd1dc1694870635bb7c049b352cfe
+    license: public domain
+    attribution: ""
 provided: []
 services: []
 needs: []

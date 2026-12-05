@@ -2,6 +2,7 @@ package ops
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -16,8 +17,11 @@ import (
 	"github.com/ZhijieGears/calendar/gen"
 )
 
+// CalendarTexts reads the calendar-text packages: calendar-text-lang-<language> for the locales of a language and
+// calendar-text-common for root (und), split by language (launchpad docs/platform/gears.md section 3.3). get opens a
+// package by name, as gearkit v0.4.2 datapack.Set.Get does.
 type CalendarTexts struct {
-	pack  *datapack.Pack
+	get   func(name string) (*datapack.Pack, error)
 	mu    sync.Mutex
 	cache map[string]*textCalendar
 }
@@ -48,18 +52,17 @@ type nameMatch struct {
 	text string
 }
 
-func NewCalendarTexts(p *datapack.Pack) (*CalendarTexts, error) {
-	t := &CalendarTexts{pack: p, cache: map[string]*textCalendar{}}
-	if t.row("likely/", "en") == "" {
-		return nil, errNoLocales
-	}
-	return t, nil
+func NewCalendarTexts(get func(name string) (*datapack.Pack, error)) *CalendarTexts {
+	return &CalendarTexts{get: get, cache: map[string]*textCalendar{}}
 }
 
-func (t *CalendarTexts) row(prefix, k string) string {
+func row(p *datapack.Pack, prefix, k string) string {
+	if p == nil {
+		return ""
+	}
 	var buf [1]int
-	if rows := t.pack.Find("key", prefix+k, buf[:0]); len(rows) == 1 {
-		return t.pack.Value(rows[0], "patterns")
+	if rows := p.Find("key", prefix+k, buf[:0]); len(rows) == 1 {
+		return p.Value(rows[0], "patterns")
 	}
 	return ""
 }
@@ -68,13 +71,11 @@ type textError string
 
 func (e textError) Error() string { return string(e) }
 
-const errNoLocales = textError("the calendar-text package has no likely subtags")
-
 // candidates lists the locales to look up for a BCP 47 tag, as UTS #35 part 1 section 4.4 resolves bundles: the
 // tag without extensions as given, then the tag with likely subtags added (the script left out where it is the
 // language's likely one, as CLDR names its locales) and each of its parents (parentLocales, or the tag less its last
 // subtag), down to root (und). zh-TW thus reads zh-Hant, not zh.
-func (t *CalendarTexts) candidates(tag string) []string {
+func candidates(p *datapack.Pack, tag string) []string {
 	parts := strings.Split(strings.ReplaceAll(tag, "_", "-"), "-")
 	var lang, script, region string
 	for i, p := range parts {
@@ -106,7 +107,7 @@ func (t *CalendarTexts) candidates(tag string) []string {
 	}
 	out := []string{join(lang, script, region)}
 	likely := func(k string) []string {
-		if m := t.row("likely/", k); m != "" {
+		if m := row(p, "likely/", k); m != "" {
 			return strings.Split(m, "-")
 		}
 		return nil
@@ -127,8 +128,8 @@ func (t *CalendarTexts) candidates(tag string) []string {
 	}
 	for l := join(lang, script, region); l != ""; {
 		out = append(out, l)
-		if p := t.row("parent/", l); p != "" {
-			l = p
+		if parent := row(p, "parent/", l); parent != "" {
+			l = parent
 			continue
 		}
 		k := strings.LastIndexByte(l, '-')
@@ -140,17 +141,40 @@ func (t *CalendarTexts) candidates(tag string) []string {
 	return append(out, "und")
 }
 
-func (t *CalendarTexts) lookup(tag string, cal gen.Calendar) (*textCalendar, bool) {
+// language is the primary language subtag of a BCP 47 tag (RFC 5646 section 2.2.1), the unit of the calendar-text
+// packages.
+func language(tag string) string {
+	l, _, _ := strings.Cut(strings.ReplaceAll(tag, "_", "-"), "-")
+	return strings.ToLower(l)
+}
+
+func (t *CalendarTexts) lookup(tag string, cal gen.Calendar) (*textCalendar, error) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	key := tag + "/" + string(cal)
 	if c, ok := t.cache[key]; ok {
-		return c, c != nil
+		return c, nil
+	}
+	common, err := t.get(datapack.CommonPackage("calendar-text"))
+	if err != nil {
+		return nil, err
+	}
+	// A language CLDR has no data for has no package: its tags resolve to root (UTS #35 section 4.1.3).
+	lang, err := t.get(datapack.LangPackage("calendar-text", language(tag)))
+	if err != nil && !errors.Is(err, datapack.ErrUnknown) {
+		return nil, err
 	}
 	var c *textCalendar
-	for _, l := range t.candidates(tag) {
-		if rows := t.pack.Find("key", l+"/"+string(cal), nil); len(rows) == 1 {
-			if c = t.load(rows[0]); c != nil {
+	for _, l := range candidates(lang, tag) {
+		p := lang
+		if l == "und" {
+			p = common
+		}
+		if p == nil {
+			continue
+		}
+		if rows := p.Find("key", l+"/"+string(cal), nil); len(rows) == 1 {
+			if c = load(p, rows[0]); c != nil {
 				c.locale = l
 			}
 			break
@@ -159,21 +183,21 @@ func (t *CalendarTexts) lookup(tag string, cal gen.Calendar) (*textCalendar, boo
 	if c != nil || len(t.cache) < 4096 {
 		t.cache[key] = c
 	}
-	return c, c != nil
+	return c, nil
 }
 
-func (t *CalendarTexts) load(row int) *textCalendar {
+func load(p *datapack.Pack, row int) *textCalendar {
 	c := &textCalendar{}
 	for col, v := range map[string]any{
 		"patterns": &c.Patterns, "months": &c.Months, "leap": &c.Leap, "eras": &c.Eras, "days": &c.Days, "cyclic": &c.Cyclic, "week": &c.Week,
 	} {
-		if err := json.Unmarshal([]byte(t.pack.Value(row, col)), v); err != nil {
+		if err := json.Unmarshal([]byte(p.Value(row, col)), v); err != nil {
 			return nil
 		}
 	}
-	for i, r := range t.pack.Value(row, "digits") {
+	for i, r := range p.Value(row, "digits") {
 		if len(c.digits) == 10 {
-			c.minus = t.pack.Value(row, "digits")[i:]
+			c.minus = p.Value(row, "digits")[i:]
 			break
 		}
 		c.digits = append(c.digits, r)
@@ -181,7 +205,7 @@ func (t *CalendarTexts) load(row int) *textCalendar {
 	if len(c.digits) != 10 {
 		return nil
 	}
-	key := t.pack.Value(row, "key")
+	key := p.Value(row, "key")
 	c.compile(gen.Calendar(key[strings.LastIndexByte(key, '/')+1:]))
 	return c
 }
@@ -216,15 +240,15 @@ func (c *textCalendar) compile(cal gen.Calendar) {
 			standAlone := field.Letter == 'c' || field.Letter == 'L'
 			switch field.Letter {
 			case 'G':
-				tf.set = c.Eras[eraWidths[min(field.Count, 5)]]
+				tf.set = c.Eras[eraWidths.get()[min(field.Count, 5)]]
 				tf.names = names(tf.set, eraKeys(cal), "")
 			case 'U':
-				tf.set = c.Cyclic[nameWidths[min(field.Count, 5)]]
+				tf.set = c.Cyclic[nameWidths.get()[min(field.Count, 5)]]
 				tf.names = names(tf.set, sorted(tf.set), "")
 			case 'E', 'c':
-				k := "format-" + nameWidths[min(field.Count, 6)]
+				k := "format-" + nameWidths.get()[min(field.Count, 6)]
 				if standAlone {
-					k = "stand-alone-" + nameWidths[min(field.Count, 6)]
+					k = "stand-alone-" + nameWidths.get()[min(field.Count, 6)]
 				}
 				tf.set = c.Days[k]
 				tf.names = names(tf.set, sorted(tf.set), "")
@@ -233,9 +257,9 @@ func (c *textCalendar) compile(cal gen.Calendar) {
 					tf.leap = leapParts(c.Leap["numeric-all"])
 					break
 				}
-				k := "format-" + nameWidths[min(field.Count, 5)]
+				k := "format-" + nameWidths.get()[min(field.Count, 5)]
 				if standAlone {
-					k = "stand-alone-" + nameWidths[min(field.Count, 5)]
+					k = "stand-alone-" + nameWidths.get()[min(field.Count, 5)]
 				}
 				tf.set, tf.leap = c.Months[k], leapParts(c.Leap[k])
 				tf.names = names(tf.set, sorted(tf.set), c.Leap[k])
@@ -267,7 +291,7 @@ type textDate struct {
 }
 
 func newTextDate(cal gen.Calendar, day int) (textDate, gen.ValueProblem) {
-	c := calendars[cal]
+	c := calendars.get()[cal]
 	if !within(c, day) {
 		return textDate{}, ProblemRange
 	}
@@ -303,11 +327,17 @@ func newTextDate(cal gen.Calendar, day int) (textDate, gen.ValueProblem) {
 
 var weekdayKeys = [7]string{"sun", "mon", "tue", "wed", "thu", "fri", "sat"}
 
-var styleIndex = map[gen.FormatCalendarDateRequestStyle]int{"full": 0, "long": 1, "medium": 2, "short": 3}
+var styleIndex = once[map[gen.FormatCalendarDateRequestStyle]int]{build: func() map[gen.FormatCalendarDateRequestStyle]int {
+	return map[gen.FormatCalendarDateRequestStyle]int{"full": 0, "long": 1, "medium": 2, "short": 3}
+}}
 
-var nameWidths = map[int]string{1: "abbreviated", 2: "abbreviated", 3: "abbreviated", 4: "wide", 5: "narrow", 6: "short"}
+var nameWidths = once[map[int]string]{build: func() map[int]string {
+	return map[int]string{1: "abbreviated", 2: "abbreviated", 3: "abbreviated", 4: "wide", 5: "narrow", 6: "short"}
+}}
 
-var eraWidths = map[int]string{1: "eraAbbr", 2: "eraAbbr", 3: "eraAbbr", 4: "eraNames", 5: "eraNarrow"}
+var eraWidths = once[map[int]string]{build: func() map[int]string {
+	return map[int]string{1: "eraAbbr", 2: "eraAbbr", 3: "eraAbbr", 4: "eraNames", 5: "eraNarrow"}
+}}
 
 func (c *textCalendar) format(style int, d textDate) (string, bool) {
 	var buf [128]byte
@@ -406,7 +436,7 @@ func (c *textCalendar) appendNumber(b []byte, n int, f *textField) ([]byte, bool
 		}
 		return appendHebrewNumeral(b, n)
 	case "romanlow":
-		return append(b, romanLower(n)...), true
+		return append(b, romanLower.get()(n)...), true
 	}
 	if n < 0 {
 		b = append(b, c.minus...)
@@ -429,8 +459,11 @@ type TextContext struct {
 }
 
 func (t *CalendarTexts) Context(cal gen.Calendar, locale string) (TextContext, error) {
-	c, ok := t.lookup(locale, cal)
-	if !ok {
+	c, err := t.lookup(locale, cal)
+	if err != nil {
+		return TextContext{}, err
+	}
+	if c == nil {
 		return TextContext{}, fmt.Errorf("calendar-text: no data for %s in %s or root", cal, locale)
 	}
 	return TextContext{cal: cal, c: c}, nil
@@ -452,7 +485,7 @@ func FormatCalendarDate(x TextContext, style gen.FormatCalendarDateRequestStyle,
 	if p != "" {
 		return fail(p)
 	}
-	text, ok := x.c.format(styleIndex[style], d)
+	text, ok := x.c.format(styleIndex.get()[style], d)
 	if !ok {
 		return fail(ProblemRange)
 	}
@@ -468,7 +501,7 @@ func FormatCalendarDate(x TextContext, style gen.FormatCalendarDateRequestStyle,
 func (c *textCalendar) weekYear(d textDate) int {
 	year := d.m.year
 	start := func(y int) int {
-		m, _ := calendars[d.cal].month(y, "M01")
+		m, _ := calendars.get()[d.cal].month(y, "M01")
 		return m.start
 	}
 	if d.cal == gen.CalendarBuddhist || d.cal == gen.CalendarRoc || d.cal == gen.CalendarJapanese {
@@ -494,4 +527,23 @@ func (c *textCalendar) weekYear(d textDate) int {
 		return year + 1
 	}
 	return year
+}
+
+// ValidLocale reports whether tag has the shape the contract's TextLocale gives: a language subtag of 2 to 8
+// letters, then subtags of 1 to 8 letters or digits, each after - or _ (RFC 5646 section 2.1).
+func ValidLocale(tag string) bool {
+	for i, sub := range strings.FieldsFunc(tag, func(r rune) bool { return r == '-' || r == '_' }) {
+		if len(sub) > 8 || i == 0 && len(sub) < 2 {
+			return false
+		}
+		for _, r := range sub {
+			letter := r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z'
+			if !letter && (i == 0 || r < '0' || r > '9') {
+				return false
+			}
+		}
+	}
+	return tag != "" && !strings.HasPrefix(tag, "-") && !strings.HasPrefix(tag, "_") &&
+		!strings.HasSuffix(tag, "-") && !strings.HasSuffix(tag, "_") &&
+		!strings.Contains(tag, "--") && !strings.Contains(tag, "__") && !strings.Contains(tag, "-_") && !strings.Contains(tag, "_-")
 }

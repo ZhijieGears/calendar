@@ -13,8 +13,6 @@ type lazyRegexp struct {
 	re    *regexp.Regexp
 }
 
-func lazy(expr string, needs ...string) *lazyRegexp { return &lazyRegexp{expr: expr, needs: needs} }
-
 func (l *lazyRegexp) get() *regexp.Regexp {
 	l.once.Do(func() { l.re = regexp.MustCompile(l.expr) })
 	return l.re
