@@ -19,7 +19,13 @@ functions:
         - {name: emersion/go-vcard, project: https://github.com/emersion/go-vcard, version: v0.1.0, lang: go, license: MIT, cases: 9/12, ns: [9451, 9636], cpu: [16584, 16973], alloc: [9513, 9513], mem: [32016, 33776], why: 写回时把 N、ADR、NICKNAME、CATEGORIES 里分隔多个值的逗号转义成一个值，GEO 的 URI 里的逗号也被转义；没有 jCard}
         - {name: mapaiva/vcard-go, project: https://github.com/mapaiva/vcard-go, version: v1.2.0, lang: go, license: MIT, why: 读进固定的几个字段，别的属性与参数丢掉}
   各国与地区的公共假日、调休与工作日计算:
-    - {part: 公共假日, status: 未开始, note: 等数据包的设计}
+    - part: 公共假日
+      status: 未开始
+      note: 做成数据包（每国一组：国家、一级行政区、日期、名称、类型——放假日或调休上班日）。各国的假日边界多、要一直跟进，不自己从头整理（launchpad docs/platform/third-party.md 第 3 节）；候选来源是 vacanza/holidays（250 个国家与地区，含中国的调休上班日与一级行政区），国务院办公厅每年的放假通知、西班牙 BOE 每年的全国节日决议这类官方原文用来核对与补缺。它跟进有滞后：2027 年的放假通知 2026-11-05 发布，到 2026-12-05 它的 dev 分支里中国仍只到 2026 年。待维护者定：由谁、怎样在 CI 里把它的规则展开成表（构建要跑 Python，与现在只用 Go 的配方不同），年份范围，以及官方通知发布后先于上游补进数据包的流程
+      refs: [{title: 国务院办公厅关于2027年部分节假日安排的通知（国办发明电〔2026〕10号）, url: https://www.gov.cn/zhengce/content/202611/content_7085101.htm}]
+      candidates:
+        - {name: vacanza/holidays, project: https://github.com/vacanza/holidays, version: "0.110", lang: python, license: MIT, note: 规则写成代码，按年份展开；带来源注释（各年的国务院办公厅通知）}
+        - {name: nager/Nager.Date, project: https://github.com/nager/Nager.Date, version: 2.19.1, lang: csharp, license: MIT, why: 代码是 MIT，但离线数据与包要赞助者的许可证密钥，条款不许拿它的数据另做假日服务}
   非公历历法：农历与节气、伊斯兰历、希伯来历、波斯历:
     - {part: 非公历的年份与日期文本, status: 未开始, note: 自由文本里其他历法的年份与日期（民国、令和、回历、农历“腊月廿三”）在这里读；lexical 的自由文本日期只认公历}
     - part: 农历
@@ -125,7 +131,13 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 4/4, ns: [243, 248], cpu: [338, 341], alloc: [124, 124], mem: [320264, 322560], chosen: true}
   交易日与结算日:
-    - {part: 交易日, status: 未开始, note: 等数据包的设计}
+    - part: 交易日
+      status: 未开始
+      note: 做成数据包（每个交易所按 ISO 10383 MIC 一组：休市日与半日市）。交易日不等于工作日：中国的交易所调休上班的周末也休市。候选来源是 vacanza/holidays 的 41 个金融市场（含 XSHG、XSHE、XHKG、XMAD、XNYS、XECB 即 TARGET2 的休息日）与 gerrymanoim/exchange_calendars（50 多个交易所，还有交易时段与午休）；交易所每年的休市公告用来核对。待维护者定：从交易所的公告与网页取休市日期再发布，许可上可不可以；要不要交易时段（只要日子时 vacanza/holidays 够用）
+      refs: [{title: ISO 10383 MIC（市场识别码）, url: https://www.iso20022.org/market-identifier-codes}]
+      candidates:
+        - {name: vacanza/holidays financial, project: https://github.com/vacanza/holidays, version: "0.110", lang: python, license: MIT, note: 与公共假日同一个来源，只给休市日}
+        - {name: gerrymanoim/exchange_calendars, project: https://github.com/gerrymanoim/exchange_calendars, version: 4.13.4, lang: python, license: Apache-2.0, note: 休市日之外还有开收盘时间、午休与提前收市，按交易所的规则与临时休市写成代码}
   相对时间表达解析：“下周三”“月底前”:
     - part: 相对时间
       status: 进行中
