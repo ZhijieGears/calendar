@@ -357,3 +357,23 @@ func TestCalendarTextLocale(t *testing.T) {
 		}
 	}
 }
+
+// Installed alone, calendar-text-common serves the languages CLDR has no data for (root) and leaves the others
+// data_missing instead of answering them from root (launchpad docs/platform/gears.md section 3.3).
+func TestCalendarTextLanguageNotInstalled(t *testing.T) {
+	dir := t.TempDir()
+	b, err := os.ReadFile(filepath.Join(dataDir, "calendar-text-common.gpk"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "calendar-text-common.gpk"), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s := serverWith(t, dir, loadModes[0].c)
+	for tag, want := range map[string]int{"xx": 200, "he": 503} {
+		code, _, body := post(t, s.URL+"/calendar-text/format", map[string]any{"calendar": "hebrew", "locale": tag, "style": "long", "values": []string{"2026-12-05"}})
+		if code != want {
+			t.Errorf("%s: %d %s, want %d", tag, code, body, want)
+		}
+	}
+}
