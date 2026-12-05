@@ -24,6 +24,7 @@ type Gear struct {
 	zones    func() (zones, error)
 	texts    *ops.CalendarTexts
 	holidays map[string]func() (holidays, error)
+	markets  map[string]func() (markets, error)
 }
 
 // zones and holidays carry datapack.ErrMissing when their package is not installed: an operation that needs it
@@ -38,6 +39,11 @@ type holidays struct {
 	missing error
 }
 
+type markets struct {
+	m       *ops.Markets
+	missing error
+}
+
 var _ gen.Handler = (*Gear)(nil)
 
 func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
@@ -49,14 +55,17 @@ func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
 }
 
 // New opens the Gear on a data directory; its load units (launchpad docs/platform/performance.md section 2) are the
-// data packages, the time zones and each country's holidays read from them, and the tables of ops.Units.
+// data packages, the time zones, each country's holidays and markets read from them, and the tables of ops.Units.
 func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	units := gearkit.NewUnits(c)
 	data, err := units.Data(dataDir, Manifest)
 	if err != nil {
 		return nil, nil, err
 	}
-	g := &Gear{data: data, texts: ops.NewCalendarTexts(data.Get), holidays: map[string]func() (holidays, error){}}
+	g := &Gear{
+		data: data, texts: ops.NewCalendarTexts(data.Get),
+		holidays: map[string]func() (holidays, error){}, markets: map[string]func() (markets, error){},
+	}
 	g.zones = gearkit.Unit(units, "tzdb", func() (zones, error) {
 		p, err := data.Get("tzdb")
 		if errors.Is(err, datapack.ErrMissing) {
@@ -72,6 +81,20 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 		return nil, nil, err
 	}
 	for _, d := range m.Data {
+		if cc, ok := strings.CutPrefix(d.Name, datapack.CountryPackage("trading", "")); ok {
+			g.markets[cc] = gearkit.Unit(units, d.Name, func() (markets, error) {
+				p, err := data.Get(d.Name)
+				if errors.Is(err, datapack.ErrMissing) {
+					return markets{missing: err}, nil
+				}
+				if err != nil {
+					return markets{}, err
+				}
+				m, err := ops.NewMarkets(cc, p)
+				return markets{m: m}, err
+			})
+			continue
+		}
 		cc, ok := strings.CutPrefix(d.Name, datapack.CountryPackage("holidays", ""))
 		if !ok {
 			continue
@@ -115,20 +138,24 @@ func (g *Gear) timeZones() (*ops.TimeZones, error) {
 	return z.z, nil
 }
 
-// workingDays reads the holidays of the country a request names (contract/openapi.yaml 0.11.0 WorkingDays.country).
+// workingDays reads the holidays of the country a request names, or the closed days of its market
+// (contract/openapi.yaml 0.12.0 WorkingDays.country and market).
 func (g *Gear) workingDays(o gen.OptWorkingDays) (ops.WorkingDays, error) {
-	if !o.Set || !o.Value.Country.Set {
-		if o.Set && o.Value.Subdivision.Set {
-			return ops.WorkingDays{}, invalid(errors.New("working_days.subdivision without working_days.country"))
-		}
+	w := o.Value
+	switch {
+	case !o.Set || !w.Country.Set && !w.Subdivision.Set && !w.Market.Set:
 		return ops.NewWorkingDays(o, nil), nil
+	case !w.Country.Set:
+		return ops.WorkingDays{}, invalid(errors.New("working_days.subdivision or market without working_days.country"))
+	case w.Market.Set:
+		return g.marketDays(o)
 	}
-	cc := o.Value.Country.Value
+	cc := w.Country.Value
 	load, ok := g.holidays[cc]
 	if !ok {
 		return ops.WorkingDays{}, invalid(fmt.Errorf("no holidays package for country %q", cc))
 	}
-	if sub := o.Value.Subdivision; sub.Set && !validSubdivision(cc, sub.Value) {
+	if sub := w.Subdivision; sub.Set && !validSubdivision(cc, sub.Value) {
 		return ops.WorkingDays{}, invalid(fmt.Errorf("%q is not an ISO 3166-2 code of %s", sub.Value, cc))
 	}
 	h, err := load()
@@ -138,7 +165,30 @@ func (g *Gear) workingDays(o gen.OptWorkingDays) (ops.WorkingDays, error) {
 	if h.missing != nil {
 		return ops.WorkingDays{}, h.missing
 	}
-	return ops.NewWorkingDays(o, h.h), nil
+	return ops.NewWorkingDays(o, h.h.DaysOff(w.Subdivision.Value)), nil
+}
+
+func (g *Gear) marketDays(o gen.OptWorkingDays) (ops.WorkingDays, error) {
+	cc, mic := o.Value.Country.Value, o.Value.Market.Value
+	if o.Value.Subdivision.Set {
+		return ops.WorkingDays{}, invalid(errors.New("working_days.market with working_days.subdivision"))
+	}
+	load, ok := g.markets[cc]
+	if !ok {
+		return ops.WorkingDays{}, invalid(fmt.Errorf("no trading package for country %q", cc))
+	}
+	m, err := load()
+	if err != nil {
+		return ops.WorkingDays{}, err
+	}
+	if m.missing != nil {
+		return ops.WorkingDays{}, m.missing
+	}
+	d := m.m.Market(mic)
+	if d == nil {
+		return ops.WorkingDays{}, invalid(fmt.Errorf("trading-country-%s has no market %q", cc, mic))
+	}
+	return ops.NewWorkingDays(o, d), nil
 }
 
 // validSubdivision checks the form of an ISO 3166-2 code: the country, a hyphen and 1 to 3 letters or digits.

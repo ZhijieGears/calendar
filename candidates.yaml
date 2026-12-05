@@ -363,7 +363,7 @@ functions:
   各国与地区的公共假日、调休与工作日计算:
     - part: 公共假日
       status: 进行中
-      note: 数据包 holidays，按国家拆（holidays-country-<CC>），每行是一天：国家、一级行政区（ISO 3166-2，全国的为空）、名称、类型（holiday 放假日或 workday 调休上班日）；包覆盖从第一行到最后一行的整年，工作日的运算跨出这些年份时报 range。比的是数据来源，不是实现：每个国家取最权威的来源，同一套代码从来源表构建。中国从国务院（办公厅）每年的放假通知转录（data/holidays_cn.go，每条注明通知的文号，存档的通知核对文号），2001–2027 年；2000 年的放假通知网上没有公布（中国政府网与国务院公报都查不到），所以从 2001 年起；2003 年因非典调整“五一”的通知网上没有，照〔2002〕27号。别的国家照维护者定的用 vacanza/holidays 在构建时展开成表（钉住版本，Python 用 -I 运行），年份 2000 年到官方公布的最后一年、只有规则的国家到当年 + 2；还没有做（见 README）
+      note: 数据包 holidays，按国家拆（holidays-country-<CC>），每行是一天：国家、一级行政区（ISO 3166-2，全国的为空）、名称、类型（holiday 放假日或 workday 调休上班日）；包覆盖它的行落在的整年，两头没有这类日子的年份由一行 covered（跨整年、名称为空）补上（乌克兰 2022 年起战时状态不放假，布韦岛、赫德岛和麦克唐纳群岛、英属印度洋领地没有假日），工作日的运算跨出这些年份时报 range；周末仍用请求给的（周末不是周六周日的国家要自己给）。比的是数据来源，不是实现：每个国家取最权威的来源，同一套代码从来源表构建。中国从国务院（办公厅）每年的放假通知转录（data/holidays_cn.go，每条注明通知的文号，存档的通知核对文号），2001–2027 年；2000 年的放假通知网上没有公布（中国政府网与国务院公报都查不到），所以从 2001 年起；2003 年因非典调整“五一”的通知网上没有，照〔2002〕27号。别的 250 个国家与地区照维护者定的用 vacanza/holidays 0.110 在构建时展开成表（data/vacanza/expand.py：钉住的 wheel 存档在 sources，python3 -I 在空目录里运行，语言用各国的 default_language），年份从 2000 年（或它的 start_year，或它对之前的年份发警告不全时的下一年，如印度 2001、斯里兰卡 2003）到取得来源那年 + 2（2028；它的 end_year 更早时到 end_year，斯里兰卡 2027）；它的周末调休上班日记为 workday。一级行政区只收 ISO 3166-2 的代码（1–3 位字母数字），行只记与全国不同的日子；它另给的非 ISO 的区域（城市、学区与语言区，共 23 个：AU NSW Western、Brisbane，BE Flemish、French、German，BR São Paulo Capital，CH Stadt Zurich，DE Augsburg，ES Barcelona，FR Zone A–C，IT Andria 等 7 个城市，NL Midden、Noord、Zuid，NZ South Canterbury）不收
       refs: [{title: 国务院办公厅关于2027年部分节假日安排的通知（国办发明电〔2026〕10号）, url: https://www.gov.cn/zhengce/content/202611/content_7085101.htm}, {title: 全国年节及纪念日放假办法（国务院令第270号，1999）, url: https://www.gov.cn/gongbao/content/2000/content_60010.htm}, {title: ISO 3166-2, url: https://www.iso.org/iso-3166-country-codes.html}]
       search:
         standard: none
@@ -373,10 +373,10 @@ functions:
         new: [vsme/chinese-days]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, GitHub, gov.cn]
       rewrite: {condition: flawed, why: 中国的调休每年由通知决定，没有规则可算；现成的整理都从这些通知转来，有的从 2004 或 2007 年才开始，有的跟进滞后（2026-12-05 vacanza/holidays 的中国还只到 2026 年），所以直接转录通知原文，每条可以对回文号}
-      data_sources: [{for: CN, title: 国务院办公厅每年的部分节假日安排通知（2007–2027 年，中国政府网的国务院公报）, url: https://www.gov.cn/zhengce/content/202611/content_7085101.htm}, {for: CN, title: 2001–2006 年的通知（维基文库存的国务院公报原文）, url: https://zh.wikisource.org/}, {for: CN, title: 全国年节及纪念日放假办法（国务院令第270号）, url: https://www.gov.cn/gongbao/content/2000/content_60010.htm}]
+      data_sources: [{for: 除 CN 外的 250 个国家与地区, title: vacanza/holidays 0.110（MIT，wheel 与它要的 python-dateutil 4.0.0 存档在 data/holidays/sources）, url: https://pypi.org/project/holidays/0.110/}, {for: CN, title: 国务院办公厅每年的部分节假日安排通知（2007–2027 年，中国政府网的国务院公报）, url: https://www.gov.cn/zhengce/content/202611/content_7085101.htm}, {for: CN, title: 2001–2006 年的通知（维基文库存的国务院公报原文）, url: https://zh.wikisource.org/}, {for: CN, title: 全国年节及纪念日放假办法（国务院令第270号）, url: https://www.gov.cn/gongbao/content/2000/content_60010.htm}]
       candidates:
         - {own: true, lang: go, cases: 10/10, chosen: true, note: 从转录的通知表构建 holidays-country-CN（2001–2027 年），用例是 add-to-date 与 count-between 里带 country 的 10 个}
-        - {name: vacanza/holidays, project: https://github.com/vacanza/holidays, version: "0.110", lang: python, license: MIT, roles: [reference], fit: {extras: 250 个国家与地区、41 个金融市场, coverage: 250 个国家与地区，中国含调休上班日与一级行政区, released: "2026-12-01", commits: 918, license_use: project, deploy: Python 包，只在数据构建时运行（钉住版本，-I），运行时是 Go 读数据包, vulns: none}, note: 中国的表与它的 special_public_holidays 静态核对：全部一致，只有 2020-02-01 它仍记为上班日，延长春节假期的通知（国办发明电〔2020〕1号）已改为放假, why: 中国按维护者定的直接用通知原文，它只做核对；别的国家选它，还没有做}
+        - {name: vacanza/holidays, project: https://github.com/vacanza/holidays, version: "0.110", lang: python, license: MIT, roles: [reference], fit: {extras: 250 个国家与地区、41 个金融市场, coverage: 250 个国家与地区，中国含调休上班日与一级行政区, released: "2026-12-01", commits: 918, license_use: project, deploy: Python 包，只在数据构建时运行（钉住版本，-I），运行时是 Go 读数据包, vulns: none}, note: 中国的表与它的 special_public_holidays 静态核对：全部一致，只有 2020-02-01 它仍记为上班日，延长春节假期的通知（国办发明电〔2020〕1号）已改为放假, chosen: true, why: 中国按维护者定的直接用通知原文，它只做核对；别的 250 个国家与地区用它的规则在构建时展开成表}
         - {name: nager/Nager.Date, project: https://github.com/nager/Nager.Date, version: 2.45.9, lang: csharp, license: MIT, fit: {extras: 长周末, coverage: 100 多个国家, released: "2026-11-30", commits: 281, license_use: none, deploy: .NET 库或 HTTP 服务, vulns: none}, why: 许可不合：代码是 MIT，但离线数据与包要赞助者的许可证密钥，条款不许拿它的数据另做假日服务}
         - {name: NateScarlet/holiday-cn, project: https://github.com/NateScarlet/holiday-cn, version: 2026.11.05, lang: python, license: MIT, fit: {extras: none, coverage: 只有中国, released: "2026-11-05", commits: 44, license_use: project, deploy: 每年一个 JSON 文件, vulns: none}, why: 自动抓取国务院公告的 JSON，从 2007 年才开始，不注明每天出自哪份通知}
         - {name: LKI/chinese-calendar, project: https://github.com/LKI/chinese-calendar, version: 1.12.1, lang: python, license: MIT, fit: {extras: 节气, coverage: 只有中国, released: "2026-11-05", commits: 16, license_use: project, deploy: Python 包, vulns: none}, why: 手工整理的中国假日，从 2004 年才开始，不注明出处}
@@ -576,7 +576,7 @@ functions:
         - {name: Go 标准库 time.AddDate, project: https://pkg.go.dev/time, version: go1.27.4, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2026-11-10", commits: 19, license_use: project, deploy: Go 标准库，随编译器, vulns: none}, cases: 2/8, ns: [212, 204], cpu: [224, 216], alloc: [16, 16], mem: [0, 0], why: 溢出到下个月（1 月 31 日加一个月是 3 月 3 日），与民法典和西班牙民法典的算法不同}
     - part: 工作日
       status: 进行中
-      note: 周末、假日与调休上班日由调用方传入，或给 country（与可选的 subdivision）从数据包 holidays 读，两者合在一起（同一天既是假日又是上班日时算假日）；N 个工作日后不算当天；与逐日数的参照在随机的日历上做差分测试。比较只用调用方给日历的用例（rickar/cal 没有中国）
+      note: 周末、假日与调休上班日由调用方传入，或给 country（与可选的 subdivision）从数据包 holidays 读、给 country 与 market 从数据包 trading 读（见交易日），两者合在一起（同一天既是假日又是上班日时算假日）；N 个工作日后不算当天；与逐日数的参照在随机的日历上做差分测试。比较只用调用方给日历的用例（rickar/cal 没有中国）
       refs: [{title: 国务院办公厅关于2025年部分节假日安排的通知（国办发明电〔2024〕12号，用例的输入）, url: https://www.gov.cn/zhengce/content/202411/content_6986382.htm}]
       strong: 用例全过（13/13 由调用方给日历的；按国家的 10 个读数据包，没有可比的库）；每个值约 300 ns、分配 16 B，与 N 无关，全过的 rickar/cal 慢约 35 倍，对项目没有实际差别
       rewrite: {condition: cheap, why: 按周整段计数加二分查找，代码很少；rickar/cal 逐日判断，耗时随 N 增长，也没有中国的调休}
@@ -588,14 +588,14 @@ functions:
       status: 进行中
       note: DTSTART、RRULE、RDATE、EXDATE；带时区的按当地时间展开，不存在的时刻往后挪、出现两次的取第一次，DTSTART 总是第一次并计入 COUNT；时区来自数据包 tzdb
       refs: [{title: RFC 5545 第 3.3.10、3.8.5 节, url: https://www.rfc-editor.org/rfc/rfc5545}, {title: python-dateutil 4.0.0（算用例结果的参照）, url: https://pypi.org/project/python-dateutil/}]
-      strong: 用例全过（52/52）；每组规则约 14 µs、分配约 12.5 KB，rrule-go 直接用 47/52、stephens2424/rrule 36/52，对项目没有实际差别
-      rewrite: {condition: flawed, why: 直接用 rrule-go 读不了 VALUE=DATE、出现两次的时刻取第二次、DTSTART 不在规则上时不算，所以只用它的展开，其余自己写}
+      strong: 用例全过（55/55）；rrule-go 直接用 47/55、stephens2424/rrule 36/55；读数是换成自己的展开之前的，待测
+      rewrite: {condition: flawed, why: Go 的候选都有错：rrule-go 直接用读不了 VALUE=DATE、出现两次的时刻取第二次、DTSTART 不在规则上时不算，规则上也与 RFC 5545 不同——BYDAY 混用带序号与不带序号的当作同时满足、负的 BYWEEKNO 不算下一年的第 1 周、BYWEEKNO=53 用错了年份的长度、WEEKLY 加 BYSETPOS 的第一周从 DTSTART 算、重复的值在 COUNT 里各算一次、YEARLY 加 BYMONTH 的第 6 个以上的星期几越界、到不了的 BYHOUR 与短于一天的 BYSETPOS 死循环、只展开到 DTSTART 后约 290 年，初始化还分配约 50 KB；stephens2424/rrule 错 19 个、WEEKLY 加 BYSETPOS 死循环。所以照 RFC 5545 第 3.3.10 节自己写（ops/rrule.go），python-dateutil 当参照：用例全过，与 rrule-go 的旧路径在两者读法相同的 3000 条随机规则上差分测试（bench/compare/recurrence_diff_test.go），读法不同的上面几处按 RFC}
       candidates:
-        - {own: true, lang: go, cases: 52/52, ns: [13852, 14070], cpu: [21315, 21481], alloc: [12531, 12531], mem: [347192, 344872], chosen: true, uses: [teambition/rrule-go v1.8.2], note: 自己读内容行与时间，在当地时间里用 rrule-go 展开，再按 RFC 5545 补上它不做的}
-        - {name: teambition/rrule-go, project: https://github.com/teambition/rrule-go, version: v1.8.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2023-01-13", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖；初始化时分配 50496 B, vulns: none}, cases: 47/52, ns: [21242, 20971], cpu: [32024, 32154], alloc: [18759, 18759], mem: [50160, 50064], why: 直接用时读不了 VALUE=DATE，出现两次的当地时刻取第二次，DTSTART 不在规则上时不算；所以只用它的展开}
-        - {name: stephens2424/rrule, project: https://github.com/stephens2424/rrule, version: v1.2.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2019-06-11", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 teambition/rrule-go, vulns: none}, cases: 36/52, ns: [21676, 21291], cpu: [34519, 34537], alloc: [22529, 22521], mem: [35336, 34760], why: RFC 5545 的例子里 BYMONTHDAY 取负数、BYSETPOS、BYDAY 与 BYMONTHDAY 同用等 16 个算错}
+        - {own: true, lang: go, cases: 55/55, ns: [13852, 14070], cpu: [21315, 21481], alloc: [12531, 12531], mem: [347192, 344872], chosen: true, note: 自己读内容行与时间，在当地时间里按 RFC 5545 第 3.3.10 节展开（ops/rrule.go），没有依赖}
+        - {name: teambition/rrule-go, project: https://github.com/teambition/rrule-go, version: v1.8.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2023-01-13", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖；初始化时分配 50496 B, vulns: none}, cases: 47/55, ns: [21242, 20971], cpu: [32024, 32154], alloc: [18759, 18759], mem: [50160, 50064], why: 直接用时读不了 VALUE=DATE，出现两次的当地时刻取第二次，DTSTART 不在规则上时不算；规则上与 RFC 5545 不同的几处与死循环见 rewrite，所以不用}
+        - {name: stephens2424/rrule, project: https://github.com/stephens2424/rrule, version: v1.2.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: "2019-06-11", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 teambition/rrule-go, vulns: none}, cases: 36/55, ns: [21676, 21291], cpu: [34519, 34537], alloc: [22529, 22521], mem: [35336, 34760], why: RFC 5545 的例子里 BYMONTHDAY 取负数、BYSETPOS、BYDAY 与 BYMONTHDAY 同用等 19 个算错，WEEKLY 加 BYSETPOS 死循环（比较里不运行，记为错）}
         - {name: rust-rrule, project: https://github.com/fmeringdal/rust-rrule, version: 0.14.0, lang: rust, license: Apache-2.0 OR MIT, fit: {extras: none, released: "2025-04-20", commits: 0, license_use: project, deploy: Rust 库：经 cgo 进程内或编成 WASM, vulns: none}, why: 交付要经 cgo 或 WASM；这一部分已足够强（Go 里的实现用例全过、每组约 14 µs），不再找新候选，没有测}
-        - {name: python-dateutil, project: https://github.com/dateutil/dateutil, version: 4.0.0, lang: python, license: BSD-3-Clause, roles: [reference], fit: {extras: none, released: "2026-11-01", commits: 129, license_use: project, deploy: Python 包，要 Python 运行时，经子进程或服务, vulns: none}, why: 算用例结果的参照；要 Python 运行时，Go 里的实现已用例全过}
+        - {name: python-dateutil, project: https://github.com/dateutil/dateutil, version: 4.0.0, lang: python, license: BSD-3-Clause, roles: [reference], fit: {extras: none, released: "2026-11-01", commits: 129, license_use: project, deploy: Python 包，要 Python 运行时，经子进程或服务, vulns: none}, why: 算用例结果的参照（自己的展开读法不同于 RFC 5545 的几处见 rewrite，那里按 RFC）；要 Python 运行时，Go 里的实现已用例全过}
     - part: 班次日历
       status: 进行中
       note: 一个循环的班次代码按锚定日排到每一天；几个班组是锚定日不同的几个值。这是取模的算术，没有库值得比
@@ -605,11 +605,12 @@ functions:
         - {own: true, lang: go, cases: 4/4, ns: [243, 248], cpu: [338, 341], alloc: [124, 124], mem: [320264, 322560], chosen: true}
   交易日与结算日:
     - part: 交易日
-      status: 未开始
-      note: 维护者已定：做成数据包，每个交易所一个（trading-<ISO 10383 MIC>：休市日与半日市，不要交易时段），来源用 vacanza/holidays financial（MIT），交易所的休市公告用来核对；契约加交易日的运算或给工作日加 market。交易日不等于工作日：中国的交易所调休上班的周末也休市。还没有做：构建要运行 vacanza/holidays 的 Python，这次复查里运行被拒；gearkit v0.4.2 的数据包只按国家（country-）、语言（lang-）与 common 拆，没有按交易所拆的单位（见 README）
+      status: 进行中
+      note: 维护者已定：不另加拆分单位，按国家拆（trading-country-<CC>，一国一个包，行按交易所的 ISO 10383 MIC 分，如 trading-country-CN 有 XSHG 与 XSHE），每行是一天：market、名称、类型（closed 休市或 half_day 半日市），不要交易时段；国家取 ISO 10383 给这个 MIC 的国家。契约给工作日加 market（0.12.0）：要 country、不能同时给 subdivision，休市日代替国家的假日，半日市算交易日，周末仍用请求给的（海湾的交易所要自己给）；交易日不等于工作日：中国的交易所调休上班的周末也休市。每个市场覆盖它的行落在的整年（同公共假日的 covered），年份从 2000 年（或来源的 start_year、它对之前的年份发警告不全时的下一年）到取得来源那年 + 2。40 个国家：AE AR AT AU BE BR CA CH CN CO CZ DE ES FR GB GR HK HR HU ID IE IN IT JP KR MX NL NO NZ PK PL PT QA SA SE SG TR TW US ZA。来源给的 XECB（ISO 10383 里是欧洲央行汇率，来源拿它记 TARGET2 的关闭日）、ENX（Euronext 集团，它的 XAMS、XATH、XBRU、XDUB、XLIS、XMIL、XOSL、XPAR 分开收）、XFED（美联储的银行日）、XSIF（SIFMA 的债市）不是交易所的 MIC，不收；来源出现别的不在 ISO 10383 里的代码时构建失败。半日市在包里，还没有运算用到它；交易所的休市公告还没有拿来核对
       refs: [{title: ISO 10383 MIC（市场识别码）, url: https://www.iso20022.org/market-identifier-codes}]
+      data_sources: [{for: 40 个国家的交易所的休市日与半日市, title: vacanza/holidays 0.110 financial（MIT，wheel 存档在 data/trading/sources）, url: https://pypi.org/project/holidays/0.110/}, {for: MIC 所在的国家, title: ISO 10383 MIC 表（CSV，存档在 data/trading/sources）, url: https://www.iso20022.org/sites/default/files/ISO10383_MIC/ISO10383_MIC.csv}]
       candidates:
-        - {name: vacanza/holidays financial, project: https://github.com/vacanza/holidays, version: "0.110", lang: python, license: MIT, note: 与公共假日同一个来源，只给休市日}
+        - {name: vacanza/holidays financial, project: https://github.com/vacanza/holidays, version: "0.110", lang: python, license: MIT, chosen: true, note: 与公共假日同一个来源，只给休市日与半日市；在构建时展开成表}
         - {name: gerrymanoim/exchange_calendars, project: https://github.com/gerrymanoim/exchange_calendars, version: 4.13.4, lang: python, license: Apache-2.0, note: 休市日之外还有开收盘时间、午休与提前收市，按交易所的规则与临时休市写成代码}
   相对时间表达解析：“下周三”“月底前”:
     - part: 相对时间

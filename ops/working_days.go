@@ -12,8 +12,8 @@ type WorkingDays struct {
 	weekend [7]bool
 	perWeek int
 	off, on []int
-	// covered is the span a country's holidays package covers; a business-day count outside it reports range
-	// (contract/openapi.yaml 0.11.0, problem range).
+	// covered is the span the data package covers; a business-day count outside it reports range
+	// (contract/openapi.yaml 0.12.0, problem range).
 	covered     bool
 	first, last int
 }
@@ -30,9 +30,9 @@ func weekday(day int) int { return mod(day+4, 7) }
 func dayOf(t time.Time) int { return daysFromCivil(t.Year(), int(t.Month()), t.Day()) }
 
 // NewWorkingDays takes the weekend, holidays and working days of a request, and the days off and make-up working
-// days of the country's holidays package when the request names one (h, nil otherwise). A day that is both a
-// holiday and a working day is a holiday (contract/openapi.yaml 0.11.0 WorkingDays).
-func NewWorkingDays(o gen.OptWorkingDays, h *Holidays) WorkingDays {
+// days of the data package it names (d: the country's holidays, or the market's closed days; nil without either).
+// A day that is both a holiday and a working day is a holiday (contract/openapi.yaml 0.12.0 WorkingDays).
+func NewWorkingDays(o gen.OptWorkingDays, d *DaysOff) WorkingDays {
 	var w WorkingDays
 	weekend := []gen.Weekday{gen.WeekdaySaturday, gen.WeekdaySunday}
 	if o.Set && o.Value.Weekend != nil {
@@ -47,9 +47,9 @@ func NewWorkingDays(o gen.OptWorkingDays, h *Holidays) WorkingDays {
 		}
 	}
 	var holidays, working []int
-	if h != nil {
-		holidays, working = h.days(o.Value.Subdivision.Value)
-		w.covered, w.first, w.last = true, h.first, h.last
+	if d != nil {
+		holidays, working = slices.Clone(d.off), slices.Clone(d.on)
+		w.covered, w.first, w.last = true, d.first, d.last
 	}
 	for _, t := range o.Value.Holidays {
 		holidays = append(holidays, dayOf(t))
@@ -74,8 +74,8 @@ func NewWorkingDays(o gen.OptWorkingDays, h *Holidays) WorkingDays {
 	return w
 }
 
-// Covers reports whether a business-day count from a to b (in either order) stays in the years the country's
-// holidays package covers; without a country every day is covered (contract/openapi.yaml 0.11.0, problem range).
+// Covers reports whether a business-day count from a to b (in either order) stays in the years the data package
+// covers; without one every day is covered (contract/openapi.yaml 0.12.0, problem range).
 func (w WorkingDays) Covers(a, b int) bool {
 	return !w.covered || min(a, b) >= w.first && max(a, b) <= w.last
 }

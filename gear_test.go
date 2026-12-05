@@ -28,6 +28,7 @@ var dataDir string
 var packageSources = map[string]string{
 	"calendar-text": filepath.Join("data", "calendar-text", "sources"),
 	"holidays":      filepath.Join("data", "holidays", "sources"),
+	"trading":       filepath.Join("data", "trading", "sources"),
 }
 
 func TestMain(m *testing.M) {
@@ -374,6 +375,77 @@ func TestCalendarTextLanguageNotInstalled(t *testing.T) {
 		code, _, body := post(t, s.URL+"/calendar-text/format", map[string]any{"calendar": "hebrew", "locale": tag, "style": "long", "values": []string{"2026-12-05"}})
 		if code != want {
 			t.Errorf("%s: %d %s, want %d", tag, code, body, want)
+		}
+	}
+}
+
+// A market's closed days take the place of the country's holidays (contract/openapi.yaml 0.12.0
+// WorkingDays.market): the make-up working day 2026-02-14 of the notice is no trading day.
+func TestMarketTradingDays(t *testing.T) {
+	for _, mode := range loadModes {
+		s := serverWith(t, dataDir, mode.c)
+		add := func(s *httptest.Server, start string, n int, w map[string]any) (int, string) {
+			code, _, body := post(t, s.URL+"/dates/add", map[string]any{"unit": "business_day", "amount": n, "values": []string{start}, "working_days": w})
+			var r struct {
+				Results []struct {
+					Date     string
+					Problems []string
+				}
+			}
+			if code != 200 {
+				return code, string(body)
+			}
+			if err := json.Unmarshal(body, &r); err != nil || len(r.Results) != 1 {
+				t.Fatalf("%s: %s", mode.name, body)
+			}
+			return code, r.Results[0].Date + strings.Join(r.Results[0].Problems, ",")
+		}
+		// XSHG closes on the weekdays the State Council notice (国办发明电〔2025〕7号) gives off for the 2026 Spring
+		// Festival and on no make-up day; XMAD trades until 14:00 on 2026-12-24; trading-country-CN runs to 2028.
+		for _, c := range []struct {
+			start string
+			n     int
+			w     map[string]any
+			want  string
+		}{
+			{"2026-02-13", 1, map[string]any{"country": "CN", "market": "XSHG"}, "2026-02-24"},
+			{"2026-02-13", 1, map[string]any{"country": "CN", "market": "XSHE"}, "2026-02-24"},
+			{"2026-02-13", 1, map[string]any{"country": "CN", "market": "XSHG", "holidays": []string{"2026-02-24"}}, "2026-02-25"},
+			{"2026-12-23", 1, map[string]any{"country": "ES", "market": "XMAD"}, "2026-12-24"},
+			{"2028-12-29", 1, map[string]any{"country": "CN", "market": "XSHG"}, "range"},
+		} {
+			if code, got := add(s, c.start, c.n, c.w); code != 200 || got != c.want {
+				t.Errorf("%s: %s + %d %v: %d %s, want %s", mode.name, c.start, c.n, c.w, code, got, c.want)
+			}
+		}
+		for _, w := range []map[string]any{
+			{"market": "XSHG"},
+			{"country": "CN", "market": "XSHG", "subdivision": "CN-BJ"},
+			{"country": "CN", "market": "XNYS"},
+			{"country": "FI", "market": "XHEL"},
+		} {
+			if code, body := add(s, "2026-02-13", 1, w); code != 400 || !strings.Contains(body, gearkit.CodeInvalidRequest) {
+				t.Errorf("%s: %v: %d %s, want 400", mode.name, w, code, body)
+			}
+		}
+		if code, body := add(serverWith(t, t.TempDir(), mode.c), "2026-02-13", 1, map[string]any{"country": "CN", "market": "XSHG"}); code != 503 || !strings.Contains(body, gearkit.CodeDataMissing) {
+			t.Errorf("%s: not installed: %d %s", mode.name, code, body)
+		}
+	}
+}
+
+// A package covers the years of its covered row where no day off reaches them (data.HolidayColumns): in
+// vacanza/holidays 0.110 Ukraine has no days off under martial law from 2022, Bouvet Island none, and both still
+// answer for 2026.
+func TestCoveredYears(t *testing.T) {
+	s := testServer(t)
+	for cc, want := range map[string]string{"UA": "2026-01-01", "BV": "2026-01-01"} {
+		code, _, body := post(t, s.URL+"/dates/add", map[string]any{
+			"unit": "business_day", "amount": 0, "values": []string{"2026-01-01"}, "working_days": map[string]any{"country": cc},
+		})
+		var r struct{ Results []struct{ Date string } }
+		if err := json.Unmarshal(body, &r); code != 200 || err != nil || len(r.Results) != 1 || r.Results[0].Date != want {
+			t.Errorf("%s: %d %s, want %s", cc, code, body, want)
 		}
 	}
 }

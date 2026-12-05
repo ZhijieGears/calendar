@@ -184,5 +184,17 @@
   "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
   "retrieved": "2026-12-05",
   "sha256": "ab3c398d86bb5215ee49bb03b5f0d8bc14810d54b752e8a806608388564ec9dc"
+ },
+ {
+  "file": "holidays-0.110-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/b8/14/5e5b204e3533d891cf753bcfa220323e336454cad5d2bf8cfe511ea776ec/holidays-0.110-py3-none-any.whl",
+  "retrieved": "2026-12-05",
+  "sha256": "9ba73c050a080ba9987b493973f6c1e8cd549963734638078ba47623db4d52fc"
+ },
+ {
+  "file": "python_dateutil-4.0.0-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+  "retrieved": "2026-12-05",
+  "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
  }
 ]

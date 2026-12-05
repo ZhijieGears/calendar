@@ -35,7 +35,7 @@
 
 香港天文台与按天文算法现算的库只在少数几天上不同（2057 年九月初一；1912、1913、1917、1927、1928、1979 年各一个节气），都是朔或交节的时刻在午夜前后；这里一律照香港天文台的表；紫金山天文台（GB/T 33661-2017 的起草单位）的《中国天文年历》每年只载当年，网上找不到这些年份的数据，这几天还没有与它核对。
 
-不用模型、基础服务或别的 Gear。数据包有三张表：下面的时区库 `tzdb`、按语言拆开的日期文本 `calendar-text` 与按国家拆开的假日 `holidays`；装了哪几个包由部署决定，没装的只让用到它的操作报 `data_missing`（503）。表、正则与名字表都不在包初始化时建，而是分成加载单位（`ops/load_units.go`：历法、日期文本、工作日、时区、iCalendar、vCard、三种语言的相对时间，加上每个装了的数据包），默认在启动时加载，gearkit 的 `Config` 设成懒加载时第一次用到才加载；测试在两种方式下都跑。农历、朝鲜历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
+不用模型、基础服务或别的 Gear。数据包有四张表：下面的时区库 `tzdb`、按语言拆开的日期文本 `calendar-text`、按国家拆开的假日 `holidays` 与按国家拆开的交易所休市日 `trading`；装了哪几个包由部署决定，没装的只让用到它的操作报 `data_missing`（503）。表、正则与名字表都不在包初始化时建，而是分成加载单位（`ops/load_units.go`：历法、日期文本、工作日、时区、iCalendar、vCard、三种语言的相对时间，加上每个装了的数据包），默认在启动时加载，gearkit 的 `Config` 设成懒加载时第一次用到才加载；测试在两种方式下都跑。农历、朝鲜历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
 
 ## 账期与周期
 
@@ -43,15 +43,19 @@
 - `addToDate`：加减天、周、月、年或工作日。按月与年从对应日到对应日，到期月没有对应日的取月末（民法典第二百零二条，西班牙民法典第 5 条）；`end_of_month: last_day` 让月末对月末。
 - `countBetween`：两个日期之间的天数、工作日数、整月数与整年数，是 `addToDate` 的反运算。
 
-工作日：周末（默认周六、周日）、假日与调休上班日由调用方在请求里传入；`working_days.country`（ISO 3166-1）再加上那个国家的数据包 `holidays-country-<CC>` 里的放假日与调休上班日，`subdivision`（ISO 3166-2）再加上那个一级行政区自己的。同一天既是假日又在调休上班日里时，按假日。数据包覆盖从第一天到最后一天的整年，工作日的加减与计数跨出这些年份时报 `range`；没有数据包的国家、不属于这个国家的行政区、只给行政区不给国家，都是无效的请求（400）。N 个工作日后不算当天，第 0 个是当天或其后第一个工作日；往前数是对称的。
+工作日：周末（默认周六、周日）、假日与调休上班日由调用方在请求里传入；`working_days.country`（ISO 3166-1）再加上那个国家的数据包 `holidays-country-<CC>` 里的放假日与调休上班日，`subdivision`（ISO 3166-2）再加上那个一级行政区自己的。同一天既是假日又在调休上班日里时，按假日。周末仍用请求给的，周末不是周六、周日的国家（海湾国家等）要自己给。数据包覆盖它的行落在的整年，两头没有放假日的年份由一行 `covered` 补上（乌克兰 2022 年起战时状态不放假，布韦岛等三个无人岛没有假日），工作日的加减与计数跨出这些年份时报 `range`；没有数据包的国家、不属于这个国家的行政区、只给行政区不给国家，都是无效的请求（400）。
+
+交易日：再给 `working_days.market`（交易所的 ISO 10383 MIC，要同时给 `country`、不能给 `subdivision`），工作日就是这个交易所的交易日：数据包 `trading-country-<CC>` 里它的休市日代替国家的假日，半日市算交易日（包里有，还没有运算用到它）。交易日不等于工作日：中国的交易所在调休上班的周末也休市。不在包里的 MIC、没有交易所数据包的国家是无效的请求（400）。N 个工作日后不算当天，第 0 个是当天或其后第一个工作日；往前数是对称的。
 
 假日数据包每个国家取最权威的来源，来源记在 `candidates.yaml` 的 `data_sources`：
 - 中国（`holidays-country-CN`）：国务院（办公厅）每年的放假通知，转录在 [`data/holidays_cn.go`](data/holidays_cn.go)，每条注明文号；构建时核对存档的每份通知里有这个文号。2001 年元旦照《全国年节及纪念日放假办法》（国务院令第270号），2001–2027 年。2000 年的放假通知网上没有公布（中国政府网与国务院公报都查不到），所以从 2001 年开始；2003 年因非典调整“五一”的通知网上也没有，照原来的〔2002〕27号。与 vacanza/holidays 0.110 的中国表核对过，只有 2020-02-01 不同：延长春节假期的通知（国办发明电〔2020〕1号）把它改成了放假，vacanza 仍记为上班日。
-- 别的国家：照定下的做法，用 vacanza/holidays（MIT）在数据构建时展开成表（钉住版本，Python 用 `-I` 运行），2000 年到官方公布的最后一年，只有规则的国家到当年 + 2。还没有做：这次复查里运行它的 Python 被拒了。
+- 别的 250 个国家与地区：vacanza/holidays 0.110（MIT）的规则在数据构建时展开成表：[`data/vacanza/expand.py`](data/vacanza/expand.py) 由 `python3 -I` 在空目录里运行，读存档在 `sources` 里的 wheel（与它要的 python-dateutil 4.0.0），语言用各国的默认语言。年份从 2000 年（或它的起始年，或它对之前的年份发警告、数据不全时的下一年，如印度 2001）到取得来源那年 + 2；一级行政区只收 ISO 3166-2 的代码，它另给的城市、学区与语言区（23 个，记在 `candidates.yaml`）不收。
+
+交易所的数据包（`trading-country-<CC>`，40 个国家）也从 vacanza/holidays 0.110 的金融市场展开，交易所归哪个国家照 ISO 10383 的 MIC 表（CSV 存档在 `data/trading/sources`）；它给的不是交易所的代码（XECB、ENX、XFED、XSIF）不收，理由写在 [`data/trading.go`](data/trading.go)。
 
 ## 重复规则与班次
 
-- `expandRecurrence`：展开一组 iCalendar 的重复规则（RFC 5545 的 `DTSTART`、`RRULE`、`RDATE`、`EXDATE` 内容行）。带 `TZID` 的按当地时间展开：每周一 10:00 跨过夏令时还是 10:00；当天不存在的时刻往后挪一个跳变的长度，出现两次的取第一次（RFC 5545 第 3.3.5 节）。`DTSTART` 总是第一次，也计入 `COUNT`。`from`、`to` 是 `DTSTART` 时区里的当地时间；最多给 `limit` 个，还有更多时 `more` 为真。
+- `expandRecurrence`：展开一组 iCalendar 的重复规则（RFC 5545 的 `DTSTART`、`RRULE`、`RDATE`、`EXDATE` 内容行），照 RFC 5545 第 3.3.10 节自己展开（`ops/rrule.go`）；RFC 不许的组合（`COUNT` 与 `UNTIL` 同给、`BYWEEKNO` 不配 `YEARLY` 等）报 `rule`。带 `TZID` 的按当地时间展开：每周一 10:00 跨过夏令时还是 10:00；当天不存在的时刻往后挪一个跳变的长度，出现两次的取第一次（RFC 5545 第 3.3.5 节）。`DTSTART` 总是第一次，也计入 `COUNT`。`from`、`to` 是 `DTSTART` 时区里的当地时间；最多给 `limit` 个，还有更多时 `more` 为真。
 - `expandShifts`：一个循环的班次代码（`D`、`N`、空串……由调用方定）从锚定日起排到每一天，锚定日以前也按同一个循环倒推。
 
 ## 日期文本
@@ -97,7 +101,6 @@
 常驻内存的基线是 `bench/footprint/baseline`：只带 Go 运行时与生成代码 `gen` 的程序，约 768 KiB（三次 785 648–791 336 B），其中 ogen 生成的服务端带进来的 `dlclark/regexp2` 的表约 137 KiB。这一份用 ogen 的 Gear 都有，这个 Gear 改不了，所以目标只管基线以外的部分。给 384 KiB 的理由是：launchpad 在一个进程里装几十个 Gear，每个几百 KiB 加起来在 10 MB 上下，与一个服务进程相比可以忽略；而这个 Gear 有几项必需的常驻开销。按 `bench/heapprof` 的剖析，各种语言都用到时，开销是：
 - 三种语言的相对时间文法编译出的正则，约 190 KiB；每种语言第一次用到时才编译，只用一种语言时约 40–100 KiB；
 - 历法的表与其他包级数据，约 42 KiB；
-- `teambition/rrule-go`，约 25 KiB；
 - 西班牙语去重音用的 `x/text` 的表，约 18 KiB；
 - iCalendar 与 vCard 的转义表和 JSON 的类型缓存，约 35 KiB。
 
@@ -132,7 +135,7 @@
 - 自然周期：用自己的代码，与财务期共用；`jinzhu/now` 也全对，两轮的耗时（0.47–0.68 对 0.35–0.51 µs）差别在波动以内，算相当，但它不给标签、周号要用标准库另算，每个值多分配约 45 B。财务期没有库。
 - 按月与年加减：用自己的代码；标准库的 `time.AddDate` 会溢出到下个月，`dromara/carbon` 不能月末对月末。
 - 工作日：用自己的代码，约 0.29 µs；`rickar/cal` 也全对，逐日判断，约 10 µs，慢约 35 倍。
-- 重复规则展开：用 `teambition/rrule-go` 展开，内容行、时间与时区自己读，再补上它与 RFC 5545 不同的三处（`VALUE=DATE`、出现两次的时刻、`DTSTART` 计入 `COUNT`）。约 14 µs，直接调它约 21 µs：它每次解析 `TZID` 都用 `time.LoadLocation` 从磁盘读一遍时区，这里的时区从数据包读一次后缓存。`stephens2424/rrule` 在 52 个用例上错 16 个。
+- 重复规则展开：自己写（`ops/rrule.go`），python-dateutil 当参照。Go 的候选都有错：`teambition/rrule-go` 直接用在 55 个用例上错 8 个（`VALUE=DATE`、出现两次的时刻、`DTSTART` 不计入 `COUNT`），规则的读法也有几处与 RFC 5545 不同、有几种规则死循环，初始化还分配约 50 KB（详见 `candidates.yaml`）；`stephens2424/rrule` 错 19 个，WEEKLY 加 BYSETPOS 死循环。与 rrule-go 的旧路径在两者读法相同的 3000 条随机规则上做差分测试（`bench/compare/recurrence_diff_test.go`）。换成自己的展开以后还没有量；之前用 rrule-go 展开时约 14 µs，直接调它约 21 µs。
 - iCalendar 与 vCard：自己写；没有做 jCal、jCard 的 Go 库，读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子。这几个库只读进自己的模型再写回，量到的仍比自己的快：iCalendar 上 `emersion/go-ical` 快 2.6–3.1 倍、`arran4/golang-ical` 快 1.6–1.9 倍，vCard 上 `emersion/go-vcard` 快 1.7–1.9 倍；自己的还要生成并读回 jCal、jCard。
 - 时区换算：自己判断当地时刻的不存在与重复，约 0.89 µs；直接用标准库 `time` 约 0.58 µs，但在 33 个用例里错 5 个：`time.Date` 在跳变处不保证取哪个时刻（实际不存在的往前挪、出现两次的取第二次），也不报告，时区库又随部署机器而不是数据包。多出的约 0.3 µs 是查跳变前后两天的时区变化，在目标以内。
 - 非公历的日期文本：自己写，写约 0.21 µs、读约 1.84 µs。没有 Go 库能按 CLDR 的各语言区域写或读非公历的日期：`go-playground/locales` 与 `goodsign/monday` 只有公历；`blekksprut.net/gengou` 只会写 ja 的一种格式，176 个用例里过 10 个；`dromara/carbon` 的农历与 `yaa110/go-persian-calendar` 各只有一种语言的固定写法；ICU4C 要 cgo 与约 30 MB 的数据。

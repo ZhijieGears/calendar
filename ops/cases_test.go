@@ -103,12 +103,12 @@ var run = map[string]func(t testing.TB, c map[string]any, _ json.RawMessage) mar
 	},
 	"add-to-date.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		req := decode[gen.AddRequest](t, request(c))
-		r := AddToDate(&req, NewWorkingDays(req.WorkingDays, testHolidays(t, req.WorkingDays)), str(c["value"]))
+		r := AddToDate(&req, NewWorkingDays(req.WorkingDays, testDaysOff(t, req.WorkingDays)), str(c["value"]))
 		return &r
 	},
 	"count-between.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {
 		req := decode[gen.BetweenRequest](t, request(c))
-		r := CountBetween(req.Unit, NewWorkingDays(req.WorkingDays, testHolidays(t, req.WorkingDays)), decode[gen.DateRange](t, c["value"]))
+		r := CountBetween(req.Unit, NewWorkingDays(req.WorkingDays, testDaysOff(t, req.WorkingDays)), decode[gen.DateRange](t, c["value"]))
 		return &r
 	},
 	"expand-recurrence.json": func(t testing.TB, c map[string]any, _ json.RawMessage) marshaler {

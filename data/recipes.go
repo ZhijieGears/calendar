@@ -14,6 +14,7 @@ var Recipes = map[string]build.Recipe{
 	"tzdb":          tzdb,
 	"calendar-text": calendarText,
 	"holidays":      holidays,
+	"trading":       trading,
 }
 
 // Packs builds the packages of a table from its archived sources: the table's package, or one per unit of a

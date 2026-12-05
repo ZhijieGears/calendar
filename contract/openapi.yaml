@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.11.0
+  version: 0.12.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -714,14 +714,28 @@ components:
           maxLength: 2
           description: |
             ISO 3166-1 alpha-2 code: the days off (holidays) and make-up working days (working_days) of the
-            country's holidays-country-<CC> data package are added to the ones above. The package covers whole
-            years (China: 2001 to the year of the latest State Council notice); a business-day count that leaves
-            them reports range. A country without a package is an invalid request; a package that is not installed
-            gives gear.data_missing.
+            country's holidays-country-<CC> data package are added to the ones above; weekend stays the request's
+            (a country whose weekend is not saturday and sunday needs it given). The package covers whole years
+            (China: 2001 to the year of the latest State Council notice; the others: 2000, or the first year the
+            source has whole, to the year the source was retrieved + 2); a business-day count that leaves them
+            reports range. A country without a package is an invalid request; a package that is not installed gives
+            gear.data_missing.
         subdivision:
           type: string
           maxLength: 6
           description: ISO 3166-2 code of a subdivision of country (ES-MD); its own days off and make-up working days are added too
+        market:
+          type: string
+          minLength: 4
+          maxLength: 4
+          description: |
+            ISO 10383 MIC of an exchange in country (XSHG): its closed days, from the country's trading-country-<CC>
+            data package, are the days off in place of the country's holidays, so business days are its trading days
+            (a half day is a trading day; weekend stays the request's, as for country). Needs country and no
+            subdivision; a MIC the package does not hold, or a country without a trading package, is an invalid
+            request; a package that is not installed gives gear.data_missing. Each market covers whole years (2000,
+            or the first year the source has whole, to the year the source was retrieved + 2); a business-day count
+            that leaves them reports range.
     AddRequest:
       type: object
       required: [unit, amount, values]

@@ -70,9 +70,9 @@ var holidayPacks = sync.OnceValues(func() (map[string][]byte, error) {
 	return data.Packs("holidays", filepath.Join("..", "data", "holidays", "sources"))
 })
 
-// testHolidays builds the holidays of the country a request names from the archived sources (data/holidays/sources,
+// testDaysOff builds the holidays of the country a request names from the archived sources (data/holidays/sources,
 // gearkit v0.4.2 build.Recipe).
-func testHolidays(t testing.TB, o gen.OptWorkingDays) *Holidays {
+func testDaysOff(t testing.TB, o gen.OptWorkingDays) *DaysOff {
 	t.Helper()
 	if !o.Set || !o.Value.Country.Set {
 		return nil
@@ -90,5 +90,5 @@ func testHolidays(t testing.TB, o gen.OptWorkingDays) *Holidays {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return h
+	return h.DaysOff(o.Value.Subdivision.Value)
 }

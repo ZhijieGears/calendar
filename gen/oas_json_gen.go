@@ -8643,14 +8643,21 @@ func (s *WorkingDays) encodeFields(e *jx.Encoder) {
 			s.Subdivision.Encode(e)
 		}
 	}
+	{
+		if s.Market.Set {
+			e.FieldStart("market")
+			s.Market.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfWorkingDays = [5]string{
+var jsonFieldsNameOfWorkingDays = [6]string{
 	0: "weekend",
 	1: "holidays",
 	2: "working_days",
 	3: "country",
 	4: "subdivision",
+	5: "market",
 }
 
 // Decode decodes WorkingDays from json.
@@ -8735,6 +8742,16 @@ func (s *WorkingDays) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"subdivision\"")
+			}
+		case "market":
+			if err := func() error {
+				s.Market.Reset()
+				if err := s.Market.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"market\"")
 			}
 		default:
 			return d.Skip()

@@ -3534,14 +3534,24 @@ type WorkingDays struct {
 	// Days that are working days although their weekday is in weekend.
 	WorkingDays []time.Time `json:"working_days"`
 	// ISO 3166-1 alpha-2 code: the days off (holidays) and make-up working days (working_days) of the
-	// country's holidays-country- data package are added to the ones above. The package covers whole years
-	// (China: 2001 to the year of the latest State Council notice); a business-day count that leaves them
+	// country's holidays-country- data package are added to the ones above; weekend stays the request's (a
+	// country whose weekend is not saturday and sunday needs it given). The package covers whole years
+	// (China: 2001 to the year of the latest State Council notice; the others: 2000, or the first year the
+	// source has whole, to the year the source was retrieved + 2); a business-day count that leaves them
 	// reports range. A country without a package is an invalid request; a package that is not installed
 	// gives gear.data_missing.
 	Country OptString `json:"country"`
 	// ISO 3166-2 code of a subdivision of country (ES-MD); its own days off and make-up working days are
 	// added too.
 	Subdivision OptString `json:"subdivision"`
+	// ISO 10383 MIC of an exchange in country (XSHG): its closed days, from the country's trading-country-
+	// data package, are the days off in place of the country's holidays, so business days are its trading
+	// days (a half day is a trading day; weekend stays the request's, as for country). Needs country and
+	// no subdivision; a MIC the package does not hold, or a country without a trading package, is an
+	// invalid request; a package that is not installed gives gear.data_missing. Each market covers whole
+	// years (2000, or the first year the source has whole, to the year the source was retrieved + 2); a
+	// business-day count that leaves them reports range.
+	Market OptString `json:"market"`
 }
 
 // GetWeekend returns the value of Weekend.
@@ -3569,6 +3579,11 @@ func (s *WorkingDays) GetSubdivision() OptString {
 	return s.Subdivision
 }
 
+// GetMarket returns the value of Market.
+func (s *WorkingDays) GetMarket() OptString {
+	return s.Market
+}
+
 // SetWeekend sets the value of Weekend.
 func (s *WorkingDays) SetWeekend(val []Weekday) {
 	s.Weekend = val
@@ -3592,4 +3607,9 @@ func (s *WorkingDays) SetCountry(val OptString) {
 // SetSubdivision sets the value of Subdivision.
 func (s *WorkingDays) SetSubdivision(val OptString) {
 	s.Subdivision = val
+}
+
+// SetMarket sets the value of Market.
+func (s *WorkingDays) SetMarket(val OptString) {
+	s.Market = val
 }
