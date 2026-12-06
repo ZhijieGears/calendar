@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.12.0
+  version: 0.12.2
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
