@@ -68,15 +68,16 @@ type textError string
 func (e textError) Error() string { return string(e) }
 
 // candidates lists the locales to look up for a BCP 47 tag, as UTS #35 part 1 section 4.4 resolves bundles: the
-// tag without extensions as given, then the tag with likely subtags added (the script left out where it is the
-// language's likely one, as CLDR names its locales) and each of its parents (parentLocales, or the tag less its last
-// subtag), down to root (und). zh-TW thus reads zh-Hant, not zh.
+// tag without extensions as given, then the tag with likely subtags added, with and then without the script where it
+// is the language's likely one (CLDR 48.0.0 names zh-Hans-SG but en-GB), and each of its parents (parentLocales, or
+// the tag less its last subtag), down to root (und). zh-TW thus reads zh-Hant, not zh, and zh-SG zh-Hans-SG.
 func candidates(p *datapack.Pack, tag string) []string {
 	parts := strings.Split(strings.ReplaceAll(tag, "_", "-"), "-")
 	var lang, script, region string
 	for i, p := range parts {
 		if i > 0 && len(p) == 1 {
-			// RFC 5646 section 2.2.6: a singleton starts an extension.
+			// RFC 5646 section 2.2.6: a singleton starts an extension. The language subtag has 2 to 8 letters
+			// (ValidLocale, contract/openapi.yaml 0.13.0 TextLocale), so i > 0 and i >= 0 read the same.
 			break
 		}
 		switch {
@@ -112,6 +113,7 @@ func candidates(p *datapack.Pack, tag string) []string {
 	if m == nil {
 		m = likely(lang)
 	}
+	// Every likelySubtags row of CLDR 48.0.0 is language-script-region, so len > 1 and len >= 1 read the same.
 	langScript := ""
 	if l := likely(lang); len(l) > 1 {
 		langScript = l[1]
@@ -120,6 +122,7 @@ func candidates(p *datapack.Pack, tag string) []string {
 		script = m[1]
 	}
 	if script == langScript {
+		out = append(out, join(lang, script, region))
 		script = ""
 	}
 	for l := join(lang, script, region); l != ""; {
@@ -128,6 +131,7 @@ func candidates(p *datapack.Pack, tag string) []string {
 			l = parent
 			continue
 		}
+		// No candidate starts with - (ValidLocale, contract/openapi.yaml 0.13.0 TextLocale), so k is never 0.
 		k := strings.LastIndexByte(l, '-')
 		if k < 0 {
 			break
@@ -158,6 +162,8 @@ func (t *CalendarTexts) lookup(tag string, cal gen.Calendar) (*textCalendar, err
 			break
 		}
 	}
+	// The cache only saves lookups: every calendar has a root row (CLDR 48.0.0), so c is nil only for a row load
+	// rejects, and whether that is kept changes no answer.
 	if c != nil || len(t.cache) < 4096 {
 		t.cache[key] = c
 	}
@@ -203,6 +209,8 @@ func (c *textCalendar) compile(cal gen.Calendar) {
 				list = append(list, nameMatch{k, true, foldText(strings.Replace(leap, "{0}", set[k], 1))})
 			}
 		}
+		// Longest first only decides between two complete readings of one text in one format, which no CLDR 48.0.0
+		// name set gives (the ICU 78.3 texts in tests/cases read back with any order): match backtracks over all names.
 		slices.SortStableFunc(list, func(a, b nameMatch) int { return len(b.text) - len(a.text) })
 		built[id] = list
 		return list
@@ -323,6 +331,8 @@ func (c *textCalendar) format(style int, d textDate) (string, bool) {
 	return string(b), ok
 }
 
+// appendFormat reports false when a number cannot be written: only Hebrew numerals outside 1 to 999999 (numerals.go),
+// which no date of contract/openapi.yaml 0.13.0 (0001 to 9999) gives, so no case tells ok && good from ok || good.
 func (c *textCalendar) appendFormat(b []byte, style int, d textDate) ([]byte, bool) {
 	ok, good := true, true
 	for i := range c.fields[style] {
@@ -416,6 +426,7 @@ func (c *textCalendar) appendNumber(b []byte, n int, f *textField) ([]byte, bool
 	case "romanlow":
 		return append(b, romanLower.get()(n)...), true
 	}
+	// No field writes 0 (days and months start at 1, ICU 78.3 era years at 1), so n < 0 and n <= 0 read the same.
 	if n < 0 {
 		b = append(b, c.minus...)
 		n = -n

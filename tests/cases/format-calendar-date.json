@@ -1,6 +1,6 @@
 {
  "operation": "formatCalendarDate",
- "note": "Expected text from ICU 78.3 (Node 24.21.0 Intl.DateTimeFormat with dateStyle, time zone UTC) over CLDR 48, the release the calendar-text package is built from: every calendar in English and a locale of its own, each style; eras before and after their starts, Japanese gannen (jpanyear), Hebrew numerals in he (hebr: 15 and 16, Adar I and Adar II, the thousands ICU drops from 5001 to 5999 and writes elsewhere), Chinese leap months and day names (hanidays, hanidec in ja), Lower Roman months in haw (romanlow), native digits and minus signs; tags that reach their data through likely subtags or a shorter tag (zh-TW, zh-CN, ja-JP, he-IL, fa-IR, ar-MA); Japanese before 1873, an impossible date, an empty value and a year past 9999. Korean (dangi): ko in each style (years named only in the 60-year cycle, 윤 for a leap month), en and zh on Seollal 2027, a day after the Chinese New Year, and zh on 1914-06-23, the 30th of the fifth month in Korea and the first of the Chinese leap month.",
+ "note": "Expected text from ICU 78.3 (Node 24.21.0 Intl.DateTimeFormat with dateStyle, time zone UTC) over CLDR 48, the release the calendar-text package is built from: every calendar in English and a locale of its own, each style; eras before and after their starts, Japanese gannen (jpanyear), Hebrew numerals in he (hebr: 15 and 16, Adar I and Adar II, the thousands ICU drops from 5001 to 5999 and writes elsewhere), Chinese leap months and day names (hanidays, hanidec in ja), Lower Roman months in haw (romanlow), native digits and minus signs; tags that reach their data through likely subtags or a shorter tag (zh-TW, zh-CN, ja-JP, he-IL, fa-IR, ar-MA); Japanese before 1873, an impossible date, an empty value and a year past 9999. Korean (dangi): ko in each style (years named only in the 60-year cycle, 윤 for a leap month), en and zh on Seollal 2027, a day after the Chinese New Year, and zh on 1914-06-23, the 30th of the fifth month in Korea and the first of the Chinese leap month. Galician full, which writes the week year (Y), around the new year of each calendar (the Gregorian week year for buddhist, roc and japanese, as ICU writes it); tags resolved through likely subtags and parents (es-419, zh-SG to zh-Hans-SG, sr-ME, uz-AF, en-GB to en-001), with extensions, private use, variants and underscores; two-digit and stand-alone fields (de, fi, cs, pl, lt, ca, hy). Left out where ICU does not follow the CLDR 48 data: ru and uk, whose patterns ICU writes with a space for CLDR's narrow no-break space; zz and zh-Latn, which ICU reads as the default locale and zh, CLDR as root; en-Latn-GB, which ICU reads as en; Chinese in gl full, where ICU 78.3 writes 2027-02-13 as the 7th day of the first month, not the 8th.",
  "echo": [
   "value"
  ],
@@ -2264,6 +2264,3978 @@
    "problems": [
     "date"
    ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 29 de decembro de 2019 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 29 de decembro de 2019 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 29 de decembro de 2019 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 1 de xaneiro de 2020 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 1 de xaneiro de 2020 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 1 de xaneiro de 2020 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 4 de xaneiro de 2020 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 4 de xaneiro de 2020 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 4 de xaneiro de 2020 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 29 de decembro de 2020 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 29 de decembro de 2020 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2020-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 29 de decembro de 2020 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de xaneiro de 2020 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de xaneiro de 2020 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de xaneiro de 2020 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de xaneiro de 2021 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de xaneiro de 2021 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de xaneiro de 2021 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 29 de decembro de 2021 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 29 de decembro de 2021 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 29 de decembro de 2021 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de xaneiro de 2021 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de xaneiro de 2021 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de xaneiro de 2021 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de xaneiro de 2022 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de xaneiro de 2022 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de xaneiro de 2022 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 29 de decembro de 2022 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 29 de decembro de 2022 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2022-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 29 de decembro de 2022 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de xaneiro de 2022 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de xaneiro de 2022 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de xaneiro de 2022 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de xaneiro de 2023 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de xaneiro de 2023 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de xaneiro de 2023 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 29 de decembro de 2026 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 29 de decembro de 2026 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 29 de decembro de 2026 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 1 de xaneiro de 2026 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 1 de xaneiro de 2026 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 1 de xaneiro de 2026 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 4 de xaneiro de 2026 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 4 de xaneiro de 2026 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 4 de xaneiro de 2026 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 29 de decembro de 2026 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 29 de decembro de 2026 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2026-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 29 de decembro de 2026 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de xaneiro de 2026 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de xaneiro de 2026 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de xaneiro de 2026 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de xaneiro de 2027 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de xaneiro de 2027 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de xaneiro de 2027 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 29 de decembro de 2027 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 29 de decembro de 2027 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-12-29",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 29 de decembro de 2027 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2028-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de xaneiro de 2027 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2028-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de xaneiro de 2027 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2028-01-01",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de xaneiro de 2027 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): buddhist counts it in Gregorian years",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2028-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de xaneiro de 2028 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): roc counts it in Gregorian years",
+   "params": {
+    "calendar": "roc",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2028-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de xaneiro de 2028 ROC",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y): japanese counts it in Gregorian years",
+   "params": {
+    "calendar": "japanese",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2028-01-04",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de xaneiro de 2028 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y) of the coptic calendar around its new year",
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-08",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 3 de Nasie de 1735 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 6 de Nasie de 1736 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-12",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 1 de Tout de 1736 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-15",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 4 de Tout de 1736 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-18",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 7 de Tout de 1736 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-07",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 2 de Nasie de 1737 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-10",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 5 de Nasie de 1737 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de Tout de 1737 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-14",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de Tout de 1738 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-17",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 7 de Tout de 1738 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-08",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 3 de Nasie de 1739 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 6 de Nasie de 1740 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-12",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 1 de Tout de 1740 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-15",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 4 de Tout de 1740 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-18",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 7 de Tout de 1740 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-07",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 2 de Nasie de 1741 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-10",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 5 de Nasie de 1742 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 1 de Tout de 1742 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-14",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 4 de Tout de 1742 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-17",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 7 de Tout de 1742 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-08",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 3 de Nasie de 1743 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 6 de Nasie de 1743 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-12",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de Tout de 1743 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-15",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de Tout de 1744 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "coptic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-18",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 7 de Tout de 1744 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y) of the ethiopic calendar around its new year",
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-08",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 3 de Pagumen de 2011 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 6 de Pagumen de 2012 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-12",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 1 de Meskerem de 2012 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-15",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 4 de Meskerem de 2012 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-18",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 7 de Meskerem de 2012 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-07",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 2 de Pagumen de 2013 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-10",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 5 de Pagumen de 2013 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de Meskerem de 2013 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-14",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de Meskerem de 2014 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-17",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 7 de Meskerem de 2014 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-08",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 3 de Pagumen de 2015 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 6 de Pagumen de 2016 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-12",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 1 de Meskerem de 2016 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-15",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 4 de Meskerem de 2016 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-18",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 7 de Meskerem de 2016 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-07",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 2 de Pagumen de 2017 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-10",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 5 de Pagumen de 2018 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 1 de Meskerem de 2018 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-14",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 4 de Meskerem de 2018 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-17",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 7 de Meskerem de 2018 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-08",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 3 de Pagumen de 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-11",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 6 de Pagumen de 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-12",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de Meskerem de 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-15",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de Meskerem de 2020 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "ethiopic",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-18",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 7 de Meskerem de 2020 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y) of the hebrew calendar around its new year",
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-26",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 26 de Elul de 5779 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-29",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 29 de Elul de 5779 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-30",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 1 de Tishri de 5780 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-10-03",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 4 de Tishri de 5780 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-10-06",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 7 de Tishri de 5780 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-03",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 26 de Elul de 5781 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-06",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 29 de Elul de 5782 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-07",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 1 de Tishri de 5782 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-10",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 4 de Tishri de 5782 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-09-13",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 7 de Tishri de 5782 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-12",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 26 de Elul de 5783 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-15",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 29 de Elul de 5783 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-16",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de Tishri de 5783 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-19",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de Tishri de 5784 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-09-22",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 7 de Tishri de 5784 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-19",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 26 de Elul de 5785 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-22",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 29 de Elul de 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-23",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 1 de Tishri de 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-26",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 4 de Tishri de 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-09-29",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 7 de Tishri de 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-09-28",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 26 de Elul de 5787 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-10-01",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 29 de Elul de 5787 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-10-02",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de Tishri de 5787 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-10-05",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de Tishri de 5788 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-10-08",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 7 de Tishri de 5788 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y) of the persian calendar around its new year",
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-17",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 26 de Esfand de 1397 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-20",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 29 de Esfand de 1398 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 1 de Farvardin de 1398 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-24",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 4 de Farvardin de 1398 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-27",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 7 de Farvardin de 1398 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-17",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 27 de Esfand de 1399 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-20",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 30 de Esfand de 1399 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de Farvardin de 1399 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-24",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de Farvardin de 1400 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-27",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 7 de Farvardin de 1400 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-17",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 26 de Esfand de 1401 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-20",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 29 de Esfand de 1402 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 1 de Farvardin de 1402 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-24",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 4 de Farvardin de 1402 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-27",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 7 de Farvardin de 1402 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-17",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 27 de Esfand de 1403 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-20",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 30 de Esfand de 1403 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de Farvardin de 1403 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-24",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de Farvardin de 1404 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-27",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 7 de Farvardin de 1404 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-17",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 26 de Esfand de 1405 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-20",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 29 de Esfand de 1405 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de Farvardin de 1405 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-24",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de Farvardin de 1406 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "persian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-27",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 7 de Farvardin de 1406 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y) of the indian calendar around its new year",
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-18",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 27 de Phalguna de 1940 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 30 de Phalguna de 1940 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de Chaitra de 1940 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-25",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de Chaitra de 1941 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-03-28",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 7 de Chaitra de 1941 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-18",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 27 de Phalguna de 1942 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 30 de Phalguna de 1942 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 1 de Chaitra de 1943 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-25",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 4 de Chaitra de 1943 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-03-28",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 7 de Chaitra de 1943 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-18",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 27 de Phalguna de 1944 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 30 de Phalguna de 1945 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 1 de Chaitra de 1945 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-25",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 4 de Chaitra de 1945 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-03-28",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 7 de Chaitra de 1945 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-18",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 27 de Phalguna de 1946 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 30 de Phalguna de 1946 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 1 de Chaitra de 1946 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-25",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 4 de Chaitra de 1947 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-03-28",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 7 de Chaitra de 1947 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-18",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 27 de Phalguna de 1948 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-21",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 30 de Phalguna de 1948 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 1 de Chaitra de 1949 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-25",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 4 de Chaitra de 1949 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "indian",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-03-28",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 7 de Chaitra de 1949 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "gl full writes the week year (Y) of the islamic-civil calendar around its new year",
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-08-28",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 26 de Dhuʻl-Hijjah de 1440 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-08-31",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 29 de Dhuʻl-Hijjah de 1440 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-01",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de Muharram de 1440 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-04",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de Muharram de 1441 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2019-09-07",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 7 de Muharram de 1441 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-08-06",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 27 de Dhuʻl-Hijjah de 1442 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-08-09",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 30 de Dhuʻl-Hijjah de 1443 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-08-10",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 1 de Muharram de 1443 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-08-13",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 4 de Muharram de 1443 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2021-08-16",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 7 de Muharram de 1443 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-07-15",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 26 de Dhuʻl-Hijjah de 1444 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-07-18",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 29 de Dhuʻl-Hijjah de 1445 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-07-19",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 1 de Muharram de 1445 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-07-22",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 4 de Muharram de 1445 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2023-07-25",
+   "valid": true,
+   "problems": [],
+   "text": "martes, 7 de Muharram de 1445 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-06-23",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 26 de Dhuʻl-Hijjah de 1446 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-06-26",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 29 de Dhuʻl-Hijjah de 1446 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-06-27",
+   "valid": true,
+   "problems": [],
+   "text": "venres, 1 de Muharram de 1446 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-06-30",
+   "valid": true,
+   "problems": [],
+   "text": "luns, 4 de Muharram de 1447 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2025-07-03",
+   "valid": true,
+   "problems": [],
+   "text": "xoves, 7 de Muharram de 1447 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-06-02",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 26 de Dhuʻl-Hijjah de 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-06-05",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 29 de Dhuʻl-Hijjah de 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-06-06",
+   "valid": true,
+   "problems": [],
+   "text": "domingo, 1 de Muharram de 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-06-09",
+   "valid": true,
+   "problems": [],
+   "text": "mércores, 4 de Muharram de 1449 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil",
+    "locale": "gl",
+    "style": "full"
+   },
+   "value": "2027-06-12",
+   "valid": true,
+   "problems": [],
+   "text": "sábado, 7 de Muharram de 1449 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "the locale resolved as UTS #35 part 1 section 4.4",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "es-419",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "jueves, 5 de marzo de 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "es-419",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5/3/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-150",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Thursday, 5 March 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-150",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-001",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Thursday, 5 March 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-001",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "es-MX",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "jueves, 5 de marzo de 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "es-MX",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5/3/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh-Hant-HK",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛曆2569年3月5日星期四",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh-Hant-HK",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛曆2569/3/5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh-HK",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛曆2569年3月5日星期四",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh-HK",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛曆2569/3/5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh-Hans-SG",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛历2569年3月5日星期四",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh-Hans-SG",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛历5/3/69",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh-SG",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛历2569年3月5日星期四",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh-SG",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛历5/3/69",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "sr-Latn",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "četvrtak, 5. mart 2569. BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "sr-Latn",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5.3.2569. BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "sr-ME",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "četvrtak, 5. mart 2569. BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "sr-ME",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5.3.2569. BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "sr-Cyrl-BA",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "четвртак, 5. март 2569. БЕ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "sr-Cyrl-BA",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5.3.2569. БЕ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "uz-AF",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "BE ۲۵۶۹ مارچ ۵, پنجشنبه",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "uz-AF",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "BE ۲۵۶۹-۰۳-۰۵",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "uz-Arab",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "BE ۲۵۶۹ مارچ ۵, پنجشنبه",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "uz-Arab",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "BE ۲۵۶۹-۰۳-۰۵",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "pt-PT",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "quinta-feira, 5 de março de 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "pt-PT",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5/3/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "pt-AO",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "quinta-feira, 5 de março de 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "pt-AO",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5/3/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-GB",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Thursday, 5 March 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-GB",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-u-mu-celsius",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Thursday, March 5, 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-u-mu-celsius",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "3/5/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-GB-u-mu-celsius",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Thursday, 5 March 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-GB-u-mu-celsius",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-x-private",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Thursday, March 5, 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-x-private",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "3/5/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "de-CH-1996",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Donnerstag, 5. März 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "de-CH-1996",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05.03.69 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "ca-ES-valencia",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "dijous, 05 de març 2569 eB",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "ca-ES-valencia",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 eB",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh_TW",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛曆2569年3月5日星期四",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "zh_TW",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "佛曆2569/3/5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "EN-gb",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Thursday, 5 March 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "EN-gb",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "az-Cyrl",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "BE 5 март 2569, ҹүмә ахшамы",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "az-Cyrl",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "BE 05.03.2569",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "ja-JP-u-ca-japanese",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "仏暦2569年3月5日木曜日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "ja-JP-u-ca-japanese",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "BE2569/03/05",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "two-digit and stand-alone month and weekday fields",
+   "params": {
+    "calendar": "hebrew",
+    "locale": "de",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Donnerstag, 16. Adar 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "de",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16. Adar 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "de",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16.06.5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "de",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16.06.86 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "de",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "Donnerstag, 5. März 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "de",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5. März 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "de",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05.03.2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "de",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05.03.69 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "fi",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "torstai 16. adárkuuta 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "fi",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16. adárkuuta 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "fi",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16.6.5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "fi",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16.6.5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "fi",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "torstai 5. maaliskuuta 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "fi",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5. maaliskuuta 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "fi",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5.3.2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "fi",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5.3.2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "cs",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "čtvrtek 16. adar 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "cs",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16. adar 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "cs",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16. 6. 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "cs",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16.06.86 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "cs",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "čtvrtek 5. března 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "cs",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5. března 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "cs",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5. 3. 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "cs",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05.03.69 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "pl",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "czwartek, 16 Adar 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "pl",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16 Adar 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "pl",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16 Adar 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "pl",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16.06.5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "pl",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "czwartek, 5 marca 2569 e.b.",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "pl",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5 marca 2569 e.b.",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "pl",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5 mar 2569 e.b.",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "pl",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05.03.2569 e.b.",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "lt",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5786 Adar 16 AM, ketvirtadienis",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "lt",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5786 Adar 16 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "lt",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5786 Adar 16 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "lt",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5786-06-16 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "lt",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "2569 kovo 5 BE, ketvirtadienis",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "lt",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "2569 kovo 5 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "lt",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "2569 kov. 5 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "lt",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "2569-03-05 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "ca",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "dijous, 16 Adar del 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "ca",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16 Adar del 5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "ca",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16/6/5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "ca",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16/6/86 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "ca",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "dijous, 05 de març 2569 eB",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "ca",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5 de març 2569 eB",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "ca",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5 de març 2569 eB",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "ca",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 eB",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "hy",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16 Adar, 5786 թ. AM, հինգշաբթի",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "hy",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16 Adar, 5786 թ. AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "hy",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16 Adar, 5786 թ. AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "hy",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16.06.5786 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "hy",
+    "style": "full"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "5 մարտի, 2569 թ. BE, հինգշաբթի",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "hy",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05 մարտի, 2569 թ. BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "hy",
+    "style": "medium"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05 մրտ, 2569 թ. BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "hy",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05.03.2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "Adar in a common year, Adar I and Adar II in a leap year (CLDR 48 keys 6, 7 and 7-yeartype-leap)",
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "16 Adar 5786",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "ט״ז באדר תשפ״ו",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2027-02-10",
+   "valid": true,
+   "problems": [],
+   "text": "3 Adar I 5787",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2027-02-10",
+   "valid": true,
+   "problems": [],
+   "text": "ג׳ באדר א׳ תשפ״ז",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "en",
+    "style": "long"
+   },
+   "value": "2027-03-15",
+   "valid": true,
+   "problems": [],
+   "text": "6 Adar II 5787",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "hebrew",
+    "locale": "he",
+    "style": "long"
+   },
+   "value": "2027-03-15",
+   "valid": true,
+   "problems": [],
+   "text": "ו׳ באדר ב׳ תשפ״ז",
    "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   }
  ]
