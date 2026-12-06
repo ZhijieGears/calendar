@@ -17,9 +17,8 @@ var Recipes = map[string]build.Recipe{
 	"trading":       trading,
 }
 
-// Packs builds the packages of a table from its archived sources: the table's package, or one per unit of a
-// split table, by package name (launchpad docs/platform/gears.md section 3.3).
-func Packs(table, dir string) (map[string][]byte, error) {
+// Pack builds a table's package from its archived sources (launchpad docs/platform/gears.md section 3.3).
+func Pack(table, dir string) ([]byte, error) {
 	r, ok := Recipes[table]
 	if !ok {
 		return nil, fmt.Errorf("no recipe for %s", table)
@@ -37,23 +36,10 @@ func Packs(table, dir string) (map[string][]byte, error) {
 	if err := json.Unmarshal(j, &recorded); err != nil {
 		return nil, fmt.Errorf("%s: %w", filepath.Join(dir, "sources.json"), err)
 	}
-	specs := map[string]build.Package{table: {Build: r.Build}}
-	if len(r.Units) > 0 {
-		specs = map[string]build.Package{}
-		for _, u := range r.Units {
-			specs[table+"-"+u] = r.Unit(u)
-		}
+	meta, rows, err := r.Build(root, recorded)
+	if err != nil {
+		return nil, err
 	}
-	out := map[string][]byte{}
-	for name, p := range specs {
-		meta, rows, err := p.Build(root, recorded)
-		if err != nil {
-			return nil, err
-		}
-		meta.Name, meta.Snapshot = name, r.Snapshot
-		if out[name], err = datapack.Build(meta, rows); err != nil {
-			return nil, err
-		}
-	}
-	return out, nil
+	meta.Name, meta.Snapshot, meta.License, meta.Attribution = table, r.Snapshot, r.License, r.Attribution
+	return datapack.Build(meta, rows)
 }

@@ -15,9 +15,8 @@ import (
 
 // WeekendTable writes ops/weekends_data.go from the archived vacanza/holidays 0.110 of the holidays sources in dir:
 // a line per country (ISO 3166-1) or subdivision (ISO 3166-2) whose weekend is not saturday and sunday or changes
-// over the years it covers, each period as "<days since 1970-01-01>:<weekdays, bit 0 Sunday>". The weekends stay out
-// of the holidays packages, which keeps holidays-country-CN as released (launchpad docs/platform/gears.md section
-// 3.3); the constant has no allocation at init.
+// over the years it covers, each period as "<days since 1970-01-01>:<weekdays, bit 0 Sunday>"; the constant has no
+// allocation at init (launchpad docs/platform/performance.md section 2).
 func WeekendTable(dir string) (string, error) {
 	root, err := os.OpenRoot(dir)
 	if err != nil {
@@ -32,7 +31,7 @@ func WeekendTable(dir string) (string, error) {
 	if err := json.Unmarshal(j, &recorded); err != nil {
 		return "", fmt.Errorf("%s: %w", filepath.Join(dir, "sources.json"), err)
 	}
-	entries, err := runVacanza(root, recorded, "countries", 1)
+	entries, err := runVacanza(root, recorded, "countries")
 	if err != nil {
 		return "", err
 	}

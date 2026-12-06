@@ -37,12 +37,12 @@ var cldrCalendarPackages = []string{"buddhist", "chinese", "coptic", "dangi", "e
 const cldrAttribution = "Unicode CLDR " + cldrVersion + " (cldr-json), Copyright Unicode, Inc., licensed under the " +
 	"Unicode License v3 (https://www.unicode.org/license.txt)"
 
-// calendarText is split by language (launchpad docs/platform/gears.md section 3.3): calendar-text-lang-<language>
-// holds the locales of one language, with the likely subtags and parents that resolve them, and the locales of
-// other languages its locales fall back to (CLDR 48.0.0 parentLocales: nb and nn to no, ht to fr-HT, hi-Latn to
-// en-IN); calendar-text-common holds root (und), where every locale ends (UTS #35 part 1 section 4.4).
+// calendarText is one package: all of CLDR 48.0.0's locales fit in well under 8 MB, so the table is released whole
+// and read where it is mapped (launchpad docs/platform/gears.md section 3.3); a locale resolves through its likely
+// subtags and parents down to root (und), as UTS #35 part 1 section 4.4 resolves bundles.
 var calendarText = build.Recipe{
 	Snapshot: true,
+	License:  "Unicode-3.0", Attribution: cldrAttribution,
 	Sources: func(time.Time) map[string]string {
 		out := map[string]string{}
 		for _, name := range calendarTextPackages() {
@@ -50,125 +50,7 @@ var calendarText = build.Recipe{
 		}
 		return out
 	},
-	Units: calendarTextUnits(),
-	Unit: func(unit string) build.Package {
-		return build.Package{License: "Unicode-3.0", Attribution: cldrAttribution, Build: func(sources *os.Root, recorded []datapack.Source) (datapack.Meta, []datapack.Row, error) {
-			all, err := calendarTextRows(sources, recorded)
-			if err != nil {
-				return datapack.Meta{}, nil, err
-			}
-			return datapack.Meta{Columns: CalendarTextColumns, Keys: map[string][]string{"key": {"key"}}}, all.units[unit], nil
-		}}
-	},
-}
-
-func calendarTextUnits() []string {
-	out := []string{datapack.CommonUnit}
-	for _, l := range calendarTextLanguages {
-		out = append(out, datapack.LangUnit+l)
-	}
-	return out
-}
-
-type calendarTextSplit struct {
-	units map[string][]datapack.Row
-}
-
-// calendarTextRows reads the cldr-json 48.0.0 archive once for all the units of a build.
-var calendarTextRows = func() func(*os.Root, []datapack.Source) (calendarTextSplit, error) {
-	var steps shared[calendarTextSplit]
-	return func(sources *os.Root, recorded []datapack.Source) (calendarTextSplit, error) {
-		key := sources.Name()
-		for _, r := range recorded {
-			key += " " + r.SHA256
-		}
-		return steps.get(key, len(calendarTextLanguages)+1, func() (calendarTextSplit, error) {
-			_, rows, err := buildCalendarText(sources, recorded)
-			if err != nil {
-				return calendarTextSplit{}, err
-			}
-			return splitCalendarText(rows)
-		})
-	}
-}()
-
-// splitCalendarText puts each row in the unit of its language and copies the rows a unit's locales fall back to in
-// other languages, following the parents as ops.CalendarTexts does: parentLocales, else the locale less its last
-// subtag, down to und (UTS #35 section 4.1.3, CLDR 48.0.0 parentLocales).
-func splitCalendarText(rows []datapack.Row) (calendarTextSplit, error) {
-	language := func(locale string) string { return strings.ToLower(strings.Split(locale, "-")[0]) }
-	locales := map[string][]datapack.Row{}
-	parents := map[string]datapack.Row{}
-	likely := map[string][]datapack.Row{}
-	for _, r := range rows {
-		k := r.Values["key"]
-		switch {
-		case strings.HasPrefix(k, "likely/"):
-			l := language(strings.TrimPrefix(k, "likely/"))
-			likely[l] = append(likely[l], r)
-		case strings.HasPrefix(k, "parent/"):
-			parents[strings.TrimPrefix(k, "parent/")] = r
-		default:
-			locale := k[:strings.LastIndexByte(k, '/')]
-			locales[locale] = append(locales[locale], r)
-		}
-	}
-	parent := func(l string) string {
-		if p, ok := parents[l]; ok {
-			return p.Values["patterns"]
-		}
-		if k := strings.LastIndexByte(l, '-'); k >= 0 {
-			return l[:k]
-		}
-		return "und"
-	}
-	byLanguage := map[string]map[string]bool{}
-	for l := range locales {
-		if l != "und" {
-			add(byLanguage, language(l), l)
-		}
-	}
-	for l := range parents {
-		add(byLanguage, language(l), l)
-	}
-	s := calendarTextSplit{units: map[string][]datapack.Row{datapack.CommonUnit: locales["und"]}}
-	want := map[string]bool{}
-	for _, u := range calendarTextUnits() {
-		want[u] = true
-	}
-	for lang, starts := range byLanguage {
-		unit := datapack.LangUnit + lang
-		if !want[unit] {
-			return calendarTextSplit{}, fmt.Errorf("CLDR %s has language %s, which calendarTextLanguages does not list", cldrVersion, lang)
-		}
-		delete(want, unit)
-		reached := map[string]bool{}
-		for start := range starts {
-			for l := start; l != "und" && l != "root" && !reached[l]; l = parent(l) {
-				reached[l] = true
-			}
-		}
-		out := slices.Clone(likely[lang])
-		for _, l := range slices.Sorted(maps.Keys(reached)) {
-			out = append(out, locales[l]...)
-			if p, ok := parents[l]; ok {
-				out = append(out, p)
-			}
-		}
-		s.units[unit] = out
-	}
-	delete(want, datapack.CommonUnit)
-	if len(want) > 0 {
-		return calendarTextSplit{}, fmt.Errorf("calendarTextLanguages lists %v, which CLDR %s has no data for", slices.Sorted(maps.Keys(want)), cldrVersion)
-	}
-	return s, nil
-}
-
-func add(m map[string]map[string]bool, k, v string) {
-	if m[k] == nil {
-		m[k] = map[string]bool{}
-	}
-	m[k][v] = true
+	Build: buildCalendarText,
 }
 
 // CalendarTextColumns: a row per locale and calendar ("zh/chinese") of cldr-json 48.0.0: patterns is the JSON of

@@ -3537,22 +3537,23 @@ type WorkingDays struct {
 	// Days that are working days although their weekday is in weekend.
 	WorkingDays []time.Time `json:"working_days"`
 	// ISO 3166-1 alpha-2 code: the days off (holidays) and make-up working days (working_days) of the
-	// country's holidays-country- data package are added to the ones above, with the country's weekend
-	// when the request gives none (weekend). The package covers whole years (China: 2001 to the year of
-	// the latest State Council notice; the others: 2000, or the first year the source has whole, to the
-	// year the source was retrieved + 2); a business-day count that leaves them reports range. A country
-	// without a package is an invalid request; a package that is not installed gives gear.data_missing.
+	// country in the holidays data package are added to the ones above, with the country's weekend when
+	// the request gives none (weekend). The package covers each country for whole years (China: 2001 to
+	// the year of the latest State Council notice; the others: 2000, or the first year the source has
+	// whole, to the year the source was retrieved + 2); a business-day count that leaves them reports
+	// range. A country the package does not have is an invalid request; the package not installed gives
+	// gear.data_missing.
 	Country OptString `json:"country"`
 	// ISO 3166-2 code of a subdivision of country (ES-MD); its own days off and make-up working days are
 	// added too.
 	Subdivision OptString `json:"subdivision"`
-	// ISO 10383 MIC of an exchange in country (XSHG): its closed days, from the country's trading-country-
-	// data package, are the days off in place of the country's holidays, so business days are its trading
-	// days (a half day is a trading day; the weekend is the country's when the request gives none). Needs
-	// country and no subdivision; a MIC the package does not hold, or a country without a trading package,
-	// is an invalid request; a package that is not installed gives gear.data_missing. Each market covers
-	// whole years (2000, or the first year the source has whole, to the year the source was retrieved +
-	// 2); a business-day count that leaves them reports range.
+	// ISO 10383 MIC of an exchange in country (XSHG): its closed days, from the trading data package, are
+	// the days off in place of the country's holidays, so business days are its trading days (a half day
+	// is a trading day; the weekend is the country's when the request gives none). Needs country and no
+	// subdivision; a MIC the package does not hold in country is an invalid request; the package not
+	// installed gives gear.data_missing. Each market covers whole years (2000, or the first year the
+	// source has whole, to the year the source was retrieved + 2); a business-day count that leaves them
+	// reports range.
 	Market OptString `json:"market"`
 }
 

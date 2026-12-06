@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.12.2
+  version: 0.13.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -155,8 +155,8 @@ paths:
         N-th before it; 0 is the date if it is a working day, else the next working day. A working day is a day
         whose weekday is not in weekend, or that is in working_days (a weekend day made a working day, 调休), and
         that is not in holidays. With working_days.country, the days off and make-up working days of that
-        country's holidays-country-<CC> package (and of working_days.subdivision) join the holidays and working
-        days the caller passes; a count that leaves the years the package covers reports range.
+        country in the holidays package (and of working_days.subdivision) join the holidays and working days the
+        caller passes; a count that leaves the years the package covers for the country reports range.
       requestBody:
         required: true
         content:
@@ -533,7 +533,7 @@ components:
         empty: the value is empty.
         date: not a date in the form YYYY-MM-DD, or not a day of the Gregorian calendar.
         range: outside the range the operation covers (dates: 0001-01-01 to 9999-12-31; business days with a
-        country: the years its holidays package covers).
+        country: the years the holidays package covers for it).
         month: the month code does not exist in that year of that calendar.
         day: the day does not exist in that month.
         rule: a recurrence set that RFC 5545 does not allow or this Gear does not read (a missing DTSTART, two
@@ -718,11 +718,11 @@ components:
           maxLength: 2
           description: |
             ISO 3166-1 alpha-2 code: the days off (holidays) and make-up working days (working_days) of the
-            country's holidays-country-<CC> data package are added to the ones above, with the country's weekend
-            when the request gives none (weekend). The package covers whole years
+            country in the holidays data package are added to the ones above, with the country's weekend when the
+            request gives none (weekend). The package covers each country for whole years
             (China: 2001 to the year of the latest State Council notice; the others: 2000, or the first year the
             source has whole, to the year the source was retrieved + 2); a business-day count that leaves them
-            reports range. A country without a package is an invalid request; a package that is not installed gives
+            reports range. A country the package does not have is an invalid request; the package not installed gives
             gear.data_missing.
         subdivision:
           type: string
@@ -733,11 +733,11 @@ components:
           minLength: 4
           maxLength: 4
           description: |
-            ISO 10383 MIC of an exchange in country (XSHG): its closed days, from the country's trading-country-<CC>
-            data package, are the days off in place of the country's holidays, so business days are its trading days
-            (a half day is a trading day; the weekend is the country's when the request gives none). Needs country
-            and no subdivision; a MIC the package does not hold, or a country without a trading package, is an invalid
-            request; a package that is not installed gives gear.data_missing. Each market covers whole years (2000,
+            ISO 10383 MIC of an exchange in country (XSHG): its closed days, from the trading data package, are the
+            days off in place of the country's holidays, so business days are its trading days (a half day is a
+            trading day; the weekend is the country's when the request gives none). Needs country and no
+            subdivision; a MIC the package does not hold in country is an invalid request; the package not installed
+            gives gear.data_missing. Each market covers whole years (2000,
             or the first year the source has whole, to the year the source was retrieved + 2); a business-day count
             that leaves them reports range.
     AddRequest:

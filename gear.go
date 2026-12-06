@@ -20,15 +20,14 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	data     *datapack.Set
 	zones    func() (zones, error)
 	texts    *ops.CalendarTexts
-	holidays map[string]func() (holidays, error)
-	markets  map[string]func() (markets, error)
+	holidays func() (holidays, error)
+	markets  func() (markets, error)
 }
 
-// zones and holidays carry datapack.ErrMissing when their package is not installed: an operation that needs it
-// answers gear.data_missing, the others work (launchpad docs/platform/gears.md section 3.3).
+// zones, holidays and markets carry datapack.ErrMissing when their package is not installed: an operation that needs
+// it answers gear.data_missing, the others work (launchpad docs/platform/gears.md section 3.3).
 type zones struct {
 	z       *ops.TimeZones
 	missing error
@@ -46,26 +45,16 @@ type markets struct {
 
 var _ gen.Handler = (*Gear)(nil)
 
-func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
-	g, _, err := New(dataDir, c)
-	if err != nil {
-		return nil, err
-	}
-	return Handler(g)
-}
-
-// New opens the Gear on a data directory; its load units (launchpad docs/platform/performance.md section 2) are the
-// data packages, the time zones, each country's holidays and markets read from them, and the tables of ops.Units.
+// New builds the Gear on the data installed in dataDir. Its load units (launchpad docs/platform/performance.md section
+// 2) are the data packages, read where they are mapped, the time zones read from tzdb, and the tables of ops.Units;
+// nothing is built at package initialization.
 func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	units := gearkit.NewUnits(c)
 	data, err := units.Data(dataDir, Manifest)
 	if err != nil {
 		return nil, nil, err
 	}
-	g := &Gear{
-		data: data, texts: ops.NewCalendarTexts(data.Get),
-		holidays: map[string]func() (holidays, error){}, markets: map[string]func() (markets, error){},
-	}
+	g := &Gear{texts: ops.NewCalendarTexts(data.Get)}
 	g.zones = gearkit.Unit(units, "tzdb", func() (zones, error) {
 		p, err := data.Get("tzdb")
 		if errors.Is(err, datapack.ErrMissing) {
@@ -76,41 +65,20 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 		}
 		return zones{z: ops.NewTimeZones(p)}, nil
 	})
-	m, err := datapack.ParseManifest(Manifest)
-	if err != nil {
-		return nil, nil, err
-	}
-	for _, d := range m.Data {
-		if cc, ok := strings.CutPrefix(d.Name, datapack.CountryPackage("trading", "")); ok {
-			g.markets[cc] = gearkit.Unit(units, d.Name, func() (markets, error) {
-				p, err := data.Get(d.Name)
-				if errors.Is(err, datapack.ErrMissing) {
-					return markets{missing: err}, nil
-				}
-				if err != nil {
-					return markets{}, err
-				}
-				m, err := ops.NewMarkets(cc, p)
-				return markets{m: m}, err
-			})
-			continue
+	g.holidays = gearkit.Unit(units, "holidays", func() (holidays, error) {
+		p, err := data.Get("holidays")
+		if errors.Is(err, datapack.ErrMissing) {
+			return holidays{missing: err}, nil
 		}
-		cc, ok := strings.CutPrefix(d.Name, datapack.CountryPackage("holidays", ""))
-		if !ok {
-			continue
+		return holidays{h: ops.NewHolidays(p)}, err
+	})
+	g.markets = gearkit.Unit(units, "trading", func() (markets, error) {
+		p, err := data.Get("trading")
+		if errors.Is(err, datapack.ErrMissing) {
+			return markets{missing: err}, nil
 		}
-		g.holidays[cc] = gearkit.Unit(units, d.Name, func() (holidays, error) {
-			p, err := data.Get(d.Name)
-			if errors.Is(err, datapack.ErrMissing) {
-				return holidays{missing: err}, nil
-			}
-			if err != nil {
-				return holidays{}, err
-			}
-			h, err := ops.NewHolidays(cc, p)
-			return holidays{h: h}, err
-		})
-	}
+		return markets{m: ops.NewMarkets(p)}, err
+	})
 	for _, u := range ops.Units() {
 		gearkit.Unit(units, u.Name, func() (struct{}, error) {
 			u.Load()
@@ -121,6 +89,22 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 		return nil, nil, err
 	}
 	return g, units, nil
+}
+
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
+	if err != nil {
+		return nil, err
+	}
+	return Handler(g)
+}
+
+func Handler(g *Gear) (http.Handler, error) {
+	return gen.NewServer(g,
+		gen.WithErrorHandler(gearkit.ErrorHandler),
+		gen.WithNotFound(gearkit.NotFound),
+		gen.WithMethodNotAllowed(gearkit.MethodNotAllowed),
+	)
 }
 
 // invalid makes err an invalid request (gear.invalid_request, 400), for what the contract describes but does not
@@ -139,7 +123,7 @@ func (g *Gear) timeZones() (*ops.TimeZones, error) {
 }
 
 // workingDays reads the holidays of the country a request names, or the closed days of its market
-// (contract/openapi.yaml 0.12.0 WorkingDays.country and market).
+// (contract/openapi.yaml 0.13.0 WorkingDays.country and market).
 func (g *Gear) workingDays(o gen.OptWorkingDays) (ops.WorkingDays, error) {
 	w := o.Value
 	switch {
@@ -151,21 +135,24 @@ func (g *Gear) workingDays(o gen.OptWorkingDays) (ops.WorkingDays, error) {
 		return g.marketDays(o)
 	}
 	cc := w.Country.Value
-	load, ok := g.holidays[cc]
-	if !ok {
-		return ops.WorkingDays{}, invalid(fmt.Errorf("no holidays package for country %q", cc))
-	}
 	if sub := w.Subdivision; sub.Set && !validSubdivision(cc, sub.Value) {
 		return ops.WorkingDays{}, invalid(fmt.Errorf("%q is not an ISO 3166-2 code of %s", sub.Value, cc))
 	}
-	h, err := load()
+	h, err := g.holidays()
 	if err != nil {
 		return ops.WorkingDays{}, err
 	}
 	if h.missing != nil {
 		return ops.WorkingDays{}, h.missing
 	}
-	return ops.NewWorkingDays(o, h.h.DaysOff(w.Subdivision.Value)), nil
+	days, err := h.h.Country(cc)
+	if err != nil {
+		return ops.WorkingDays{}, err
+	}
+	if days == nil {
+		return ops.WorkingDays{}, invalid(fmt.Errorf("the holidays package has no country %q", cc))
+	}
+	return ops.NewWorkingDays(o, days.DaysOff(w.Subdivision.Value)), nil
 }
 
 func (g *Gear) marketDays(o gen.OptWorkingDays) (ops.WorkingDays, error) {
@@ -173,20 +160,19 @@ func (g *Gear) marketDays(o gen.OptWorkingDays) (ops.WorkingDays, error) {
 	if o.Value.Subdivision.Set {
 		return ops.WorkingDays{}, invalid(errors.New("working_days.market with working_days.subdivision"))
 	}
-	load, ok := g.markets[cc]
-	if !ok {
-		return ops.WorkingDays{}, invalid(fmt.Errorf("no trading package for country %q", cc))
-	}
-	m, err := load()
+	m, err := g.markets()
 	if err != nil {
 		return ops.WorkingDays{}, err
 	}
 	if m.missing != nil {
 		return ops.WorkingDays{}, m.missing
 	}
-	d := m.m.Market(mic)
+	d, err := m.m.Market(cc, mic)
+	if err != nil {
+		return ops.WorkingDays{}, err
+	}
 	if d == nil {
-		return ops.WorkingDays{}, invalid(fmt.Errorf("trading-country-%s has no market %q", cc, mic))
+		return ops.WorkingDays{}, invalid(fmt.Errorf("the trading package has no market %q in %s", mic, cc))
 	}
 	return ops.NewWorkingDays(o, d), nil
 }
@@ -331,12 +317,4 @@ func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 		Type: "about:blank", Status: p.Status, Code: p.Code, Retryable: p.Retryable,
 		Detail: gen.NewOptString(p.Detail),
 	}}
-}
-
-func Handler(g *Gear) (http.Handler, error) {
-	return gen.NewServer(g,
-		gen.WithErrorHandler(gearkit.ErrorHandler),
-		gen.WithNotFound(gearkit.NotFound),
-		gen.WithMethodNotAllowed(gearkit.MethodNotAllowed),
-	)
 }

@@ -42,9 +42,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 // counted; N < 0 the N-th before it; 0 is the date if it is a working day, else the next working day.
 // A working day is a day whose weekday is not in weekend, or that is in working_days (a weekend day
 // made a working day, 调休), and that is not in holidays. With working_days.country, the days off
-// and make-up working days of that country's holidays-country- package (and of
-// working_days.subdivision) join the holidays and working days the caller passes; a count that leaves
-// the years the package covers reports range.
+// and make-up working days of that country in the holidays package (and of working_days.subdivision)
+// join the holidays and working days the caller passes; a count that leaves the years the package
+// covers for the country reports range.
 //
 // POST /dates/add
 func (s *Server) handleAddToDateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

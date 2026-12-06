@@ -359,27 +359,7 @@ func TestCalendarTextLocale(t *testing.T) {
 	}
 }
 
-// Installed alone, calendar-text-common serves the languages CLDR has no data for (root) and leaves the others
-// data_missing instead of answering them from root (launchpad docs/platform/gears.md section 3.3).
-func TestCalendarTextLanguageNotInstalled(t *testing.T) {
-	dir := t.TempDir()
-	b, err := os.ReadFile(filepath.Join(dataDir, "calendar-text-common.gpk"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(dir, "calendar-text-common.gpk"), b, 0o600); err != nil {
-		t.Fatal(err)
-	}
-	s := serverWith(t, dir, loadModes[0].c)
-	for tag, want := range map[string]int{"xx": 200, "he": 503} {
-		code, _, body := post(t, s.URL+"/calendar-text/format", map[string]any{"calendar": "hebrew", "locale": tag, "style": "long", "values": []string{"2026-12-05"}})
-		if code != want {
-			t.Errorf("%s: %d %s, want %d", tag, code, body, want)
-		}
-	}
-}
-
-// A market's closed days take the place of the country's holidays (contract/openapi.yaml 0.12.0
+// A market's closed days take the place of the country's holidays (contract/openapi.yaml 0.13.0
 // WorkingDays.market): the make-up working day 2026-02-14 of the notice is no trading day.
 func TestMarketTradingDays(t *testing.T) {
 	for _, mode := range loadModes {
@@ -401,7 +381,7 @@ func TestMarketTradingDays(t *testing.T) {
 			return code, r.Results[0].Date + strings.Join(r.Results[0].Problems, ",")
 		}
 		// XSHG closes on the weekdays the State Council notice (国办发明电〔2025〕7号) gives off for the 2026 Spring
-		// Festival and on no make-up day; XMAD trades until 14:00 on 2026-12-24; trading-country-CN runs to 2028.
+		// Festival and on no make-up day; XMAD trades until 14:00 on 2026-12-24; XSHG's rows run to 2028.
 		for _, c := range []struct {
 			start string
 			n     int

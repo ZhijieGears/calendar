@@ -2,7 +2,6 @@ package ops
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -17,9 +16,9 @@ import (
 	"github.com/ZhijieGears/calendar/gen"
 )
 
-// CalendarTexts reads the calendar-text packages: calendar-text-lang-<language> for the locales of a language and
-// calendar-text-common for root (und), split by language (launchpad docs/platform/gears.md section 3.3). get opens a
-// package by name, as gearkit v0.4.2 datapack.Set.Get does.
+// CalendarTexts reads the calendar-text package where it is mapped (launchpad docs/platform/gears.md section 3.3),
+// decoding a locale's calendar when a request first asks for it. get opens a package by name, as gearkit v0.4.5
+// datapack.Set.Get does.
 type CalendarTexts struct {
 	get   func(name string) (*datapack.Pack, error)
 	mu    sync.Mutex
@@ -57,9 +56,6 @@ func NewCalendarTexts(get func(name string) (*datapack.Pack, error)) *CalendarTe
 }
 
 func row(p *datapack.Pack, prefix, k string) string {
-	if p == nil {
-		return ""
-	}
 	var buf [1]int
 	if rows := p.Find("key", prefix+k, buf[:0]); len(rows) == 1 {
 		return p.Value(rows[0], "patterns")
@@ -141,13 +137,6 @@ func candidates(p *datapack.Pack, tag string) []string {
 	return append(out, "und")
 }
 
-// language is the primary language subtag of a BCP 47 tag (RFC 5646 section 2.2.1), the unit of the calendar-text
-// packages.
-func language(tag string) string {
-	l, _, _ := strings.Cut(strings.ReplaceAll(tag, "_", "-"), "-")
-	return strings.ToLower(l)
-}
-
 func (t *CalendarTexts) lookup(tag string, cal gen.Calendar) (*textCalendar, error) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
@@ -155,24 +144,13 @@ func (t *CalendarTexts) lookup(tag string, cal gen.Calendar) (*textCalendar, err
 	if c, ok := t.cache[key]; ok {
 		return c, nil
 	}
-	common, err := t.get(datapack.CommonPackage("calendar-text"))
+	p, err := t.get("calendar-text")
 	if err != nil {
 		return nil, err
 	}
-	// A language CLDR has no data for has no package: its tags resolve to root (UTS #35 section 4.1.3).
-	lang, err := t.get(datapack.LangPackage("calendar-text", language(tag)))
-	if err != nil && !errors.Is(err, datapack.ErrUnknown) {
-		return nil, err
-	}
+	// A language CLDR has no data for has no rows: its tags resolve to root (UTS #35 section 4.1.3).
 	var c *textCalendar
-	for _, l := range candidates(lang, tag) {
-		p := lang
-		if l == "und" {
-			p = common
-		}
-		if p == nil {
-			continue
-		}
+	for _, l := range candidates(p, tag) {
 		if rows := p.Find("key", l+"/"+string(cal), nil); len(rows) == 1 {
 			if c = load(p, rows[0]); c != nil {
 				c.locale = l

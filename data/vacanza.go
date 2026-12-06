@@ -71,22 +71,14 @@ func vacanzaYears(recorded []datapack.Source) (int, error) {
 	return y + 2, nil
 }
 
-var runVacanza = func() func(*os.Root, []datapack.Source, string, int) (map[string]vacanzaEntry, error) {
-	var steps shared[map[string]vacanzaEntry]
-	return func(sources *os.Root, recorded []datapack.Source, mode string, readers int) (map[string]vacanzaEntry, error) {
-		key := mode + " " + sources.Name()
-		for _, r := range recorded {
-			key += " " + r.SHA256
-		}
-		return steps.get(key, readers, func() (map[string]vacanzaEntry, error) {
-			last, err := vacanzaYears(recorded)
-			if err != nil {
-				return nil, err
-			}
-			return expand(sources, mode, last)
-		})
+// runVacanza expands the archived wheels in mode countries or markets, up to vacanzaYears.
+func runVacanza(sources *os.Root, recorded []datapack.Source, mode string) (map[string]vacanzaEntry, error) {
+	last, err := vacanzaYears(recorded)
+	if err != nil {
+		return nil, err
 	}
-}()
+	return expand(sources, mode, last)
+}
 
 func expand(sources *os.Root, mode string, last int) (map[string]vacanzaEntry, error) {
 	tmp, err := os.MkdirTemp("", "calendar-vacanza")

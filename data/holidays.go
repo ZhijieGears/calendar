@@ -2,6 +2,7 @@ package data
 
 import (
 	"bytes"
+	"cmp"
 	"fmt"
 	"maps"
 	"math"
@@ -16,73 +17,74 @@ import (
 
 // HolidayColumns: a row per day off (kind holiday) or make-up working day (kind workday) of a country (ISO 3166-1
 // alpha-2), nationwide (subdivision empty) or in one subdivision (ISO 3166-2); the row's period is the day, name
-// the holiday in the country's language. The years a package covers are the whole years its rows fall in, from
+// the holiday in the country's language. The years a country covers are the whole years its rows fall in, from
 // the first to the last: a row of kind covered (name empty), spanning whole years, reaches the years without a day
 // off or make-up day at either end (Ukraine has no days off under martial law from 2022, Bouvet Island none at all).
+// Rows are sorted by country, then day (sortRows), so a country's rows are found by binary search where the package
+// is mapped.
 var HolidayColumns = []string{"country", "subdivision", "name", "kind"}
 
-// holidays is split by country (launchpad docs/platform/gears.md section 3.3), each country from its most
-// authoritative source: China from the State Council's notices (cnNotices), the others from vacanza/holidays
-// (vacanzaCountries). Official documents of state organs are not protected by copyright (中华人民共和国著作权法
-// 第五条), so China's package is public domain.
+// holidays is one package for every country: the whole table is under 8 MB, so it is released whole and read where
+// it is mapped (launchpad docs/platform/gears.md section 3.3). Each country comes from its most authoritative source:
+// China from the State Council's notices (cnNotices), the others from vacanza/holidays. Official documents of state
+// organs are not protected by copyright (中华人民共和国著作权法 第五条), so China's rows are public domain and the
+// package carries vacanza/holidays' MIT License for the rest.
 var holidays = build.Recipe{
+	License: vacanzaLicense, Attribution: vacanzaAttribution + "; CN from the State Council's notices (public domain)",
 	Sources: func(time.Time) map[string]string {
 		out := maps.Clone(cnNoticeURLs)
 		maps.Copy(out, vacanzaURLs)
 		return out
 	},
-	Units: append([]string{datapack.CountryUnit + "CN"}, prefixed(datapack.CountryUnit, vacanzaCountries)...),
-	Unit: func(unit string) build.Package {
-		meta := datapack.Meta{Columns: HolidayColumns, Keys: map[string][]string{"subdivision": {"subdivision"}}}
-		cc := strings.TrimPrefix(unit, datapack.CountryUnit)
-		if cc != "CN" {
-			return build.Package{
-				License: vacanzaLicense, Attribution: vacanzaAttribution, Files: []string{dateutilWheel, holidaysWheel},
-				Build: func(sources *os.Root, recorded []datapack.Source) (datapack.Meta, []datapack.Row, error) {
-					rows, err := vacanzaHolidays(cc, sources, recorded)
-					return meta, rows, err
-				},
-			}
+	Build: func(sources *os.Root, recorded []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+		meta := datapack.Meta{Columns: HolidayColumns, Keys: map[string][]string{}}
+		rows, err := holidayRows("CN", cnNotices, sources)
+		if err != nil {
+			return meta, nil, err
 		}
-		return build.Package{License: "public domain", Files: slices.Sorted(maps.Keys(cnNoticeURLs)), Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
-			rows, err := holidayRows("CN", cnNotices, sources)
-			return meta, rows, err
-		}}
+		more, err := vacanzaHolidays(sources, recorded)
+		return meta, sortRows(append(rows, more...), "country"), err
 	},
 }
 
-func prefixed(prefix string, list []string) []string {
-	out := make([]string, len(list))
-	for i, s := range list {
-		out[i] = prefix + s
-	}
-	return out
-}
-
-// vacanzaHolidays gives a country's rows from vacanza/holidays 0.110: its days off nationwide and those its subdivisions
-// add (kind holiday), and the weekend days it makes working days (kind workday).
-func vacanzaHolidays(cc string, sources *os.Root, recorded []datapack.Source) ([]datapack.Row, error) {
-	entries, err := runVacanza(sources, recorded, "countries", len(vacanzaCountries))
+// vacanzaHolidays gives the rows of every country of vacanza/holidays 0.110 but China: its days off nationwide and
+// those its subdivisions add (kind holiday), and the weekend days it makes working days (kind workday).
+func vacanzaHolidays(sources *os.Root, recorded []datapack.Source) ([]datapack.Row, error) {
+	entries, err := runVacanza(sources, recorded, "countries")
 	if err != nil {
 		return nil, err
 	}
-	got := slices.Sorted(maps.Keys(entries))
-	if want := append([]string{"CN"}, vacanzaCountries...); !slices.Equal(got, slices.Sorted(slices.Values(want))) {
-		return nil, fmt.Errorf("vacanza/holidays gives countries %v: update vacanzaCountries", got)
-	}
-	e := entries[cc]
-	rows := make([]datapack.Row, 0, len(e.Rows))
-	for _, r := range e.Rows {
-		t, err := time.Parse(time.DateOnly, r[0])
-		if err != nil {
-			return nil, err
+	var rows []datapack.Row
+	for _, cc := range slices.Sorted(maps.Keys(entries)) {
+		if cc == "CN" {
+			continue
 		}
-		d := datapack.Day(t)
-		rows = append(rows, datapack.Row{From: d, To: d + 1, Values: map[string]string{
-			"country": cc, "subdivision": r[1], "name": r[2], "kind": r[3],
-		}})
+		e := entries[cc]
+		country := make([]datapack.Row, 0, len(e.Rows))
+		for _, r := range e.Rows {
+			t, err := time.Parse(time.DateOnly, r[0])
+			if err != nil {
+				return nil, err
+			}
+			d := datapack.Day(t)
+			country = append(country, datapack.Row{From: d, To: d + 1, Values: map[string]string{
+				"country": cc, "subdivision": r[1], "name": r[2], "kind": r[3],
+			}})
+		}
+		rows = append(rows, covered(country, e.First, e.Last, map[string]string{"country": cc, "subdivision": "", "name": "", "kind": "covered"})...)
 	}
-	return covered(rows, e.First, e.Last, map[string]string{"country": cc, "subdivision": "", "name": "", "kind": "covered"}), nil
+	return rows, nil
+}
+
+// sortRows orders rows by the column, then by period, the order ops reads them in by binary search.
+func sortRows(rows []datapack.Row, column string) []datapack.Row {
+	slices.SortStableFunc(rows, func(a, b datapack.Row) int {
+		if c := strings.Compare(a.Values[column], b.Values[column]); c != 0 {
+			return c
+		}
+		return cmp.Compare(a.From, b.From)
+	})
+	return rows
 }
 
 func covered(rows []datapack.Row, first, last int, values map[string]string) []datapack.Row {
