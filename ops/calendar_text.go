@@ -86,7 +86,9 @@ func candidates(p *datapack.Pack, tag string) []string {
 		case len(p) == 4 && script == "" && region == "":
 			script = strings.ToUpper(p[:1]) + strings.ToLower(p[1:])
 		// RFC 5646 section 2.2.4: a region is 2 letters or 3 digits, the first one counting; no UN M.49 code CLDR
-		// 48.0.0 has starts with 9, so p[0] <= '9' and p[0] < '9' read the same.
+		// 48.0.0 has starts with 9, so p[0] <= '9' and p[0] < '9' read the same. len(p) == 3 || p[0] >= '0' also takes
+		// a variant of 5 to 8 characters starting with a digit as the region when there is none; no CLDR 48.0.0 row
+		// names one, so every lookup falls back to the same locales and the two read the same.
 		case (len(p) == 2 || len(p) == 3 && p[0] >= '0' && p[0] <= '9') && region == "":
 			region = strings.ToUpper(p)
 		}
@@ -247,6 +249,8 @@ func (c *textCalendar) compile(cal gen.Calendar) {
 					break
 				}
 				k := "format-" + nameWidths.get()[min(field.Count, 5)]
+				// No date pattern of CLDR 48.0.0 has LLL or longer, so no case reaches the stand-alone month names; a
+				// pattern with them reads them as CLDR names them (UTS #35 Part 4, Date Field Symbol Table).
 				if standAlone {
 					k = "stand-alone-" + nameWidths.get()[min(field.Count, 5)]
 				}

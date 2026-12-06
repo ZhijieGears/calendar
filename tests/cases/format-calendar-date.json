@@ -2037,6 +2037,42 @@
   {
    "params": {
     "calendar": "chinese",
+    "locale": "de",
+    "style": "medium"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "01.02bis gui-mao",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "de",
+    "style": "short"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "01.02bis.40",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
+    "locale": "ast",
+    "style": "short"
+   },
+   "value": "2023-03-22",
+   "valid": true,
+   "problems": [],
+   "text": "2023-02 bis-01",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "chinese",
     "locale": "bs",
     "style": "long"
    },
@@ -6252,15 +6288,16 @@
    "source": "https://www.rfc-editor.org/rfc/rfc5646#section-2.2.4"
   },
   {
+   "note": "the first region counts, a later one is not read (RFC 5646 section 2.2.4); the text is ICU 78.3's for en-US",
    "params": {
     "calendar": "buddhist",
-    "locale": "en-GB-AU",
+    "locale": "en-US-GB",
     "style": "short"
    },
    "value": "2026-03-05",
    "valid": true,
    "problems": [],
-   "text": "05/03/2569 BE",
+   "text": "3/5/2569 BE",
    "source": "https://www.rfc-editor.org/rfc/rfc5646#section-2.2.4"
   }
  ]
