@@ -20,7 +20,7 @@ import (
 
 // vacanza/holidays (MIT) writes each country's and market's holidays as Python rules; the build expands them into
 // date tables with vacanza/expand.py, which python3 -I reads from its standard input in an empty directory, its
-// parameters in the environment, on the archived wheels it unpacks first (holidays 0.110 reads its translations from
+// parameters in the environment, on the archived wheels it unpacks first (holidays==0.110 reads its translations from
 // files, not from inside a zip).
 //
 //go:embed vacanza/expand.py
