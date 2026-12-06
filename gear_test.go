@@ -707,7 +707,7 @@ func TestMarketTradingDays(t *testing.T) {
 // answer for 2026.
 func TestCoveredYears(t *testing.T) {
 	s := serverWith(t, dataDir(t), gearkit.Config{})
-	// The packages cover 2000 (or later) to the year the sources were retrieved + 2: 2028 (data/vacanza.go).
+	// The packages of data version 2026.12.05.2 cover the years to 2028 (data/vacanza.go: retrieval year + 2).
 	for _, c := range []struct {
 		days        map[string]any
 		value, want string

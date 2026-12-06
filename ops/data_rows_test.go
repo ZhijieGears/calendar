@@ -44,8 +44,6 @@ func tradingRow(from, to, mic, kind string) datapack.Row {
 	return packRow(from, to, map[string]string{"market": mic, "country": "US", "name": "", "kind": kind})
 }
 
-// TestMarketReadsOnlyItsRows reads a market's rows: a covered row spans its years, and the next market's first row
-// is not the market's.
 func TestMarketReadsOnlyItsRows(t *testing.T) {
 	cols := []string{"market", "country", "name", "kind"}
 	p := testPack(t, cols, []datapack.Row{
