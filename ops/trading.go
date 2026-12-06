@@ -30,7 +30,8 @@ func (m *Markets) Market(cc, mic string) (*DaysOff, error) {
 		}
 		load, _ = m.markets.LoadOrStore(mic, sync.OnceValues(func() (market, error) { return newMarket(mic, m.p, lo, hi) }))
 	}
-	got, err := load.(func() (market, error))()
+	get, _ := load.(func() (market, error))
+	got, err := get()
 	if err != nil || got.country != cc {
 		return nil, err
 	}

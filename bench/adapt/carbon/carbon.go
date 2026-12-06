@@ -46,7 +46,7 @@ func PrepareAdd(k map[string]any) any {
 }
 
 func Add(v any) any {
-	a := v.(addIn)
+	a, _ := v.(addIn)
 	c := carbon.Parse(a.value, "UTC")
 	if a.unit == "year" {
 		c = c.AddYearsNoOverflow(a.n)

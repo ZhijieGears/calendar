@@ -12,12 +12,12 @@ type parserIn struct {
 }
 
 func Prepare(k map[string]any) any {
-	r := in.PrepareRelative(k).(in.RelativeIn)
+	r, _ := in.PrepareRelative(k).(in.RelativeIn)
 	return parserIn{r, &dateparser.Configuration{Languages: []string{r.Lang}, CurrentTime: r.Ref, DefaultTimezone: r.Loc}}
 }
 
 func Run(v any) any {
-	x := v.(parserIn)
+	x, _ := v.(parserIn)
 	if !x.OK {
 		return "error"
 	}

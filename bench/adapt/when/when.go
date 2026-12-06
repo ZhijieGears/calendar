@@ -17,7 +17,7 @@ type whenIn struct {
 // Prepare builds a parser with the rules of the case's language: olebedev/when v1.1.0 has zh and en (and others the
 // cases do not use).
 func Prepare(k map[string]any) any {
-	r := in.PrepareRelative(k).(in.RelativeIn)
+	r, _ := in.PrepareRelative(k).(in.RelativeIn)
 	w := when.New(nil)
 	switch r.Lang {
 	case "zh":
@@ -32,7 +32,7 @@ func Prepare(k map[string]any) any {
 }
 
 func Run(v any) any {
-	x := v.(whenIn)
+	x, _ := v.(whenIn)
 	if !x.OK {
 		return "language"
 	}

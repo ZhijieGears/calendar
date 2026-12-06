@@ -1,5 +1,3 @@
-// Package owndata adapts the Gear's own code that reads a data package to the bench, with the packages built by
-// bench/packs.
 package owndata
 
 import (
@@ -19,8 +17,6 @@ type addIn struct {
 	value string
 }
 
-// PrepareAdd builds the working days of a request naming a country from the holidays or trading package, as the
-// Gear does.
 func PrepareAdd(k map[string]any) any {
 	req := in.Request[gen.AddRequest](k)
 	w := req.WorkingDays.Value
@@ -41,7 +37,7 @@ func PrepareAdd(k map[string]any) any {
 }
 
 func Add(v any) any {
-	a := v.(addIn)
+	a, _ := v.(addIn)
 	return own.AddWith(a.req, a.days, a.value)
 }
 
@@ -51,7 +47,8 @@ func PrepareRecurrence(k map[string]any) any {
 }
 
 func Recurrence(v any) any {
-	r := ops.ExpandRecurrence(packs.Zones(), v.(gen.Recurrence))
+	rec, _ := v.(gen.Recurrence)
+	r := ops.ExpandRecurrence(packs.Zones(), rec)
 	return in.Occurrences(r.Occurrences, r.More.Value)
 }
 
@@ -66,7 +63,7 @@ func PrepareRelative(k map[string]any) any {
 }
 
 func Relative(v any) any {
-	r := v.(relativeIn)
+	r, _ := v.(relativeIn)
 	return ops.ResolveRelativeTime(r.c, r.value).Start.Value
 }
 
@@ -81,7 +78,7 @@ func PrepareZone(k map[string]any) any {
 }
 
 func Zone(v any) any {
-	z := v.(zoneIn)
+	z, _ := v.(zoneIn)
 	r := ops.ConvertTimeZone(z.c, z.value)
 	return r.Instant.Value + " " + r.Local.Value
 }
@@ -101,11 +98,11 @@ func PrepareDateText(k map[string]any) any {
 }
 
 func Format(v any) any {
-	t := v.(textIn)
+	t, _ := v.(textIn)
 	return ops.FormatCalendarDate(t.x, t.style, t.value).Text.Value
 }
 
 func Parse(v any) any {
-	t := v.(textIn)
+	t, _ := v.(textIn)
 	return ops.ParseCalendarDate(t.x, t.value).Date.Value.Format(time.DateOnly)
 }

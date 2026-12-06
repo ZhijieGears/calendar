@@ -30,7 +30,7 @@ func Prepare(k map[string]any) any {
 
 // Run gives the start, end and label of the period: jinzhu/now v1.1.5 has no labels, so they are written here.
 func Run(v any) any {
-	p := v.(periodIn)
+	p, _ := v.(periodIn)
 	n := &now.Now{Time: p.t, Config: p.config}
 	var a, b time.Time
 	label := ""

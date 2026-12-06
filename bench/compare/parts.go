@@ -53,8 +53,6 @@ func (c Candidate) Input(k map[string]any) any {
 	return c.Prepare(k)
 }
 
-// Part compares its candidates on one answer string each (Want), written the same way for every candidate, since
-// the libraries share no result type with the contract.
 type Part struct {
 	Name       string
 	Input      []string
@@ -114,8 +112,6 @@ func (p Part) Passes(c Candidate, in any, k map[string]any, echo []string) (pass
 	return casejson.Matches(c.Run(in), k, p.Input, echo)
 }
 
-// Want gives a part's Check: the answer is want of the case, or the case's "want" when bench/cases generated it (a
-// part with only generated cases gives nil).
 func Want(want func(k map[string]any) string) func(got any, k map[string]any) bool {
 	return func(got any, k map[string]any) bool {
 		if w, ok := k["want"].(string); ok {
@@ -137,8 +133,6 @@ func field(name string) func(map[string]any) string {
 	return func(k map[string]any) string { return in.Str(k[name]) }
 }
 
-// dateAndProblems is the answer of add-to-date on a country's days off, where the problems tell the dates outside
-// the package's years.
 func dateAndProblems(k map[string]any) string {
 	list, _ := k["problems"].([]any)
 	problems := make([]string, len(list))
@@ -178,9 +172,6 @@ func eraPart(name string, others ...Candidate) Part {
 	return Part{Name: name, Check: Want(eraDate), Candidates: append([]Candidate{ownEra()}, others...)}
 }
 
-// Parts lists the candidates of each part. A timed part (at least two candidates passing every case) lists only
-// those, each with a footprint program in bench/footprint/<Footprint>; the others' case counts stay in
-// candidates.yaml.
 var Parts = []Part{
 	{Name: "农历", Check: Want(calendarDate), Candidates: []Candidate{
 		{Name: Own, Footprint: "own-chinese", Prepare: own.PrepareCalendar, Run: own.Calendar},

@@ -14,7 +14,8 @@ import (
 func Prepare(k map[string]any) any { return in.Value(k) }
 
 func Run(v any) any {
-	dec := ical.NewDecoder(strings.NewReader(v.(string)))
+	text, _ := v.(string)
+	dec := ical.NewDecoder(strings.NewReader(text))
 	var out bytes.Buffer
 	for {
 		cal, err := dec.Decode()

@@ -21,7 +21,8 @@ func Prepare(k map[string]any) any {
 
 func Run(v any) any {
 	var out strings.Builder
-	for _, part := range v.([]string) {
+	parts, _ := v.([]string)
+	for _, part := range parts {
 		cal, err := ics.ParseCalendar(strings.NewReader(part))
 		if err != nil {
 			return "error"

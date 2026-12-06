@@ -19,7 +19,7 @@ func Prepare(k map[string]any) any {
 // Run counts years from the incarnation (era am) as lgirma/ethiopian-calendar v1.0.2 does, and from the creation
 // (aa, 5500 years earlier) when the case asks for it.
 func Run(v any) any {
-	e := v.(eraIn)
+	e, _ := v.(eraIn)
 	d := ethcal.ToEthiopian(e.d)
 	if e.aa {
 		return in.EraDate("aa", d.Year+5500, in.MonthCode(d.Month, false), d.Day)

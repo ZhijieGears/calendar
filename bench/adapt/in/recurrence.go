@@ -14,7 +14,7 @@ type RecurrenceIn struct {
 }
 
 // PrepareRecurrence reads a case of expand-recurrence: the limit is 100 when the case gives none
-// (contract/openapi.yaml Recurrence.limit).
+// (contract/openapi.yaml 0.13.0, Recurrence.limit).
 func PrepareRecurrence(k map[string]any) any {
 	v, _ := k["value"].(map[string]any)
 	limit := Int(v["limit"])
@@ -25,7 +25,6 @@ func PrepareRecurrence(k map[string]any) any {
 	return RecurrenceIn{text, limit, formatLike(text)}
 }
 
-// formatLike writes an occurrence as the start is written: a date, a UTC time, a time in a zone, or a floating time.
 func formatLike(text string) func(time.Time) string {
 	start, _, _ := strings.Cut(text, "\n")
 	value := start[strings.LastIndexByte(start, ':')+1:]
@@ -40,7 +39,6 @@ func formatLike(text string) func(time.Time) string {
 	return func(t time.Time) string { return t.Format("2006-01-02T15:04:05") }
 }
 
-// Collect lists the occurrences next gives, at most limit, marking "more" when there are others.
 func (r RecurrenceIn) Collect(next func() (time.Time, bool)) string {
 	var occ []string
 	for {
@@ -55,7 +53,6 @@ func (r RecurrenceIn) Collect(next func() (time.Time, bool)) string {
 	}
 }
 
-// Occurrences is the answer the recurrence expansions are compared on.
 func Occurrences(occ []string, more bool) string {
 	if more {
 		return strings.Join(occ, " ") + " more"

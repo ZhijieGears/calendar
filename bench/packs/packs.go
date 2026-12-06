@@ -15,7 +15,6 @@ import (
 	"github.com/ZhijieGears/calendar/ops"
 )
 
-// root is the Gear's repository, two directories above this file: the bench programs run from its source tree.
 var root = func() string {
 	_, file, _, _ := runtime.Caller(0)
 	return filepath.Join(filepath.Dir(file), "..", "..")

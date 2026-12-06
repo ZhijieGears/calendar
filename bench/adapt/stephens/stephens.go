@@ -17,12 +17,12 @@ type recurrenceIn struct {
 // Prepare marks the inputs stephens2424/rrule v1.2.0 loops for ever on, so that they count as wrong without
 // running: WEEKLY with BYSETPOS (its Next never returns on the case from 20170203T010000).
 func Prepare(k map[string]any) any {
-	r := in.PrepareRecurrence(k).(in.RecurrenceIn)
+	r, _ := in.PrepareRecurrence(k).(in.RecurrenceIn)
 	return recurrenceIn{r, strings.Contains(r.Text, "FREQ=WEEKLY") && strings.Contains(r.Text, "BYSETPOS")}
 }
 
 func Run(v any) any {
-	r := v.(recurrenceIn)
+	r, _ := v.(recurrenceIn)
 	if r.loops {
 		return "loops"
 	}

@@ -19,7 +19,7 @@ func PrepareAdd(k map[string]any) any {
 }
 
 func Add(v any) any {
-	a := v.(addIn)
+	a, _ := v.(addIn)
 	if a.unit == "year" {
 		return a.t.AddDate(a.n, 0, 0).Format(time.DateOnly)
 	}
@@ -50,7 +50,7 @@ func PrepareZone(k map[string]any) any {
 // guarantee which (the documentation of time.Date, https://pkg.go.dev/time#Date), and loads zones from the system's
 // tzdata through time.LoadLocation.
 func Zone(v any) any {
-	z := v.(zoneIn)
+	z, _ := v.(zoneIn)
 	if z.err {
 		return "time zone"
 	}

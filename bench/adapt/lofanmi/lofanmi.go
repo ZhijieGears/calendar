@@ -25,7 +25,7 @@ func PrepareYear(k map[string]any) any { return in.Int(k["value"]) }
 // Terms lists a year's solar terms: Lofanmi/chinese-calendar-golang v0.0.0-20250312143717-353343ff62ba stores them as
 // Beijing time but reads them in time.Local (solarterm.getTimestamp).
 func Terms(v any) any {
-	y := v.(int)
+	y, _ := v.(int)
 	t := time.Date(y, 1, 1, 0, 0, 0, 0, time.Local)
 	_, next := solarterm.CalcSolarterm(&t)
 	var out []string

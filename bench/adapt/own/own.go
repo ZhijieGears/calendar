@@ -1,5 +1,3 @@
-// Package own adapts the Gear's own code (ops) that reads no data package to the bench: each Prepare builds what a
-// request builds once (rules, working days) and Run is the per-value call. bench/adapt/owndata adapts the rest.
 package own
 
 import (
@@ -22,13 +20,13 @@ func PrepareCalendar(k map[string]any) any {
 }
 
 func Calendar(v any) any {
-	c := v.(calendarIn)
+	c, _ := v.(calendarIn)
 	r := ops.ToCalendarDate(c.cal, c.value)
 	return in.CalendarDate(r.Year.Value, r.MonthCode.Value, r.Day.Value)
 }
 
 func Era(v any) any {
-	c := v.(calendarIn)
+	c, _ := v.(calendarIn)
 	r := ops.ToCalendarDate(c.cal, c.value)
 	return in.EraDate(r.Era.Value, r.EraYear.Value, r.MonthCode.Value, r.Day.Value)
 }
@@ -36,7 +34,8 @@ func Era(v any) any {
 func PrepareYear(k map[string]any) any { return in.Int(k["value"]) }
 
 func SolarTerms(v any) any {
-	r := ops.SolarTerms(v.(int))
+	y, _ := v.(int)
+	r := ops.SolarTerms(y)
 	out := make([]string, len(r.Terms))
 	for i, t := range r.Terms {
 		out[i] = t.Date.Format(time.DateOnly)
@@ -55,7 +54,7 @@ func PreparePeriod(k map[string]any) any {
 }
 
 func Period(v any) any {
-	p := v.(periodIn)
+	p, _ := v.(periodIn)
 	r := ops.PeriodOf(p.rules, p.value)
 	return r.Start.Value.Format(time.DateOnly) + " " + r.End.Value.Format(time.DateOnly) + " " + r.Label.Value
 }
@@ -66,15 +65,16 @@ type addIn struct {
 	value string
 }
 
-// PrepareAdd builds the working days the request gives (bench/adapt/owndata reads a country's from the packages).
 func PrepareAdd(k map[string]any) any {
 	req := in.Request[gen.AddRequest](k)
 	return addIn{req, ops.NewWorkingDays(req.WorkingDays, nil), in.Value(k)}
 }
 
-func Add(v any) any { return AddWith(v.(addIn).req, v.(addIn).days, v.(addIn).value) }
+func Add(v any) any {
+	a, _ := v.(addIn)
+	return AddWith(a.req, a.days, a.value)
+}
 
-// AddWith is the answer of add-to-date: the date, then the problems.
 func AddWith(req gen.AddRequest, days ops.WorkingDays, value string) string {
 	r := ops.AddToDate(&req, days, value)
 	date := ""
@@ -90,12 +90,16 @@ func AddWith(req gen.AddRequest, days ops.WorkingDays, value string) string {
 
 func PrepareShifts(k map[string]any) any { return in.Decode[gen.ShiftPattern](k["value"]) }
 
-func Shifts(v any) any { return strings.Join(ops.ExpandShifts(v.(gen.ShiftPattern)).Shifts, ",") }
+func Shifts(v any) any {
+	p, _ := v.(gen.ShiftPattern)
+	return strings.Join(ops.ExpandShifts(p).Shifts, ",")
+}
 
 func PrepareText(k map[string]any) any { return in.Value(k) }
 
 func ICalendar(v any) any {
-	r := ops.ParseICalendar(v.(string))
+	text, _ := v.(string)
+	r := ops.ParseICalendar(text)
 	if !r.Valid {
 		return "error"
 	}
@@ -107,7 +111,8 @@ func ICalendar(v any) any {
 }
 
 func VCard(v any) any {
-	r := ops.ParseVCard(v.(string))
+	text, _ := v.(string)
+	r := ops.ParseVCard(text)
 	if !r.Valid {
 		return "error"
 	}

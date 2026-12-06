@@ -15,7 +15,7 @@ func PrepareYear(k map[string]any) any { return in.Int(k["value"]) }
 // Terms lists the solar terms of a Gregorian year: 6tail/lunar-go v1.4.7 gives those of a lunar year, which spans
 // two Gregorian years.
 func Terms(v any) any {
-	y := v.(int)
+	y, _ := v.(int)
 	seen := map[string]bool{}
 	for _, m := range []int{1, 7, 12} {
 		for _, s := range calendar.NewSolarFromYmd(y, m, 15).GetLunar().GetJieQiTable() {

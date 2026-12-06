@@ -71,7 +71,6 @@ func vacanzaYears(recorded []datapack.Source) (int, error) {
 	return y + 2, nil
 }
 
-// runVacanza expands the archived wheels in mode countries or markets, up to vacanzaYears.
 func runVacanza(sources *os.Root, recorded []datapack.Source, mode string) (map[string]vacanzaEntry, error) {
 	last, err := vacanzaYears(recorded)
 	if err != nil {

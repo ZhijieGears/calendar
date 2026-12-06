@@ -76,7 +76,6 @@ func vacanzaHolidays(sources *os.Root, recorded []datapack.Source) ([]datapack.R
 	return rows, nil
 }
 
-// sortRows orders rows by the column, then by period, the order ops reads them in by binary search.
 func sortRows(rows []datapack.Row, column string) []datapack.Row {
 	slices.SortStableFunc(rows, func(a, b datapack.Row) int {
 		if c := strings.Compare(a.Values[column], b.Values[column]); c != 0 {

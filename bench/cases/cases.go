@@ -1,6 +1,3 @@
-// Package cases gives each part of bench/compare its cases: the valid cases of an operation's file that the part
-// covers, and for the calendar conversions also those generated from the reference tables in tests/sources (every
-// month's first and last day). A generated case carries its answer in "want".
 package cases
 
 import (
@@ -71,7 +68,6 @@ func param(c map[string]any, name string) any {
 	return p[name]
 }
 
-// valid keeps the valid cases that pass every test of keep.
 func valid(keep ...func(c map[string]any) bool) func(map[string]any) bool {
 	return func(c map[string]any) bool {
 		if c["valid"] != true {
@@ -113,8 +109,6 @@ func workingDays(c map[string]any) map[string]any {
 	return w
 }
 
-// callerDays keeps the business-day cases whose days off the caller gives; byCountry those that read the holidays
-// package (market false) or the trading package (market true).
 func callerDays(c map[string]any) bool { return workingDays(c)["country"] == nil }
 
 func byCountry(market bool) func(map[string]any) bool {
@@ -124,14 +118,11 @@ func byCountry(market bool) func(map[string]any) bool {
 	}
 }
 
-// noWindow keeps the recurrences expanded from their start, without from or to.
 func noWindow(c map[string]any) bool {
 	v, _ := c["value"].(map[string]any)
 	return v["from"] == nil && v["to"] == nil
 }
 
-// root is the Gear's repository, two directories above this file: a Generate has no root, and the bench programs
-// run from its source tree.
 func root() string {
 	_, file, _, _ := runtime.Caller(0)
 	return filepath.Join(filepath.Dir(file), "..", "..")
@@ -168,8 +159,6 @@ func generated(cal, value, want string) map[string]any {
 	return map[string]any{"params": map[string]any{"calendar": cal}, "value": value, "want": want}
 }
 
-// monthStarts gives a case for the first and the last day of each month but the last listed, from rows of first
-// day, year and month code.
 func monthStarts(cal string, rows [][3]string) []map[string]any {
 	var out []map[string]any
 	for i := 0; i+1 < len(rows); i++ {
@@ -204,8 +193,6 @@ func ummalqura() []map[string]any {
 	return monthStarts("islamic-umalqura", rows)
 }
 
-// persian gives the first day of each year in kabise.txt and the last day of the year before it, 30 Esfand after a
-// leap year (marked *) and 29 after a common one.
 func persian() []map[string]any {
 	var out []map[string]any
 	rows := sourceLines("kabise.txt")

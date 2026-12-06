@@ -9,7 +9,7 @@ import (
 var Prepare = in.PrepareRecurrence
 
 func Run(v any) any {
-	r := v.(in.RecurrenceIn)
+	r, _ := v.(in.RecurrenceIn)
 	set, err := rrule.StrToRRuleSet(r.Text)
 	if err != nil {
 		return "error"

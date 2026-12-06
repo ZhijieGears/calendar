@@ -48,7 +48,7 @@ func Prepare(k map[string]any) any {
 
 // Run rolls forward itself for an offset of 0: rickar/cal v2.1.35 WorkdaysFrom returns the date unchanged then.
 func Run(v any) any {
-	a := v.(addIn)
+	a, _ := v.(addIn)
 	t := a.t
 	if a.n == 0 {
 		for !a.c.IsWorkday(t) {

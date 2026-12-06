@@ -16,7 +16,7 @@ func PrepareEra(k map[string]any) any {
 }
 
 func Era(v any) any {
-	t := v.(time.Time)
+	t, _ := v.(time.Time)
 	e, err := gengou.Find(t)
 	if err != nil {
 		return "error"
@@ -37,7 +37,7 @@ func PrepareText(k map[string]any) any {
 }
 
 func Text(v any) any {
-	t := v.(textIn)
+	t, _ := v.(textIn)
 	if !t.ok {
 		return "unsupported"
 	}

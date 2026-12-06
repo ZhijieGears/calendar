@@ -30,7 +30,8 @@ func (h *Holidays) Country(cc string) (*CountryHolidays, error) {
 		}
 		c, _ = h.countries.LoadOrStore(cc, sync.OnceValues(func() (*CountryHolidays, error) { return newCountryHolidays(cc, h.p, lo, hi) }))
 	}
-	return c.(func() (*CountryHolidays, error))()
+	load, _ := c.(func() (*CountryHolidays, error))
+	return load()
 }
 
 // CountryHolidays are a country's days off and make-up working days: nationwide under subdivision "", the others
@@ -41,8 +42,6 @@ type CountryHolidays struct {
 	days        map[string]*DaysOff
 }
 
-// rowsOf gives the rows [lo, hi) whose column is key, by binary search in a package sorted by that column
-// (data.HolidayColumns, data.TradingColumns).
 func rowsOf(p *datapack.Pack, column, key string) (lo, hi int) {
 	n := p.Rows()
 	lo = sort.Search(n, func(i int) bool { return p.Value(i, column) >= key })
