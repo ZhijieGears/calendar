@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -138,5 +139,26 @@ func TestHebrewAgainstHebcal(t *testing.T) {
 		if back.Date.Value.Format("2006-01-02") != r[0] {
 			t.Errorf("%s %s %s: got %v", r[1], r[2], r[3], back.Date.Value)
 		}
+	}
+}
+
+// TestRecurrenceAgainstRRuleGo expands the random rules of tests/sources/rrule-go-random.txt (written by tests/make
+// with teambition/rrule-go v1.8.2) and compares the occurrences less than 290 years after DTSTART, the span
+// rrule-go expands.
+func TestRecurrenceAgainstRRuleGo(t *testing.T) {
+	wrong := 0
+	for _, r := range sourceLines(t, "rrule-go-random.txt") {
+		start, rule, want := r[0], r[1], r[2:]
+		got := ExpandRecurrence(nil, gen.Recurrence{Recurrence: "DTSTART:" + start + "\nRRULE:" + rule, Limit: gen.NewOptInt(1000)})
+		end := strconv.Itoa(atoi(t, start[:4]) + 290)
+		i, _ := slices.BinarySearch(got.Occurrences, end)
+		if !got.Valid || !slices.Equal(got.Occurrences[:i], want) {
+			if wrong++; wrong <= 10 {
+				t.Errorf("DTSTART:%s RRULE:%s\n got %v %v\nwant %v", start, rule, got.Problems, got.Occurrences, want)
+			}
+		}
+	}
+	if wrong > 0 {
+		t.Errorf("%d rules differ", wrong)
 	}
 }

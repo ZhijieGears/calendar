@@ -16,7 +16,6 @@ require (
 	github.com/dromara/carbon/v2 v2.7.2
 	github.com/emersion/go-ical v0.0.0-20261112170022-46c5b53a1723
 	github.com/emersion/go-vcard v0.1.0
-	github.com/go-faster/jx v1.2.0
 	github.com/hablullah/go-hijri v1.0.2
 	github.com/ijt/go-anytime v1.9.2
 	github.com/jalaali/go-jalaali v0.1.0
@@ -38,6 +37,7 @@ require (
 	github.com/dlclark/regexp2/v2 v2.13.3 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/go-faster/errors v0.8.0 // indirect
+	github.com/go-faster/jx v1.2.0 // indirect
 	github.com/go-faster/yaml v0.4.6 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect

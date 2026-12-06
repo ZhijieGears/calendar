@@ -1,10 +1,13 @@
+// Package packs builds the Gear's data packages from their archived sources and maps them as the Gear does
+// (gearkit v0.4.5 datapack.Set), for the adapters of the own code.
 package packs
 
 import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"strings"
+	"runtime"
+	"sync"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
@@ -12,9 +15,14 @@ import (
 	"github.com/ZhijieGears/calendar/ops"
 )
 
-// open builds a table's packages from its archived sources and maps them as the Gear does (gearkit v0.4.2 datapack.Set).
-func open(table, sources string) map[string]*datapack.Pack {
-	built, err := data.Packs(table, sources)
+// root is the Gear's repository, two directories above this file: the bench programs run from its source tree.
+var root = func() string {
+	_, file, _, _ := runtime.Caller(0)
+	return filepath.Join(filepath.Dir(file), "..", "..")
+}
+
+func open(table string, sources ...string) *datapack.Pack {
+	b, err := data.Pack(table, filepath.Join(append([]string{root()}, sources...)...))
 	if err != nil {
 		panic(err)
 	}
@@ -23,48 +31,27 @@ func open(table, sources string) map[string]*datapack.Pack {
 		panic(err)
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
-	out := map[string]*datapack.Pack{}
-	for name, b := range built {
-		if err := os.WriteFile(filepath.Join(dir, name+".gpk"), b, 0o600); err != nil {
-			panic(err)
-		}
-		if out[name], err = datapack.Open(dir, name+".gpk"); err != nil {
-			panic(err)
-		}
+	if err := os.WriteFile(filepath.Join(dir, table+".gpk"), b, 0o600); err != nil {
+		panic(err)
 	}
-	return out
+	p, err := datapack.Open(dir, table+".gpk")
+	if err != nil {
+		panic(err)
+	}
+	return p
 }
 
-func Zones(root string) *ops.TimeZones {
-	return ops.NewTimeZones(open("tzdb", filepath.Join(root, "tests", "data", "tz"))["tzdb"])
-}
-
-func Texts(root string) *ops.CalendarTexts {
-	packs := open("calendar-text", filepath.Join(root, "data", "calendar-text", "sources"))
-	return ops.NewCalendarTexts(func(name string) (*datapack.Pack, error) {
-		if p, ok := packs[name]; ok {
-			return p, nil
-		}
-		return nil, fmt.Errorf("%w: %s", datapack.ErrUnknown, name)
+var (
+	Zones = sync.OnceValue(func() *ops.TimeZones { return ops.NewTimeZones(open("tzdb", "tests", "data", "tz")) })
+	Texts = sync.OnceValue(func() *ops.CalendarTexts {
+		p := open("calendar-text", "data", "calendar-text", "sources")
+		return ops.NewCalendarTexts(func(name string) (*datapack.Pack, error) {
+			if name == "calendar-text" {
+				return p, nil
+			}
+			return nil, fmt.Errorf("%w: %s", datapack.ErrUnknown, name)
+		})
 	})
-}
-
-// Holidays gives the holidays-country-<CC> packages built from vacanza/holidays 0.110 and the State Council notices
-// archived in data/holidays/sources, by country.
-func Holidays(root string) map[string]*datapack.Pack {
-	return byCountry(open("holidays", filepath.Join(root, "data", "holidays", "sources")), "holidays")
-}
-
-// Trading gives the trading-country-<CC> packages built from vacanza/holidays 0.110 and ISO 10383 archived in
-// data/trading/sources, by country.
-func Trading(root string) map[string]*datapack.Pack {
-	return byCountry(open("trading", filepath.Join(root, "data", "trading", "sources")), "trading")
-}
-
-func byCountry(packs map[string]*datapack.Pack, table string) map[string]*datapack.Pack {
-	out := map[string]*datapack.Pack{}
-	for name, p := range packs {
-		out[strings.TrimPrefix(name, datapack.CountryPackage(table, ""))] = p
-	}
-	return out
-}
+	Holidays = sync.OnceValue(func() *ops.Holidays { return ops.NewHolidays(open("holidays", "data", "holidays", "sources")) })
+	Markets  = sync.OnceValue(func() *ops.Markets { return ops.NewMarkets(open("trading", "data", "trading", "sources")) })
+)
