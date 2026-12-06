@@ -55,9 +55,10 @@ func Dir(root, name string, inputs []string, build func(dir string) error) (stri
 func hashInputs(root, name string, inputs []string) (string, error) {
 	h := sha256.New()
 	_, _ = fmt.Fprintf(h, "%s\x00", name)
+	fsys := os.DirFS(root)
 	for _, in := range inputs {
 		var files []string
-		err := filepath.WalkDir(filepath.Join(root, in), func(path string, d fs.DirEntry, err error) error {
+		err := fs.WalkDir(fsys, filepath.ToSlash(in), func(path string, d fs.DirEntry, err error) error {
 			if err == nil && !d.IsDir() {
 				files = append(files, path)
 			}
@@ -68,12 +69,11 @@ func hashInputs(root, name string, inputs []string) (string, error) {
 		}
 		slices.Sort(files)
 		for _, f := range files {
-			b, err := os.ReadFile(f)
+			b, err := fs.ReadFile(fsys, f)
 			if err != nil {
 				return "", err
 			}
-			rel, _ := filepath.Rel(root, f)
-			_, _ = fmt.Fprintf(h, "%s\x00%d\x00", filepath.ToSlash(rel), len(b))
+			_, _ = fmt.Fprintf(h, "%s\x00%d\x00", f, len(b))
 			h.Write(b)
 		}
 	}
