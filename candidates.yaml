@@ -145,8 +145,8 @@ functions:
       strong: 用例全过（4952/4952）；每个日期约 390 ns、分配 65 B，全过的 Lofanmi 慢约 3.7 倍（1.5 µs），对项目没有实际差别
       rewrite: {condition: cheap, why: 按香港天文台的表查，每年一个 32 位整数，代码很少；全过的 Lofanmi 慢约 3.7 倍}
       candidates:
-        - {own: true, lang: go, cases: 4952/4952, ns: [388, 399], cpu: [435, 444], alloc: [65, 65], mem: [320264, 322560], chosen: true, note: 按香港天文台的表查，每年一个 32 位整数}
-        - {name: Lofanmi/chinese-calendar-golang, project: https://github.com/Lofanmi/chinese-calendar-golang, version: v0.0.0-20250312143717-353343ff62ba, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 干支、生肖、星座, released: none , commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, cases: 4952/4952, ns: [1457, 1458], cpu: [1495, 1494], alloc: [48, 48], mem: [8984, 0], out: slower, why: 全部用例通过，慢约 3.7 倍}
+        - {own: true, lang: go, cases: 4952/4952, ns: [295, 293], cpu: [341, 338], alloc: [81, 81], mem: [54496], chosen: true, note: 按香港天文台的表查，每年一个 32 位整数}
+        - {name: Lofanmi/chinese-calendar-golang, project: https://github.com/Lofanmi/chinese-calendar-golang, version: v0.0.0-20250312143717-353343ff62ba, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 干支、生肖、星座, released: none , commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 4952/4952, ns: [1040, 1044], cpu: [1081, 1087], alloc: [64, 64], mem: [43128], why: 全部用例通过，慢约 3.7 倍}
         - {name: 6tail/lunar-go, project: https://github.com/6tail/lunar-go, version: v1.4.7, lang: go, license: MIT, roles: [measured], fit: {extras: 八字、黄历、佛历与道历的节日, released: "2026-11-06", commits: 1, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, cases: 4950/4952, ns: [50895, 53373], cpu: [57881, 60037], alloc: [9515, 9515], mem: [49432, 52672], why: 2057 年九月初一与香港天文台不同；按寿星天文历现算，功能远多于换算（八字、黄历）}
         - {name: dromara/carbon lunar, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 公历的格式化、解析与比较，星座、季节, released: "2026-11-26", commits: 95, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 go.yaml.in/yaml/v3, vulns: none}, cases: 4950/4952, ns: [630, 591], cpu: [701, 662], alloc: [96, 96], mem: [14864, 3424], why: 2057 年九月初一与香港天文台不同}
         - {name: nosixtools/solarlunar, project: https://github.com/nosixtools/solarlunar, version: v0.0.0-20211112060703-1b6dea7b4a19, lang: go, license: 无, fit: {extras: none, released: none , commits: 0, license_use: none, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, why: 仓库没有许可证，不能用}
@@ -167,8 +167,8 @@ functions:
       strong: 用例全过（3488/3488）；每个日期约 300 ns、分配 40 B，全过的 go-hijri 慢约 3 倍（0.9 µs），对项目没有实际差别
       rewrite: {condition: cheap, why: 每年 12 个字母记月长的表，代码很少}
       candidates:
-        - {own: true, lang: go, cases: 3488/3488, ns: [316, 285], cpu: [344, 314], alloc: [40, 40], mem: [320264, 322560], chosen: true, note: 每年 12 个字母记月长}
-        - {name: hablullah/go-hijri umm al-qura, project: https://github.com/hablullah/go-hijri, version: v1.0.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2021-01-07", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 hablullah/go-juliandays, vulns: none}, cases: 3488/3488, ns: [978, 905], cpu: [1016, 940], alloc: [48, 48], mem: [0, 0], out: slower, why: 全部用例通过，慢约 3 倍}
+        - {own: true, lang: go, cases: 3488/3488, ns: [319, 321], cpu: [351, 354], alloc: [56, 56], mem: [50648], chosen: true, note: 每年 12 个字母记月长}
+        - {name: hablullah/go-hijri umm al-qura, project: https://github.com/hablullah/go-hijri, version: v1.0.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2021-01-07", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 hablullah/go-juliandays, vulns: none}, out: slower, cases: 3488/3488, ns: [622, 619], cpu: [659, 658], alloc: [64, 64], mem: [29304], why: 全部用例通过，慢约 3 倍}
     - part: 伊斯兰历（表格历）
       status: 已发布
       note: 30 年里第 2、5、7、10、13、16、18、21、24、26、29 年闰，纪元 622 年 7 月 16 日（儒略历，星期五）；与 convertdate 2.5.1 在 0001–9999 年每 37 天一个、共 98704 个日期上一致
@@ -197,11 +197,11 @@ functions:
       strong: 用例全过（590/590）；每个日期约 300 ns、分配 40 B，全过的三个库慢 1.3–1.4 倍（约 420 ns），每个日期只差约 0.1 µs，对项目没有实际差别
       rewrite: {condition: cheap, why: 按闰年表查，代码很少；全过的三个库都慢 1.3–1.4 倍}
       candidates:
-        - {own: true, lang: go, cases: 590/590, ns: [300, 299], cpu: [330, 329], alloc: [40, 40], mem: [320264, 322560], chosen: true, note: 按闰年表查}
-        - {name: jalaali/go-jalaali, project: https://github.com/jalaali/go-jalaali, version: v0.1.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2026-08-19", commits: 6, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, cases: 590/590, ns: [418, 457], cpu: [453, 494], alloc: [48, 48], mem: [384, 176], out: slower, why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
-        - {name: yaa110/go-persian-calendar, project: https://github.com/yaa110/go-persian-calendar, version: v1.3.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2025-09-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, cases: 590/590, ns: [420, 418], cpu: [456, 453], alloc: [48, 48], mem: [0, 0], out: slower, why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
-        - {name: mshafiee/jalali, project: https://github.com/mshafiee/jalali, version: v1.1.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2024-09-15", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, cases: 590/590, ns: [416, 370], cpu: [449, 404], alloc: [48, 48], mem: [0, 0], out: slower, why: 全部用例通过，两轮都比自己的慢（约 1.3 倍），差别超出波动}
-        - {name: dromara/carbon persian, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 公历的格式化、解析与比较，星座、季节, released: "2026-11-26", commits: 95, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 go.yaml.in/yaml/v3, vulns: none}, cases: 590/590, ns: [1510, 1168], cpu: [1611, 1251], alloc: [136, 136], mem: [5848, 0], out: slower, why: 全部用例通过，慢 4–5 倍}
+        - {own: true, lang: go, cases: 590/590, ns: [432, 420], cpu: [463, 450], alloc: [56, 56], mem: [40280], chosen: true, note: 按闰年表查}
+        - {name: jalaali/go-jalaali, project: https://github.com/jalaali/go-jalaali, version: v0.1.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2026-08-19", commits: 6, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [251, 252], cpu: [285, 285], alloc: [64, 64], mem: [29080], why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
+        - {name: yaa110/go-persian-calendar, project: https://github.com/yaa110/go-persian-calendar, version: v1.3.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2025-09-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [258, 256], cpu: [292, 290], alloc: [64, 64], mem: [29000], why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
+        - {name: mshafiee/jalali, project: https://github.com/mshafiee/jalali, version: v1.1.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2024-09-15", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [244, 247], cpu: [279, 279], alloc: [64, 64], mem: [17528], why: 全部用例通过，两轮都比自己的慢（约 1.3 倍），差别超出波动}
+        - {name: dromara/carbon persian, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 公历的格式化、解析与比较，星座、季节, released: "2026-11-26", commits: 95, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 go.yaml.in/yaml/v3, vulns: none}, out: slower, cases: 590/590, ns: [973, 976], cpu: [1058, 1058], alloc: [152, 152], mem: [32440], why: 全部用例通过，慢 4–5 倍}
   时区与夏令时:
     - part: 时区换算
       status: 已发布
@@ -222,8 +222,8 @@ functions:
       strong: 用例全过（11/11）；每个值 350–510 ns、分配 78 B，全过的 jinzhu/now 耗时相当，对项目没有实际差别
       rewrite: {condition: cheap, why: 周、月、季、年的起止是几行日期算术；jinzhu/now 的周号与标签要另外拼，每个值多分配约 45 B}
       candidates:
-        - {own: true, lang: go, cases: 11/11, ns: [511, 354], cpu: [570, 396], alloc: [78, 78], mem: [320264, 322560], chosen: true}
-        - {name: jinzhu/now, project: https://github.com/jinzhu/now, version: v1.1.5, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2022-03-17", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, uses: [Go 标准库 time.ISOWeek], cases: 11/11, ns: [683, 470], cpu: [776, 535], alloc: [123, 123], mem: [14968, 14472], out: slower, why: 全部用例通过，耗时与自己的相当（两轮的差别在波动以内）；周号与各周期的标签要另外拼，每个值多分配约 45 B}
+        - {own: true, lang: go, cases: 11/11, ns: [365, 366], cpu: [414, 412], alloc: [94, 94], mem: [24216], chosen: true}
+        - {name: jinzhu/now, project: https://github.com/jinzhu/now, version: v1.1.5, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2022-03-17", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, uses: [Go 标准库 time.ISOWeek], out: slower, cases: 11/11, ns: [398, 396], cpu: [444, 440], alloc: [91, 91], mem: [32104], why: 全部用例通过，耗时与自己的相当（两轮的差别在波动以内）；周号与各周期的标签要另外拼，每个值多分配约 45 B}
     - part: 财务期
       status: 已发布
       note: 财务年度从任一月的 1 至 28 日开始，按开始或结束的年份命名；财务月、季、半年随之；没有做财务期的 Go 库
@@ -250,8 +250,8 @@ functions:
       strong: 用例全过（13/13 由调用方给日历的；按国家的 10 个读数据包，没有可比的库）；每个值约 300 ns、分配 16 B，与 N 无关，全过的 rickar/cal 慢约 35 倍，对项目没有实际差别
       rewrite: {condition: cheap, why: 按周整段计数加二分查找，代码很少；rickar/cal 逐日判断，耗时随 N 增长，也没有中国的调休}
       candidates:
-        - {own: true, lang: go, cases: 13/13, ns: [304, 276], cpu: [316, 289], alloc: [16, 16], mem: [320264, 322560], chosen: true, note: 按周整段计数加上二分查找，耗时与 N 无关}
-        - {name: rickar/cal, project: https://github.com/rickar/cal, version: v2.1.35, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 60 多个国家与地区的假日规则, released: "2026-11-28", commits: 28, license_use: project, deploy: Go 库，进程内，纯 Go，每个国家一个包, vulns: none}, cases: 13/13, ns: [10112, 10013], cpu: [10862, 10730], alloc: [976, 976], mem: [0, 0], out: slower, why: 全部用例通过，逐日判断，慢约 35 倍且耗时随 N 增长；第 0 个工作日要自己往后滚}
+        - {own: true, lang: go, cases: 13/13, ns: [292, 274], cpu: [321, 299], alloc: [48, 48], mem: [19000], chosen: true, note: 按周整段计数加上二分查找，耗时与 N 无关}
+        - {name: rickar/cal, project: https://github.com/rickar/cal, version: v2.1.35, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: 60 多个国家与地区的假日规则, released: "2026-11-28", commits: 28, license_use: project, deploy: Go 库，进程内，纯 Go，每个国家一个包, vulns: none}, out: slower, cases: 13/13, ns: [7647, 6835], cpu: [8172, 7357], alloc: [992, 992], mem: [23520], why: 全部用例通过，逐日判断，慢约 35 倍且耗时随 N 增长；第 0 个工作日要自己往后滚}
   重复规则展开（RRULE）与班次日历:
     - part: 重复规则展开
       status: 已发布
