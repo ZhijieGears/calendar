@@ -27,6 +27,7 @@ import (
 	"go.yaml.in/yaml/v4"
 
 	"github.com/ZhijieGears/calendar/data"
+	"github.com/ZhijieGears/calendar/internal/buildcache"
 	"github.com/ZhijieGears/calendar/internal/casejson"
 )
 
@@ -43,20 +44,19 @@ var packageSources = map[string]string{
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
-		cache, err := os.MkdirTemp("", "calendar-cache")
-		if err != nil {
-			panic(err)
-		}
-		defer func() { _ = os.RemoveAll(cache) }()
-		if err := os.Setenv("XDG_CACHE_HOME", cache); err != nil {
-			panic(err)
-		}
+		var err error
 		if builtData, err = os.MkdirTemp("", "calendar-data"); err != nil {
 			panic(err)
 		}
 		defer func() { _ = os.RemoveAll(builtData) }()
 		for name, src := range packageSources {
-			if err := build.Run(Manifest, data.Recipes, []string{"build", name, src, builtData}, io.Discard); err != nil {
+			dir, err := buildcache.Dir(".", "package-"+name, dataInputs, func(dir string) error {
+				return build.Run(Manifest, data.Recipes, []string{"build", name, src, dir}, io.Discard)
+			})
+			if err == nil {
+				err = os.CopyFS(builtData, os.DirFS(dir))
+			}
+			if err != nil {
 				panic(err)
 			}
 		}
@@ -66,6 +66,8 @@ func TestMain(m *testing.M) {
 		return m.Run()
 	}())
 }
+
+var dataInputs = []string{"data", "cldrtext", "go.mod", "go.sum"}
 
 // installTZDB installs the released tzdb package alone (gearkit v0.4.5 datapack.Fetch).
 func installTZDB(dir string) error {
@@ -476,9 +478,14 @@ func TestGeneratedCasesAreCurrent(t *testing.T) {
 			t.Errorf("tests/make imports %s: generators do not call the implementation under test", d)
 		}
 	}
-	out := t.TempDir()
-	if b, err := exec.Command("go", "run", "./tests/make", out).CombinedOutput(); err != nil {
-		t.Fatalf("go run ./tests/make: %v\n%s", err, b)
+	out, err := buildcache.Dir(".", "tests-make", []string{"tests/make", "go.mod", "go.sum"}, func(dir string) error {
+		if b, err := exec.Command("go", "run", "./tests/make", dir).CombinedOutput(); err != nil {
+			return fmt.Errorf("go run ./tests/make: %w\n%s", err, b)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
 	}
 	made := 0
 	err = filepath.WalkDir(out, func(path string, d fs.DirEntry, err error) error {
