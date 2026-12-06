@@ -1,6 +1,6 @@
 {
  "operation": "fromCalendarDate",
- "note": "The same sources as to-calendar-date.json: leap months exist only in the years that have them (M02L in Chinese 2023, not 2024; M05L in Hebrew leap years; none in the Islamic and Persian calendars); the 30th of Esfand exists only in Persian leap years (1403 AP, not 1404 AP). Eras: an era year must fall in its era on the date (Heisei 31 ends on 30 April 2019, Meiji counts from year 6, 1873), year and era year must agree, and the thirteenth month exists only in the Coptic and Ethiopian calendars, with 6 days in years that leave 3 divided by 4 (Coptic 1743, not 1742). Korean (dangi): ICU 78.3's (tests/sources/icu-dangi-months.txt).",
+ "note": "The same sources as to-calendar-date.json: leap months exist only in the years that have them (M02L in Chinese 2023, not 2024; M05L in Hebrew leap years; none in the Islamic and Persian calendars); the 30th of Esfand exists only in Persian leap years (1403 AP, not 1404 AP). Eras: an era year must fall in its era on the date (Heisei 31 ends on 30 April 2019, Meiji counts from year 6, 1873), year and era year must agree, and the thirteenth month exists only in the Coptic and Ethiopian calendars, with 6 days in years that leave 3 divided by 4 (Coptic 1743, not 1742). Korean (dangi): ICU 78.3's (tests/sources/icu-dangi-months.txt). Islamic tabular: Dhu al-Hijjah has 30 days in the years whose (14 + 11 × year) mod 30 is below 11 (1436, not 1437, where it is 11), as ICU 78.3 counts.",
  "echo": [
   "value"
  ],
@@ -370,6 +370,64 @@
    "problems": [],
    "date": "2026-06-16",
    "source": "https://github.com/fitnr/convertdate"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil"
+   },
+   "value": {
+    "year": 1436,
+    "month_code": "M12",
+    "day": 30
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2015-10-14",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil"
+   },
+   "value": {
+    "year": 1437,
+    "month_code": "M12",
+    "day": 29
+   },
+   "valid": true,
+   "problems": [],
+   "date": "2016-10-02",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil"
+   },
+   "value": {
+    "year": 1437,
+    "month_code": "M12",
+    "day": 30
+   },
+   "valid": false,
+   "problems": [
+    "day"
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "calendar": "islamic-civil"
+   },
+   "value": {
+    "year": 1437,
+    "month_code": "M05L",
+    "day": 1
+   },
+   "valid": false,
+   "problems": [
+    "month"
+   ],
+   "source": "https://tc39.es/proposal-intl-era-monthcode/"
   },
   {
    "params": {

@@ -12,6 +12,8 @@ import (
 // IslamicTBLACalendar).
 type islamicTabular struct{ epoch int }
 
+// gremlins v0.7.0 counts package-level initializers as not covered (go test -cover does not instrument them); the
+// islamic-civil and islamic-tbla cases of tests/cases check both epochs.
 var (
 	islamicCivil = islamicTabular{epoch: 227015 - rdOffset}
 	islamicTBLA  = islamicTabular{epoch: 227014 - rdOffset}
@@ -46,6 +48,8 @@ func (c islamicTabular) month(year int, code string) (month, gen.ValueProblem) {
 	if leap || n > 12 {
 		return month{}, ProblemMonth
 	}
+	// Only keeps fixed from overflowing: any year outside 1 to 10000 AH also falls outside 0001 to 9999
+	// (contract/openapi.yaml 0.13.0) and gets range from within, so || and && or > and >= give the same answers.
 	if year < 1 || year > 10000 {
 		return month{}, ProblemRange
 	}
@@ -73,6 +77,8 @@ var ummalquraYearStarts = once[[]int]{build: func() []int {
 func ummalquraLength(months string, k int) int { return int(months[k]-'a') + 28 }
 
 func (ummalqura) bounds() (int, int) {
+	// A day past the end of the table (1500 AH, van Gent) that this lets through finds no month in monthOf and gets
+	// range there too.
 	return ummalquraYearStarts.get()[0], ummalquraYearStarts.get()[len(ummalquraMonths)] - 1
 }
 

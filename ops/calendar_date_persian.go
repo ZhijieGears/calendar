@@ -29,6 +29,8 @@ func persianMonthLength(i, m int) int {
 	return 29 + int(persianLeap[i]-'0')
 }
 
+// Month 7 starts 186 days in either way (31 × 6 and 186 + 30 × 0, Iran's calendar law (1925)), so m <= 7 and m < 7
+// read the same.
 func persianMonthStart(i, m int) int {
 	if m <= 7 {
 		return persianYearStarts.get()[i] + 31*(m-1)
@@ -45,6 +47,7 @@ func (persian) monthOf(day int) (month, bool) {
 	i := sort.SearchInts(starts[:len(persianLeap)], day+1) - 1
 	doy := day - starts[i]
 	m := doy/31 + 1
+	// Day 186 of the year starts month 7 (Iran's calendar law (1925)) and 186/31 + 1 = 7, so doy >= 186 and doy > 186 read the same.
 	if doy >= 186 {
 		m = (doy-186)/30 + 7
 	}

@@ -6237,6 +6237,31 @@
    "problems": [],
    "text": "ו׳ באדר ב׳ תשפ״ז",
    "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "note": "a region is 2 letters or 3 digits and the first one counts (RFC 5646 section 2.2.4); the text is ICU 78.3's for en-GB",
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-abc-GB",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 BE",
+   "source": "https://www.rfc-editor.org/rfc/rfc5646#section-2.2.4"
+  },
+  {
+   "params": {
+    "calendar": "buddhist",
+    "locale": "en-GB-AU",
+    "style": "short"
+   },
+   "value": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "text": "05/03/2569 BE",
+   "source": "https://www.rfc-editor.org/rfc/rfc5646#section-2.2.4"
   }
  ]
 }

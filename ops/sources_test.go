@@ -115,17 +115,43 @@ func TestUmmAlQuraAgainstVanGent(t *testing.T) {
 	if got := ToCalendarDate(gen.CalendarIslamicUmalqura, last[0]); got.Valid {
 		t.Errorf("%s is after 1500 AH, got %v", last[0], got)
 	}
+	if got := FromCalendarDate(gen.CalendarIslamicUmalqura, gen.CalendarDate{Year: gen.NewOptInt(1501), MonthCode: "M01", Day: 1}); got.Valid {
+		t.Errorf("1501 AH is after the table, got %v", got)
+	}
 }
 
+// TestPersianAgainstCalendarAuthority checks every month of the years in kabise.txt: Iran's calendar law (1925)
+// gives the first six months 31 days, the next five 30, Esfand 29 or 30 in a leap year.
 func TestPersianAgainstCalendarAuthority(t *testing.T) {
-	for _, r := range sourceLines(t, "kabise.txt") {
+	rows := sourceLines(t, "kabise.txt")
+	var starts [][3]string
+	for _, r := range rows {
 		year := atoi(t, strings.TrimRight(r[0], "*"))
 		leap := strings.HasSuffix(r[0], "*")
-		checkMonthStarts(t, gen.CalendarPersian, [][3]string{{r[1], strconv.Itoa(year), "M01"}})
+		start, _ := parseDate(r[1])
+		for m := 1; m <= 12; m++ {
+			starts = append(starts, [3]string{toTime(start).Format("2006-01-02"), strconv.Itoa(year), monthCode(m, false)})
+			start += persianLength(m, leap)
+		}
 		if got := FromCalendarDate(gen.CalendarPersian, gen.CalendarDate{Year: gen.NewOptInt(year), MonthCode: "M12", Day: 30}); got.Valid != leap {
 			t.Errorf("%d: 30 Esfand valid %v, leap year %v", year, got.Valid, leap)
 		}
 	}
+	checkMonthStarts(t, gen.CalendarPersian, starts)
+	after := atoi(t, strings.TrimRight(rows[len(rows)-1][0], "*")) + 1
+	if got := FromCalendarDate(gen.CalendarPersian, gen.CalendarDate{Year: gen.NewOptInt(after), MonthCode: "M12", Day: 1}); got.Valid {
+		t.Errorf("%d is after the table, got %v", after, got)
+	}
+}
+
+func persianLength(m int, leap bool) int {
+	switch {
+	case m <= 6:
+		return 31
+	case m <= 11 || leap:
+		return 30
+	}
+	return 29
 }
 
 func TestHebrewAgainstHebcal(t *testing.T) {

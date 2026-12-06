@@ -85,6 +85,8 @@ func candidates(p *datapack.Pack, tag string) []string {
 			lang = strings.ToLower(p)
 		case len(p) == 4 && script == "" && region == "":
 			script = strings.ToUpper(p[:1]) + strings.ToLower(p[1:])
+		// RFC 5646 section 2.2.4: a region is 2 letters or 3 digits, the first one counting; no UN M.49 code CLDR
+		// 48.0.0 has starts with 9, so p[0] <= '9' and p[0] < '9' read the same.
 		case (len(p) == 2 || len(p) == 3 && p[0] >= '0' && p[0] <= '9') && region == "":
 			region = strings.ToUpper(p)
 		}
@@ -113,7 +115,8 @@ func candidates(p *datapack.Pack, tag string) []string {
 	if m == nil {
 		m = likely(lang)
 	}
-	// Every likelySubtags row of CLDR 48.0.0 is language-script-region, so len > 1 and len >= 1 read the same.
+	// Every likelySubtags row of CLDR 48.0.0 is language-script-region, so here and below len > 1 and len >= 1 read
+	// the same.
 	langScript := ""
 	if l := likely(lang); len(l) > 1 {
 		langScript = l[1]
