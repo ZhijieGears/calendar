@@ -118,6 +118,7 @@
   - 重复规则展开不按单个值算：每组规则 13.9–14.1 µs、约 12 KiB，一组展开出几十个日期。
   - 相对时间每个值 1.29 µs、328 B，与上一次相当。
   - 常驻内存比基线多 345–347 KB（约 337–339 KiB），在 384 KiB 以内；比上一次多的约 15 KB 是时区换算与缓存的几个时区。
+- 提交 4be5872 用 gearbench -quiet 1.5 量了农历、乌姆库拉历、波斯历、自然周期与工作日（原始输出在 [`bench/results/2026-12-06-4be5872/`](bench/results/2026-12-06-4be5872/)，别的程序约占 0.5–0.8 个核），比较见下一节。波斯历自己的 0.42–0.43 µs 比三个库（0.24–0.26 µs）慢约 1.7 倍：找年份时从第一年逐年往后找（最多 293 年），提交 32308b2 改成二分查找（乌姆库拉历同样改了），待重新量。
 
 对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖）：`bench/cases` 写明每个部分用哪个用例文件里的哪些用例，历法的部分再从 `tests/sources/` 的原表生成每个月的初一与月末；`bench/compare/parts.go` 列出每个部分的候选，每个候选的适配在 `bench/adapt/<候选>`（`Prepare` 在计时之外把用例变成它的输入，计时的只有调用本身；自己的代码不读数据包的在 `own`，读的在 `owndata`）。要比性能的部分（至少两个候选用例全过：农历、乌姆库拉历、波斯历、自然周期、工作日）只列全过的候选，每个有 `bench/footprint/` 里单独的常驻内存程序；别的部分不计时。加载单位的耗时与常驻内存由 `bench/load` 量。都用 devkit 的 `gearbench` 量（每轮把每个候选跑 5 次取中位数，连跑两轮，量完把读数写进 `candidates.yaml`；用法与 `bench/` 的约定见 devkit 的 README）。
 
@@ -125,16 +126,16 @@
 
 每个候选先跑同一批输入（用例加上原表的每个月初一与月末），只有全部对的才有资格；合格的里面比实测的耗时、CPU、分配与常驻内存。库的那一份包括 Gear 调它之前要做的解析与转换（读日期、换成月份代码）。
 
-- 农历：用自己的表，约 0.39 µs；唯一也全对的 `Lofanmi/chinese-calendar-golang` 约 1.46 µs，慢约 3.7 倍。`6tail/lunar-go`（约 51 µs，现算）与 `dromara/carbon` 在 2057 年九月初一上与天文台不同；`nosixtools/solarlunar` 没有许可证，不能用。
+- 农历：用自己的表，约 0.29 µs；唯一也全对的 `Lofanmi/chinese-calendar-golang` 约 1.04 µs，慢约 3.5 倍。`6tail/lunar-go`（约 51 µs，现算）与 `dromara/carbon` 在 2057 年九月初一上与天文台不同；`nosixtools/solarlunar` 没有许可证，不能用。
 - 朝鲜历：用自己的表（ICU 78.3 算出），约 0.24 µs，4953 个输入全对；唯一的 Go 库 `chunghha/go-klc` 约 2.5 µs，慢约 10 倍，且只对 3598 个：只到 2050 年，闰月读成平月，结果放在包级变量里不能并发（读数在 [`bench/results/2026-12-05-3420389/`](bench/results/2026-12-05-3420389/)，另一个会话的程序约占 1.25 个核）。
 - 节气：用自己的表；两个库都在 6 个年份上差一天，`Lofanmi/chinese-calendar-golang` 还只从 1904 年开始、按机器的本地时区读北京时间的表。
 - 乌姆库拉历：用自己的表，约 0.30 µs；`hablullah/go-hijri` 也全对，约 0.94 µs，慢约 3 倍。
 - 伊斯兰表格历：用自己的代码；`hablullah/go-hijri` 的纪元差 3 天。
 - 希伯来历：用自己的代码；`dromara/carbon` 在范围两端换算错，`hebcal/hebcal-go` 是 GPL-2.0。
 - 波斯历：用自己的代码，约 0.30 µs；`jalaali/go-jalaali`、`yaa110/go-persian-calendar`、`mshafiee/jalali` 也全对，0.37–0.46 µs，两轮都比自己的慢，差别超出波动；`dromara/carbon` 1.2–1.5 µs。
-- 自然周期：用自己的代码，与财务期共用；`jinzhu/now` 也全对，两轮的耗时（0.47–0.68 对 0.35–0.51 µs）差别在波动以内，算相当，但它不给标签、周号要用标准库另算，每个值多分配约 45 B。财务期没有库。
+- 自然周期：用自己的代码，与财务期共用；`jinzhu/now` 也全对，约 0.40 µs，两轮都比自己的（约 0.37 µs）慢约 8%，两轮之间的差不到 1%；它也不给标签，周号要用标准库另算。财务期没有库。
 - 按月与年加减：用自己的代码；标准库的 `time.AddDate` 会溢出到下个月，`dromara/carbon` 不能月末对月末。
-- 工作日：用自己的代码，约 0.29 µs；`rickar/cal` 也全对，逐日判断，约 10 µs，慢约 35 倍。
+- 工作日：用自己的代码，0.27–0.29 µs；`rickar/cal` 也全对，逐日判断，6.8–7.6 µs，慢约 25 倍。
 - 重复规则展开：自己写（`ops/rrule.go`），python-dateutil 当参照。Go 的候选都有错：`teambition/rrule-go` 直接用在 55 个用例上错 8 个（`VALUE=DATE`、出现两次的时刻、`DTSTART` 不计入 `COUNT`），规则的读法也有几处与 RFC 5545 不同、有几种规则死循环，初始化还分配约 50 KB（详见 `candidates.yaml`）；`stephens2424/rrule` 错 19 个，WEEKLY 加 BYSETPOS 死循环。与 rrule-go 在两者读法相同的 3000 条随机规则上做差分测试：`tests/make` 用 rrule-go v1.8.2 展开，写出 `tests/sources/rrule-go-random.txt`，`ops/sources_test.go` 逐条比。换成自己的展开以后还没有量；之前用 rrule-go 展开时约 14 µs，直接调它约 21 µs。
 - iCalendar 与 vCard：自己写；没有做 jCal、jCard 的 Go 库，读写内容行的库写回时都会把分隔多个值的逗号转义（`arran4/golang-ical`、`emersion/go-vcard`），`emersion/go-ical` 写不回 RFC 5545 的 VFREEBUSY 例子。这几个库只读进自己的模型再写回，量到的仍比自己的快：iCalendar 上 `emersion/go-ical` 快 2.6–3.1 倍、`arran4/golang-ical` 快 1.6–1.9 倍，vCard 上 `emersion/go-vcard` 快 1.7–1.9 倍；自己的还要生成并读回 jCal、jCard。
 - 时区换算：自己判断当地时刻的不存在与重复，约 0.89 µs；直接用标准库 `time` 约 0.58 µs，但在 33 个用例里错 5 个：`time.Date` 在跳变处不保证取哪个时刻（实际不存在的往前挪、出现两次的取第二次），也不报告，时区库又随部署机器而不是数据包。多出的约 0.3 µs 是查跳变前后两天的时区变化，在目标以内。
