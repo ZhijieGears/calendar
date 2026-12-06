@@ -167,8 +167,8 @@ functions:
       strong: 用例全过（3488/3488）；每个日期约 300 ns、分配 40 B，全过的 go-hijri 慢约 3 倍（0.9 µs），对项目没有实际差别
       rewrite: {condition: cheap, why: 每年 12 个字母记月长的表，代码很少}
       candidates:
-        - {own: true, lang: go, cases: 3488/3488, ns: [319, 321], cpu: [351, 354], alloc: [56, 56], mem: [50648], chosen: true, note: 每年 12 个字母记月长}
-        - {name: hablullah/go-hijri umm al-qura, project: https://github.com/hablullah/go-hijri, version: v1.0.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2021-01-07", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 hablullah/go-juliandays, vulns: none}, out: slower, cases: 3488/3488, ns: [622, 619], cpu: [659, 658], alloc: [64, 64], mem: [29304], why: 全部用例通过，慢约 3 倍}
+        - {own: true, lang: go, cases: 3488/3488, ns: [212, 206], cpu: [246, 237], alloc: [56, 56], mem: [55888], chosen: true, note: 每年 12 个字母记月长}
+        - {name: hablullah/go-hijri umm al-qura, project: https://github.com/hablullah/go-hijri, version: v1.0.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2021-01-07", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 hablullah/go-juliandays, vulns: none}, out: slower, cases: 3488/3488, ns: [621, 615], cpu: [659, 652], alloc: [64, 64], mem: [34896], why: 全部用例通过，慢约 3 倍}
     - part: 伊斯兰历（表格历）
       status: 已发布
       note: 30 年里第 2、5、7、10、13、16、18、21、24、26、29 年闰，纪元 622 年 7 月 16 日（儒略历，星期五）；与 convertdate 2.5.1 在 0001–9999 年每 37 天一个、共 98704 个日期上一致
@@ -197,11 +197,11 @@ functions:
       strong: 用例全过（590/590）；每个日期约 300 ns、分配 40 B，全过的三个库慢 1.3–1.4 倍（约 420 ns），每个日期只差约 0.1 µs，对项目没有实际差别
       rewrite: {condition: cheap, why: 按闰年表查，代码很少；全过的三个库都慢 1.3–1.4 倍}
       candidates:
-        - {own: true, lang: go, cases: 590/590, ns: [432, 420], cpu: [463, 450], alloc: [56, 56], mem: [40280], chosen: true, note: 按闰年表查}
-        - {name: jalaali/go-jalaali, project: https://github.com/jalaali/go-jalaali, version: v0.1.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2026-08-19", commits: 6, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [251, 252], cpu: [285, 285], alloc: [64, 64], mem: [29080], why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
-        - {name: yaa110/go-persian-calendar, project: https://github.com/yaa110/go-persian-calendar, version: v1.3.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2025-09-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [258, 256], cpu: [292, 290], alloc: [64, 64], mem: [29000], why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
-        - {name: mshafiee/jalali, project: https://github.com/mshafiee/jalali, version: v1.1.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2024-09-15", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [244, 247], cpu: [279, 279], alloc: [64, 64], mem: [17528], why: 全部用例通过，两轮都比自己的慢（约 1.3 倍），差别超出波动}
-        - {name: dromara/carbon persian, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 公历的格式化、解析与比较，星座、季节, released: "2026-11-26", commits: 95, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 go.yaml.in/yaml/v3, vulns: none}, out: slower, cases: 590/590, ns: [973, 976], cpu: [1058, 1058], alloc: [152, 152], mem: [32440], why: 全部用例通过，慢 4–5 倍}
+        - {own: true, lang: go, cases: 590/590, ns: [199, 200], cpu: [230, 230], alloc: [56, 56], mem: [40552], chosen: true, note: 按闰年表查}
+        - {name: jalaali/go-jalaali, project: https://github.com/jalaali/go-jalaali, version: v0.1.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: none, released: "2026-08-19", commits: 6, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [256, 253], cpu: [290, 287], alloc: [64, 64], mem: [23824], why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
+        - {name: yaa110/go-persian-calendar, project: https://github.com/yaa110/go-persian-calendar, version: v1.3.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2025-09-28", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [261, 254], cpu: [298, 288], alloc: [64, 64], mem: [23280], why: 全部用例通过，两轮都比自己的慢（约 1.4 倍），差别超出波动}
+        - {name: mshafiee/jalali, project: https://github.com/mshafiee/jalali, version: v1.1.0, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2024-09-15", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，没有运行时依赖, vulns: none}, out: slower, cases: 590/590, ns: [247, 247], cpu: [281, 281], alloc: [64, 64], mem: [23248], why: 全部用例通过，两轮都比自己的慢（约 1.3 倍），差别超出波动}
+        - {name: dromara/carbon persian, project: https://github.com/dromara/carbon, version: v2.7.2, lang: go, license: MIT, roles: [measured], fit: {extras: 公历的格式化、解析与比较，星座、季节, released: "2026-11-26", commits: 95, license_use: project, deploy: Go 库，进程内，纯 Go，依赖 go.yaml.in/yaml/v3, vulns: none}, out: slower, cases: 590/590, ns: [990, 1000], cpu: [1076, 1087], alloc: [152, 152], mem: [32552], why: 全部用例通过，慢 4–5 倍}
   时区与夏令时:
     - part: 时区换算
       status: 已发布

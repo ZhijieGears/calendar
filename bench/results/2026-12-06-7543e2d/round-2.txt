@@ -1,0 +1,46 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 7543e2d; 2026-12-06T16:34:30Z
+# parts: 伊斯兰历（乌姆库拉）, 波斯历; load: false; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/伊斯兰历（乌姆库拉）/c0-12                          	    1576	        56.03 B/value	         4.000 allocs/value	       237.0 cpu-ns/value	       206.1 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c0-12                          	    1728	        56.03 B/value	         4.000 allocs/value	       233.4 cpu-ns/value	       203.2 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c0-12                          	    1693	        56.03 B/value	         4.000 allocs/value	       235.5 cpu-ns/value	       205.2 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c0-12                          	    1644	        56.03 B/value	         4.000 allocs/value	       237.8 cpu-ns/value	       206.3 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c0-12                          	    1690	        56.03 B/value	         4.000 allocs/value	       237.6 cpu-ns/value	       206.5 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c1-12                          	     561	        64.03 B/value	         5.000 allocs/value	       651.5 cpu-ns/value	       613.7 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c1-12                          	     556	        64.03 B/value	         5.000 allocs/value	       651.3 cpu-ns/value	       613.2 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c1-12                          	     564	        64.03 B/value	         5.000 allocs/value	       652.5 cpu-ns/value	       615.4 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c1-12                          	     546	        64.03 B/value	         5.000 allocs/value	       655.7 cpu-ns/value	       618.2 ns/value
+BenchmarkParts/伊斯兰历（乌姆库拉）/c1-12                          	     554	        64.03 B/value	         5.000 allocs/value	       654.5 cpu-ns/value	       615.2 ns/value
+BenchmarkParts/波斯历/c0-12                                 	   10143	        56.03 B/value	         4.000 allocs/value	       230.4 cpu-ns/value	       200.4 ns/value
+BenchmarkParts/波斯历/c0-12                                 	   10000	        56.03 B/value	         4.000 allocs/value	       228.0 cpu-ns/value	       198.3 ns/value
+BenchmarkParts/波斯历/c0-12                                 	   10111	        56.03 B/value	         4.000 allocs/value	       230.9 cpu-ns/value	       200.7 ns/value
+BenchmarkParts/波斯历/c0-12                                 	    9950	        56.03 B/value	         4.000 allocs/value	       233.4 cpu-ns/value	       202.9 ns/value
+BenchmarkParts/波斯历/c0-12                                 	    9595	        56.03 B/value	         4.000 allocs/value	       228.7 cpu-ns/value	       199.3 ns/value
+BenchmarkParts/波斯历/c1-12                                 	    7888	        64.03 B/value	         5.000 allocs/value	       290.3 cpu-ns/value	       256.8 ns/value
+BenchmarkParts/波斯历/c1-12                                 	    7938	        64.03 B/value	         5.000 allocs/value	       287.1 cpu-ns/value	       253.2 ns/value
+BenchmarkParts/波斯历/c1-12                                 	    7994	        64.03 B/value	         5.000 allocs/value	       286.7 cpu-ns/value	       253.1 ns/value
+BenchmarkParts/波斯历/c1-12                                 	    7188	        64.03 B/value	         5.000 allocs/value	       285.1 cpu-ns/value	       250.8 ns/value
+BenchmarkParts/波斯历/c1-12                                 	    8392	        64.03 B/value	         5.000 allocs/value	       292.8 cpu-ns/value	       258.1 ns/value
+BenchmarkParts/波斯历/c2-12                                 	    7617	        64.04 B/value	         5.000 allocs/value	       288.0 cpu-ns/value	       254.3 ns/value
+BenchmarkParts/波斯历/c2-12                                 	    7627	        64.03 B/value	         5.000 allocs/value	       287.7 cpu-ns/value	       254.2 ns/value
+BenchmarkParts/波斯历/c2-12                                 	    7988	        64.03 B/value	         5.000 allocs/value	       289.4 cpu-ns/value	       256.2 ns/value
+BenchmarkParts/波斯历/c2-12                                 	    7840	        64.03 B/value	         5.000 allocs/value	       291.8 cpu-ns/value	       258.5 ns/value
+BenchmarkParts/波斯历/c2-12                                 	    7641	        64.03 B/value	         5.000 allocs/value	       284.4 cpu-ns/value	       251.9 ns/value
+BenchmarkParts/波斯历/c3-12                                 	    7550	        64.03 B/value	         5.000 allocs/value	       283.6 cpu-ns/value	       249.8 ns/value
+BenchmarkParts/波斯历/c3-12                                 	    7447	        64.03 B/value	         5.000 allocs/value	       280.9 cpu-ns/value	       246.0 ns/value
+BenchmarkParts/波斯历/c3-12                                 	    8317	        64.03 B/value	         5.000 allocs/value	       279.6 cpu-ns/value	       244.6 ns/value
+BenchmarkParts/波斯历/c3-12                                 	    7743	        64.03 B/value	         5.000 allocs/value	       281.2 cpu-ns/value	       247.4 ns/value
+BenchmarkParts/波斯历/c3-12                                 	    7575	        64.03 B/value	         5.000 allocs/value	       292.2 cpu-ns/value	       255.2 ns/value
+BenchmarkParts/波斯历/c4-12                                 	    2048	       152.1 B/value	         9.000 allocs/value	      1111 cpu-ns/value	      1019 ns/value
+BenchmarkParts/波斯历/c4-12                                 	    2020	       152.1 B/value	         9.000 allocs/value	      1092 cpu-ns/value	      1005 ns/value
+BenchmarkParts/波斯历/c4-12                                 	    1855	       152.1 B/value	         9.000 allocs/value	      1087 cpu-ns/value	      1000 ns/value
+BenchmarkParts/波斯历/c4-12                                 	    2001	       152.1 B/value	         9.000 allocs/value	      1082 cpu-ns/value	       993.9 ns/value
+BenchmarkParts/波斯历/c4-12                                 	    2066	       152.1 B/value	         9.000 allocs/value	      1083 cpu-ns/value	       996.1 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	41.250s
+# other programs used 0.61 cores during the round
