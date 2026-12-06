@@ -1,6 +1,10 @@
 package ops
 
-import "github.com/ZhijieGears/calendar/gen"
+import (
+	"sort"
+
+	"github.com/ZhijieGears/calendar/gen"
+)
 
 // The tabular Islamic calendar as given by E.M. Reingold and N. Dershowitz, Calendrical Calculations, 4th ed.
 // (2018), chapter 7 (https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/), with the epoch R.D. 227015
@@ -73,11 +77,9 @@ func (ummalqura) bounds() (int, int) {
 }
 
 func (ummalqura) monthOf(day int) (month, bool) {
-	i := 0
-	for i+1 < len(ummalquraMonths) && ummalquraYearStarts.get()[i+1] <= day {
-		i++
-	}
-	start := ummalquraYearStarts.get()[i]
+	starts := ummalquraYearStarts.get()
+	i := sort.SearchInts(starts[:len(ummalquraMonths)], day+1) - 1
+	start := starts[i]
 	for k := range 12 {
 		l := ummalquraLength(ummalquraMonths[i], k)
 		if day < start+l {

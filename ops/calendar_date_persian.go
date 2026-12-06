@@ -1,6 +1,10 @@
 package ops
 
-import "github.com/ZhijieGears/calendar/gen"
+import (
+	"sort"
+
+	"github.com/ZhijieGears/calendar/gen"
+)
 
 type persian struct{}
 
@@ -37,11 +41,9 @@ func (persian) bounds() (int, int) {
 }
 
 func (persian) monthOf(day int) (month, bool) {
-	i := 0
-	for i+1 < len(persianLeap) && persianYearStarts.get()[i+1] <= day {
-		i++
-	}
-	doy := day - persianYearStarts.get()[i]
+	starts := persianYearStarts.get()
+	i := sort.SearchInts(starts[:len(persianLeap)], day+1) - 1
+	doy := day - starts[i]
 	m := doy/31 + 1
 	if doy >= 186 {
 		m = (doy-186)/30 + 7
