@@ -707,16 +707,37 @@ func TestMarketTradingDays(t *testing.T) {
 // answer for 2026.
 func TestCoveredYears(t *testing.T) {
 	s := serverWith(t, dataDir(t), gearkit.Config{})
-	for cc, want := range map[string]string{"UA": "2026-01-01", "BV": "2026-01-01"} {
+	// The packages cover 2000 (or later) to the year the sources were retrieved + 2: 2028 (data/vacanza.go).
+	for _, c := range []struct {
+		days        map[string]any
+		value, want string
+	}{
+		{map[string]any{"country": "UA"}, "2026-01-01", "2026-01-01"},
+		{map[string]any{"country": "BV"}, "2026-01-01", "2026-01-01"},
+		{map[string]any{"country": "BV"}, "2028-12-29", "2028-12-29"},
+		{map[string]any{"country": "BV"}, "2029-01-02", "range"},
+		// XJPX's last row is its closure on 2028-12-31, the last day of the years it covers.
+		{map[string]any{"country": "JP", "market": "XJPX"}, "2028-12-28", "2028-12-28"},
+		{map[string]any{"country": "JP", "market": "XJPX"}, "2029-01-04", "range"},
+	} {
 		code, _, body, err := post(s.URL+"/dates/add", map[string]any{
-			"unit": "business_day", "amount": 0, "values": []string{"2026-01-01"}, "working_days": map[string]any{"country": cc},
+			"unit": "business_day", "amount": 0, "values": []string{c.value}, "working_days": c.days,
 		})
-		var r struct{ Results []struct{ Date string } }
+		var r struct {
+			Results []struct {
+				Date     string
+				Problems []string
+			}
+		}
 		if err == nil {
 			err = json.Unmarshal(body, &r)
 		}
-		if code != 200 || err != nil || len(r.Results) != 1 || r.Results[0].Date != want {
-			t.Errorf("%s: %d %s, want %s", cc, code, body, want)
+		got := ""
+		if err == nil && len(r.Results) == 1 {
+			got = r.Results[0].Date + strings.Join(r.Results[0].Problems, " ")
+		}
+		if code != 200 || err != nil || got != c.want {
+			t.Errorf("%v %s: %d %s, want %s", c.days, c.value, code, body, c.want)
 		}
 	}
 }
