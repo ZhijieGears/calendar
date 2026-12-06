@@ -1,6 +1,9 @@
 {
  "operation": "expandRecurrence",
  "note": "The first 42 cases are the rules of the examples in RFC 5545 section 3.8.5.3 (https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3); their occurrences, and those of the other valid cases, were computed with python-dateutil 4.0.0 and zoneinfo (IANA tzdata), which follow the RFC lists. Unbounded examples are cut at limit. The cases after them cover: a yearly rule from 29 February, which skips the years without it (RFC 5545 section 3.3.10, invalid dates are ignored); UTC and floating times; RDATE and EXDATE, also in another time zone; a wall clock in the spring-forward gap of Europe/Madrid, moved forward, and one in the fall-back overlap, which is the first of the two (RFC 5545 section 3.3.5); a weekly time that keeps its wall clock across the change; a DTSTART not on the rule, which counts as the first of COUNT (RFC 5545 section 3.3.10); UNTIL in UTC. Three cases follow RFC 5545 section 3.3.10 where python-dateutil 4.0.0 reads otherwise: a BYDAY with a plain and a numbered day gives the days of either (dateutil only days that are both); 2027-01-01 is in week 52 of 2026 with WKST=SU, the last week of the year before (dateutil counts it as week 53); BYSETPOS takes its positions in the whole first week, not from DTSTART on. Invalid: no DTSTART, two RRULEs (RFC 5545 section 3.6.1), an unknown FREQ, an unknown TZID, an RDATE of PERIOD values, values not in the form of RFC 5545 section 3.3.4, properties outside a recurrence set, and the rule parts RFC 5545 section 3.3.10 rules out: COUNT with UNTIL, BYWEEKNO without YEARLY, BYSETPOS without another BYxxx part, a numbered BYDAY with WEEKLY, a repeated or unknown part; BYSECOND=60 (a leap second) is not read.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": {
@@ -21,7 +24,8 @@
     "1997-09-10T09:00:00-04:00",
     "1997-09-11T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -145,7 +149,8 @@
     "1997-12-22T09:00:00-05:00",
     "1997-12-23T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -168,7 +173,8 @@
     "1997-09-22T09:00:00-04:00",
     "1997-09-24T09:00:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -184,7 +190,8 @@
     "1997-10-02T09:00:00-04:00",
     "1997-10-12T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -288,7 +295,8 @@
     "2000-01-30T09:00:00-05:00",
     "2000-01-31T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -392,7 +400,8 @@
     "2000-01-30T09:00:00-05:00",
     "2000-01-31T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -413,7 +422,8 @@
     "1997-10-28T09:00:00-05:00",
     "1997-11-04T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -441,7 +451,8 @@
     "1997-12-16T09:00:00-05:00",
     "1997-12-23T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -464,7 +475,8 @@
     "1998-01-20T09:00:00-05:00",
     "1998-02-03T09:00:00-05:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -485,7 +497,8 @@
     "1997-09-30T09:00:00-04:00",
     "1997-10-02T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -506,7 +519,8 @@
     "1997-09-30T09:00:00-04:00",
     "1997-10-02T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -542,7 +556,8 @@
     "1997-12-12T09:00:00-05:00",
     "1997-12-22T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -561,7 +576,8 @@
     "1997-10-14T09:00:00-04:00",
     "1997-10-16T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -582,7 +598,8 @@
     "1998-05-01T09:00:00-04:00",
     "1998-06-05T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -597,7 +614,8 @@
     "1997-11-07T09:00:00-05:00",
     "1997-12-05T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -618,7 +636,8 @@
     "1998-05-03T09:00:00-04:00",
     "1998-05-31T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -635,7 +654,8 @@
     "1998-01-19T09:00:00-05:00",
     "1998-02-16T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -658,7 +678,8 @@
     "1998-07-29T09:00:00-04:00",
     "1998-08-29T09:00:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -679,7 +700,8 @@
     "1998-01-02T09:00:00-05:00",
     "1998-01-15T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -700,7 +722,8 @@
     "1998-01-31T09:00:00-05:00",
     "1998-02-01T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -721,7 +744,8 @@
     "1999-03-12T09:00:00-05:00",
     "1999-03-13T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -744,7 +768,8 @@
     "1998-01-13T09:00:00-05:00",
     "1998-01-20T09:00:00-05:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -765,7 +790,8 @@
     "2001-06-10T09:00:00-04:00",
     "2001-07-10T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -786,7 +812,8 @@
     "2003-02-10T09:00:00-05:00",
     "2003-03-10T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -807,7 +834,8 @@
     "2003-07-19T09:00:00-04:00",
     "2006-01-01T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -830,7 +858,8 @@
     "2007-05-14T09:00:00-04:00",
     "2008-05-19T09:00:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -853,7 +882,8 @@
     "2007-05-14T09:00:00-04:00",
     "2008-05-12T09:00:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -876,7 +906,8 @@
     "1999-03-25T09:00:00-05:00",
     "2000-03-02T09:00:00-05:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -899,7 +930,8 @@
     "1997-08-14T09:00:00-04:00",
     "1997-08-21T09:00:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -922,7 +954,8 @@
     "2004-02-13T09:00:00-05:00",
     "2004-08-13T09:00:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -945,7 +978,8 @@
     "1998-07-11T09:00:00-04:00",
     "1998-08-08T09:00:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -968,7 +1002,8 @@
     "2036-11-04T09:00:00-05:00",
     "2040-11-06T09:00:00-05:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -982,7 +1017,8 @@
     "1997-10-07T09:00:00-04:00",
     "1997-11-06T09:00:00-05:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1005,7 +1041,8 @@
     "1998-07-30T09:00:00-04:00",
     "1998-08-28T09:00:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1018,7 +1055,8 @@
     "1997-09-02T09:00:00-04:00",
     "1997-09-02T12:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1035,7 +1073,8 @@
     "1997-09-02T10:00:00-04:00",
     "1997-09-02T10:15:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1050,7 +1089,8 @@
     "1997-09-02T12:00:00-04:00",
     "1997-09-02T13:30:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1073,7 +1113,8 @@
     "1997-09-02T12:20:00-04:00",
     "1997-09-02T12:40:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1096,7 +1137,8 @@
     "1997-09-02T12:20:00-04:00",
     "1997-09-02T12:40:00-04:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1111,7 +1153,8 @@
     "1997-08-19T09:00:00-04:00",
     "1997-08-24T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1126,7 +1169,8 @@
     "1997-08-19T09:00:00-04:00",
     "1997-08-31T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1142,7 +1186,8 @@
     "2007-03-15T09:00:00-04:00",
     "2007-03-30T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.8.5.3"
   },
   {
    "value": {
@@ -1155,7 +1200,8 @@
     "2028-02-29",
     "2032-02-29"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1169,7 +1215,8 @@
     "2026-01-12T09:00:00Z",
     "2026-01-14T09:00:00Z"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1182,7 +1229,8 @@
     "2026-01-07T15:00:00",
     "2026-01-19T09:00:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1196,7 +1244,8 @@
     "2026-03-29T03:30:00+02:00",
     "2026-03-30T02:30:00+02:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1210,7 +1259,8 @@
     "2026-10-25T02:30:00+02:00",
     "2026-10-26T02:30:00+01:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1225,7 +1275,8 @@
     "2026-03-30T10:00:00+02:00",
     "2026-04-06T10:00:00+02:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1237,7 +1288,8 @@
     "2026-01-05T09:00:00+08:00",
     "2026-01-07T09:00:00+08:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1251,7 +1303,8 @@
     "2026-05-31T09:00:00-04:00",
     "2026-07-31T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1266,7 +1319,8 @@
     "2026-03-27T09:00:00-04:00",
     "2026-04-24T09:00:00-04:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1280,7 +1334,8 @@
     "2026-01-02T09:00:00-05:00",
     "2026-01-03T09:00:00-05:00"
    ],
-   "more": true
+   "more": true,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1292,7 +1347,8 @@
     "2026-01-01",
     "2026-03-15"
    ],
-   "more": false
+   "more": false,
+   "source": "https://github.com/dateutil/dateutil"
   },
   {
    "value": {
@@ -1306,7 +1362,8 @@
     "2026-01-09T09:00:00",
     "2026-01-16T09:00:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1319,7 +1376,8 @@
     "2027-01-01T00:00:00",
     "2027-12-31T00:00:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1332,7 +1390,8 @@
     "2017-02-10T01:00:00",
     "2017-02-17T01:00:00"
    ],
-   "more": false
+   "more": false,
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1341,7 +1400,8 @@
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "value": {
@@ -1350,7 +1410,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1359,7 +1420,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1"
   },
   {
    "value": {
@@ -1368,7 +1430,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1377,7 +1440,8 @@
    "valid": false,
    "problems": [
     "time_zone"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1386,7 +1450,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1395,7 +1460,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1405,7 +1471,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1414,7 +1481,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1423,7 +1491,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1432,7 +1501,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1441,7 +1511,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1450,7 +1521,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1459,7 +1531,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1468,7 +1541,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   },
   {
    "value": {
@@ -1477,7 +1551,8 @@
    "valid": false,
    "problems": [
     "rule"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10"
   }
  ]
 }

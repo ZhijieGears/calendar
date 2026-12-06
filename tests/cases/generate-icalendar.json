@@ -1,6 +1,9 @@
 {
  "operation": "generateICalendar",
  "note": "The jCal of the parseICalendar cases back to iCalendar: the source with CRLF line ends, lines folded at 75 octets, a parameter value quoted only when it holds a colon, semicolon or comma, and VALUE as the first parameter (RFC 5545 section 3.1, RFC 7265 section 4).",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": [
@@ -62,7 +65,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART;VALUE=DATE:20081006\r\nSUMMARY:Planning meeting\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART;VALUE=DATE:20081006\r\nSUMMARY:Planning meeting\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -297,7 +301,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example Corp.//Example Client//EN\r\nBEGIN:VTIMEZONE\r\nLAST-MODIFIED:20040110T032845Z\r\nTZID:US/Eastern\r\nBEGIN:DAYLIGHT\r\nDTSTART:20000404T020000\r\nRRULE:FREQ=YEARLY;BYDAY=1SU;BYMONTH=4\r\nTZNAME:EDT\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nDTSTART:20001026T020000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nTZNAME:EST\r\nTZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nDTSTAMP:20060206T001121Z\r\nDTSTART;TZID=US/Eastern:20060102T120000\r\nDURATION:PT1H\r\nRRULE:FREQ=DAILY;COUNT=5\r\nRDATE;VALUE=PERIOD;TZID=US/Eastern:20060102T150000/PT2H\r\nSUMMARY:Event #2\r\nDESCRIPTION:We are having a meeting all this week at 12 pm for one hour\\, w\r\n ith an additional meeting on the first day 2 hours long.\\nPlease bring you\r\n r own lunch for the 12 pm meetings.\r\nUID:00959BC664CA650E933C892C@example.com\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nDTSTAMP:20060206T001121Z\r\nDTSTART;TZID=US/Eastern:20060104T140000\r\nDURATION:PT1H\r\nRECURRENCE-ID;TZID=US/Eastern:20060104T120000\r\nSUMMARY:Event #2 bis\r\nUID:00959BC664CA650E933C892C@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example Corp.//Example Client//EN\r\nBEGIN:VTIMEZONE\r\nLAST-MODIFIED:20040110T032845Z\r\nTZID:US/Eastern\r\nBEGIN:DAYLIGHT\r\nDTSTART:20000404T020000\r\nRRULE:FREQ=YEARLY;BYDAY=1SU;BYMONTH=4\r\nTZNAME:EDT\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nDTSTART:20001026T020000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nTZNAME:EST\r\nTZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nDTSTAMP:20060206T001121Z\r\nDTSTART;TZID=US/Eastern:20060102T120000\r\nDURATION:PT1H\r\nRRULE:FREQ=DAILY;COUNT=5\r\nRDATE;VALUE=PERIOD;TZID=US/Eastern:20060102T150000/PT2H\r\nSUMMARY:Event #2\r\nDESCRIPTION:We are having a meeting all this week at 12 pm for one hour\\, w\r\n ith an additional meeting on the first day 2 hours long.\\nPlease bring you\r\n r own lunch for the 12 pm meetings.\r\nUID:00959BC664CA650E933C892C@example.com\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nDTSTAMP:20060206T001121Z\r\nDTSTART;TZID=US/Eastern:20060104T140000\r\nDURATION:PT1H\r\nRECURRENCE-ID;TZID=US/Eastern:20060104T120000\r\nSUMMARY:Event #2 bis\r\nUID:00959BC664CA650E933C892C@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -383,7 +388,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nPRODID:-//xyz Corp//NONSGML PDA Calendar Version 1.0//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:19960704T120000Z\r\nUID:uid1@example.com\r\nORGANIZER:mailto:jsmith@example.com\r\nDTSTART:19960918T143000Z\r\nDTEND:19960920T220000Z\r\nSTATUS:CONFIRMED\r\nCATEGORIES:CONFERENCE\r\nSUMMARY:Networld+Interop Conference\r\nDESCRIPTION:Networld+Interop Conference and Exhibit\\nAtlanta World Congress\r\n  Center\\nAtlanta\\, Georgia\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nPRODID:-//xyz Corp//NONSGML PDA Calendar Version 1.0//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:19960704T120000Z\r\nUID:uid1@example.com\r\nORGANIZER:mailto:jsmith@example.com\r\nDTSTART:19960918T143000Z\r\nDTEND:19960920T220000Z\r\nSTATUS:CONFIRMED\r\nCATEGORIES:CONFERENCE\r\nSUMMARY:Networld+Interop Conference\r\nDESCRIPTION:Networld+Interop Conference and Exhibit\\nAtlanta World Congress\r\n  Center\\nAtlanta\\, Georgia\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -568,7 +574,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nPRODID:-//RDU Software//NONSGML HandCal//EN\r\nVERSION:2.0\r\nBEGIN:VTIMEZONE\r\nTZID:America/New_York\r\nBEGIN:STANDARD\r\nDTSTART:19981025T020000\r\nTZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500\r\nTZNAME:EST\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nDTSTART:19990404T020000\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400\r\nTZNAME:EDT\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nDTSTAMP:19980309T231000Z\r\nUID:guid-1.example.com\r\nORGANIZER:mailto:mrbig@example.com\r\nATTENDEE;RSVP=TRUE;ROLE=REQ-PARTICIPANT;CUTYPE=GROUP:mailto:employee-A@exam\r\n ple.com\r\nDESCRIPTION:Project XYZ Review Meeting\r\nCATEGORIES:MEETING\r\nCLASS:PUBLIC\r\nCREATED:19980309T130000Z\r\nSUMMARY:XYZ Project Review\r\nDTSTART;TZID=America/New_York:19980312T083000\r\nDTEND;TZID=America/New_York:19980312T093000\r\nLOCATION:1CP Conference Room 4350\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nPRODID:-//RDU Software//NONSGML HandCal//EN\r\nVERSION:2.0\r\nBEGIN:VTIMEZONE\r\nTZID:America/New_York\r\nBEGIN:STANDARD\r\nDTSTART:19981025T020000\r\nTZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500\r\nTZNAME:EST\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nDTSTART:19990404T020000\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400\r\nTZNAME:EDT\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nDTSTAMP:19980309T231000Z\r\nUID:guid-1.example.com\r\nORGANIZER:mailto:mrbig@example.com\r\nATTENDEE;RSVP=TRUE;ROLE=REQ-PARTICIPANT;CUTYPE=GROUP:mailto:employee-A@exam\r\n ple.com\r\nDESCRIPTION:Project XYZ Review Meeting\r\nCATEGORIES:MEETING\r\nCLASS:PUBLIC\r\nCREATED:19980309T130000Z\r\nSUMMARY:XYZ Project Review\r\nDTSTART;TZID=America/New_York:19980312T083000\r\nDTEND;TZID=America/New_York:19980312T093000\r\nLOCATION:1CP Conference Room 4350\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -689,7 +696,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nMETHOD:xyz\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VEVENT\r\nDTSTAMP:19970324T120000Z\r\nSEQUENCE:0\r\nUID:uid3@example.com\r\nORGANIZER:mailto:jdoe@example.com\r\nATTENDEE;RSVP=TRUE:mailto:jsmith@example.com\r\nDTSTART:19970324T123000Z\r\nDTEND:19970324T210000Z\r\nCATEGORIES:MEETING,PROJECT\r\nCLASS:PUBLIC\r\nSUMMARY:Calendaring Interoperability Planning Meeting\r\nDESCRIPTION:Discuss how we can test c&s interoperability\\nusing iCalendar a\r\n nd other IETF standards.\r\nLOCATION:LDB Lobby\r\nATTACH;FMTTYPE=application/postscript:ftp://example.com/pub/conf/bkgrnd.ps\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nMETHOD:xyz\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VEVENT\r\nDTSTAMP:19970324T120000Z\r\nSEQUENCE:0\r\nUID:uid3@example.com\r\nORGANIZER:mailto:jdoe@example.com\r\nATTENDEE;RSVP=TRUE:mailto:jsmith@example.com\r\nDTSTART:19970324T123000Z\r\nDTEND:19970324T210000Z\r\nCATEGORIES:MEETING,PROJECT\r\nCLASS:PUBLIC\r\nSUMMARY:Calendaring Interoperability Planning Meeting\r\nDESCRIPTION:Discuss how we can test c&s interoperability\\nusing iCalendar a\r\n nd other IETF standards.\r\nLOCATION:LDB Lobby\r\nATTACH;FMTTYPE=application/postscript:ftp://example.com/pub/conf/bkgrnd.ps\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -765,7 +773,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VJOURNAL\r\nDTSTAMP:19970324T120000Z\r\nUID:uid5@example.com\r\nORGANIZER:mailto:jsmith@example.com\r\nSTATUS:DRAFT\r\nCLASS:PUBLIC\r\nCATEGORIES:Project Report,XYZ,Weekly Meeting\r\nDESCRIPTION:Project xyz Review Meeting Minutes\\nAgenda\\n1. Review of projec\r\n t version 1.0 requirements.\\n2. Definitionof project processes.\\n3. Review\r\n  of project schedule.\\nParticipants: John Smith\\, Jane Doe\\, Jim Dandy\\n-I\r\n t was decided that the requirements need to be signed off by product marke\r\n ting.\\n-Project processes were accepted.\\n-Project schedule needs to accou\r\n nt for scheduled holidays and employee vacation time. Check with HR for sp\r\n ecific dates.\\n-New schedule will be distributed by Friday.\\n-Next weeks m\r\n eeting is cancelled. No meeting until 3/23.\r\nEND:VJOURNAL\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VJOURNAL\r\nDTSTAMP:19970324T120000Z\r\nUID:uid5@example.com\r\nORGANIZER:mailto:jsmith@example.com\r\nSTATUS:DRAFT\r\nCLASS:PUBLIC\r\nCATEGORIES:Project Report,XYZ,Weekly Meeting\r\nDESCRIPTION:Project xyz Review Meeting Minutes\\nAgenda\\n1. Review of projec\r\n t version 1.0 requirements.\\n2. Definitionof project processes.\\n3. Review\r\n  of project schedule.\\nParticipants: John Smith\\, Jane Doe\\, Jim Dandy\\n-I\r\n t was decided that the requirements need to be signed off by product marke\r\n ting.\\n-Project processes were accepted.\\n-Project schedule needs to accou\r\n nt for scheduled holidays and employee vacation time. Check with HR for sp\r\n ecific dates.\\n-New schedule will be distributed by Friday.\\n-Next weeks m\r\n eeting is cancelled. No meeting until 3/23.\r\nEND:VJOURNAL\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -848,7 +857,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//RDU Software//NONSGML HandCal//EN\r\nBEGIN:VFREEBUSY\r\nORGANIZER:mailto:jsmith@example.com\r\nDTSTART:19980313T141711Z\r\nDTEND:19980410T141711Z\r\nFREEBUSY:19980314T233000Z/19980315T003000Z\r\nFREEBUSY:19980316T153000Z/19980316T163000Z\r\nFREEBUSY:19980318T030000Z/19980318T040000Z\r\nURL:http://www.example.com/calendar/busytime/jsmith.ifb\r\nEND:VFREEBUSY\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//RDU Software//NONSGML HandCal//EN\r\nBEGIN:VFREEBUSY\r\nORGANIZER:mailto:jsmith@example.com\r\nDTSTART:19980313T141711Z\r\nDTEND:19980410T141711Z\r\nFREEBUSY:19980314T233000Z/19980315T003000Z\r\nFREEBUSY:19980316T153000Z/19980316T163000Z\r\nFREEBUSY:19980318T030000Z/19980318T040000Z\r\nURL:http://www.example.com/calendar/busytime/jsmith.ifb\r\nEND:VFREEBUSY\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -969,7 +979,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VTODO\r\nDTSTAMP:19980130T134500Z\r\nSEQUENCE:2\r\nUID:uid4@example.com\r\nORGANIZER:mailto:unclesam@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:jqpublic@example.com\r\nDUE:19980415T000000\r\nSTATUS:NEEDS-ACTION\r\nSUMMARY:Submit Income Taxes\r\nBEGIN:VALARM\r\nACTION:AUDIO\r\nTRIGGER;VALUE=DATE-TIME:19980403T120000Z\r\nATTACH;FMTTYPE=audio/basic:http://example.com/pub/audio-files/ssbanner.aud\r\nREPEAT:4\r\nDURATION:PT1H\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VTODO\r\nDTSTAMP:19980130T134500Z\r\nSEQUENCE:2\r\nUID:uid4@example.com\r\nORGANIZER:mailto:unclesam@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:jqpublic@example.com\r\nDUE:19980415T000000\r\nSTATUS:NEEDS-ACTION\r\nSUMMARY:Submit Income Taxes\r\nBEGIN:VALARM\r\nACTION:AUDIO\r\nTRIGGER;VALUE=DATE-TIME:19980403T120000Z\r\nATTACH;FMTTYPE=audio/basic:http://example.com/pub/audio-files/ssbanner.aud\r\nREPEAT:4\r\nDURATION:PT1H\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1122,7 +1133,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//Gear calendar cases//EN\r\nBEGIN:VEVENT\r\nUID:extra-1@example.org\r\nDTSTAMP:20260105T090000Z\r\nDTSTART;VALUE=DATE:20260105\r\nCATEGORIES:A,B\\,C\r\nGEO:37.386013;-122.082932\r\nREQUEST-STATUS:3.7;Invalid calendar user;ATTENDEE:mailto:jsmith@example.com\r\nX-COMPLAINT-DEADLINE:20110512T120000Z\r\nATTENDEE;DELEGATED-TO=\"mailto:jdoe@example.org\",\"mailto:jqpublic@example.or\r\n g\";X-SLACK=30.3:mailto:jsmith@example.org\r\nATTENDEE;CN=George Herman ^'Babe^' Ruth:mailto:babe@example.com\r\nEXDATE:20260112T090000,20260119T090000\r\nRRULE:FREQ=MONTHLY;INTERVAL=2;BYMONTHDAY=1,15,-1;UNTIL=20131001\r\nFREEBUSY;FBTYPE=FREE:19970308T160000Z/P1D\r\nPERCENT-COMPLETE:95\r\nX-NON-SMOKING;VALUE=BOOLEAN:TRUE\r\nSUMMARY:Café — 会议 ⌘\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//Gear calendar cases//EN\r\nBEGIN:VEVENT\r\nUID:extra-1@example.org\r\nDTSTAMP:20260105T090000Z\r\nDTSTART;VALUE=DATE:20260105\r\nCATEGORIES:A,B\\,C\r\nGEO:37.386013;-122.082932\r\nREQUEST-STATUS:3.7;Invalid calendar user;ATTENDEE:mailto:jsmith@example.com\r\nX-COMPLAINT-DEADLINE:20110512T120000Z\r\nATTENDEE;DELEGATED-TO=\"mailto:jdoe@example.org\",\"mailto:jqpublic@example.or\r\n g\";X-SLACK=30.3:mailto:jsmith@example.org\r\nATTENDEE;CN=George Herman ^'Babe^' Ruth:mailto:babe@example.com\r\nEXDATE:20260112T090000,20260119T090000\r\nRRULE:FREQ=MONTHLY;INTERVAL=2;BYMONTHDAY=1,15,-1;UNTIL=20131001\r\nFREEBUSY;FBTYPE=FREE:19970308T160000Z/P1D\r\nPERCENT-COMPLETE:95\r\nX-NON-SMOKING;VALUE=BOOLEAN:TRUE\r\nSUMMARY:Café — 会议 ⌘\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1239,7 +1251,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART;VALUE=DATE:20081006\r\nSUMMARY:Planning meeting\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\nBEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART;VALUE=DATE:20081006\r\nSUMMARY:Second calendar\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART;VALUE=DATE:20081006\r\nSUMMARY:Planning meeting\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\nBEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nPRODID:-//Example Inc.//Example Calendar//EN\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTAMP:20080205T191224Z\r\nDTSTART;VALUE=DATE:20081006\r\nSUMMARY:Second calendar\r\nUID:4088E990AD89CB3DBB484909\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1360,7 +1373,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VTODO\r\nDTSTAMP:19980130T134500Z\r\nSEQUENCE:2\r\nUID:uid4@example.com\r\nORGANIZER:mailto:unclesam@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:jqpublic@example.com\r\nDUE:19980415T000000\r\nSTATUS:NEEDS-ACTION\r\nSUMMARY:Submit Income Taxes\r\nBEGIN:VALARM\r\nACTION:AUDIO\r\nTRIGGER:19980403T120000Z\r\nATTACH;FMTTYPE=audio/basic:http://example.com/pub/audio-files/ssbanner.aud\r\nREPEAT:4\r\nDURATION:PT1H\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ABC Corporation//NONSGML My Product//EN\r\nBEGIN:VTODO\r\nDTSTAMP:19980130T134500Z\r\nSEQUENCE:2\r\nUID:uid4@example.com\r\nORGANIZER:mailto:unclesam@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:jqpublic@example.com\r\nDUE:19980415T000000\r\nSTATUS:NEEDS-ACTION\r\nSUMMARY:Submit Income Taxes\r\nBEGIN:VALARM\r\nACTION:AUDIO\r\nTRIGGER:19980403T120000Z\r\nATTACH;FMTTYPE=audio/basic:http://example.com/pub/audio-files/ssbanner.aud\r\nREPEAT:4\r\nDURATION:PT1H\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1385,7 +1399,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART:20261345T090000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART:20261345T090000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1410,14 +1425,16 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCALENDAR\r\nBEGIN:VTODO\r\nPERCENT-COMPLETE:1.5\r\nEND:VTODO\r\nEND:VCALENDAR\r\n"
+   "text": "BEGIN:VCALENDAR\r\nBEGIN:VTODO\r\nPERCENT-COMPLETE:1.5\r\nEND:VTODO\r\nEND:VCALENDAR\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [],
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1436,7 +1453,8 @@
    "valid": false,
    "problems": [
     "syntax"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1450,7 +1468,8 @@
    "valid": false,
    "problems": [
     "syntax"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1469,7 +1488,8 @@
    "valid": false,
    "problems": [
     "syntax"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1489,7 +1509,8 @@
    "valid": false,
    "problems": [
     "value"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1509,7 +1530,8 @@
    "valid": false,
    "problems": [
     "value"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   },
   {
    "value": [
@@ -1531,7 +1553,8 @@
    "valid": false,
    "problems": [
     "syntax"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
   }
  ]
 }

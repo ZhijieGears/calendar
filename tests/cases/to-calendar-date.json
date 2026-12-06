@@ -1,8 +1,12 @@
 {
  "operation": "toCalendarDate",
  "note": "Chinese: the Hong Kong Observatory's Gregorian-Lunar Calendar Conversion Tables (tests/sources/hko-lunar-months.txt and hko-solar-terms.txt; every month start and solar term 1901-2100 is checked in ops/sources_test.go); 2026-02-17 is the Spring Festival, 2023, 2025 and 2033 have leap months; the range ends with the eleventh month of 2100 because the length of the twelfth is not published. Hebrew: Rosh Hashanah 5786 and 5787, Adar I and Adar II of the leap year 5784 and 15 Nisan 5786 (Hebcal, https://www.hebcal.com), and the ends of the range; values agree with convertdate 2.5.1. Umm al-Qura: the principal days of 1447 and 1448 AH in R.H. van Gent's table (https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm), the 28-day month 8 of 1364 AH and the ends of the table (tests/sources/ummalqura-months.txt). Islamic civil: values agree with convertdate 2.5.1. Persian: first days of 1404 and 1405 AP and the leap day of 1403 AP from the calendar authority of Iran (tests/sources/kabise.txt). Buddhist, ROC, Japanese, Coptic, Ethiopian (both eras), Indian national and islamic-tbla dates are ICU 78.3's (before 1583, and for Japanese before 1873, the Buddhist, ROC and Japanese ones are the proleptic Gregorian date with the proposal's eras, since ICU is Julian there and uses older eras; Coptic years before 1 are ICU's era 0 years counted as 1 - year) (Intl.DateTimeFormat of Node.js 24.21.0), with eras and years as the TC39 Intl Era and Month Code proposal maps them; these calendars also agree with ICU 78.3 on every 37th day from 0001-01-01 to 9999-12-31 (1583 on for buddhist and roc, whose ICU dates are Julian before 1582-10-15; 1873 on for japanese, whose earlier ICU eras the proposal replaces with ce). Korean (dangi): ICU 78.3's (tests/sources/icu-dangi-months.txt, from Intl.DateTimeFormat of Node.js 24.21.0; every month start 1901-2100 is checked in ops/sources_test.go); 1997-02-08 and 2027-02-07 are Seollal a day after the Chinese New Year, 1914-06-24 a leap month starting a day after the Chinese one, and the range ends with lunar year 2100.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
+   "note": "first conversion",
    "params": {
     "calendar": "chinese"
    },
@@ -17,7 +21,8 @@
    "months_in_year": 12,
    "cyclic_year": "丙午",
    "zodiac": "horse",
-   "text": "正月初一"
+   "text": "正月初一",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -35,7 +40,8 @@
    "cyclic_year": "乙巳",
    "zodiac": "snake",
    "text": "十二月十七",
-   "solar_term": "立春"
+   "solar_term": "立春",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -52,7 +58,8 @@
    "months_in_year": 13,
    "cyclic_year": "癸卯",
    "zodiac": "rabbit",
-   "text": "闰二月初一"
+   "text": "闰二月初一",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -69,7 +76,8 @@
    "months_in_year": 13,
    "cyclic_year": "乙巳",
    "zodiac": "snake",
-   "text": "闰六月初一"
+   "text": "闰六月初一",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -86,7 +94,8 @@
    "months_in_year": 13,
    "cyclic_year": "癸丑",
    "zodiac": "ox",
-   "text": "闰十一月初一"
+   "text": "闰十一月初一",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -104,7 +113,8 @@
    "cyclic_year": "丙午",
    "zodiac": "horse",
    "text": "十一月十四",
-   "solar_term": "冬至"
+   "solar_term": "冬至",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -122,7 +132,8 @@
    "cyclic_year": "辛丑",
    "zodiac": "ox",
    "text": "正月初一",
-   "solar_term": "雨水"
+   "solar_term": "雨水",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -139,7 +150,8 @@
    "months_in_year": 12,
    "cyclic_year": "庚申",
    "zodiac": "monkey",
-   "text": "十一月三十"
+   "text": "十一月三十",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -149,7 +161,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -159,7 +172,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -169,7 +183,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gregorian_calendar"
   },
   {
    "params": {
@@ -179,7 +194,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gregorian_calendar"
   },
   {
    "params": {
@@ -189,7 +205,8 @@
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -205,7 +222,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "cyclic_year": "丁未",
-   "zodiac": "goat"
+   "zodiac": "goat",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -221,7 +239,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "cyclic_year": "丙午",
-   "zodiac": "horse"
+   "zodiac": "horse",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -237,7 +256,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "cyclic_year": "丁丑",
-   "zodiac": "ox"
+   "zodiac": "ox",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -253,7 +273,8 @@
    "days_in_month": 29,
    "months_in_year": 13,
    "cyclic_year": "癸卯",
-   "zodiac": "rabbit"
+   "zodiac": "rabbit",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -269,7 +290,8 @@
    "days_in_month": 29,
    "months_in_year": 13,
    "cyclic_year": "甲寅",
-   "zodiac": "tiger"
+   "zodiac": "tiger",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -285,7 +307,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "cyclic_year": "辛丑",
-   "zodiac": "ox"
+   "zodiac": "ox",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -301,7 +324,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "cyclic_year": "庚申",
-   "zodiac": "monkey"
+   "zodiac": "monkey",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -311,7 +335,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -321,7 +346,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -337,7 +363,8 @@
    "days_in_month": 30,
    "months_in_year": 13,
    "era": "am",
-   "era_year": 5787
+   "era_year": 5787,
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -353,7 +380,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "am",
-   "era_year": 5786
+   "era_year": 5786,
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -369,7 +397,8 @@
    "days_in_month": 30,
    "months_in_year": 13,
    "era": "am",
-   "era_year": 5784
+   "era_year": 5784,
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -385,7 +414,8 @@
    "days_in_month": 29,
    "months_in_year": 13,
    "era": "am",
-   "era_year": 5784
+   "era_year": 5784,
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -401,7 +431,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "am",
-   "era_year": 5786
+   "era_year": 5786,
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -417,7 +448,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "era": "am",
-   "era_year": 3761
+   "era_year": 3761,
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -433,7 +465,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "era": "am",
-   "era_year": 13760
+   "era_year": 13760,
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -449,7 +482,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1447
+   "era_year": 1447,
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -465,7 +499,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1447
+   "era_year": 1447,
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -481,7 +516,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1447
+   "era_year": 1447,
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -497,7 +533,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1447
+   "era_year": 1447,
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -513,7 +550,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1448
+   "era_year": 1448,
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -529,7 +567,8 @@
    "days_in_month": 28,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1364
+   "era_year": 1364,
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -545,7 +584,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1356
+   "era_year": 1356,
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -561,7 +601,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1500
+   "era_year": 1500,
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -571,7 +612,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -581,7 +623,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -597,7 +640,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1447
+   "era_year": 1447,
+   "source": "https://github.com/fitnr/convertdate"
   },
   {
    "params": {
@@ -613,7 +657,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 1
+   "era_year": 1,
+   "source": "https://github.com/fitnr/convertdate"
   },
   {
    "params": {
@@ -629,7 +674,8 @@
    "days_in_month": 29,
    "months_in_year": 12,
    "era": "ah",
-   "era_year": 9666
+   "era_year": 9666,
+   "source": "https://github.com/fitnr/convertdate"
   },
   {
    "params": {
@@ -639,7 +685,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/fitnr/convertdate"
   },
   {
    "params": {
@@ -655,7 +702,8 @@
    "days_in_month": 31,
    "months_in_year": 12,
    "era": "ap",
-   "era_year": 1405
+   "era_year": 1405,
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -671,7 +719,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "ap",
-   "era_year": 1403
+   "era_year": 1403,
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -687,7 +736,8 @@
    "days_in_month": 31,
    "months_in_year": 12,
    "era": "ap",
-   "era_year": 1404
+   "era_year": 1404,
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -703,7 +753,8 @@
    "days_in_month": 31,
    "months_in_year": 12,
    "era": "ap",
-   "era_year": 1206
+   "era_year": 1206,
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -719,7 +770,8 @@
    "days_in_month": 30,
    "months_in_year": 12,
    "era": "ap",
-   "era_year": 1498
+   "era_year": 1498,
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -729,7 +781,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -739,7 +792,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -755,7 +809,8 @@
    "month": 12,
    "day": 5,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -771,7 +826,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -787,7 +843,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -803,7 +860,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -819,7 +877,8 @@
    "month": 12,
    "day": 5,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -835,7 +894,8 @@
    "month": 4,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -851,7 +911,8 @@
    "month": 5,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -867,7 +928,8 @@
    "month": 1,
    "day": 7,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -883,7 +945,8 @@
    "month": 1,
    "day": 8,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -899,7 +962,8 @@
    "month": 12,
    "day": 24,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -915,7 +979,8 @@
    "month": 12,
    "day": 25,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -931,7 +996,8 @@
    "month": 7,
    "day": 29,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -947,7 +1013,8 @@
    "month": 7,
    "day": 30,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -963,7 +1030,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -979,7 +1047,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -995,7 +1064,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1011,7 +1081,8 @@
    "month": 13,
    "day": 6,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1027,7 +1098,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1043,7 +1115,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1059,7 +1132,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1075,7 +1149,8 @@
    "month": 13,
    "day": 6,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1091,7 +1166,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1107,7 +1183,8 @@
    "month": 5,
    "day": 8,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1123,7 +1200,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1139,7 +1217,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1155,7 +1234,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1171,7 +1251,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1187,7 +1268,8 @@
    "month": 9,
    "day": 14,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1203,7 +1285,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1219,7 +1302,8 @@
    "month": 6,
    "day": 25,
    "days_in_month": 29,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1235,7 +1319,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1245,7 +1330,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/fitnr/convertdate"
   },
   {
    "params": {
@@ -1261,7 +1347,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1277,7 +1364,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1293,7 +1381,8 @@
    "month": 2,
    "day": 28,
    "days_in_month": 28,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1309,7 +1398,8 @@
    "month": 2,
    "day": 29,
    "days_in_month": 29,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1325,7 +1415,8 @@
    "month": 2,
    "day": 28,
    "days_in_month": 28,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1341,7 +1432,8 @@
    "month": 2,
    "day": 29,
    "days_in_month": 29,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1357,7 +1449,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1373,7 +1466,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1389,7 +1483,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1405,7 +1500,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1421,7 +1517,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1437,7 +1534,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1453,7 +1551,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1469,7 +1568,8 @@
    "month": 2,
    "day": 29,
    "days_in_month": 29,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1485,7 +1585,8 @@
    "month": 10,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1501,7 +1602,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1517,7 +1619,8 @@
    "month": 7,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1533,7 +1636,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1549,7 +1653,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1565,7 +1670,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1581,7 +1687,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1597,7 +1704,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1613,7 +1721,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1629,7 +1738,8 @@
    "month": 2,
    "day": 29,
    "days_in_month": 29,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1645,7 +1755,8 @@
    "month": 12,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1661,7 +1772,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1677,7 +1789,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1693,7 +1806,8 @@
    "month": 13,
    "day": 6,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1709,7 +1823,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1725,7 +1840,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1741,7 +1857,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1757,7 +1874,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1773,7 +1891,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1789,7 +1908,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1805,7 +1925,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1821,7 +1942,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1837,7 +1959,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1853,7 +1976,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1869,7 +1993,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1885,7 +2010,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1901,7 +2027,8 @@
    "month": 5,
    "day": 8,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1917,7 +2044,8 @@
    "month": 2,
    "day": 21,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1933,7 +2061,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1949,7 +2078,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1965,7 +2095,8 @@
    "month": 13,
    "day": 6,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1981,7 +2112,8 @@
    "month": 6,
    "day": 22,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1997,7 +2129,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2013,7 +2146,8 @@
    "month": 13,
    "day": 6,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2029,7 +2163,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2045,7 +2180,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2061,7 +2197,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2077,7 +2214,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2093,7 +2231,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2109,7 +2248,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2125,7 +2265,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2141,7 +2282,8 @@
    "month": 2,
    "day": 21,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2157,7 +2299,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2173,7 +2316,8 @@
    "month": 13,
    "day": 4,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2189,7 +2333,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2205,7 +2350,8 @@
    "month": 13,
    "day": 5,
    "days_in_month": 5,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2221,7 +2367,8 @@
    "month": 6,
    "day": 22,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2237,7 +2384,8 @@
    "month": 5,
    "day": 8,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2253,7 +2401,8 @@
    "month": 2,
    "day": 21,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2269,7 +2418,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2285,7 +2435,8 @@
    "month": 13,
    "day": 6,
    "days_in_month": 6,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2301,7 +2452,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 13
+   "months_in_year": 13,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2317,7 +2469,8 @@
    "month": 12,
    "day": 29,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2333,7 +2486,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2349,7 +2503,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2365,7 +2520,8 @@
    "month": 1,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2381,7 +2537,8 @@
    "month": 2,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2397,7 +2554,8 @@
    "month": 6,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2413,7 +2571,8 @@
    "month": 7,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2429,7 +2588,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2445,7 +2605,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2461,7 +2622,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2477,7 +2639,8 @@
    "month": 1,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2493,7 +2656,8 @@
    "month": 2,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2509,7 +2673,8 @@
    "month": 6,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2525,7 +2690,8 @@
    "month": 7,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2541,7 +2707,8 @@
    "month": 12,
    "day": 29,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2557,7 +2724,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2573,7 +2741,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2589,7 +2758,8 @@
    "month": 1,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2605,7 +2775,8 @@
    "month": 2,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2621,7 +2792,8 @@
    "month": 6,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2637,7 +2809,8 @@
    "month": 7,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2653,7 +2826,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2669,7 +2843,8 @@
    "month": 1,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2685,7 +2860,8 @@
    "month": 2,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2701,7 +2877,8 @@
    "month": 6,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2717,7 +2894,8 @@
    "month": 7,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2733,7 +2911,8 @@
    "month": 12,
    "day": 29,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2749,7 +2928,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2765,7 +2945,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2781,7 +2962,8 @@
    "month": 1,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2797,7 +2979,8 @@
    "month": 2,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2813,7 +2996,8 @@
    "month": 6,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2829,7 +3013,8 @@
    "month": 7,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2845,7 +3030,8 @@
    "month": 12,
    "day": 29,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2861,7 +3047,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2877,7 +3064,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2893,7 +3081,8 @@
    "month": 1,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2909,7 +3098,8 @@
    "month": 2,
    "day": 1,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2925,7 +3115,8 @@
    "month": 6,
    "day": 31,
    "days_in_month": 31,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2941,7 +3132,8 @@
    "month": 7,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2957,7 +3149,8 @@
    "month": 10,
    "day": 11,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2973,7 +3166,8 @@
    "month": 10,
    "day": 10,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2989,7 +3183,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3005,7 +3200,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3021,7 +3217,8 @@
    "month": 10,
    "day": 10,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3037,7 +3234,8 @@
    "month": 1,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3053,7 +3251,8 @@
    "month": 2,
    "day": 1,
    "days_in_month": 29,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3069,7 +3268,8 @@
    "month": 4,
    "day": 3,
    "days_in_month": 29,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3085,7 +3285,8 @@
    "month": 12,
    "day": 29,
    "days_in_month": 29,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3101,7 +3302,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3117,7 +3319,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3133,7 +3336,8 @@
    "month": 12,
    "day": 30,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3149,7 +3353,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3165,7 +3370,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3181,7 +3387,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3197,7 +3404,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3213,7 +3421,8 @@
    "month": 1,
    "day": 1,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3229,7 +3438,8 @@
    "month": 1,
    "day": 2,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -3245,7 +3455,8 @@
    "month": 1,
    "day": 3,
    "days_in_month": 30,
-   "months_in_year": 12
+   "months_in_year": 12,
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   }
  ]
 }

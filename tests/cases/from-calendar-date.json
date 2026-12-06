@@ -1,6 +1,9 @@
 {
  "operation": "fromCalendarDate",
  "note": "The same sources as to-calendar-date.json: leap months exist only in the years that have them (M02L in Chinese 2023, not 2024; M05L in Hebrew leap years; none in the Islamic and Persian calendars); the 30th of Esfand exists only in Persian leap years (1403 AP, not 1404 AP). Eras: an era year must fall in its era on the date (Heisei 31 ends on 30 April 2019, Meiji counts from year 6, 1873), year and era year must agree, and the thirteenth month exists only in the Coptic and Ethiopian calendars, with 6 days in years that leave 3 divided by 4 (Coptic 1743, not 1742). Korean (dangi): ICU 78.3's (tests/sources/icu-dangi-months.txt).",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "params": {
@@ -13,7 +16,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2023-03-22"
+   "date": "2023-03-22",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -26,7 +30,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2033-12-22"
+   "date": "2033-12-22",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -39,7 +44,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-02-17"
+   "date": "2026-02-17",
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -53,7 +59,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -67,7 +74,8 @@
    "valid": false,
    "problems": [
     "day"
-   ]
+   ],
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -81,7 +89,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -95,7 +104,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -109,7 +119,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -123,7 +134,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://www.hko.gov.hk/en/gts/time/conversion.htm"
   },
   {
    "params": {
@@ -136,7 +148,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2027-02-07"
+   "date": "2027-02-07",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -149,7 +162,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2023-03-22"
+   "date": "2023-03-22",
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -163,7 +177,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -177,7 +192,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -191,7 +207,8 @@
    "valid": false,
    "problems": [
     "day"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -206,7 +223,8 @@
    "valid": false,
    "problems": [
     "era"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
   },
   {
    "params": {
@@ -219,7 +237,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2024-02-10"
+   "date": "2024-02-10",
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -232,7 +251,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-09-12"
+   "date": "2026-09-12",
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -246,7 +266,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://www.hebcal.com/converter"
   },
   {
    "params": {
@@ -259,7 +280,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-02-18"
+   "date": "2026-02-18",
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -273,7 +295,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -287,7 +310,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -301,7 +325,8 @@
    "valid": false,
    "problems": [
     "day"
-   ]
+   ],
+   "source": "https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm"
   },
   {
    "params": {
@@ -314,7 +339,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-02-18"
+   "date": "2026-02-18",
+   "source": "https://github.com/fitnr/convertdate"
   },
   {
    "params": {
@@ -328,7 +354,8 @@
    "valid": false,
    "problems": [
     "day"
-   ]
+   ],
+   "source": "https://github.com/fitnr/convertdate"
   },
   {
    "params": {
@@ -341,7 +368,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-06-16"
+   "date": "2026-06-16",
+   "source": "https://github.com/fitnr/convertdate"
   },
   {
    "params": {
@@ -354,7 +382,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2025-03-20"
+   "date": "2025-03-20",
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -368,7 +397,8 @@
    "valid": false,
    "problems": [
     "day"
-   ]
+   ],
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -382,7 +412,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://calendar.ut.ac.ir/documents/2139738/7092644/Kabise+Shamsi+1206-1498.pdf"
   },
   {
    "params": {
@@ -396,7 +427,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2019-04-30"
+   "date": "2019-04-30",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -411,7 +443,8 @@
    "valid": false,
    "problems": [
     "era"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -425,7 +458,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2019-05-01"
+   "date": "2019-05-01",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -440,7 +474,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2019-05-01"
+   "date": "2019-05-01",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -456,7 +491,8 @@
    "valid": false,
    "problems": [
     "era"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -470,7 +506,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "1873-01-01"
+   "date": "1873-01-01",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -485,7 +522,8 @@
    "valid": false,
    "problems": [
     "era"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -499,7 +537,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "1872-12-31"
+   "date": "1872-12-31",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -514,7 +553,8 @@
    "valid": false,
    "problems": [
     "era"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -528,7 +568,8 @@
    "valid": false,
    "problems": [
     "era"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -541,7 +582,8 @@
    "valid": false,
    "problems": [
     "era"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -555,7 +597,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "1911-12-31"
+   "date": "1911-12-31",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -568,7 +611,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-12-05"
+   "date": "2026-12-05",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -582,7 +626,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-12-05"
+   "date": "2026-12-05",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -596,7 +641,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -609,7 +655,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2027-09-11"
+   "date": "2027-09-11",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -623,7 +670,8 @@
    "valid": false,
    "problems": [
     "day"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -637,7 +685,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -651,7 +700,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "0008-08-26"
+   "date": "0008-08-26",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -665,7 +715,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-09-11"
+   "date": "2026-09-11",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -680,7 +731,8 @@
    "valid": false,
    "problems": [
     "era"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -693,7 +745,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2026-09-11"
+   "date": "2026-09-11",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -707,7 +760,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "2024-04-20"
+   "date": "2024-04-20",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -721,7 +775,8 @@
    "valid": false,
    "problems": [
     "day"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -734,7 +789,8 @@
    },
    "valid": true,
    "problems": [],
-   "date": "0622-07-18"
+   "date": "0622-07-18",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -748,7 +804,8 @@
    "valid": false,
    "problems": [
     "month"
-   ]
+   ],
+   "source": "https://www.hebcal.com/converter"
   }
  ]
 }

@@ -1,6 +1,9 @@
 {
  "operation": "periodOf",
  "note": "ISO weeks follow ISO 8601-1:2019 (weeks begin on Monday; week 01 is the week with the year's first Thursday): week-numbering years that begin before and end after the calendar year (2008-12-29 is 2009-W01, 2010-01-03 is 2009-W53) and years that begin on Thursday and Friday (2026, 2027); expected values agree with Python's date.isocalendar. Fiscal years: United States federal government from 1 October, named by the year in which it ends (31 U.S.C. 1102); Japan from 1 April, named by the year in which it begins (財政法 第11条); United Kingdom income tax year from 6 April (Income Tax Act 2007 s.4); Australia from 1 July, named by the year in which it ends (Acts Interpretation Act 1901 s.2B); without fiscal_year_start the fiscal year is the calendar year (China, 预算法 第十八条). The week of 0001-01-01 that begins on Sunday starts before the range.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "params": {
@@ -11,7 +14,8 @@
    "problems": [],
    "start": "2008-12-29",
    "end": "2009-01-04",
-   "label": "2009-W01"
+   "label": "2009-W01",
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
   },
   {
    "params": {
@@ -22,7 +26,8 @@
    "problems": [],
    "start": "2009-12-28",
    "end": "2010-01-03",
-   "label": "2009-W53"
+   "label": "2009-W53",
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
   },
   {
    "params": {
@@ -33,7 +38,8 @@
    "problems": [],
    "start": "2025-12-29",
    "end": "2026-01-04",
-   "label": "2026-W01"
+   "label": "2026-W01",
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
   },
   {
    "params": {
@@ -44,7 +50,8 @@
    "problems": [],
    "start": "2026-12-28",
    "end": "2027-01-03",
-   "label": "2026-W53"
+   "label": "2026-W53",
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
   },
   {
    "params": {
@@ -55,7 +62,8 @@
    "problems": [],
    "start": "2026-11-30",
    "end": "2026-12-06",
-   "label": "2026-W49"
+   "label": "2026-W49",
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
   },
   {
    "params": {
@@ -66,7 +74,8 @@
    "valid": true,
    "problems": [],
    "start": "2026-11-29",
-   "end": "2026-12-05"
+   "end": "2026-12-05",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -77,7 +86,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -88,7 +98,8 @@
    "problems": [],
    "start": "2026-08-01",
    "end": "2026-08-31",
-   "label": "2026-08"
+   "label": "2026-08",
+   "source": "https://en.wikipedia.org/wiki/ISO_8601"
   },
   {
    "params": {
@@ -99,7 +110,8 @@
    "problems": [],
    "start": "2026-07-01",
    "end": "2026-09-30",
-   "label": "2026-Q3"
+   "label": "2026-Q3",
+   "source": "https://en.wikipedia.org/wiki/ISO_8601"
   },
   {
    "params": {
@@ -110,7 +122,8 @@
    "problems": [],
    "start": "2026-07-01",
    "end": "2026-12-31",
-   "label": "2026-H2"
+   "label": "2026-H2",
+   "source": "https://en.wikipedia.org/wiki/ISO_8601"
   },
   {
    "params": {
@@ -121,7 +134,8 @@
    "problems": [],
    "start": "2026-01-01",
    "end": "2026-12-31",
-   "label": "2026"
+   "label": "2026",
+   "source": "https://en.wikipedia.org/wiki/ISO_8601"
   },
   {
    "params": {
@@ -132,7 +146,8 @@
    "problems": [],
    "start": "2024-02-01",
    "end": "2024-02-29",
-   "label": "2024-02"
+   "label": "2024-02",
+   "source": "https://en.wikipedia.org/wiki/ISO_8601"
   },
   {
    "params": {
@@ -145,7 +160,8 @@
    "problems": [],
    "start": "2026-10-01",
    "end": "2027-09-30",
-   "label": "FY2027"
+   "label": "FY2027",
+   "source": "https://www.law.cornell.edu/uscode/text/31/1102"
   },
   {
    "params": {
@@ -158,7 +174,8 @@
    "problems": [],
    "start": "2025-10-01",
    "end": "2026-09-30",
-   "label": "FY2026"
+   "label": "FY2026",
+   "source": "https://www.law.cornell.edu/uscode/text/31/1102"
   },
   {
    "params": {
@@ -171,7 +188,8 @@
    "problems": [],
    "start": "2026-10-01",
    "end": "2026-12-31",
-   "label": "FY2027-Q1"
+   "label": "FY2027-Q1",
+   "source": "https://www.law.cornell.edu/uscode/text/31/1102"
   },
   {
    "params": {
@@ -183,7 +201,8 @@
    "problems": [],
    "start": "2026-04-01",
    "end": "2027-03-31",
-   "label": "FY2026"
+   "label": "FY2026",
+   "source": "https://laws.e-gov.go.jp/law/322AC0000000034"
   },
   {
    "params": {
@@ -195,7 +214,8 @@
    "problems": [],
    "start": "2026-10-01",
    "end": "2027-03-31",
-   "label": "FY2026-H2"
+   "label": "FY2026-H2",
+   "source": "https://laws.e-gov.go.jp/law/322AC0000000034"
   },
   {
    "params": {
@@ -207,7 +227,8 @@
    "problems": [],
    "start": "2025-04-06",
    "end": "2026-04-05",
-   "label": "FY2025"
+   "label": "FY2025",
+   "source": "https://www.legislation.gov.uk/ukpga/2007/3/section/4"
   },
   {
    "params": {
@@ -219,7 +240,8 @@
    "problems": [],
    "start": "2026-04-06",
    "end": "2026-05-05",
-   "label": "FY2026-M01"
+   "label": "FY2026-M01",
+   "source": "https://www.legislation.gov.uk/ukpga/2007/3/section/4"
   },
   {
    "params": {
@@ -231,7 +253,8 @@
    "problems": [],
    "start": "2026-12-06",
    "end": "2027-01-05",
-   "label": "FY2026-M09"
+   "label": "FY2026-M09",
+   "source": "https://www.legislation.gov.uk/ukpga/2007/3/section/4"
   },
   {
    "params": {
@@ -244,7 +267,8 @@
    "problems": [],
    "start": "2026-07-01",
    "end": "2027-06-30",
-   "label": "FY2027"
+   "label": "FY2027",
+   "source": "https://www.legislation.gov.au/C1901A00002/latest/text"
   },
   {
    "params": {
@@ -255,7 +279,8 @@
    "problems": [],
    "start": "2026-01-01",
    "end": "2026-12-31",
-   "label": "FY2026"
+   "label": "FY2026",
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国预算法"
   },
   {
    "params": {
@@ -265,7 +290,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gregorian_calendar"
   },
   {
    "params": {
@@ -275,7 +301,8 @@
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   }
  ]
 }

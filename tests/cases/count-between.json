@@ -1,6 +1,9 @@
 {
  "operation": "countBetween",
  "note": "The inverse of add-to-date.json, with the same rules and the same 2025 holidays of China; whole years from 2024-02-29 to 2025-02-28 are one (民法典 第二百零二条). Expected values come from counting day by day. With country CN the 2025 Spring Festival comes from the holidays-country-CN package: three business days from 2025-01-24 to 2025-02-05 (the working Sunday 2025-01-26, 2025-01-27 and 2025-02-05), minus three back; a count into 2028, past the latest notice, reports range.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "params": {
@@ -12,7 +15,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 364
+   "count": 364,
+   "source": "https://www.timeanddate.com/date/duration.html"
   },
   {
    "params": {
@@ -24,7 +28,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": -364
+   "count": -364,
+   "source": "https://www.timeanddate.com/date/duration.html"
   },
   {
    "params": {
@@ -36,7 +41,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 1
+   "count": 1,
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -48,7 +54,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 0
+   "count": 0,
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -60,7 +67,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": -1
+   "count": -1,
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -72,7 +80,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 1
+   "count": 1,
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -84,7 +93,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 35
+   "count": 35,
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -96,7 +106,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 36
+   "count": 36,
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -147,7 +158,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 3
+   "count": 3,
+   "source": "https://www.gov.cn/zhengce/content/202411/content_6986382.htm"
   },
   {
    "params": {
@@ -198,7 +210,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": -3
+   "count": -3,
+   "source": "https://www.gov.cn/zhengce/content/202411/content_6986382.htm"
   },
   {
    "params": {
@@ -249,7 +262,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 248
+   "count": 248,
+   "source": "https://www.gov.cn/zhengce/content/202411/content_6986382.htm"
   },
   {
    "params": {
@@ -261,7 +275,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 0
+   "count": 0,
+   "source": "https://www.timeanddate.com/date/workdays.html"
   },
   {
    "params": {
@@ -274,7 +289,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gregorian_calendar"
   },
   {
    "params": {
@@ -289,7 +305,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": 3
+   "count": 3,
+   "source": "https://www.gov.cn/gongbao/2024/issue_11726/202411/content_6989767.html"
   },
   {
    "params": {
@@ -304,7 +321,8 @@
    },
    "valid": true,
    "problems": [],
-   "count": -3
+   "count": -3,
+   "source": "https://www.gov.cn/gongbao/2024/issue_11726/202411/content_6989767.html"
   },
   {
    "params": {
@@ -320,7 +338,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   }
  ]
 }

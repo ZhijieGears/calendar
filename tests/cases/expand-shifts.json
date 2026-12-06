@@ -1,6 +1,9 @@
 {
  "operation": "expandShifts",
  "note": "Shift patterns (four crews on two days, two nights and four days off; a 2-2-3 pattern; a one-day cycle), with each day counted from anchor, also before it.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": {
@@ -31,7 +34,8 @@
     "",
     "D",
     "D"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shift_work"
   },
   {
    "value": {
@@ -62,7 +66,8 @@
     "",
     "",
     ""
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shift_work"
   },
   {
    "value": {
@@ -94,7 +99,8 @@
     "D",
     "",
     ""
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shift_work"
   },
   {
    "value": {
@@ -111,7 +117,8 @@
     "A",
     "A",
     "A"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shift_work"
   },
   {
    "value": {
@@ -125,7 +132,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "value": {
@@ -139,7 +147,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "value": {
@@ -153,7 +162,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "value": {
@@ -167,7 +177,8 @@
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   }
  ]
 }

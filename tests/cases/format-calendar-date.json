@@ -1,8 +1,12 @@
 {
  "operation": "formatCalendarDate",
  "note": "Expected text from ICU 78.3 (Node 24.21.0 Intl.DateTimeFormat with dateStyle, time zone UTC) over CLDR 48, the release the calendar-text package is built from: every calendar in English and a locale of its own, each style; eras before and after their starts, Japanese gannen (jpanyear), Hebrew numerals in he (hebr: 15 and 16, Adar I and Adar II, the thousands ICU drops from 5001 to 5999 and writes elsewhere), Chinese leap months and day names (hanidays, hanidec in ja), Lower Roman months in haw (romanlow), native digits and minus signs; tags that reach their data through likely subtags or a shorter tag (zh-TW, zh-CN, ja-JP, he-IL, fa-IR, ar-MA); Japanese before 1873, an impossible date, an empty value and a year past 9999. Korean (dangi): ko in each style (years named only in the 60-year cycle, 윤 for a leap month), en and zh on Seollal 2027, a day after the Chinese New Year, and zh on 1914-06-23, the 30th of the fifth month in Korea and the first of the Chinese leap month.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
+   "note": "first format",
    "params": {
     "calendar": "buddhist",
     "locale": "en",
@@ -11,7 +15,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, December 5, 2569 BE"
+   "text": "Saturday, December 5, 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -22,7 +27,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "December 5, 2569 BE"
+   "text": "December 5, 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -33,7 +39,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Dec 5, 2569 BE"
+   "text": "Dec 5, 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -44,7 +51,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "12/5/2569 BE"
+   "text": "12/5/2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -55,7 +63,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "วันเสาร์ที่ 5 ธันวาคม พ.ศ. 2569"
+   "text": "วันเสาร์ที่ 5 ธันวาคม พ.ศ. 2569",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -66,7 +75,8 @@
    "value": "1949-10-01",
    "valid": true,
    "problems": [],
-   "text": "วันเสาร์ที่ 1 ตุลาคม พ.ศ. 2492"
+   "text": "วันเสาร์ที่ 1 ตุลาคม พ.ศ. 2492",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -77,7 +87,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "5 ธันวาคม 2569"
+   "text": "5 ธันวาคม 2569",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -88,7 +99,8 @@
    "value": "1949-10-01",
    "valid": true,
    "problems": [],
-   "text": "1 ตุลาคม 2492"
+   "text": "1 ตุลาคม 2492",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -99,7 +111,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "5 ธ.ค. 2569"
+   "text": "5 ธ.ค. 2569",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -110,7 +123,8 @@
    "value": "1949-10-01",
    "valid": true,
    "problems": [],
-   "text": "1 ต.ค. 2492"
+   "text": "1 ต.ค. 2492",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -121,7 +135,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "5/12/69"
+   "text": "5/12/69",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -132,7 +147,8 @@
    "value": "1949-10-01",
    "valid": true,
    "problems": [],
-   "text": "1/10/92"
+   "text": "1/10/92",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -143,7 +159,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "5 Kek. 2569 BE"
+   "text": "5 Kek. 2569 BE",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -154,7 +171,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, December 5, 115 Minguo"
+   "text": "Saturday, December 5, 115 Minguo",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -165,7 +183,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "December 5, 115 Minguo"
+   "text": "December 5, 115 Minguo",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -176,7 +195,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Dec 5, 115 Minguo"
+   "text": "Dec 5, 115 Minguo",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -187,7 +207,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "12/5/115 Minguo"
+   "text": "12/5/115 Minguo",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -198,7 +219,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "民國115年12月5日 星期六"
+   "text": "民國115年12月5日 星期六",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -209,7 +231,8 @@
    "value": "1912-01-01",
    "valid": true,
    "problems": [],
-   "text": "民國1年1月1日 星期一"
+   "text": "民國1年1月1日 星期一",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -220,7 +243,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "民國115年12月5日"
+   "text": "民國115年12月5日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -231,7 +255,8 @@
    "value": "1912-01-01",
    "valid": true,
    "problems": [],
-   "text": "民國1年1月1日"
+   "text": "民國1年1月1日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -242,7 +267,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "民國115年12月5日"
+   "text": "民國115年12月5日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -253,7 +279,8 @@
    "value": "1912-01-01",
    "valid": true,
    "problems": [],
-   "text": "民國1年1月1日"
+   "text": "民國1年1月1日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -264,7 +291,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "民國115/12/5"
+   "text": "民國115/12/5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -275,7 +303,8 @@
    "value": "1912-01-01",
    "valid": true,
    "problems": [],
-   "text": "民國1/1/1"
+   "text": "民國1/1/1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -286,7 +315,8 @@
    "value": "1911-12-31",
    "valid": true,
    "problems": [],
-   "text": "民國前1年12月31日"
+   "text": "民國前1年12月31日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -297,7 +327,8 @@
    "value": "1900-01-01",
    "valid": true,
    "problems": [],
-   "text": "民國前12年1月1日"
+   "text": "民國前12年1月1日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -308,7 +339,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, December 5, 8 Reiwa"
+   "text": "Saturday, December 5, 8 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -319,7 +351,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "December 5, 8 Reiwa"
+   "text": "December 5, 8 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -330,7 +363,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Dec 5, 8 Reiwa"
+   "text": "Dec 5, 8 Reiwa",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -341,7 +375,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "12/5/8 R"
+   "text": "12/5/8 R",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -352,7 +387,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "令和8年12月5日土曜日"
+   "text": "令和8年12月5日土曜日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -363,7 +399,8 @@
    "value": "2019-05-01",
    "valid": true,
    "problems": [],
-   "text": "令和元年5月1日水曜日"
+   "text": "令和元年5月1日水曜日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -374,7 +411,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "令和8年12月5日"
+   "text": "令和8年12月5日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -385,7 +423,8 @@
    "value": "2019-05-01",
    "valid": true,
    "problems": [],
-   "text": "令和元年5月1日"
+   "text": "令和元年5月1日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -396,7 +435,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "令和8年12月5日"
+   "text": "令和8年12月5日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -407,7 +447,8 @@
    "value": "2019-05-01",
    "valid": true,
    "problems": [],
-   "text": "令和元年5月1日"
+   "text": "令和元年5月1日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -418,7 +459,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "R8/12/5"
+   "text": "R8/12/5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -429,7 +471,8 @@
    "value": "2019-05-01",
    "valid": true,
    "problems": [],
-   "text": "R1/5/1"
+   "text": "R1/5/1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -440,7 +483,8 @@
    "value": "2019-04-30",
    "valid": true,
    "problems": [],
-   "text": "平成31年4月30日"
+   "text": "平成31年4月30日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -451,7 +495,8 @@
    "value": "1989-01-07",
    "valid": true,
    "problems": [],
-   "text": "昭和64年1月7日"
+   "text": "昭和64年1月7日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -462,7 +507,8 @@
    "value": "1989-01-08",
    "valid": true,
    "problems": [],
-   "text": "平成元年1月8日"
+   "text": "平成元年1月8日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -473,7 +519,8 @@
    "value": "1926-12-25",
    "valid": true,
    "problems": [],
-   "text": "昭和元年12月25日"
+   "text": "昭和元年12月25日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -484,7 +531,8 @@
    "value": "1912-07-30",
    "valid": true,
    "problems": [],
-   "text": "大正元年7月30日"
+   "text": "大正元年7月30日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -495,7 +543,8 @@
    "value": "1873-01-01",
    "valid": true,
    "problems": [],
-   "text": "明治6年1月1日"
+   "text": "明治6年1月1日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -506,7 +555,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, Hator 26, 1743 AM"
+   "text": "Saturday, Hator 26, 1743 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -517,7 +567,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Hator 26, 1743 AM"
+   "text": "Hator 26, 1743 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -528,7 +579,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Hator 26, 1743 AM"
+   "text": "Hator 26, 1743 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -539,7 +591,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "3/26/1743 AM"
+   "text": "3/26/1743 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -550,7 +603,8 @@
    "value": "0284-08-29",
    "valid": true,
    "problems": [],
-   "text": "Tout 1, 1 AM"
+   "text": "Tout 1, 1 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -561,7 +615,8 @@
    "value": "0005-01-01",
    "valid": true,
    "problems": [],
-   "text": "Toba 8, 280 "
+   "text": "Toba 8, 280 ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -572,7 +627,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "السبت، ٢٦ هاتور ١٧٤٣ AM"
+   "text": "السبت، ٢٦ هاتور ١٧٤٣ AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -583,7 +639,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٦ هاتور ١٧٤٣ AM"
+   "text": "٢٦ هاتور ١٧٤٣ AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -594,7 +651,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٦‏/٠٣‏/١٧٤٣ AM"
+   "text": "٢٦‏/٠٣‏/١٧٤٣ AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -605,7 +663,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٦‏/٣‏/١٧٤٣ AM"
+   "text": "٢٦‏/٣‏/١٧٤٣ AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -616,7 +675,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, Hedar 26, 2019 AM"
+   "text": "Saturday, Hedar 26, 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -627,7 +687,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Hedar 26, 2019 AM"
+   "text": "Hedar 26, 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -638,7 +699,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Hedar 26, 2019 AM"
+   "text": "Hedar 26, 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -649,7 +711,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "3/26/2019 AM"
+   "text": "3/26/2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -660,7 +723,8 @@
    "value": "0008-08-27",
    "valid": true,
    "problems": [],
-   "text": "Meskerem 1, 1 AM"
+   "text": "Meskerem 1, 1 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -671,7 +735,8 @@
    "value": "0005-01-01",
    "valid": true,
    "problems": [],
-   "text": "Ter 8, 5497 AA"
+   "text": "Ter 8, 5497 AA",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -682,7 +747,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "ቅዳሜ፣ 26 ኅዳር 2019 AM"
+   "text": "ቅዳሜ፣ 26 ኅዳር 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -693,7 +759,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "26 ኅዳር 2019 AM"
+   "text": "26 ኅዳር 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -704,7 +771,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "26 ኅዳር 2019 AM"
+   "text": "26 ኅዳር 2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -715,7 +783,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "26/03/2019 AM"
+   "text": "26/03/2019 AM",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -726,7 +795,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "ቅዳሜ፣ 26 ኅዳር 7519 AA"
+   "text": "ቅዳሜ፣ 26 ኅዳር 7519 AA",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -737,7 +807,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "26 ኅዳር 7519 AA"
+   "text": "26 ኅዳር 7519 AA",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -748,7 +819,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "26 ኅዳር 7519 AA"
+   "text": "26 ኅዳር 7519 AA",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -759,7 +831,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "26/03/7519 AA"
+   "text": "26/03/7519 AA",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -770,7 +843,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, Agrahayana 14, 1948 Śaka"
+   "text": "Saturday, Agrahayana 14, 1948 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -781,7 +855,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Agrahayana 14, 1948 Śaka"
+   "text": "Agrahayana 14, 1948 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -792,7 +867,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Agrahayana 14, 1948 Śaka"
+   "text": "Agrahayana 14, 1948 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -803,7 +879,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "9/14/1948 Śaka"
+   "text": "9/14/1948 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -814,7 +891,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "शनिवार, 14 अग्रहायण 1948 शक"
+   "text": "शनिवार, 14 अग्रहायण 1948 शक",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -825,7 +903,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "14 अग्रहायण 1948 शक"
+   "text": "14 अग्रहायण 1948 शक",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -836,7 +915,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "14 अग्रहायण 1948 शक"
+   "text": "14 अग्रहायण 1948 शक",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -847,7 +927,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "14/9/1948 शक"
+   "text": "14/9/1948 शक",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -858,7 +939,8 @@
    "value": "0005-01-01",
    "valid": true,
    "problems": [],
-   "text": "11 Pausa ‎-74 Śaka"
+   "text": "11 Pausa ‎-74 Śaka",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -869,7 +951,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, Jumada II 24, 1448 AH"
+   "text": "Saturday, Jumada II 24, 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -880,7 +963,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Jumada II 24, 1448 AH"
+   "text": "Jumada II 24, 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -891,7 +975,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Jum. II 24, 1448 AH"
+   "text": "Jum. II 24, 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -902,7 +987,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "6/24/1448 AH"
+   "text": "6/24/1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -913,7 +999,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "السبت، 24 جمادى الآخرة 1448 هـ"
+   "text": "السبت، 24 جمادى الآخرة 1448 هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -924,7 +1011,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "24 جمادى الآخرة 1448 هـ"
+   "text": "24 جمادى الآخرة 1448 هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -935,7 +1023,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "24 جمادى الآخرة 1448 هـ"
+   "text": "24 جمادى الآخرة 1448 هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -946,7 +1035,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "24‏/6‏/1448 هـ"
+   "text": "24‏/6‏/1448 هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -957,7 +1047,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "السبت، ٢٥ جمادى الآخرة ١٤٤٨ هـ"
+   "text": "السبت، ٢٥ جمادى الآخرة ١٤٤٨ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -968,7 +1059,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ"
+   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -979,7 +1071,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ"
+   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -990,7 +1083,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٥‏/٦‏/١٤٤٨ هـ"
+   "text": "٢٥‏/٦‏/١٤٤٨ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1001,7 +1095,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, Jumada II 25, 1448 AH"
+   "text": "Saturday, Jumada II 25, 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1012,7 +1107,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Jumada II 25, 1448 AH"
+   "text": "Jumada II 25, 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1023,7 +1119,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Jum. II 25, 1448 AH"
+   "text": "Jum. II 25, 1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1034,7 +1131,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "6/25/1448 AH"
+   "text": "6/25/1448 AH",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1045,7 +1143,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "السبت، ٢٥ جمادى الآخرة ١٤٤٨ هـ"
+   "text": "السبت، ٢٥ جمادى الآخرة ١٤٤٨ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1056,7 +1155,8 @@
    "value": "2025-03-01",
    "valid": true,
    "problems": [],
-   "text": "السبت، ١ رمضان ١٤٤٦ هـ"
+   "text": "السبت، ١ رمضان ١٤٤٦ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1067,7 +1167,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ"
+   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1078,7 +1179,8 @@
    "value": "2025-03-01",
    "valid": true,
    "problems": [],
-   "text": "١ رمضان ١٤٤٦ هـ"
+   "text": "١ رمضان ١٤٤٦ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1089,7 +1191,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ"
+   "text": "٢٥ جمادى الآخرة ١٤٤٨ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1100,7 +1203,8 @@
    "value": "2025-03-01",
    "valid": true,
    "problems": [],
-   "text": "١ رمضان ١٤٤٦ هـ"
+   "text": "١ رمضان ١٤٤٦ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1111,7 +1215,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "٢٥‏/٦‏/١٤٤٨ هـ"
+   "text": "٢٥‏/٦‏/١٤٤٨ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1122,7 +1227,8 @@
    "value": "2025-03-01",
    "valid": true,
    "problems": [],
-   "text": "١‏/٩‏/١٤٤٦ هـ"
+   "text": "١‏/٩‏/١٤٤٦ هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1133,7 +1239,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, Azar 14, 1405 AP"
+   "text": "Saturday, Azar 14, 1405 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1144,7 +1251,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Azar 14, 1405 AP"
+   "text": "Azar 14, 1405 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1155,7 +1263,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Azar 14, 1405 AP"
+   "text": "Azar 14, 1405 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1166,7 +1275,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "9/14/1405 AP"
+   "text": "9/14/1405 AP",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1177,7 +1287,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "۱۴۰۵ آذر ۱۴, شنبه"
+   "text": "۱۴۰۵ آذر ۱۴, شنبه",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1188,7 +1299,8 @@
    "value": "2025-03-21",
    "valid": true,
    "problems": [],
-   "text": "۱۴۰۴ فروردین ۱, جمعه"
+   "text": "۱۴۰۴ فروردین ۱, جمعه",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1199,7 +1311,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "۱۴ آذر ۱۴۰۵"
+   "text": "۱۴ آذر ۱۴۰۵",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1210,7 +1323,8 @@
    "value": "2025-03-21",
    "valid": true,
    "problems": [],
-   "text": "۱ فروردین ۱۴۰۴"
+   "text": "۱ فروردین ۱۴۰۴",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1221,7 +1335,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "۱۴ آذر ۱۴۰۵"
+   "text": "۱۴ آذر ۱۴۰۵",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1232,7 +1347,8 @@
    "value": "2025-03-21",
    "valid": true,
    "problems": [],
-   "text": "۱ فروردین ۱۴۰۴"
+   "text": "۱ فروردین ۱۴۰۴",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1243,7 +1359,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "۱۴۰۵/۹/۱۴"
+   "text": "۱۴۰۵/۹/۱۴",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1254,7 +1371,8 @@
    "value": "2025-03-21",
    "valid": true,
    "problems": [],
-   "text": "۱۴۰۴/۱/۱"
+   "text": "۱۴۰۴/۱/۱",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1265,7 +1383,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, 25 Kislev 5787"
+   "text": "Saturday, 25 Kislev 5787",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1276,7 +1395,8 @@
    "value": "2024-02-10",
    "valid": true,
    "problems": [],
-   "text": "Saturday, 1 Adar I 5784"
+   "text": "Saturday, 1 Adar I 5784",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1287,7 +1407,8 @@
    "value": "2024-03-11",
    "valid": true,
    "problems": [],
-   "text": "Monday, 1 Adar II 5784"
+   "text": "Monday, 1 Adar II 5784",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1298,7 +1419,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "25 Kislev 5787"
+   "text": "25 Kislev 5787",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1309,7 +1431,8 @@
    "value": "2024-02-10",
    "valid": true,
    "problems": [],
-   "text": "1 Adar I 5784"
+   "text": "1 Adar I 5784",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1320,7 +1443,8 @@
    "value": "2024-03-11",
    "valid": true,
    "problems": [],
-   "text": "1 Adar II 5784"
+   "text": "1 Adar II 5784",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1331,7 +1455,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "25 Kislev 5787"
+   "text": "25 Kislev 5787",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1342,7 +1467,8 @@
    "value": "2024-02-10",
    "valid": true,
    "problems": [],
-   "text": "1 Adar I 5784"
+   "text": "1 Adar I 5784",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1353,7 +1479,8 @@
    "value": "2024-03-11",
    "valid": true,
    "problems": [],
-   "text": "1 Adar II 5784"
+   "text": "1 Adar II 5784",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1364,7 +1491,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "25 Kislev 5787"
+   "text": "25 Kislev 5787",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1375,7 +1503,8 @@
    "value": "2024-02-10",
    "valid": true,
    "problems": [],
-   "text": "1 Adar I 5784"
+   "text": "1 Adar I 5784",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1386,7 +1515,8 @@
    "value": "2024-03-11",
    "valid": true,
    "problems": [],
-   "text": "1 Adar II 5784"
+   "text": "1 Adar II 5784",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1397,7 +1527,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "יום שבת, כ״ה בכסלו תשפ״ז"
+   "text": "יום שבת, כ״ה בכסלו תשפ״ז",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1408,7 +1539,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "כ״ה בכסלו תשפ״ז"
+   "text": "כ״ה בכסלו תשפ״ז",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1419,7 +1551,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "כ״ה בכסלו תשפ״ז"
+   "text": "כ״ה בכסלו תשפ״ז",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1430,7 +1563,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "כ״ה בכסלו תשפ״ז"
+   "text": "כ״ה בכסלו תשפ״ז",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1441,7 +1575,8 @@
    "value": "2024-02-10",
    "valid": true,
    "problems": [],
-   "text": "א׳ באדר א׳ תשפ״ד"
+   "text": "א׳ באדר א׳ תשפ״ד",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1452,7 +1587,8 @@
    "value": "2024-03-11",
    "valid": true,
    "problems": [],
-   "text": "א׳ באדר ב׳ תשפ״ד"
+   "text": "א׳ באדר ב׳ תשפ״ד",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1463,7 +1599,8 @@
    "value": "2024-04-23",
    "valid": true,
    "problems": [],
-   "text": "ט״ו בניסן תשפ״ד"
+   "text": "ט״ו בניסן תשפ״ד",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1474,7 +1611,8 @@
    "value": "2024-04-24",
    "valid": true,
    "problems": [],
-   "text": "ט״ז בניסן תשפ״ד"
+   "text": "ט״ז בניסן תשפ״ד",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1485,7 +1623,8 @@
    "value": "1239-09-01",
    "valid": true,
    "problems": [],
-   "text": "כ״ג באלול ד׳תתקצ״ט"
+   "text": "כ״ג באלול ד׳תתקצ״ט",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1496,7 +1635,8 @@
    "value": "1240-09-05",
    "valid": true,
    "problems": [],
-   "text": "י׳ באלול ה׳ אלפים"
+   "text": "י׳ באלול ה׳ אלפים",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1507,7 +1647,8 @@
    "value": "1240-09-25",
    "valid": true,
    "problems": [],
-   "text": "א׳ בתשרי א׳"
+   "text": "א׳ בתשרי א׳",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1518,7 +1659,8 @@
    "value": "2240-09-01",
    "valid": true,
    "problems": [],
-   "text": "י״ד באלול ו׳ אלפים"
+   "text": "י״ד באלול ו׳ אלפים",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1529,7 +1671,8 @@
    "value": "2240-10-01",
    "valid": true,
    "problems": [],
-   "text": "ט״ו בתשרי ו׳א׳"
+   "text": "ט״ו בתשרי ו׳א׳",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1540,7 +1683,8 @@
    "value": "3000-01-01",
    "valid": true,
    "problems": [],
-   "text": "ב׳ בטבת ו׳תש״ס"
+   "text": "ב׳ בטבת ו׳תש״ס",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1551,7 +1695,8 @@
    "value": "2024-02-10",
    "valid": true,
    "problems": [],
-   "text": "א׳ באדר א׳ תשפ״ד"
+   "text": "א׳ באדר א׳ תשפ״ד",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1562,7 +1707,8 @@
    "value": "2024-03-11",
    "valid": true,
    "problems": [],
-   "text": "א׳ באדר ב׳ תשפ״ד"
+   "text": "א׳ באדר ב׳ תשפ״ד",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1573,7 +1719,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Saturday, Tenth Month 27, 2026(bing-wu)"
+   "text": "Saturday, Tenth Month 27, 2026(bing-wu)",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1584,7 +1731,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "Wednesday, Second Monthbis 1, 2023(gui-mao)"
+   "text": "Wednesday, Second Monthbis 1, 2023(gui-mao)",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1595,7 +1743,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Tenth Month 27, 2026(bing-wu)"
+   "text": "Tenth Month 27, 2026(bing-wu)",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1606,7 +1755,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "Second Monthbis 1, 2023(gui-mao)"
+   "text": "Second Monthbis 1, 2023(gui-mao)",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1617,7 +1767,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "Mo10 27, 2026"
+   "text": "Mo10 27, 2026",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1628,7 +1779,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "Mo2bis 1, 2023"
+   "text": "Mo2bis 1, 2023",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1639,7 +1791,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "10/27/2026"
+   "text": "10/27/2026",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1650,7 +1803,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "2bis/1/2023"
+   "text": "2bis/1/2023",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1661,7 +1815,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年十月廿七星期六"
+   "text": "2026丙午年十月廿七星期六",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1672,7 +1827,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "2023癸卯年闰二月初一星期三"
+   "text": "2023癸卯年闰二月初一星期三",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1683,7 +1839,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年十月廿七"
+   "text": "2026丙午年十月廿七",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1694,7 +1851,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "2023癸卯年闰二月初一"
+   "text": "2023癸卯年闰二月初一",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1705,7 +1863,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "2026年十月廿七"
+   "text": "2026年十月廿七",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1716,7 +1875,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "2023年闰二月初一"
+   "text": "2023年闰二月初一",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1727,7 +1887,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "2026/10/27"
+   "text": "2026/10/27",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1738,7 +1899,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "2023/闰2/1"
+   "text": "2023/闰2/1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1749,7 +1911,8 @@
    "value": "2026-11-20",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年十月十二"
+   "text": "2026丙午年十月十二",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1760,7 +1923,8 @@
    "value": "2026-11-29",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年十月廿一"
+   "text": "2026丙午年十月廿一",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1771,7 +1935,8 @@
    "value": "2026-12-14",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年十一月初六"
+   "text": "2026丙午年十一月初六",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1782,7 +1947,8 @@
    "value": "2026-12-17",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年十一月初九"
+   "text": "2026丙午年十一月初九",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1793,7 +1959,8 @@
    "value": "2027-01-07",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年十一月三十"
+   "text": "2026丙午年十一月三十",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1804,7 +1971,8 @@
    "value": "2027-01-20",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年腊月十三"
+   "text": "2026丙午年腊月十三",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1815,7 +1983,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "丙午年十月二七日土曜日"
+   "text": "丙午年十月二七日土曜日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1826,7 +1995,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "丙午年十月二七日"
+   "text": "丙午年十月二七日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1837,7 +2007,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "丙午年十月二七日"
+   "text": "丙午年十月二七日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1848,7 +2019,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "丙午-10-27"
+   "text": "丙午-10-27",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1859,7 +2031,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "2023癸卯年閏二月初一"
+   "text": "2023癸卯年閏二月初一",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1870,7 +2043,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "27.10.43."
+   "text": "27.10.43.",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1881,7 +2055,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "民國115年12月5日"
+   "text": "民國115年12月5日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1892,7 +2067,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "2026丙午年十月廿七"
+   "text": "2026丙午年十月廿七",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1903,7 +2079,8 @@
    "value": "2027-02-07",
    "valid": true,
    "problems": [],
-   "text": "정미년 1월 1일 일요일"
+   "text": "정미년 1월 1일 일요일",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1914,7 +2091,8 @@
    "value": "2027-02-07",
    "valid": true,
    "problems": [],
-   "text": "정미년 1월 1일"
+   "text": "정미년 1월 1일",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1925,7 +2103,8 @@
    "value": "2027-02-07",
    "valid": true,
    "problems": [],
-   "text": "44. 1. 1."
+   "text": "44. 1. 1.",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1936,7 +2115,8 @@
    "value": "2027-02-07",
    "valid": true,
    "problems": [],
-   "text": "44. 1. 1."
+   "text": "44. 1. 1.",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1947,7 +2127,8 @@
    "value": "2023-03-22",
    "valid": true,
    "problems": [],
-   "text": "계묘년 윤2월 1일"
+   "text": "계묘년 윤2월 1일",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1958,7 +2139,8 @@
    "value": "2027-02-07",
    "valid": true,
    "problems": [],
-   "text": "First Month 1, 2027(ding-wei)"
+   "text": "First Month 1, 2027(ding-wei)",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1969,7 +2151,8 @@
    "value": "2027-02-07",
    "valid": true,
    "problems": [],
-   "text": "2027丁未年正月初一"
+   "text": "2027丁未年正月初一",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1980,7 +2163,8 @@
    "value": "1914-06-23",
    "valid": true,
    "problems": [],
-   "text": "1914甲寅年五月三十"
+   "text": "1914甲寅年五月三十",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -1991,7 +2175,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "令和8年12月5日"
+   "text": "令和8年12月5日",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2002,7 +2187,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "כ״ה בכסלו תשפ״ז"
+   "text": "כ״ה בכסלו תשפ״ז",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2013,7 +2199,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "۱۴ آذر ۱۴۰۵"
+   "text": "۱۴ آذر ۱۴۰۵",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2024,7 +2211,8 @@
    "value": "2026-12-05",
    "valid": true,
    "problems": [],
-   "text": "24‏/6‏/1448 هـ"
+   "text": "24‏/6‏/1448 هـ",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2036,7 +2224,8 @@
    "valid": false,
    "problems": [
     "range"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2048,7 +2237,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2060,7 +2250,8 @@
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -2072,7 +2263,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   }
  ]
 }

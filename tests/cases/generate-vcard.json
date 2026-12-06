@@ -1,6 +1,9 @@
 {
  "operation": "generateVCard",
  "note": "The jCard of the parseVCard cases back to vCard, written as generateICalendar writes iCalendar; TYPE and SORT-AS values are joined with commas in one parameter value (RFC 6350 sections 5.6 and 5.9), and the VALUE=uri of KEY in RFC 7095 appendix B, the default type of KEY (RFC 6350 section 6.8.1), is left out (RFC 7095 section 3.4.1).",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": [
@@ -161,7 +164,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Simon Perreault\r\nN:Perreault;Simon;;;ing. jr,M.Sc.\r\nBDAY:--0203\r\nANNIVERSARY:20090808T1430-0500\r\nGENDER:M\r\nLANG;PREF=1:fr\r\nLANG;PREF=2:en\r\nORG;TYPE=work:Viagenie\r\nADR;TYPE=work:;Suite D2-630;2875 Laurier;Quebec;QC;G1V 2M2;Canada\r\nTEL;VALUE=uri;TYPE=work,voice;PREF=1:tel:+1-418-656-9254;ext=102\r\nTEL;VALUE=uri;TYPE=work,cell,voice,video,text:tel:+1-418-262-6501\r\nEMAIL;TYPE=work:simon.perreault@viagenie.ca\r\nGEO;TYPE=work:geo:46.772673,-71.282945\r\nKEY;TYPE=work:http://www.viagenie.ca/simon.perreault/simon.asc\r\nTZ:-0500\r\nURL;TYPE=home:http://nomis80.org\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Simon Perreault\r\nN:Perreault;Simon;;;ing. jr,M.Sc.\r\nBDAY:--0203\r\nANNIVERSARY:20090808T1430-0500\r\nGENDER:M\r\nLANG;PREF=1:fr\r\nLANG;PREF=2:en\r\nORG;TYPE=work:Viagenie\r\nADR;TYPE=work:;Suite D2-630;2875 Laurier;Quebec;QC;G1V 2M2;Canada\r\nTEL;VALUE=uri;TYPE=work,voice;PREF=1:tel:+1-418-656-9254;ext=102\r\nTEL;VALUE=uri;TYPE=work,cell,voice,video,text:tel:+1-418-262-6501\r\nEMAIL;TYPE=work:simon.perreault@viagenie.ca\r\nGEO;TYPE=work:geo:46.772673,-71.282945\r\nKEY;TYPE=work:http://www.viagenie.ca/simon.perreault/simon.asc\r\nTZ:-0500\r\nURL;TYPE=home:http://nomis80.org\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -187,7 +191,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nCONTACT.FN:Mr. John Q. Public\\, Esq.\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nCONTACT.FN:Mr. John Q. Public\\, Esq.\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -219,7 +224,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR:;;123 Main Street;Any Town;CA;91921-1234;U.S.A.\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR:;;123 Main Street;Any Town;CA;91921-1234;U.S.A.\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -255,7 +261,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR:;;My Street,Left Side,Second Shack;Hometown;PA;18252;U.S.A.\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR:;;My Street,Left Side,Second Shack;Hometown;PA;18252;U.S.A.\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -282,7 +289,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nGENDER:F;grrrl\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nGENDER:F;grrrl\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -316,7 +324,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR;LABEL=123 Maple Ave\\nSuite 901\\nVancouver BC\\nA1B 2C9\\nCanada:;;;;;;\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nADR;LABEL=123 Maple Ave\\nSuite 901\\nVancouver BC\\nA1B 2C9\\nCanada:;;;;;;\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -357,7 +366,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nN;SORT-AS=Harten,Rene:van der Harten;Rene;J.;Sir;R.D.O.N.\r\nFN:Rene van der Harten\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nN;SORT-AS=Harten,Rene:van der Harten;Rene;J.;Sir;R.D.O.N.\r\nFN:Rene van der Harten\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -387,7 +397,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nX-COMPLAINT-URI:mailto:abuse@example.org\r\nX-COFFEE-DATA:Stenophylla;Guinea\\,Africa\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nX-COMPLAINT-URI:mailto:abuse@example.org\r\nX-COFFEE-DATA:Stenophylla;Guinea\\,Africa\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -413,7 +424,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nGENDER;X-PROBABILITY=0.8:M\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nGENDER;X-PROBABILITY=0.8:M\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -485,7 +497,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nBDAY;VALUE=date:1985\r\nX-D;VALUE=date:1985-04\r\nX-E;VALUE=date:--04\r\nX-F;VALUE=date:---12\r\nX-T;VALUE=time:232050\r\nX-U;VALUE=time:-2050\r\nX-V;VALUE=time:--50Z\r\nREV:19951031T222710Z\r\nX-W;VALUE=date-time:--1022T1400\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nBDAY;VALUE=date:1985\r\nX-D;VALUE=date:1985-04\r\nX-E;VALUE=date:--04\r\nX-F;VALUE=date:---12\r\nX-T;VALUE=time:232050\r\nX-U;VALUE=time:-2050\r\nX-V;VALUE=time:--50Z\r\nREV:19951031T222710Z\r\nX-W;VALUE=date-time:--1022T1400\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -536,7 +549,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nNICKNAME:Jim,Jimmie\r\nCATEGORIES:TRAVEL AGENT,INTERNET\\, IETF\r\nORG:ABC\\, Inc.;North American Division;Marketing\r\nCLIENTPIDMAP:1;urn:uuid:3df403f4-5924-4bb7-b077-3c711d9eb34b\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nNICKNAME:Jim,Jimmie\r\nCATEGORIES:TRAVEL AGENT,INTERNET\\, IETF\r\nORG:ABC\\, Inc.;North American Division;Marketing\r\nCLIENTPIDMAP:1;urn:uuid:3df403f4-5924-4bb7-b077-3c711d9eb34b\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -560,7 +574,8 @@
    ],
    "valid": true,
    "problems": [],
-   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nBDAY:19851345\r\nEND:VCARD\r\n"
+   "text": "BEGIN:VCARD\r\nVERSION:4.0\r\nBDAY:19851345\r\nEND:VCARD\r\n",
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -579,7 +594,8 @@
    "valid": false,
    "problems": [
     "value"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   },
   {
    "value": [
@@ -592,7 +608,8 @@
    "valid": false,
    "problems": [
     "syntax"
-   ]
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc6350#section-3.2"
   }
  ]
 }

@@ -1,6 +1,9 @@
 package ops
 
 import (
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"testing"
 	"unicode/utf8"
 
@@ -13,7 +16,14 @@ func TestRegexpNeedsAreNecessary(t *testing.T) {
 		enAgo, enHalfHour, enWeekdayRe, enPeriodRe, enPartRe, enTimeRe,
 		esAgo, esHalfHour, esBare, esThis, esComing, esPast, esOfWeek, esPeriodRe, esMonthPart, esTimeRe,
 	}, append(enAfter, esAfter...)...)
-	f := loadCases(t, "resolve-relative-time.json")
+	b, err := os.ReadFile(filepath.Join("..", "tests", "cases", "resolve-relative-time.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f struct{ Cases []map[string]any }
+	if err := json.Unmarshal(b, &f); err != nil {
+		t.Fatal(err)
+	}
 	for _, c := range f.Cases {
 		params, _ := c["params"].(map[string]any)
 		lang, _ := params["language"].(string)

@@ -1,8 +1,12 @@
 {
  "operation": "resolveRelativeTime",
  "note": "Relative time expressions in Chinese, Spanish and English against a Wednesday (2026-12-02 10:15 in Europe/Madrid), the eve of the spring change of Europe/Madrid (24 hours later is 11:00, and 02:30 on 2026-03-29 does not exist), month ends (Civil Code of China art. 202 and Spanish Civil Code art. 5: a month later from 31 January ends on the last day of February), and a week from Sunday. Weeks from Monday follow ISO 8601-1:2019; the readings are those the contract describes.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
+   "note": "first zh",
    "params": {
     "reference": "2026-12-02T10:15:00",
     "time_zone": "Europe/Madrid",
@@ -13,7 +17,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-09",
-   "end": "2026-12-09"
+   "end": "2026-12-09",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -26,7 +31,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-02",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -39,7 +45,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-03T15:00:00+01:00",
-   "end": "2026-12-03T15:00:00+01:00"
+   "end": "2026-12-03T15:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -52,7 +59,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-05",
-   "end": "2026-12-05"
+   "end": "2026-12-05",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -65,7 +73,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-11-18",
-   "end": "2026-11-18"
+   "end": "2026-11-18",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -78,7 +87,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T12:15:00+01:00",
-   "end": "2026-12-02T12:15:00+01:00"
+   "end": "2026-12-02T12:15:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -91,7 +101,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T10:45:00+01:00",
-   "end": "2026-12-02T10:45:00+01:00"
+   "end": "2026-12-02T10:45:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -104,7 +115,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-11-30",
-   "end": "2026-12-06"
+   "end": "2026-12-06",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -117,7 +129,8 @@
    "problems": [],
    "precision": "day",
    "start": "2027-01-01",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -130,7 +143,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-05",
-   "end": "2026-12-06"
+   "end": "2026-12-06",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -143,7 +157,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T20:00:00+01:00",
-   "end": "2026-12-02T20:00:00+01:00"
+   "end": "2026-12-02T20:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -156,7 +171,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-09T10:30:00+01:00",
-   "end": "2026-12-09T10:30:00+01:00"
+   "end": "2026-12-09T10:30:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -169,7 +185,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-02",
-   "end": "2026-12-04"
+   "end": "2026-12-04",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -182,7 +199,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-01",
-   "end": "2026-12-10"
+   "end": "2026-12-10",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -195,7 +213,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -208,7 +227,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-07-01",
-   "end": "2026-09-30"
+   "end": "2026-09-30",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -221,7 +241,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T15:30:00+01:00",
-   "end": "2026-12-02T15:30:00+01:00"
+   "end": "2026-12-02T15:30:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -234,7 +255,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T12:00:00+01:00",
-   "end": "2026-12-02T12:00:00+01:00"
+   "end": "2026-12-02T12:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -247,7 +269,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-04T21:00:00+01:00",
-   "end": "2026-12-04T21:00:00+01:00"
+   "end": "2026-12-04T21:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -260,7 +283,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T10:45:00+01:00",
-   "end": "2026-12-02T10:45:00+01:00"
+   "end": "2026-12-02T10:45:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -273,7 +297,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-06",
-   "end": "2026-12-06"
+   "end": "2026-12-06",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -286,7 +311,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-14",
-   "end": "2026-12-20"
+   "end": "2026-12-20",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -299,7 +325,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-11-27",
-   "end": "2026-11-27"
+   "end": "2026-11-27",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -312,7 +339,8 @@
    "problems": [],
    "precision": "day",
    "start": "2027-01-01",
-   "end": "2027-12-31"
+   "end": "2027-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -325,7 +353,8 @@
    "problems": [],
    "precision": "day",
    "start": "2027-01-11",
-   "end": "2027-01-20"
+   "end": "2027-01-20",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -338,9 +367,11 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T10:15:00+01:00",
-   "end": "2026-12-03T15:15:00+01:00"
+   "end": "2026-12-03T15:15:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
+   "note": "first es",
    "params": {
     "reference": "2026-12-02T10:15:00",
     "time_zone": "Europe/Madrid",
@@ -351,7 +382,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-03",
-   "end": "2026-12-03"
+   "end": "2026-12-03",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -364,7 +396,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-04",
-   "end": "2026-12-04"
+   "end": "2026-12-04",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -377,7 +410,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-09",
-   "end": "2026-12-09"
+   "end": "2026-12-09",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -390,7 +424,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-04",
-   "end": "2026-12-04"
+   "end": "2026-12-04",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -403,7 +438,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-11-30",
-   "end": "2026-11-30"
+   "end": "2026-11-30",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -416,7 +452,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-05",
-   "end": "2026-12-05"
+   "end": "2026-12-05",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -429,7 +466,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T08:15:00+01:00",
-   "end": "2026-12-02T08:15:00+01:00"
+   "end": "2026-12-02T08:15:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -442,7 +480,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T10:45:00+01:00",
-   "end": "2026-12-02T10:45:00+01:00"
+   "end": "2026-12-02T10:45:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -455,7 +494,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-07",
-   "end": "2026-12-13"
+   "end": "2026-12-13",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -468,7 +508,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-01",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -481,7 +522,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-21",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -494,7 +536,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-02",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -507,7 +550,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-03T10:00:00+01:00",
-   "end": "2026-12-03T10:00:00+01:00"
+   "end": "2026-12-03T10:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -520,7 +564,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T15:00:00+01:00",
-   "end": "2026-12-02T15:00:00+01:00"
+   "end": "2026-12-02T15:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -533,7 +578,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T08:30:00+01:00",
-   "end": "2026-12-02T08:30:00+01:00"
+   "end": "2026-12-02T08:30:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -546,7 +592,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-02",
-   "end": "2026-12-03"
+   "end": "2026-12-03",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -559,7 +606,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-05",
-   "end": "2026-12-06"
+   "end": "2026-12-06",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -572,7 +620,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-04",
-   "end": "2026-12-04"
+   "end": "2026-12-04",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -585,7 +634,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-09",
-   "end": "2026-12-09"
+   "end": "2026-12-09",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -598,7 +648,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-24",
-   "end": "2026-12-24"
+   "end": "2026-12-24",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -611,7 +662,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-02",
-   "end": "2026-12-04"
+   "end": "2026-12-04",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -624,7 +676,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T12:00:00+01:00",
-   "end": "2026-12-02T12:00:00+01:00"
+   "end": "2026-12-02T12:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -637,7 +690,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T15:30:00+01:00",
-   "end": "2026-12-02T15:30:00+01:00"
+   "end": "2026-12-02T15:30:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -650,7 +704,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-06",
-   "end": "2026-12-06"
+   "end": "2026-12-06",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -663,7 +718,8 @@
    "problems": [],
    "precision": "day",
    "start": "2025-01-01",
-   "end": "2025-12-31"
+   "end": "2025-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -676,9 +732,11 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-03T22:45:00+01:00",
-   "end": "2026-12-03T22:45:00+01:00"
+   "end": "2026-12-03T22:45:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
+   "note": "first en",
    "params": {
     "reference": "2026-12-02T10:15:00",
     "time_zone": "Europe/Madrid",
@@ -689,7 +747,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-03",
-   "end": "2026-12-03"
+   "end": "2026-12-03",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -702,7 +761,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-09",
-   "end": "2026-12-09"
+   "end": "2026-12-09",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -715,7 +775,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-11-27",
-   "end": "2026-11-27"
+   "end": "2026-11-27",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -728,7 +789,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-05",
-   "end": "2026-12-05"
+   "end": "2026-12-05",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -741,7 +803,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T08:15:00+01:00",
-   "end": "2026-12-02T08:15:00+01:00"
+   "end": "2026-12-02T08:15:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -754,7 +817,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T10:45:00+01:00",
-   "end": "2026-12-02T10:45:00+01:00"
+   "end": "2026-12-02T10:45:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -767,7 +831,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-07",
-   "end": "2026-12-13"
+   "end": "2026-12-13",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -780,7 +845,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-05",
-   "end": "2026-12-06"
+   "end": "2026-12-06",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -793,7 +859,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-02",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -806,7 +873,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-02",
-   "end": "2026-12-31"
+   "end": "2026-12-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -819,7 +887,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-02",
-   "end": "2026-12-03"
+   "end": "2026-12-03",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -832,7 +901,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-03T15:00:00+01:00",
-   "end": "2026-12-03T15:00:00+01:00"
+   "end": "2026-12-03T15:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -845,7 +915,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-03T15:00:00+01:00",
-   "end": "2026-12-03T15:00:00+01:00"
+   "end": "2026-12-03T15:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -858,7 +929,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T12:00:00+01:00",
-   "end": "2026-12-02T12:00:00+01:00"
+   "end": "2026-12-02T12:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -871,7 +943,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T15:30:00+01:00",
-   "end": "2026-12-02T15:30:00+01:00"
+   "end": "2026-12-02T15:30:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -884,7 +957,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-23",
-   "end": "2026-12-23"
+   "end": "2026-12-23",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -897,7 +971,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T20:00:00+01:00",
-   "end": "2026-12-02T20:00:00+01:00"
+   "end": "2026-12-02T20:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -910,7 +985,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-04",
-   "end": "2026-12-04"
+   "end": "2026-12-04",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -923,7 +999,8 @@
    "problems": [],
    "precision": "day",
    "start": "2027-01-21",
-   "end": "2027-01-31"
+   "end": "2027-01-31",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -936,7 +1013,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-11-25",
-   "end": "2026-11-25"
+   "end": "2026-11-25",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -949,7 +1027,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-03T21:30:00+01:00",
-   "end": "2026-12-03T21:30:00+01:00"
+   "end": "2026-12-03T21:30:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -962,7 +1041,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-12-02T10:15:00+01:00",
-   "end": "2026-12-04T17:00:00+01:00"
+   "end": "2026-12-04T17:00:00+01:00",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -975,7 +1055,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-03-29T10:00:00+02:00",
-   "end": "2026-03-29T10:00:00+02:00"
+   "end": "2026-03-29T10:00:00+02:00",
+   "source": "https://data.iana.org/time-zones/releases/tzdata2026c.tar.gz"
   },
   {
    "params": {
@@ -988,7 +1069,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-03-29T11:00:00+02:00",
-   "end": "2026-03-29T11:00:00+02:00"
+   "end": "2026-03-29T11:00:00+02:00",
+   "source": "https://data.iana.org/time-zones/releases/tzdata2026c.tar.gz"
   },
   {
    "params": {
@@ -1001,7 +1083,8 @@
    "problems": [],
    "precision": "second",
    "start": "2026-03-29T03:30:00+02:00",
-   "end": "2026-03-29T03:30:00+02:00"
+   "end": "2026-03-29T03:30:00+02:00",
+   "source": "https://data.iana.org/time-zones/releases/tzdata2026c.tar.gz"
   },
   {
    "params": {
@@ -1014,7 +1097,8 @@
    "problems": [],
    "precision": "day",
    "start": "2027-02-28",
-   "end": "2027-02-28"
+   "end": "2027-02-28",
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -1027,7 +1111,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-01-31",
-   "end": "2026-01-31"
+   "end": "2026-01-31",
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -1040,7 +1125,8 @@
    "problems": [],
    "precision": "day",
    "start": "2027-02-28",
-   "end": "2027-02-28"
+   "end": "2027-02-28",
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
   },
   {
    "params": {
@@ -1053,7 +1139,8 @@
    "problems": [],
    "precision": "day",
    "start": "2027-02-28",
-   "end": "2027-02-28"
+   "end": "2027-02-28",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"
   },
   {
    "params": {
@@ -1067,7 +1154,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-11-29",
-   "end": "2026-12-05"
+   "end": "2026-12-05",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1081,7 +1169,8 @@
    "problems": [],
    "precision": "day",
    "start": "2026-12-06",
-   "end": "2026-12-06"
+   "end": "2026-12-06",
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1093,7 +1182,8 @@
    "valid": false,
    "problems": [
     "expression"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1105,7 +1195,8 @@
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1117,7 +1208,8 @@
    "valid": false,
    "problems": [
     "expression"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1129,7 +1221,8 @@
    "valid": false,
    "problems": [
     "expression"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1141,7 +1234,8 @@
    "valid": false,
    "problems": [
     "expression"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1153,7 +1247,8 @@
    "valid": false,
    "problems": [
     "expression"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1165,7 +1260,8 @@
    "valid": false,
    "problems": [
     "expression"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1177,7 +1273,8 @@
    "valid": false,
    "problems": [
     "time_zone"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -1189,7 +1286,8 @@
    "valid": false,
    "problems": [
     "date"
-   ]
+   ],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
   }
  ]
 }
