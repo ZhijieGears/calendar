@@ -1,0 +1,75 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 811895a; 2026-12-07T11:02:33Z
+# parts: ; load: true; round 1 of 2
+load-all ns 1089233 cpu 1096000 heap_bytes 276472
+load-all ns 1064026 cpu 1068000 heap_bytes 276840
+load-all ns 1048241 cpu 1052000 heap_bytes 276632
+load-all ns 1026190 cpu 1032000 heap_bytes 276632
+load-all ns 1131964 cpu 1143000 heap_bytes 276792
+load-unit calendar-text ns 129042 cpu 133000 heap_bytes 14304
+load-unit calendar-text ns 141030 cpu 151000 heap_bytes 14624
+load-unit calendar-text ns 136651 cpu 139000 heap_bytes 14464
+load-unit calendar-text ns 127700 cpu 135000 heap_bytes 14304
+load-unit calendar-text ns 275535 cpu 413000 heap_bytes 14480
+load-unit calendars ns 25515 cpu 31000 heap_bytes 17928
+load-unit calendars ns 24711 cpu 28000 heap_bytes 17928
+load-unit calendars ns 19389 cpu 22000 heap_bytes 17928
+load-unit calendars ns 18914 cpu 22000 heap_bytes 17928
+load-unit calendars ns 36352 cpu 42000 heap_bytes 17928
+load-unit date-text ns 40862 cpu 45000 heap_bytes 5016
+load-unit date-text ns 25664 cpu 30000 heap_bytes 5016
+load-unit date-text ns 29651 cpu 33000 heap_bytes 5016
+load-unit date-text ns 25245 cpu 30000 heap_bytes 5016
+load-unit date-text ns 29524 cpu 34000 heap_bytes 5016
+load-unit holidays ns 159463 cpu 165000 heap_bytes 17968
+load-unit holidays ns 231080 cpu 238000 heap_bytes 18128
+load-unit holidays ns 153615 cpu 154000 heap_bytes 18288
+load-unit holidays ns 142291 cpu 146000 heap_bytes 18128
+load-unit holidays ns 202047 cpu 207000 heap_bytes 17808
+load-unit icalendar ns 109965 cpu 114000 heap_bytes 19712
+load-unit icalendar ns 61819 cpu 65000 heap_bytes 19712
+load-unit icalendar ns 71835 cpu 76000 heap_bytes 19712
+load-unit icalendar ns 75108 cpu 78000 heap_bytes 19728
+load-unit icalendar ns 60213 cpu 65000 heap_bytes 19712
+load-unit relative-time-en ns 173571 cpu 175000 heap_bytes 48328
+load-unit relative-time-en ns 234892 cpu 240000 heap_bytes 48328
+load-unit relative-time-en ns 183216 cpu 186000 heap_bytes 48328
+load-unit relative-time-en ns 183671 cpu 186000 heap_bytes 48328
+load-unit relative-time-en ns 261515 cpu 267000 heap_bytes 48328
+load-unit relative-time-es ns 364822 cpu 369000 heap_bytes 107544
+load-unit relative-time-es ns 282021 cpu 288000 heap_bytes 107544
+load-unit relative-time-es ns 342430 cpu 347000 heap_bytes 107544
+load-unit relative-time-es ns 259824 cpu 269000 heap_bytes 107544
+load-unit relative-time-es ns 294389 cpu 298000 heap_bytes 107544
+load-unit relative-time-zh ns 152830 cpu 156000 heap_bytes 42832
+load-unit relative-time-zh ns 143997 cpu 148000 heap_bytes 42832
+load-unit relative-time-zh ns 234936 cpu 240000 heap_bytes 42832
+load-unit relative-time-zh ns 169441 cpu 178000 heap_bytes 42832
+load-unit relative-time-zh ns 251951 cpu 257000 heap_bytes 42832
+load-unit time-zones ns 2855 cpu 7000 heap_bytes 0
+load-unit time-zones ns 3015 cpu 10000 heap_bytes 0
+load-unit time-zones ns 4793 cpu 6000 heap_bytes 0
+load-unit time-zones ns 3108 cpu 9000 heap_bytes 0
+load-unit time-zones ns 3419 cpu 7000 heap_bytes 0
+load-unit trading ns 175899 cpu 180000 heap_bytes 10456
+load-unit trading ns 127824 cpu 137000 heap_bytes 10408
+load-unit trading ns 118264 cpu 128000 heap_bytes 10456
+load-unit trading ns 118904 cpu 123000 heap_bytes 10296
+load-unit trading ns 108691 cpu 114000 heap_bytes 10456
+load-unit tzdb ns 161698 cpu 166000 heap_bytes 10760
+load-unit tzdb ns 116588 cpu 120000 heap_bytes 10600
+load-unit tzdb ns 117477 cpu 123000 heap_bytes 10600
+load-unit tzdb ns 109767 cpu 115000 heap_bytes 10440
+load-unit tzdb ns 104714 cpu 109000 heap_bytes 10760
+load-unit vcard ns 64589 cpu 68000 heap_bytes 20088
+load-unit vcard ns 86632 cpu 95000 heap_bytes 20088
+load-unit vcard ns 104086 cpu 109000 heap_bytes 20088
+load-unit vcard ns 85093 cpu 86000 heap_bytes 20088
+load-unit vcard ns 77509 cpu 85000 heap_bytes 20088
+load-unit working-days ns 4537 cpu 8000 heap_bytes 224
+load-unit working-days ns 4722 cpu 8000 heap_bytes 224
+load-unit working-days ns 5852 cpu 13000 heap_bytes 224
+load-unit working-days ns 4643 cpu 8000 heap_bytes 224
+load-unit working-days ns 5111 cpu 9000 heap_bytes 224
+# other programs used 0.95 cores during the round

@@ -1,4 +1,20 @@
 lang: go
+load:
+  all: {ns: [1064026], mem: [276632]}
+  units:
+    - {unit: calendar-text, ns: [136651], cpu: [139000], mem: [14464]}
+    - {unit: calendars, ns: [24711], cpu: [28000], mem: [17928]}
+    - {unit: date-text, ns: [29524], cpu: [33000], mem: [5016]}
+    - {unit: holidays, ns: [159463], cpu: [165000], mem: [18128]}
+    - {unit: icalendar, ns: [71835], cpu: [76000], mem: [19712]}
+    - {unit: relative-time-en, ns: [183671], cpu: [186000], mem: [48328]}
+    - {unit: relative-time-es, ns: [294389], cpu: [298000], mem: [107544]}
+    - {unit: relative-time-zh, ns: [169441], cpu: [178000], mem: [42832]}
+    - {unit: time-zones, ns: [3108], cpu: [7000], mem: [0]}
+    - {unit: trading, ns: [118904], cpu: [128000], mem: [10456]}
+    - {unit: tzdb, ns: [116588], cpu: [120000], mem: [10600]}
+    - {unit: vcard, ns: [85093], cpu: [86000], mem: [20088]}
+    - {unit: working-days, ns: [4722], cpu: [8000], mem: [224]}
 functions:
   iCalendar、vCard 解析与生成:
     - part: iCalendar
