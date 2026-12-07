@@ -340,7 +340,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-02-18",
-   "source": "https://github.com/fitnr/convertdate"
+   "source": "reference"
   },
   {
    "params": {
@@ -355,7 +355,7 @@
    "problems": [
     "day"
    ],
-   "source": "https://github.com/fitnr/convertdate"
+   "source": "reference"
   },
   {
    "params": {
@@ -369,7 +369,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-06-16",
-   "source": "https://github.com/fitnr/convertdate"
+   "source": "reference"
   },
   {
    "params": {

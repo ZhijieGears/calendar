@@ -1,6 +1,6 @@
 {
  "operation": "addToDate",
- "note": "Months and years count from date to date and end on the last day of the month when it has no such day (中华人民共和国民法典 第二百零二条; Código Civil art. 5.1): 2026-01-31 plus one month is 2026-02-28, 2024-02-29 plus one year is 2025-02-28. end_of_month last_day keeps the last day of a month on the last day. Business days use the 2025 public holidays and working weekends of China (国务院办公厅关于2025年部分节假日安排的通知, 国办发明电〔2024〕12号, https://www.gov.cn/zhengce/content/202411/content_6986382.htm): the Friday before the Spring Festival plus one business day is the working Sunday 2025-01-26, plus three is 2025-02-05 after the holiday; a Friday-Saturday weekend (Saudi Arabia) and the default Saturday-Sunday weekend. Expected values come from counting day by day. With country CN the days come from the holidays-country-CN package (State Council notices): the same 2025 Spring Festival from the package; 2020's Spring Festival extended to 2020-02-02 (国办发明电〔2020〕1号), so 2020-02-01 is no longer a working Saturday; a holiday the caller adds wins over the package's working Sunday 2026-01-04; a subdivision adds nothing China's package does not have; counts that leave 2001–2027 report range. Without a weekend in the request a country's own weekend applies, over the years as vacanza/holidays 0.110 gives it (expected values from its is_working_day): the United Arab Emirates rest on Saturday and Sunday from 2022 and on Friday and Saturday in 2021, unless the caller gives the weekend; Saudi Arabia and its exchange XSAU on Friday and Saturday; Dubai's exchange XDFM takes the Emirates' weekend; with market the exchange's closed days replace the holidays: XSHG stays closed on the make-up Saturday 2026-02-14 of the Spring Festival, XNYS trades on the half day 2026-11-27 after Thanksgiving, and XSHG's package ends with 2028; Johor (MY-01) rests on Friday and Saturday from 2014 to 2024, nationwide Malaysia on Saturday and Sunday.",
+ "note": "Months and years count from date to date and end on the last day of the month when it has no such day (中华人民共和国民法典 第二百零二条; Código Civil art. 5.1): 2026-01-31 plus one month is 2026-02-28, 2024-02-29 plus one year is 2025-02-28. end_of_month last_day keeps the last day of a month on the last day. Business days use the 2025 public holidays and working weekends of China (国务院办公厅关于2025年部分节假日安排的通知, 国办发明电〔2024〕12号, https://www.gov.cn/zhengce/content/202411/content_6986382.htm): the Friday before the Spring Festival plus one business day is the working Sunday 2025-01-26, plus three is 2025-02-05 after the holiday; a Friday-Saturday weekend (Saudi Arabia) and the default Saturday-Sunday weekend. Expected values come from counting day by day. With country CN the days come from the holidays package (State Council notices): the same 2025 Spring Festival from the package; 2020's Spring Festival extended to 2020-02-02 (国办发明电〔2020〕1号), so 2020-02-01 is no longer a working Saturday; a holiday the caller adds wins over the package's working Sunday 2026-01-04; a subdivision adds nothing China's rows do not have; counts that leave 2001–2027 report range. Without a weekend in the request a country's own weekend applies, over the years as vacanza/holidays 0.110 gives it (expected values from its is_working_day): the United Arab Emirates rest on Saturday and Sunday from 2022 and on Friday and Saturday in 2021, unless the caller gives the weekend; Saudi Arabia and its exchange XSAU on Friday and Saturday; Dubai's exchange XDFM takes the Emirates' weekend; with market the exchange's closed days replace the holidays: XSHG stays closed on the make-up Saturday 2026-02-14 of the Spring Festival, XNYS trades on the half day 2026-11-27 after Thanksgiving, and XSHG's package ends with 2028; Johor (MY-01) rests on Friday and Saturday from 2014 to 2024, nationwide Malaysia on Saturday and Sunday. Library outputs (vacanza/holidays) are reference; official examples for Spain (BOE, fiestas laborales 2026) and the United States (OPM's federal holidays).",
  "echo": [
   "value"
  ],
@@ -804,7 +804,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-01-09",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "params": {
@@ -818,7 +818,7 @@
    "valid": true,
    "problems": [],
    "date": "2021-01-10",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "params": {
@@ -836,7 +836,7 @@
    "valid": true,
    "problems": [],
    "date": "2021-01-08",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "params": {
@@ -850,7 +850,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-01-11",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "params": {
@@ -865,7 +865,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-01-11",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "params": {
@@ -880,7 +880,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-01-09",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "note": "XSHG closed on the make-up Saturday",
@@ -896,7 +896,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-02-24",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "params": {
@@ -911,7 +911,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-11-27",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "params": {
@@ -942,7 +942,7 @@
    "valid": true,
    "problems": [],
    "date": "2020-01-12",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
   },
   {
    "params": {
@@ -957,7 +957,83 @@
    "valid": true,
    "problems": [],
    "date": "2026-01-09",
-   "source": "https://github.com/vacanza/holidays"
+   "source": "reference"
+  },
+  {
+   "note": "Fiesta Nacional de España, Monday 2026-10-12, a national holiday in the BOE's list of fiestas laborales for 2026",
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "ES"
+    }
+   },
+   "value": "2026-10-09",
+   "valid": true,
+   "problems": [],
+   "date": "2026-10-13",
+   "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667"
+  },
+  {
+   "note": "Día de la Comunitat Valenciana, Friday 2026-10-09, and the Fiesta Nacional (BOE, fiestas laborales 2026)",
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "ES",
+     "subdivision": "ES-VC"
+    }
+   },
+   "value": "2026-10-08",
+   "valid": true,
+   "problems": [],
+   "date": "2026-10-13",
+   "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667"
+  },
+  {
+   "note": "Inmaculada Concepción, Tuesday 2026-12-08, national (BOE, fiestas laborales 2026)",
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "ES"
+    }
+   },
+   "value": "2026-12-07",
+   "valid": true,
+   "problems": [],
+   "date": "2026-12-09",
+   "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667"
+  },
+  {
+   "note": "Thanksgiving Day, Thursday 2026-11-26 (OPM's 2026 federal holidays)",
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "US"
+    }
+   },
+   "value": "2026-11-25",
+   "valid": true,
+   "problems": [],
+   "date": "2026-11-27",
+   "source": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+  },
+  {
+   "note": "Christmas Day, Friday 2026-12-25 (OPM's 2026 federal holidays)",
+   "params": {
+    "unit": "business_day",
+    "amount": 1,
+    "working_days": {
+     "country": "US"
+    }
+   },
+   "value": "2026-12-24",
+   "valid": true,
+   "problems": [],
+   "date": "2026-12-28",
+   "source": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
   }
  ]
 }

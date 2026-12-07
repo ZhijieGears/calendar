@@ -641,7 +641,7 @@
    "months_in_year": 12,
    "era": "ah",
    "era_year": 1447,
-   "source": "https://github.com/fitnr/convertdate"
+   "source": "reference"
   },
   {
    "params": {
@@ -658,7 +658,7 @@
    "months_in_year": 12,
    "era": "ah",
    "era_year": 1,
-   "source": "https://github.com/fitnr/convertdate"
+   "source": "reference"
   },
   {
    "params": {
@@ -675,7 +675,7 @@
    "months_in_year": 12,
    "era": "ah",
    "era_year": 9666,
-   "source": "https://github.com/fitnr/convertdate"
+   "source": "reference"
   },
   {
    "params": {
@@ -686,7 +686,7 @@
    "problems": [
     "range"
    ],
-   "source": "https://github.com/fitnr/convertdate"
+   "source": "reference"
   },
   {
    "params": {
@@ -1331,7 +1331,7 @@
    "problems": [
     "range"
    ],
-   "source": "https://github.com/fitnr/convertdate"
+   "source": "reference"
   },
   {
    "params": {
