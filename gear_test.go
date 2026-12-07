@@ -222,6 +222,9 @@ func readCases(t *testing.T, path string) caseFile {
 			f.Cases[i]["value"] = c.Value
 		}
 	}
+	for i, c := range f.Cases {
+		f.Cases[i] = casejson.ForBuild(c)
+	}
 	return f
 }
 
