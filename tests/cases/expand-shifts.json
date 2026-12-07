@@ -1,6 +1,6 @@
 {
  "operation": "expandShifts",
- "note": "Shift patterns (four crews on two days, two nights and four days off; a 2-2-3 pattern; a one-day cycle), with each day counted from anchor, also before it.",
+ "note": "Shift patterns (four crews on two days, two nights and four days off; a 2-2-3 pattern; a one-day cycle), with each day counted from anchor, also before it. External examples: the shift calendars Palm Beach County Fire Rescue and the Wheeling Fire Department publish.",
  "echo": [
   "value"
  ],
@@ -179,6 +179,146 @@
     "empty"
    ],
    "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "note": "Palm Beach County Fire Rescue's three platoons, one 24-hour shift in three, as its shift calendar gives them from 2021-11-28 to 2022-01-08 (the page as served, dated Wednesday 2021-12-22, a B shift)",
+   "value": {
+    "pattern": [
+     "A",
+     "B",
+     "C"
+    ],
+    "anchor": "2021-11-30",
+    "from": "2021-11-28",
+    "to": "2022-01-08"
+   },
+   "valid": true,
+   "problems": [],
+   "shifts": [
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A"
+   ],
+   "source": "https://discover.pbc.gov/pbcfr/Pages/ShiftCalendar.aspx"
+  },
+  {
+   "note": "the same calendar's week of 2021-12-19, counted back from an anchor after it (2022-01-08, an A shift)",
+   "value": {
+    "pattern": [
+     "A",
+     "B",
+     "C"
+    ],
+    "anchor": "2022-01-08",
+    "from": "2021-12-19",
+    "to": "2021-12-25"
+   },
+   "valid": true,
+   "problems": [],
+   "shifts": [
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B"
+   ],
+   "source": "https://discover.pbc.gov/pbcfr/Pages/ShiftCalendar.aspx"
+  },
+  {
+   "note": "Wheeling Fire Department's three platoons on a 9-day rotation: the 31 days of the typical month its calendar shows, in order, from a day 1 put on 2027-01-01",
+   "value": {
+    "pattern": [
+     "C",
+     "A",
+     "B",
+     "A",
+     "B",
+     "C",
+     "B",
+     "C",
+     "A"
+    ],
+    "anchor": "2027-01-01",
+    "from": "2027-01-01",
+    "to": "2027-01-31"
+   },
+   "valid": true,
+   "problems": [],
+   "shifts": [
+    "C",
+    "A",
+    "B",
+    "A",
+    "B",
+    "C",
+    "B",
+    "C",
+    "A",
+    "C",
+    "A",
+    "B",
+    "A",
+    "B",
+    "C",
+    "B",
+    "C",
+    "A",
+    "C",
+    "A",
+    "B",
+    "A",
+    "B",
+    "C",
+    "B",
+    "C",
+    "A",
+    "C",
+    "A",
+    "B",
+    "A"
+   ],
+   "source": "https://wheelingwv.gov/media/Fire%20Department/WFD%20Shift%20Rotation%20Information.pdf"
   }
  ]
 }

@@ -149,7 +149,7 @@
    "valid": true,
    "problems": [],
    "date": "2027-02-07",
-   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
+   "source": "reference"
   },
   {
    "params": {
@@ -163,7 +163,7 @@
    "valid": true,
    "problems": [],
    "date": "2023-03-22",
-   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
+   "source": "reference"
   },
   {
    "params": {
@@ -178,7 +178,7 @@
    "problems": [
     "month"
    ],
-   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
+   "source": "reference"
   },
   {
    "params": {
@@ -193,7 +193,7 @@
    "problems": [
     "range"
    ],
-   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
+   "source": "reference"
   },
   {
    "params": {
@@ -208,7 +208,7 @@
    "problems": [
     "day"
    ],
-   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
+   "source": "reference"
   },
   {
    "params": {
@@ -224,7 +224,7 @@
    "problems": [
     "era"
    ],
-   "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/dangical.cpp"
+   "source": "reference"
   },
   {
    "params": {
@@ -383,7 +383,7 @@
    "valid": true,
    "problems": [],
    "date": "2015-10-14",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -397,7 +397,7 @@
    "valid": true,
    "problems": [],
    "date": "2016-10-02",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -412,7 +412,7 @@
    "problems": [
     "day"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -486,7 +486,7 @@
    "valid": true,
    "problems": [],
    "date": "2019-04-30",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -502,7 +502,7 @@
    "problems": [
     "era"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -517,7 +517,7 @@
    "valid": true,
    "problems": [],
    "date": "2019-05-01",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -533,7 +533,7 @@
    "valid": true,
    "problems": [],
    "date": "2019-05-01",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -550,7 +550,7 @@
    "problems": [
     "era"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -565,7 +565,7 @@
    "valid": true,
    "problems": [],
    "date": "1873-01-01",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -581,7 +581,7 @@
    "problems": [
     "era"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -596,7 +596,7 @@
    "valid": true,
    "problems": [],
    "date": "1872-12-31",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -612,7 +612,7 @@
    "problems": [
     "era"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -627,7 +627,7 @@
    "problems": [
     "era"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -641,7 +641,7 @@
    "problems": [
     "era"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -656,7 +656,7 @@
    "valid": true,
    "problems": [],
    "date": "1911-12-31",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -670,7 +670,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-12-05",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -685,7 +685,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-12-05",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -700,7 +700,7 @@
    "problems": [
     "month"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -714,7 +714,7 @@
    "valid": true,
    "problems": [],
    "date": "2027-09-11",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -729,7 +729,7 @@
    "problems": [
     "day"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -744,7 +744,7 @@
    "problems": [
     "month"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -759,7 +759,7 @@
    "valid": true,
    "problems": [],
    "date": "0008-08-26",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -774,7 +774,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-09-11",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -790,7 +790,7 @@
    "problems": [
     "era"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -804,7 +804,7 @@
    "valid": true,
    "problems": [],
    "date": "2026-09-11",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -819,7 +819,7 @@
    "valid": true,
    "problems": [],
    "date": "2024-04-20",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -834,7 +834,7 @@
    "problems": [
     "day"
    ],
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {
@@ -848,7 +848,7 @@
    "valid": true,
    "problems": [],
    "date": "0622-07-18",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "reference"
   },
   {
    "params": {

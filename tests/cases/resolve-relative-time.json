@@ -1,6 +1,6 @@
 {
  "operation": "resolveRelativeTime",
- "note": "Relative time expressions in Chinese, Spanish and English against a Wednesday (2026-12-02 10:15 in Europe/Madrid), the eve of the spring change of Europe/Madrid (24 hours later is 11:00, and 02:30 on 2026-03-29 does not exist), month ends (Civil Code of China art. 202 and Spanish Civil Code art. 5: a month later from 31 January ends on the last day of February), and a week from Sunday. Weeks from Monday follow ISO 8601-1:2019; the readings are those the contract describes.",
+ "note": "Relative time expressions in Chinese, Spanish and English against a Wednesday (2026-12-02 10:15 in Europe/Madrid), the eve of the spring change of Europe/Madrid (24 hours later is 11:00, and 02:30 on 2026-03-29 does not exist), month ends (Civil Code of China art. 202 and Spanish Civil Code art. 5: a month later from 31 January ends on the last day of February), and a week from Sunday. Weeks from Monday follow ISO 8601-1:2019; the readings are those the contract describes. External examples: periods in days from 2027-03-10 under the Civil Code of China (art. 201), the Spanish Civil Code (art. 5) and the US Federal Rules of Civil Procedure (rule 6(a)); mañana and pasado mañana as the Diccionario de la lengua española defines them.",
  "echo": [
   "value"
  ],
@@ -1288,6 +1288,81 @@
     "date"
    ],
    "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "note": "Civil Code of China art. 201: a period in days does not count its first day",
+   "params": {
+    "reference": "2027-03-10T09:00:00",
+    "time_zone": "Asia/Shanghai",
+    "language": "zh"
+   },
+   "value": "10天后",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-03-20",
+   "end": "2027-03-20",
+   "source": "https://zh.wikisource.org/wiki/中华人民共和国民法典"
+  },
+  {
+   "note": "Spanish Civil Code art. 5: a period in days leaves out the day it counts from",
+   "params": {
+    "reference": "2027-03-10T09:00:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "dentro de 10 días",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-03-20",
+   "end": "2027-03-20",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"
+  },
+  {
+   "note": "Federal Rules of Civil Procedure rule 6(a)(1): exclude the day of the event, count every day, include the last (a Friday)",
+   "params": {
+    "reference": "2027-03-10T09:00:00",
+    "time_zone": "America/New_York",
+    "language": "en"
+   },
+   "value": "in 9 days",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-03-19",
+   "end": "2027-03-19",
+   "source": "https://www.law.cornell.edu/rules/frcp/rule_6"
+  },
+  {
+   "note": "DLE: mañana, the day that follows today",
+   "params": {
+    "reference": "2027-03-10T09:00:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "mañana",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-03-11",
+   "end": "2027-03-11",
+   "source": "https://dle.rae.es/mañana"
+  },
+  {
+   "note": "DLE: pasado mañana, the day that follows tomorrow",
+   "params": {
+    "reference": "2027-03-10T09:00:00",
+    "time_zone": "Europe/Madrid",
+    "language": "es"
+   },
+   "value": "pasado mañana",
+   "valid": true,
+   "problems": [],
+   "precision": "day",
+   "start": "2027-03-12",
+   "end": "2027-03-12",
+   "source": "https://dle.rae.es/mañana"
   }
  ]
 }
