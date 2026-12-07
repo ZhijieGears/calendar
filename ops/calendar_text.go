@@ -75,9 +75,10 @@ func candidates(p *datapack.Pack, tag string) []string {
 	parts := strings.Split(strings.ReplaceAll(tag, "_", "-"), "-")
 	var lang, script, region string
 	for i, p := range parts {
+		// RFC 5646 section 2.2.6: a singleton starts an extension. The language subtag has 2 to 8 letters
+		// (ValidLocale, contract/openapi.yaml 0.13.0 TextLocale).
+		// equivalent mutant: CONDITIONALS_BOUNDARY: i > 0 and i >= 0 read the same.
 		if i > 0 && len(p) == 1 {
-			// RFC 5646 section 2.2.6: a singleton starts an extension. The language subtag has 2 to 8 letters
-			// (ValidLocale, contract/openapi.yaml 0.13.0 TextLocale), so i > 0 and i >= 0 read the same.
 			break
 		}
 		switch {
@@ -88,7 +89,8 @@ func candidates(p *datapack.Pack, tag string) []string {
 		// RFC 5646 section 2.2.4: a region is 2 letters or 3 digits, the first one counting; no UN M.49 code CLDR
 		// 48.0.0 has starts with 9, so p[0] <= '9' and p[0] < '9' read the same. len(p) == 3 || p[0] >= '0' also takes
 		// a variant of 5 to 8 characters starting with a digit as the region when there is none; no CLDR 48.0.0 row
-		// names one, so every lookup falls back to the same locales and the two read the same.
+		// names one, so every lookup falls back to the same locales.
+		// equivalent mutant: INVERT_LOGICAL, CONDITIONALS_BOUNDARY: both read the same, as above.
 		case (len(p) == 2 || len(p) == 3 && p[0] >= '0' && p[0] <= '9') && region == "":
 			region = strings.ToUpper(p)
 		}
@@ -117,12 +119,13 @@ func candidates(p *datapack.Pack, tag string) []string {
 	if m == nil {
 		m = likely(lang)
 	}
-	// Every likelySubtags row of CLDR 48.0.0 is language-script-region, so here and below len > 1 and len >= 1 read
-	// the same.
 	langScript := ""
+	// Every likelySubtags row of CLDR 48.0.0 is language-script-region.
+	// equivalent mutant: CONDITIONALS_BOUNDARY: len > 1 and len >= 1 read the same.
 	if l := likely(lang); len(l) > 1 {
 		langScript = l[1]
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: len > 1 and len >= 1 read the same, as above.
 	if script == "" && len(m) > 1 {
 		script = m[1]
 	}
@@ -136,8 +139,9 @@ func candidates(p *datapack.Pack, tag string) []string {
 			l = parent
 			continue
 		}
-		// No candidate starts with - (ValidLocale, contract/openapi.yaml 0.13.0 TextLocale), so k is never 0.
 		k := strings.LastIndexByte(l, '-')
+		// No candidate starts with - (ValidLocale, contract/openapi.yaml 0.13.0 TextLocale).
+		// equivalent mutant: CONDITIONALS_BOUNDARY: k is never 0, so k < 0 and k <= 0 read the same.
 		if k < 0 {
 			break
 		}
@@ -169,6 +173,7 @@ func (t *CalendarTexts) lookup(tag string, cal gen.Calendar) (*textCalendar, err
 	}
 	// The cache only saves lookups: every calendar has a root row (CLDR 48.0.0), so c is nil only for a row load
 	// rejects, and whether that is kept changes no answer.
+	// equivalent mutant: INVERT_LOGICAL, CONDITIONALS_NEGATION, CONDITIONALS_BOUNDARY: the cache changes no answer.
 	if c != nil || len(t.cache) < 4096 {
 		t.cache[key] = c
 	}
@@ -216,6 +221,7 @@ func (c *textCalendar) compile(cal gen.Calendar) {
 		}
 		// Longest first only decides between two complete readings of one text in one format, which no CLDR 48.0.0
 		// name set gives (the ICU 78.3 texts in tests/cases read back with any order): match backtracks over all names.
+		// equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: any order of the names reads the same.
 		slices.SortStableFunc(list, func(a, b nameMatch) int { return len(b.text) - len(a.text) })
 		built[id] = list
 		return list
@@ -351,7 +357,7 @@ func (c *textCalendar) appendFormat(b []byte, style int, d textDate) ([]byte, bo
 			b = append(b, f.set[d.eraKey]...)
 		case 'Y':
 			b, good = c.appendNumber(b, c.weekYear(d), f)
-			ok = ok && good
+			ok = ok && good // equivalent mutant: INVERT_LOGICAL: every number of a date in 0001 to 9999 is written (appendFormat)
 		case 'y':
 			y := d.eraYear
 			if cyclicYears(d.cal) {
@@ -362,10 +368,10 @@ func (c *textCalendar) appendFormat(b []byte, style int, d textDate) ([]byte, bo
 				y %= 100
 			}
 			b, good = c.appendNumber(b, y, f)
-			ok = ok && good
+			ok = ok && good // equivalent mutant: INVERT_LOGICAL: every number of a date in 0001 to 9999 is written (appendFormat)
 		case 'r':
 			b, good = c.appendNumber(b, d.m.year, f)
-			ok = ok && good
+			ok = ok && good // equivalent mutant: INVERT_LOGICAL: every number of a date in 0001 to 9999 is written (appendFormat)
 		case 'U':
 			b = append(b, f.set[strconv.Itoa(mod(d.m.year-4, 60)+1)]...)
 		case 'M', 'L':
@@ -381,17 +387,17 @@ func (c *textCalendar) appendFormat(b []byte, style int, d textDate) ([]byte, bo
 				b = append(b, f.set[strconv.Itoa(n)]...)
 			case cyclicYears(d.cal):
 				b, good = c.appendNumber(b, n, f)
-				ok = ok && good
+				ok = ok && good // equivalent mutant: INVERT_LOGICAL: every number of a date in 0001 to 9999 is written (appendFormat)
 			default:
 				b, good = c.appendNumber(b, d.m.ordinal, f)
-				ok = ok && good
+				ok = ok && good // equivalent mutant: INVERT_LOGICAL: every number of a date in 0001 to 9999 is written (appendFormat)
 			}
 			if leap {
 				b = append(b, f.leap[1]...)
 			}
 		case 'd':
 			b, good = c.appendNumber(b, d.day, f)
-			ok = ok && good
+			ok = ok && good // equivalent mutant: INVERT_LOGICAL: every number of a date in 0001 to 9999 is written (appendFormat)
 		case 'E', 'c':
 			b = append(b, f.set[weekdayKeys[d.weekday]]...)
 		}
@@ -433,7 +439,8 @@ func (c *textCalendar) appendNumber(b []byte, n int, f *textField) ([]byte, bool
 	case "romanlow":
 		return append(b, romanLower.get()(n)...), true
 	}
-	// No field writes 0 (days and months start at 1, ICU 78.3 era years at 1), so n < 0 and n <= 0 read the same.
+	// No field writes 0 (days and months start at 1, ICU 78.3 era years at 1).
+	// equivalent mutant: CONDITIONALS_BOUNDARY: n < 0 and n <= 0 read the same.
 	if n < 0 {
 		b = append(b, c.minus...)
 		n = -n

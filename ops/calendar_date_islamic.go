@@ -49,7 +49,8 @@ func (c islamicTabular) month(year int, code string) (month, gen.ValueProblem) {
 		return month{}, ProblemMonth
 	}
 	// Only keeps fixed from overflowing: any year outside 1 to 10000 AH also falls outside 0001 to 9999
-	// (contract/openapi.yaml 0.13.0) and gets range from within, so || and && or > and >= give the same answers.
+	// (contract/openapi.yaml 0.13.0) and gets range from within.
+	// equivalent mutant: INVERT_LOGICAL, CONDITIONALS_BOUNDARY: || and && or > and >= give the same answers.
 	if year < 1 || year > 10000 {
 		return month{}, ProblemRange
 	}
@@ -79,6 +80,7 @@ func ummalquraLength(months string, k int) int { return int(months[k]-'a') + 28 
 func (ummalqura) bounds() (int, int) {
 	// A day past the end of the table (1500 AH, van Gent) that this lets through finds no month in monthOf and gets
 	// range there too.
+	// equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: a bound past the table's end changes no answer.
 	return ummalquraYearStarts.get()[0], ummalquraYearStarts.get()[len(ummalquraMonths)] - 1
 }
 
