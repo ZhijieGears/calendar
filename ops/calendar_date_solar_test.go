@@ -15,7 +15,8 @@ func TestRDOffset(t *testing.T) {
 }
 
 // TestMonthBounds checks what month refuses for the solar calendars: leap codes and months past their last (month),
-// years outside the ones the calendar computes (range), and the first and last years it does compute.
+// and years outside the ones it computes (range), at the first and last years it computes; those cover 0001 to 9999
+// (contract/openapi.yaml 0.13.0).
 func TestMonthBounds(t *testing.T) {
 	for _, c := range []struct {
 		name string
