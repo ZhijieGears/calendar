@@ -40,6 +40,6 @@ func Pack(table, dir string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	meta.Name, meta.Snapshot, meta.License, meta.Attribution, meta.Updates = table, r.Snapshot, r.License, r.Attribution, r.Updates
+	meta.Name, meta.Snapshot, meta.License, meta.Attribution = table, r.Snapshot, r.License, r.Attribution
 	return datapack.Build(meta, rows)
 }
