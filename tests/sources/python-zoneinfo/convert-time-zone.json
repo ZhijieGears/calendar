@@ -1,0 +1,500 @@
+{
+ "reference": {
+  "name": "Python zoneinfo",
+  "version": "tzdata 2026.3",
+  "runtime": "CPython 3.15.0",
+  "settings": "zoneinfo.ZoneInfo over the tzdata package alone (reset_tzpath([])); datetime(fields, tzinfo=from or the offset, fold=0).astimezone(UTC).astimezone(to): instant, local, utcoffset, tzname, dst() != 0, on the value of every case of tests/cases/convert-time-zone.json, in its order"
+ },
+ "vectors": [
+  {
+   "value": "19980119T070000Z",
+   "params": {
+    "to": "America/New_York"
+   },
+   "instant": "1998-01-19T07:00:00Z",
+   "local": "1998-01-19T02:00:00",
+   "offset": "-05:00",
+   "abbreviation": "EST",
+   "dst": false
+  },
+  {
+   "value": "19980119T020000",
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "instant": "1998-01-19T07:00:00Z",
+   "local": "1998-01-19T07:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "19970714T133000",
+   "params": {
+    "to": "Europe/Paris",
+    "from": "America/New_York"
+   },
+   "instant": "1997-07-14T17:30:00Z",
+   "local": "1997-07-14T19:30:00",
+   "offset": "+02:00",
+   "abbreviation": "CEST",
+   "dst": true
+  },
+  {
+   "value": "19970714T173000Z",
+   "params": {
+    "to": "America/New_York"
+   },
+   "instant": "1997-07-14T17:30:00Z",
+   "local": "1997-07-14T13:30:00",
+   "offset": "-04:00",
+   "abbreviation": "EDT",
+   "dst": true
+  },
+  {
+   "value": "20070311T023000",
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "instant": "2007-03-11T07:30:00Z",
+   "local": "2007-03-11T07:30:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "20071104T013000",
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "instant": "2007-11-04T05:30:00Z",
+   "local": "2007-11-04T05:30:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "20071104T005959",
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "instant": "2007-11-04T04:59:59Z",
+   "local": "2007-11-04T04:59:59",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "20071104T020000",
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "instant": "2007-11-04T07:00:00Z",
+   "local": "2007-11-04T07:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "20070311T020000",
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "instant": "2007-03-11T07:00:00Z",
+   "local": "2007-03-11T07:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "20070311T030000",
+   "params": {
+    "to": "UTC",
+    "from": "America/New_York"
+   },
+   "instant": "2007-03-11T07:00:00Z",
+   "local": "2007-03-11T07:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "2026-03-29T02:30:00",
+   "params": {
+    "to": "Asia/Shanghai",
+    "from": "Europe/Madrid"
+   },
+   "instant": "2026-03-29T01:30:00Z",
+   "local": "2026-03-29T09:30:00",
+   "offset": "+08:00",
+   "abbreviation": "CST",
+   "dst": false
+  },
+  {
+   "value": "2026-10-25T02:30:00",
+   "params": {
+    "to": "Asia/Shanghai",
+    "from": "Europe/Madrid"
+   },
+   "instant": "2026-10-25T00:30:00Z",
+   "local": "2026-10-25T08:30:00",
+   "offset": "+08:00",
+   "abbreviation": "CST",
+   "dst": false
+  },
+  {
+   "value": "2026-10-25T02:30:00",
+   "params": {
+    "to": "Europe/Madrid",
+    "from": "Europe/Madrid"
+   },
+   "instant": "2026-10-25T00:30:00Z",
+   "local": "2026-10-25T02:30:00",
+   "offset": "+02:00",
+   "abbreviation": "CEST",
+   "dst": true
+  },
+  {
+   "value": "2100-03-28T02:30:00",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "instant": "2100-03-28T01:30:00Z",
+   "local": "2100-03-28T01:30:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "2026-10-04T02:15:00",
+   "params": {
+    "to": "UTC",
+    "from": "Australia/Lord_Howe"
+   },
+   "instant": "2026-10-03T15:45:00Z",
+   "local": "2026-10-03T15:45:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "2026-04-05T01:45:00",
+   "params": {
+    "to": "UTC",
+    "from": "Australia/Lord_Howe"
+   },
+   "instant": "2026-04-04T14:45:00Z",
+   "local": "2026-04-04T14:45:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "2011-12-30T12:00:00",
+   "params": {
+    "to": "UTC",
+    "from": "Pacific/Apia"
+   },
+   "instant": "2011-12-30T22:00:00Z",
+   "local": "2011-12-30T22:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "2011-12-29T23:59:59",
+   "params": {
+    "to": "Pacific/Apia",
+    "from": "Pacific/Apia"
+   },
+   "instant": "2011-12-30T09:59:59Z",
+   "local": "2011-12-29T23:59:59",
+   "offset": "-10:00",
+   "abbreviation": "-10",
+   "dst": true
+  },
+  {
+   "value": "2026-01-15T12:00:00Z",
+   "params": {
+    "to": "Europe/Dublin"
+   },
+   "instant": "2026-01-15T12:00:00Z",
+   "local": "2026-01-15T12:00:00",
+   "offset": "+00:00",
+   "abbreviation": "GMT",
+   "dst": true
+  },
+  {
+   "value": "2026-07-15T12:00:00Z",
+   "params": {
+    "to": "Europe/Dublin"
+   },
+   "instant": "2026-07-15T12:00:00Z",
+   "local": "2026-07-15T13:00:00",
+   "offset": "+01:00",
+   "abbreviation": "IST",
+   "dst": false
+  },
+  {
+   "value": "2026-07-15T12:00:00Z",
+   "params": {
+    "to": "Europe/London"
+   },
+   "instant": "2026-07-15T12:00:00Z",
+   "local": "2026-07-15T13:00:00",
+   "offset": "+01:00",
+   "abbreviation": "BST",
+   "dst": true
+  },
+  {
+   "value": "1850-01-01T00:00:00Z",
+   "params": {
+    "to": "Asia/Kolkata"
+   },
+   "instant": "1850-01-01T00:00:00Z",
+   "local": "1850-01-01T05:53:28",
+   "offset": "+05:53:28",
+   "abbreviation": "LMT",
+   "dst": false
+  },
+  {
+   "value": "1850-01-01T00:00:00Z",
+   "params": {
+    "to": "America/New_York"
+   },
+   "instant": "1850-01-01T00:00:00Z",
+   "local": "1849-12-31T19:03:58",
+   "offset": "-04:56:02",
+   "abbreviation": "LMT",
+   "dst": false
+  },
+  {
+   "value": "2026-07-01T12:00:00+05:30",
+   "params": {
+    "to": "Asia/Tokyo"
+   },
+   "instant": "2026-07-01T06:30:00Z",
+   "local": "2026-07-01T15:30:00",
+   "offset": "+09:00",
+   "abbreviation": "JST",
+   "dst": false
+  },
+  {
+   "value": "2026-07-01T12:00:00-03:00",
+   "params": {
+    "to": "America/Sao_Paulo"
+   },
+   "instant": "2026-07-01T15:00:00Z",
+   "local": "2026-07-01T12:00:00",
+   "offset": "-03:00",
+   "abbreviation": "-03",
+   "dst": false
+  },
+  {
+   "value": "2026-07-01T12:00:00Z",
+   "params": {
+    "to": "Asia/Calcutta"
+   },
+   "instant": "2026-07-01T12:00:00Z",
+   "local": "2026-07-01T17:30:00",
+   "offset": "+05:30",
+   "abbreviation": "IST",
+   "dst": false
+  },
+  {
+   "value": "2026-07-01T12:00:00Z",
+   "params": {
+    "to": "Pacific/Kiritimati"
+   },
+   "instant": "2026-07-01T12:00:00Z",
+   "local": "2026-07-02T02:00:00",
+   "offset": "+14:00",
+   "abbreviation": "+14",
+   "dst": false
+  },
+  {
+   "value": "2026-12-31T23:30:00Z",
+   "params": {
+    "to": "Pacific/Kiritimati"
+   },
+   "instant": "2026-12-31T23:30:00Z",
+   "local": "2027-01-01T13:30:00",
+   "offset": "+14:00",
+   "abbreviation": "+14",
+   "dst": false
+  },
+  {
+   "value": "2026-07-01T12:00:00Z",
+   "params": {
+    "to": "Asia/Kathmandu"
+   },
+   "instant": "2026-07-01T12:00:00Z",
+   "local": "2026-07-01T17:45:00",
+   "offset": "+05:45",
+   "abbreviation": "+0545",
+   "dst": false
+  },
+  {
+   "value": "2026-07-01T12:00:00",
+   "params": {
+    "to": "America/St_Johns",
+    "from": "Asia/Shanghai"
+   },
+   "instant": "2026-07-01T04:00:00Z",
+   "local": "2026-07-01T01:30:00",
+   "offset": "-02:30",
+   "abbreviation": "NDT",
+   "dst": true
+  },
+  {
+   "value": "2026-07-01T12:00:00Z",
+   "params": {
+    "to": "UTC"
+   },
+   "instant": "2026-07-01T12:00:00Z",
+   "local": "2026-07-01T12:00:00",
+   "offset": "+00:00",
+   "abbreviation": "UTC",
+   "dst": false
+  },
+  {
+   "value": "2026-07-01T12:00:00",
+   "params": {
+    "to": "Etc/GMT+5",
+    "from": "Etc/GMT-3"
+   },
+   "instant": "2026-07-01T09:00:00Z",
+   "local": "2026-07-01T04:00:00",
+   "offset": "-05:00",
+   "abbreviation": "-05",
+   "dst": false
+  },
+  {
+   "value": "2026-03-29T02:30:00+01:00",
+   "params": {
+    "to": "Europe/Madrid",
+    "from": "Europe/Madrid"
+   },
+   "instant": "2026-03-29T01:30:00Z",
+   "local": "2026-03-29T03:30:00",
+   "offset": "+02:00",
+   "abbreviation": "CEST",
+   "dst": true
+  },
+  {
+   "value": "",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "skip": "not a date-time of the forms the contract reads (RFC 5545 section 3.3.5, RFC 3339): input checking, not conversion"
+  },
+  {
+   "value": "2026-02-29T10:00:00",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "error": "ValueError: day 29 must be in range 1..28 for month 2 in year 2026"
+  },
+  {
+   "value": "20260101T240000",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "error": "ValueError: hour must be in 0..23, not 24"
+  },
+  {
+   "value": "2026-01-01T10:00:00.5",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "skip": "not a date-time of the forms the contract reads (RFC 5545 section 3.3.5, RFC 3339): input checking, not conversion"
+  },
+  {
+   "value": "2026-01-01 10:00:00",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "skip": "not a date-time of the forms the contract reads (RFC 5545 section 3.3.5, RFC 3339): input checking, not conversion"
+  },
+  {
+   "value": "20260101T100000+0100",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "skip": "not a date-time of the forms the contract reads (RFC 5545 section 3.3.5, RFC 3339): input checking, not conversion"
+  },
+  {
+   "value": "2026-01-01T10:00",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "skip": "not a date-time of the forms the contract reads (RFC 5545 section 3.3.5, RFC 3339): input checking, not conversion"
+  },
+  {
+   "value": "2026-01-01",
+   "params": {
+    "to": "UTC",
+    "from": "Europe/Madrid"
+   },
+   "skip": "not a date-time of the forms the contract reads (RFC 5545 section 3.3.5, RFC 3339): input checking, not conversion"
+  },
+  {
+   "value": "2026-01-01T10:00:00",
+   "params": {
+    "to": "UTC"
+   },
+   "error": "a local time without from"
+  },
+  {
+   "value": "2026-01-01T10:00:00Z",
+   "params": {
+    "to": "Mars/Olympus_Mons"
+   },
+   "error": "ZoneInfoNotFoundError: 'No time zone found with key Mars/Olympus_Mons'"
+  },
+  {
+   "value": "2026-01-01T10:00:00",
+   "params": {
+    "to": "UTC",
+    "from": "Local"
+   },
+   "error": "ZoneInfoNotFoundError: 'No time zone found with key Local'"
+  },
+  {
+   "value": "2026-01-01T10:00:00Z",
+   "params": {
+    "to": "europe/madrid"
+   },
+   "error": "ZoneInfoNotFoundError: 'No time zone found with key europe/madrid'"
+  },
+  {
+   "value": "0001-01-01T00:00:00",
+   "params": {
+    "to": "UTC",
+    "from": "Asia/Tokyo"
+   },
+   "error": "OverflowError: date value out of range"
+  },
+  {
+   "value": "9999-12-31T23:00:00Z",
+   "params": {
+    "to": "Asia/Tokyo"
+   },
+   "error": "OverflowError: date value out of range"
+  }
+ ]
+}

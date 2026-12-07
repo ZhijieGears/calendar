@@ -4,6 +4,13 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)；用例与表依据的公开资料：[`tests/sources/`](tests/sources/)。
+- 参照的输出（launchpad `docs/platform/gears.md` 2.4 节）存在 `tests/sources/` 的子目录里，每个文件开头的 `reference` 写明参照、版本、运行时与调用方式，`sources_test.go` 逐条与 Gear 比；契约有意不同的逐条写明原因，列出的不同不再存在或没有对上都报错：
+  - [`icu4c/`](tests/sources/icu4c/)：ICU 78.3（Node.js 24.21.0 的 `Intl.DateTimeFormat`）的日本年号与埃塞俄比亚历（隔一段日子取一天），日期文本的写法（每个写的用例）与它为每个读的用例的日期写出的文本。
+  - [`convertdate/`](tests/sources/convertdate/)：convertdate 2.5.1 的希伯来历（0001–9999 年）与波斯历（1206–1498 AP）。
+  - [`vacanza-holidays/cn.json`](tests/sources/vacanza-holidays/cn.json)：vacanza/holidays 0.110 的中国假日与调休上班日（2001–2026 年），逐日比工作日。
+  - [`icalendar/parse-icalendar.json`](tests/sources/icalendar/parse-icalendar.json)：icalendar 7.3.2 的 jCal。
+  - [`python-zoneinfo/convert-time-zone.json`](tests/sources/python-zoneinfo/convert-time-zone.json)：Python zoneinfo（tzdata 2026.3）的时区换算。
+  - [`python-dateutil/expand-recurrence.json`](tests/sources/python-dateutil/expand-recurrence.json)：python-dateutil 4.0.0 的重复规则展开。
 - Go：`github.com/ZhijieGears/calendar`；`calendar.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`calendar.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-calendar serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 

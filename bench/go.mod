@@ -9,7 +9,7 @@ require (
 	github.com/6tail/lunar-go v1.4.7
 	github.com/Lofanmi/chinese-calendar-golang v0.0.0-20250312143717-353343ff62ba
 	github.com/ZhijieGears/calendar v0.0.0
-	github.com/ZhijieGears/devkit/go v0.14.1
+	github.com/ZhijieGears/devkit/go v0.15.0
 	github.com/ZhijieGears/gearkit/go v0.5.1
 	github.com/arran4/golang-ical v0.3.8
 	github.com/chunghha/go-klc v0.1.3
