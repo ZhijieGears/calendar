@@ -33,18 +33,19 @@ func (c gregorianYears) month(year int, code string) (month, gen.ValueProblem) {
 // (2018), chapter 4 (https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/): twelve months of 30 days and
 // a thirteenth of 5 days, 6 when the year leaves 3 divided by 4. The epochs are R.D. 103605 (Coptic, 29 August 284
 // Julian) and R.D. 2796 (Ethiopic, 29 August 8 Julian); ethioaa counts the Ethiopic years 5500 later (ICU 78
-// EthiopicCalendar, AMETE_MIHRET_DELTA). The epochs are written in days since 1970-01-01, as literals because
-// package-level initializers run before coverage counts; TestCalendarEpochs checks them against R.D.
-type coptic struct{ epoch, yearOffset int }
+// EthiopicCalendar, AMETE_MIHRET_DELTA). The epochs stay in R.D., as for islamicTabular.
+type coptic struct{ rd, yearOffset int }
 
 var (
-	copticCalendar   = coptic{epoch: -615558}
-	ethiopicCalendar = coptic{epoch: -716367}
-	ethioaaCalendar  = coptic{epoch: -716367, yearOffset: 5500}
+	copticCalendar   = coptic{rd: 103605}
+	ethiopicCalendar = coptic{rd: 2796}
+	ethioaaCalendar  = coptic{rd: 2796, yearOffset: 5500}
 )
 
+func (c coptic) epoch() int { return c.rd - rdOffset }
+
 func (c coptic) fixed(y, m, d int) int {
-	return c.epoch - 1 + 365*(y-1) + floorDiv(y, 4) + 30*(m-1) + d
+	return c.epoch() - 1 + 365*(y-1) + floorDiv(y, 4) + 30*(m-1) + d
 }
 
 func copticMonthLength(y, m int) int {
@@ -60,7 +61,7 @@ func copticMonthLength(y, m int) int {
 func (coptic) bounds() (int, int) { return minDay, maxDay }
 
 func (c coptic) monthOf(day int) (month, bool) {
-	y := floorDiv(4*(day-c.epoch)+1463, 1461)
+	y := floorDiv(4*(day-c.epoch())+1463, 1461)
 	m := floorDiv(day-c.fixed(y, 1, 1), 30) + 1
 	return month{
 		year: y + c.yearOffset, ordinal: m, code: monthCode(m, false), start: c.fixed(y, m, 1),
@@ -124,6 +125,7 @@ func (indian) monthOf(day int) (month, bool) {
 		y--
 	}
 	m := 12
+	// equivalent mutant: CONDITIONALS_BOUNDARY: day is on or after the start of Chaitra (month 1), so the loop stops at m == 1 either way.
 	for m > 1 && indianMonth(y, m).start > day {
 		m--
 	}

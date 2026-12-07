@@ -10,17 +10,22 @@ import (
 // (2018), chapter 7 (https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/), with the epoch R.D. 227015
 // (Friday 16 July 622, Julian); islamic-tbla takes the astronomical epoch a day earlier (ICU 78
 // IslamicTBLACalendar).
-type islamicTabular struct{ epoch int }
+type islamicTabular struct{ rd int }
 
-// The epochs are written in days since 1970-01-01, as literals because package-level initializers run before coverage
-// counts; TestCalendarEpochs checks them against R.D.
+// The epochs stay in R.D. as the book gives them: an initializer that computed days since 1970-01-01 would run
+// before coverage counts (gremlins v0.7.0 reports it not covered), so epoch converts them where it is used.
 var (
-	islamicCivil = islamicTabular{epoch: -492148}
-	islamicTBLA  = islamicTabular{epoch: -492149}
+	islamicCivil = islamicTabular{rd: 227015}
+	islamicTBLA  = islamicTabular{rd: 227014}
 )
 
+// rdOffset is R.D. 1 (0001-01-01, proleptic Gregorian) less one in days before 1970-01-01 (TestRDOffset).
+const rdOffset = 719163
+
+func (c islamicTabular) epoch() int { return c.rd - rdOffset }
+
 func (c islamicTabular) fixed(y, m, d int) int {
-	return d + 29*(m-1) + floorDiv(6*m-1, 11) + (y-1)*354 + floorDiv(3+11*y, 30) + c.epoch - 1
+	return d + 29*(m-1) + floorDiv(6*m-1, 11) + (y-1)*354 + floorDiv(3+11*y, 30) + c.epoch() - 1
 }
 
 func islamicMonthLength(y, m int) int {
@@ -33,7 +38,7 @@ func islamicMonthLength(y, m int) int {
 func (c islamicTabular) bounds() (int, int) { return c.fixed(1, 1, 1), maxDay }
 
 func (c islamicTabular) monthOf(day int) (month, bool) {
-	y := floorDiv(30*(day-c.epoch)+10646, 10631)
+	y := floorDiv(30*(day-c.epoch())+10646, 10631)
 	m := floorDiv(11*(day-c.fixed(y, 1, 1))+330, 325)
 	return month{
 		year: y, ordinal: m, code: monthCode(m, false), start: c.fixed(y, m, 1),
