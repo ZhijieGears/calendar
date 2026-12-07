@@ -255,8 +255,8 @@ func (c *textCalendar) compile(cal gen.Calendar) {
 					break
 				}
 				k := "format-" + nameWidths.get()[min(field.Count, 5)]
-				// No date pattern of CLDR 48.0.0 has LLL or longer, so no case reaches the stand-alone month names; a
-				// pattern with them reads them as CLDR names them (UTS #35 Part 4, Date Field Symbol Table).
+				// No date pattern of CLDR 48.0.0 has LLL or longer, so only TestStandAloneMonthNames reaches the
+				// stand-alone month names (UTS #35 Part 4, Date Field Symbol Table).
 				if standAlone {
 					k = "stand-alone-" + nameWidths.get()[min(field.Count, 5)]
 				}

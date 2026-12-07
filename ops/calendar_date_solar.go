@@ -33,13 +33,14 @@ func (c gregorianYears) month(year int, code string) (month, gen.ValueProblem) {
 // (2018), chapter 4 (https://www.cs.tau.ac.il/~nachum/calendar-book/fourth-edition/): twelve months of 30 days and
 // a thirteenth of 5 days, 6 when the year leaves 3 divided by 4. The epochs are R.D. 103605 (Coptic, 29 August 284
 // Julian) and R.D. 2796 (Ethiopic, 29 August 8 Julian); ethioaa counts the Ethiopic years 5500 later (ICU 78
-// EthiopicCalendar, AMETE_MIHRET_DELTA).
+// EthiopicCalendar, AMETE_MIHRET_DELTA). The epochs are written in days since 1970-01-01, as literals because
+// package-level initializers run before coverage counts; TestCalendarEpochs checks them against R.D.
 type coptic struct{ epoch, yearOffset int }
 
 var (
-	copticCalendar   = coptic{epoch: 103605 - rdOffset}
-	ethiopicCalendar = coptic{epoch: 2796 - rdOffset}
-	ethioaaCalendar  = coptic{epoch: 2796 - rdOffset, yearOffset: 5500}
+	copticCalendar   = coptic{epoch: -615558}
+	ethiopicCalendar = coptic{epoch: -716367}
+	ethioaaCalendar  = coptic{epoch: -716367, yearOffset: 5500}
 )
 
 func (c coptic) fixed(y, m, d int) int {

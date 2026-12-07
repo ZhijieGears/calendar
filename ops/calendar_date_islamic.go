@@ -12,14 +12,12 @@ import (
 // IslamicTBLACalendar).
 type islamicTabular struct{ epoch int }
 
-// gremlins v0.7.0 counts package-level initializers as not covered (go test -cover does not instrument them); the
-// islamic-civil and islamic-tbla cases of tests/cases check both epochs.
+// The epochs are written in days since 1970-01-01, as literals because package-level initializers run before coverage
+// counts; TestCalendarEpochs checks them against R.D.
 var (
-	islamicCivil = islamicTabular{epoch: 227015 - rdOffset}
-	islamicTBLA  = islamicTabular{epoch: 227014 - rdOffset}
+	islamicCivil = islamicTabular{epoch: -492148}
+	islamicTBLA  = islamicTabular{epoch: -492149}
 )
-
-const rdOffset = 719163
 
 func (c islamicTabular) fixed(y, m, d int) int {
 	return d + 29*(m-1) + floorDiv(6*m-1, 11) + (y-1)*354 + floorDiv(3+11*y, 30) + c.epoch - 1

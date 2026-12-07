@@ -3,6 +3,8 @@ package ops
 import (
 	"testing"
 	"time"
+
+	"github.com/ZhijieGears/calendar/gen"
 )
 
 func TestDateTextMatchesTimeFormat(t *testing.T) {
@@ -30,4 +32,31 @@ func TestValidLocale(t *testing.T) {
 			t.Errorf("ValidLocale(%q) = %v, want %v", tag, got, want)
 		}
 	}
+}
+
+// TestStandAloneMonthNames formats a pattern with stand-alone month fields, which no date pattern of CLDR 48.0.0 has:
+// L takes the stand-alone names and M the format names (UTS #35 Part 4, Date Field Symbol Table).
+func TestStandAloneMonthNames(t *testing.T) {
+	c := &textCalendar{digits: []rune("0123456789")}
+	c.Patterns[0].Pattern = "LLLL|MMMM|LLL|MMM|cccc|EEEE"
+	c.Months = map[string]map[string]string{
+		"format-wide": {"1": "of January"}, "stand-alone-wide": {"1": "January"},
+		"format-abbreviated": {"1": "of Jan"}, "stand-alone-abbreviated": {"1": "Jan"},
+	}
+	c.Days = map[string]map[string]string{"format-wide": {"thu": "on Thursday"}, "stand-alone-wide": {"thu": "Thursday"}}
+	c.compile(gen.CalendarBuddhist)
+	d, problem := newTextDate(gen.CalendarBuddhist, daysFromCivil(2026, 1, 15))
+	if problem != "" {
+		t.Fatal(problem)
+	}
+	if got, want := must(c.format(0, d)), "January|of January|Jan|of Jan|Thursday|on Thursday"; got != want {
+		t.Errorf("format = %q, want %q", got, want)
+	}
+}
+
+func must(s string, ok bool) string {
+	if !ok {
+		return "<not written>"
+	}
+	return s
 }
