@@ -36,7 +36,7 @@ func write(dir string) error {
 	b.WriteString("# Random recurrences (a floating DTSTART and an RRULE with COUNT) expanded by teambition/rrule-go v1.8.2\n")
 	b.WriteString("# (https://github.com/teambition/rrule-go/tree/v1.8.2), DTSTART counted in COUNT as RFC 5545 section 3.8.5.3\n")
 	b.WriteString("# says, occurrences less than 290 years after DTSTART: DTSTART, RRULE, then the occurrences. Written by tests/make.\n")
-	r := rand.New(rand.NewPCG(1, 2)) //nolint:gosec // G404: a fixed seed, so that the vectors written are the same each run
+	r := rand.New(rand.NewPCG(1, 2))
 	for range rules {
 		start, rule := randomRule(r)
 		occ, err := viaRRuleGo(start, rule)
