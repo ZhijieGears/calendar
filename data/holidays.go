@@ -29,8 +29,14 @@ var HolidayColumns = []string{"country", "subdivision", "name", "kind"}
 // China from the State Council's notices (cnNotices), the others from vacanza/holidays. Official documents of state
 // organs are not protected by copyright (中华人民共和国著作权法 第五条), so China's rows are public domain and the
 // package carries vacanza/holidays' MIT License for the rest.
+//
+// The package is possibly stale (launchpad docs/platform/gears.md section 3.3) after its most frequent source's period:
+// vacanza/holidays releases on the 1st and 3rd Tuesday of each month (https://github.com/vacanza/holidays#readme),
+// the State Council once a year. It covers what the State Council's last notice names: the year it arranges, to the
+// end of that year; the other countries follow rules expanded to vacanzaYears, which no source gives as a reach.
 var holidays = build.Recipe{
 	License: vacanzaLicense, Attribution: vacanzaAttribution + "; CN from the State Council's notices (public domain)",
+	Updates: "P2W",
 	Sources: func(time.Time) map[string]string {
 		out := maps.Clone(cnNoticeURLs)
 		maps.Copy(out, vacanzaURLs)
@@ -41,6 +47,9 @@ var holidays = build.Recipe{
 		rows, err := holidayRows("CN", cnNotices, sources)
 		if err != nil {
 			return meta, nil, err
+		}
+		if len(rows) > 0 {
+			meta.Covers = fmt.Sprintf("%d-12-31", datapack.DayTime(rows[len(rows)-1].From).Year())
 		}
 		more, err := vacanzaHolidays(sources, recorded)
 		return meta, sortRows(append(rows, more...), "country"), err

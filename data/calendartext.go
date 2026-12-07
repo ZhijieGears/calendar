@@ -43,6 +43,8 @@ const cldrAttribution = "Unicode CLDR " + cldrVersion + " (cldr-json), Copyright
 var calendarText = build.Recipe{
 	Snapshot: true,
 	License:  "Unicode-3.0", Attribution: cldrAttribution,
+	// CLDR releases twice a year (https://cldr.unicode.org/index/process).
+	Updates: "P6M",
 	Sources: func(time.Time) map[string]string {
 		out := map[string]string{}
 		for _, name := range calendarTextPackages() {

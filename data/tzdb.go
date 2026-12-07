@@ -20,6 +20,8 @@ import (
 
 // IANA publishes each tzdb release as tzdataYYYYx.tar.gz, the newest also as tzdata-latest.tar.gz; its files
 // are in the public domain (the LICENSE file of the release, https://data.iana.org/time-zones/tz-link.html).
+// IANA releases when a government changes its time rules, on no schedule (tz-link.html), so the package sets no
+// update period (launchpad docs/platform/gears.md section 3.3).
 var tzdb = build.Recipe{
 	License:  "public domain",
 	Snapshot: true,

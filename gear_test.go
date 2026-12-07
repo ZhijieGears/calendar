@@ -67,7 +67,7 @@ func TestMain(m *testing.M) {
 	}())
 }
 
-var dataInputs = []string{"data", "cldrtext", "go.mod", "go.sum"}
+var dataInputs = []string{"data", "cldrtext", "gear.yaml", "go.mod", "go.sum"}
 
 // installTZDB installs the released tzdb package alone (gearkit v0.4.5 datapack.Fetch).
 func installTZDB(dir string) error {
@@ -608,6 +608,19 @@ func TestPackagesAreTheReleasedOnes(t *testing.T) {
 	}
 }
 
+// The holidays package reaches as far as the State Council's last notice in data/holidays/sources, 国办发明电〔2026〕10号
+// for 2027 (launchpad docs/platform/gears.md section 3.3: covers).
+func TestHolidaysCoverTheLastNoticesYear(t *testing.T) {
+	p, err := datapack.Open(builtData, "holidays.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = p.Close() }()
+	if p.Meta.Covers != "2027-12-31" || p.Meta.Updates != "P2W" {
+		t.Errorf("covers %q, updates %q: want 2027-12-31 and P2W", p.Meta.Covers, p.Meta.Updates)
+	}
+}
+
 func TestWithoutData(t *testing.T) {
 	s := serverWith(t, t.TempDir(), gearkit.Config{})
 	for path, body := range map[string]any{
@@ -717,7 +730,7 @@ func TestMarketTradingDays(t *testing.T) {
 // answer for 2026.
 func TestCoveredYears(t *testing.T) {
 	s := serverWith(t, dataDir(t), gearkit.Config{})
-	// The packages of data version 2026.12.05.2 cover the years to 2028 (data/vacanza.go: retrieval year + 2).
+	// The packages of data version 2026.12.05.3 cover the years to 2028 (data/vacanza.go: retrieval year + 2).
 	for _, c := range []struct {
 		days        map[string]any
 		value, want string

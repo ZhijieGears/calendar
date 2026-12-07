@@ -34,28 +34,31 @@ data:
     attribution: ""
   - name: calendar-text
     format: 1
-    version: "2026.12.05.2"
-    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05.2/calendar-text.gpk
-    size: 1175588
-    sha256: b1b208b77e5b60003cccf1baebfc579719d3e4053d4a217f09e293b38428bb0e
+    version: "2026.12.05.3"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05.3/calendar-text.gpk
+    size: 1175604
+    sha256: e758fa88821688d6ee7f938911869fba7ca544274da87168b6b4dacce143c936
     license: Unicode-3.0
     attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+    updates: P6M
   - name: holidays
     format: 1
-    version: "2026.12.05.2"
-    release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05.2/holidays.gpk
-    size: 3330862
-    sha256: 2d83154d1a61ba9f2e970c512e4d13fb1b15f75575ba548f89b0153e7ad177d2
+    version: "2026.12.05.3"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/holidays/2026.12.05.3/holidays.gpk
+    size: 3330902
+    sha256: fa1a23e1dced2d8387463ced9618d16aacac71948307d6840b5161c789058ff5
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017; CN from the State Council's notices (public domain)"
+    updates: P2W
   - name: trading
     format: 1
-    version: "2026.12.05.2"
-    release: https://github.com/ZhijieGears/calendar/releases/download/data/trading/2026.12.05.2/trading.gpk
-    size: 293341
-    sha256: a2621d9e6a443c52332904e95117349928e25f86d3980b95fa07fada5f9c2448
+    version: "2026.12.05.3"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/trading/2026.12.05.3/trading.gpk
+    size: 293357
+    sha256: 93235e34acf5299458ba602defe53de924f93f7e8142df20cb119e9107a7c388
     license: MIT
     attribution: "vacanza/holidays 0.110 (https://github.com/vacanza/holidays), MIT License, Copyright (c) Vacanza Team and individual contributors, dr-prodigy 2017-2023, ryanss 2014-2017"
+    updates: P2W
 provided: []
 services: []
 needs: []

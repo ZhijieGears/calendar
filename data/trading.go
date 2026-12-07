@@ -31,6 +31,10 @@ var notMarkets = []string{"ENX", "XECB", "XFED", "XSIF"}
 // under 8 MB, so it is released whole and read where it is mapped (launchpad docs/platform/gears.md section 3.3).
 var trading = build.Recipe{
 	License: vacanzaLicense, Attribution: vacanzaAttribution,
+	// vacanza/holidays releases on the 1st and 3rd Tuesday of each month (https://github.com/vacanza/holidays#readme),
+	// the ISO 10383 MIC list on the second Monday of each month (https://www.iso20022.org/market-identifier-codes):
+	// the package is possibly stale after the shorter period (launchpad docs/platform/gears.md section 3.3).
+	Updates: "P2W",
 	Sources: func(time.Time) map[string]string {
 		out := maps.Clone(vacanzaURLs)
 		out[micList] = "https://www.iso20022.org/sites/default/files/ISO10383_MIC/ISO10383_MIC.csv"
