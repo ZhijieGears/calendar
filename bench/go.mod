@@ -7,15 +7,20 @@ replace github.com/ZhijieGears/calendar => ../
 require (
 	blekksprut.net/gengou v0.1.0
 	github.com/6tail/lunar-go v1.4.7
+	github.com/Code-Hex/synchro v0.5.4
 	github.com/Lofanmi/chinese-calendar-golang v0.0.0-20250312143717-353343ff62ba
 	github.com/ZhijieGears/calendar v0.0.0
 	github.com/ZhijieGears/devkit/go v0.16.2
 	github.com/ZhijieGears/gearkit/go v0.5.1
+	github.com/araddon/dateparse v0.0.0-20210429162001-6b43995a97de
 	github.com/arran4/golang-ical v0.3.8
+	github.com/bep/golocales v0.4.0
+	github.com/bsolomon1124/isoparse v0.1.0
 	github.com/chunghha/go-klc v0.1.3
 	github.com/dromara/carbon/v2 v2.7.2
 	github.com/emersion/go-ical v0.0.0-20261112170022-46c5b53a1723
 	github.com/emersion/go-vcard v0.1.0
+	github.com/go-playground/locales v0.14.2
 	github.com/goodsign/monday v1.0.3
 	github.com/hablullah/go-hijri v1.0.2
 	github.com/ijt/go-anytime v1.9.2
@@ -27,17 +32,22 @@ require (
 	github.com/markusmobius/go-dateparser v1.4.8
 	github.com/mshafiee/jalali v1.1.0
 	github.com/olebedev/when v1.1.0
+	github.com/razor-1/cldr v0.3.1
+	github.com/razor-1/localizer v0.2.31
 	github.com/relvacode/iso8601 v1.8.3
 	github.com/rickar/cal/v2 v2.1.35
+	github.com/rickb777/date/v2 v2.9.0
 	github.com/stephens2424/rrule v1.2.0
 	github.com/teambition/rrule-go v1.8.2
 	github.com/tj/go-naturaldate v1.3.0
 	github.com/vjeantet/jodaTime v1.0.0
 	github.com/yaa110/go-persian-calendar v1.3.0
+	golang.org/x/text v0.44.0
 )
 
 require (
 	github.com/AlekSi/pointer v1.0.0 // indirect
+	github.com/asp24/decimal v0.2.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.13.3 // indirect
 	github.com/fatih/color v1.19.0 // indirect
@@ -54,6 +64,8 @@ require (
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
 	github.com/pkg/errors v0.8.1 // indirect
+	github.com/rickb777/period v1.4.0 // indirect
+	github.com/rickb777/plural/v2 v2.1.1 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	github.com/tetratelabs/wazero v1.12.0 // indirect
@@ -70,5 +82,4 @@ require (
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
 )

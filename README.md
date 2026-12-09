@@ -159,7 +159,9 @@
   - 提交 ad2c435：写每个值 0.41 µs、79 B；读 3.25–3.56 µs、302 B，超过 2 µs 的目标。剖析显示多出的部分不是读本身必需的：每个可能的读法都要写一遍原文来核对，每次都新建字符串；每个字段每次都要查数字体系、拼键找名字表。
   - 提交 bf83c45 把每个语言区域与历法的格式字段在第一次用到时编译一次（数字体系、各位数字、名字表、闰月前后的文字），写改为追加到复用的缓冲区：写 0.21 µs、29 B，读 1.84 µs、45 B，都达到目标。行为不变：用例与对 ICU 78.3 的全量比对结果都与改之前相同。
   - 常驻内存比基线多 410–416 KB，超过 384 KiB（393 KB）的目标。`bench/footprint/own` 这时还调 5 个语言区域与历法的写和读，每个用到的组合常驻约 13 KB（名字表与编好的格式字段）。放宽目标还是压缩，待维护者决定。
-- 公历的日期文本（按模式写、读）与 ISO 8601：自己写，适配已定，不测。Go 的候选都只有英语或少数语言区域的月名与星期：写的用例 `goodsign/monday` 过 16/896、`jodaTime` 8、`timefmt-go` 与 `lestrrat-go/strftime` 7、标准库 11；读的用例最多 24/296；ISO 8601 的 17 个读的用例 `relvacode/iso8601` 过 4、标准库 3。完整的实现（ICU4J、ICU4C、java.time）要 JVM 或 cgo，ICU4X 不收任意的模式也不读，babel、date-fns 要单独的 Python 或 Node.js 服务；ICU4J 与 CPython 当参照。有了用例全过的别的候选再计时。
+- 公历的日期文本（按模式写、读）：自己写，适配已定，不测。没有别的候选用例全过：写的用例收 LDML 模式的 `razor-1/cldr` 过 390/896（没有纪元，改动结果的首尾，CLDR 47），只有四种格式的 `bep/golocales` 376、`go-playground/locales` 86，别的 Go 库只有英语或少数语言区域的名字（`goodsign/monday` 16）；读的用例最多 24/296。完整的实现（ICU4J、ICU4C 及其 Python、Rust 绑定，java.time）要 JVM 或 C 库，ICU4X 与 `go.expect.digital/intl` 不收任意的模式，globalize、babel、date-fns 要单独的 Node.js 或 Python 服务；ICU4J 当参照。
+- ISO 8601（读）：自己写的与 `Code-Hex/synchro` 的 iso8601 都过 17/17（后者加一层适配：去掉前后的空白、t 与 z 换成大写、只有时间的值另读偏移；它读 24:00，适配拒绝），两者计时比较后定；别的 Go 库最多 13/17。CPython 的 `fromisoformat` 当参照。
+- 参照与数据的版本：ICU 79.1 与 cldr-json 49.0.0 已经发布，这里的数据包与别的日期文本都是 CLDR 48.0.0，参照用同一份 CLDR 的 ICU 78.3；一个 Gear 只用一个版本的 CLDR，换到 49 照“跟随的上游”一节整体换（重新构建 `calendar-text`、用新的 ICU 重新生成参照），不只换公历这一部分。
 - 相对时间：自己写；`olebedev/when` 读中文时崩溃，`markusmobius/go-dateparser` 三种语言都读不了大部分用例（约 100 µs，常驻多约 4 MiB），另外两个库只有英语。
 
 自己写的部分跟随的上游，与多久对照一次：

@@ -3,6 +3,8 @@ package owndata
 import (
 	"time"
 
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
 	"github.com/ZhijieGears/calendar/gen"
 	"github.com/ZhijieGears/calendar/ops"
 
@@ -115,7 +117,13 @@ type dateTextIn struct {
 
 func prepareDateText(k map[string]any, formats []string, reading bool) any {
 	locale, ok := in.Params(k)["locale"].(string)
-	x, err := packs.Texts().DateTextFormats(locale, ok, formats, reading)
+	texts := packs.Texts
+	if !ok {
+		// iso8601 alone reads no package (contract/openapi.yaml parseDateText locale), so the footprint of the ISO 8601
+		// part does not count the calendar-text package built from its sources.
+		texts = noTexts
+	}
+	x, err := texts().DateTextFormats(locale, ok, formats, reading)
 	if err != nil {
 		panic(err)
 	}
@@ -148,4 +156,8 @@ func ParseText(v any) any {
 		date = r.Date.Value.Format(time.DateOnly)
 	}
 	return date + "|" + r.Time.Value + "|" + r.Offset.Value
+}
+
+func noTexts() *ops.CalendarTexts {
+	return ops.NewCalendarTexts(func(string) (*datapack.Pack, error) { return nil, datapack.ErrMissing })
 }

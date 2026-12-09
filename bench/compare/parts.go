@@ -9,14 +9,18 @@ import (
 
 	"github.com/ZhijieGears/calendar/bench/adapt/anytime"
 	"github.com/ZhijieGears/calendar/bench/adapt/carbon"
+	"github.com/ZhijieGears/calendar/bench/adapt/dateparse"
 	"github.com/ZhijieGears/calendar/bench/adapt/dateparser"
 	"github.com/ZhijieGears/calendar/bench/adapt/gengou"
 	"github.com/ZhijieGears/calendar/bench/adapt/gohijri"
 	"github.com/ZhijieGears/calendar/bench/adapt/goical"
 	"github.com/ZhijieGears/calendar/bench/adapt/goklc"
 	"github.com/ZhijieGears/calendar/bench/adapt/golangical"
+	"github.com/ZhijieGears/calendar/bench/adapt/golocales"
+	"github.com/ZhijieGears/calendar/bench/adapt/goplayground"
 	"github.com/ZhijieGears/calendar/bench/adapt/govcard"
 	"github.com/ZhijieGears/calendar/bench/adapt/in"
+	"github.com/ZhijieGears/calendar/bench/adapt/isoparse"
 	"github.com/ZhijieGears/calendar/bench/adapt/jalaali"
 	"github.com/ZhijieGears/calendar/bench/adapt/jodatime"
 	"github.com/ZhijieGears/calendar/bench/adapt/lestrrat"
@@ -30,11 +34,14 @@ import (
 	"github.com/ZhijieGears/calendar/bench/adapt/own"
 	"github.com/ZhijieGears/calendar/bench/adapt/owndata"
 	"github.com/ZhijieGears/calendar/bench/adapt/ptime"
+	"github.com/ZhijieGears/calendar/bench/adapt/razor1"
 	"github.com/ZhijieGears/calendar/bench/adapt/relvacode"
 	"github.com/ZhijieGears/calendar/bench/adapt/rickar"
+	"github.com/ZhijieGears/calendar/bench/adapt/rickb777"
 	"github.com/ZhijieGears/calendar/bench/adapt/rrulego"
 	"github.com/ZhijieGears/calendar/bench/adapt/stdtime"
 	"github.com/ZhijieGears/calendar/bench/adapt/stephens"
+	"github.com/ZhijieGears/calendar/bench/adapt/synchro"
 	"github.com/ZhijieGears/calendar/bench/adapt/timefmt"
 	"github.com/ZhijieGears/calendar/bench/adapt/when"
 	"github.com/ZhijieGears/calendar/bench/cases"
@@ -278,6 +285,9 @@ var Parts = []Part{
 		{Name: "itchyny/timefmt-go", Prepare: timefmt.PrepareFormat, Run: timefmt.Format},
 		{Name: "lestrrat-go/strftime", Prepare: lestrrat.PrepareFormat, Run: lestrrat.Format},
 		{Name: "Go 标准库 time", Prepare: stdtime.PrepareFormat, Run: stdtime.Format},
+		{Name: "razor-1/cldr", Prepare: razor1.PrepareFormat, Run: razor1.Format},
+		{Name: "bep/golocales", Prepare: golocales.PrepareFormat, Run: golocales.Format},
+		{Name: "go-playground/locales", Prepare: goplayground.PrepareFormat, Run: goplayground.Format},
 	}},
 	{Name: "公历日期文本（读）", Check: Want(in.Expected), Candidates: []Candidate{
 		{Name: Own, Prepare: owndata.PrepareParseText, Run: owndata.ParseText},
@@ -285,10 +295,14 @@ var Parts = []Part{
 		{Name: "vjeantet/jodaTime", Prepare: jodatime.PrepareParse, Run: jodatime.Parse},
 		{Name: "itchyny/timefmt-go", Prepare: timefmt.PrepareParse, Run: timefmt.Parse},
 		{Name: "Go 标准库 time", Prepare: stdtime.PrepareParse, Run: stdtime.Parse},
+		{Name: "araddon/dateparse", Prepare: dateparse.PrepareParse, Run: dateparse.Parse},
 	}},
 	{Name: "ISO 8601 日期与时间（读）", Check: Want(in.Expected), Candidates: []Candidate{
-		{Name: Own, Prepare: owndata.PrepareParseText, Run: owndata.ParseText},
+		{Name: Own, Footprint: "own-iso8601", Prepare: owndata.PrepareParseText, Run: owndata.ParseText},
 		{Name: "relvacode/iso8601", Prepare: relvacode.Prepare, Run: relvacode.ISO},
 		{Name: "Go 标准库 time", Prepare: stdtime.PrepareISO, Run: stdtime.ISO},
+		{Name: "Code-Hex/synchro iso8601", Footprint: "synchro", Prepare: synchro.Prepare, Run: synchro.ISO},
+		{Name: "bsolomon1124/isoparse", Prepare: isoparse.Prepare, Run: isoparse.ISO},
+		{Name: "rickb777/date", Prepare: rickb777.Prepare, Run: rickb777.ISO},
 	}},
 }
