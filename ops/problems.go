@@ -19,4 +19,4 @@ const (
 	ProblemIncomplete gen.ValueProblem = "incomplete"
 )
 
-var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay, ProblemRule, ProblemZone, ProblemSyntax, ProblemValue, ProblemPhrase, ProblemDateTime, ProblemEra, ProblemIncomplete}
+var Problems = []gen.ValueProblem{ProblemEmpty, ProblemDate, ProblemRange, ProblemMonth, ProblemDay, ProblemRule, ProblemZone, ProblemSyntax, ProblemValue, ProblemPhrase, ProblemDateTime, ProblemEra, ProblemIncomplete, ProblemPattern, ProblemConflict}

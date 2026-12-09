@@ -1026,6 +1026,173 @@ func (s *Server) handleFormatCalendarDateRequest(args [0]string, argsEscaped boo
 	}
 }
 
+// handleFormatDateTextRequest handles formatDateText operation.
+//
+// Writes each value in the format given (DateTextFormat), with the names, digits, week rules and
+// localized GMT format of the locale from the calendar-text data package (CLDR); the locale resolves
+// as in formatCalendarDate. The text is what ICU 78 SimpleDateFormat writes with the same CLDR release
+// for the locale's Gregorian calendar, but for S beyond three letters, which writes the digits the
+// value has where ICU writes zeros past the millisecond. A value is a date (YYYY-MM-DD), a date and
+// time (YYYY-MM-DDThh:mm, :ss and a fraction of up to nine digits after a full stop optional) or a
+// time alone (hh:mm[:ss[.f]]); a time may be followed by Z or a UTC offset +hh:mm or +hh:mm:ss (- for
+// west of UTC). Years 0001 to 9999. A format that writes a field the value does not have (a time of a
+// date, a month of a time, an offset of a time without one) gives the problem incomplete.
+//
+// POST /date-text/format
+func (s *Server) handleFormatDateTextRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/date-text/format"
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("formatDateText"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/date-text/format"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), FormatDateTextOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: FormatDateTextOperation,
+			ID:   "formatDateText",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeFormatDateTextRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, span); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *FormatDateTextOK
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    FormatDateTextOperation,
+			OperationSummary: "Gregorian dates and times as text by a pattern, a date format of a locale or ISO 8601",
+			OperationID:      "formatDateText",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
+			Raw:              r,
+		}
+
+		type (
+			Request  = *FormatDateTextRequest
+			Params   = struct{}
+			Response = *FormatDateTextOK
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.FormatDateText(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.FormatDateText(ctx, request)
+	}
+	if err != nil {
+		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
+			if err := encodeErrorResponse(errRes, w, span); err != nil {
+				defer recordError("Internal", err)
+			}
+			return
+		}
+		if errors.Is(err, ht.ErrNotImplemented) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+			return
+		}
+		if err := encodeErrorResponse(s.h.NewError(ctx, err), w, span); err != nil {
+			defer recordError("Internal", err)
+		}
+		return
+	}
+
+	if err := encodeFormatDateTextResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleFromCalendarDateRequest handles fromCalendarDate operation.
 //
 // The calendars and ranges of toCalendarDate.
@@ -1661,6 +1828,211 @@ func (s *Server) handleParseCalendarDateRequest(args [0]string, argsEscaped bool
 	}
 
 	if err := encodeParseCalendarDateResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleParseDateTextRequest handles parseDateText operation.
+//
+// Reads each value with every format given (DateTextFormat) and answers the date, time and UTC offset
+// the text gives, in ISO 8601. The rules:
+//
+//   - Text. A format reads the whole value; white space before and after it is left out. Letters match
+//     without regard to case, any white space is the same as any other, and a run of white space in the
+//     format matches a run of white space in the text or none; marks of text direction (Unicode
+//     category Cf) are left out anywhere.
+//   - Numbers. Digits are the locale's (its default numbering system, as formatDateText writes) or
+//     ASCII. A numeric field directly followed by another numeric field (yyyyMMdd, HHmm) reads exactly
+//     as many digits as it has letters, but for the first field of such a run, which reads what the
+//     others leave; every other numeric field reads all the digits there are, so dd reads 5 as well as
+//     05. Of the UTC offset fields, X, x and Z (but ZZZZ) read Z where the letter writes it, or a sign
+//     (+, -, U+2212 or U+2013) and hh, hhmm, hh:mm, hhmmss or hh:mm:ss in ASCII digits, whatever their
+//     count; O and ZZZZ read the locale's localized GMT format with hours of one or two digits and
+//     minutes and seconds optional, or its gmtFormat or gmtZeroFormat alone for 0.
+//   - Names. A month, day of week, quarter, era or AM/PM field of up to four letters (six for a day of
+//     week) reads the locale's abbreviated, wide and short names, in the format and stand-alone forms;
+//     five letters read the narrow names. When more than one name fits, every reading is tried.
+//   - Two-digit years. A year field of two letters (yy, YY) that reads exactly two digits is the year
+//     from two_digit_year_start to 99 years after it ending in those digits; without
+//     two_digit_year_start such a value is incomplete, as no year is guessed. Other counts of digits
+//     are the year as written (yy reads 2026).
+//   - What a reading gives. The date comes from the year (y, u or r, before Christ when G names that
+//     era), month (M, L) and day (d); or the year and day of year (D); or the week year (Y), week of
+//     year (w) and day of week (E, e, c); or the Julian day (g). The time comes from the hour (H, k, or
+//     h or K with a), minute (m), second (s) and fraction (S), a missing minute or second being 0; or
+//     the milliseconds in the day (A). Every other field read must agree with that date and time (the
+//     day of week, quarter, week of month, day of week in month, a repeated field), or the reading
+//     gives the problem conflict. A pattern that gives no date and no time, that has a date field but
+//     no complete date, that has a time field but no hour, or h or K without a, is an invalid request.
+//   - Several readings. Every format is tried, and within a format every reading the names and numbers
+//     allow. When the readings that give a date or time do not all give the same answer, the value is
+//     incomplete (03/04/2026 with dd/MM/yyyy and MM/dd/yyyy), and so is a value whose readings take
+//     more than 10000 fields tried to go through (a pattern of many narrow names, each fitting
+//     several); otherwise format is the first format of the request that gives it. When no reading
+//     gives one, problems has what the readings found: day (2026-02-30, 31 April), conflict, range (a
+//     year outside 0001 to 9999), incomplete (a two-digit year without two_digit_year_start).
+//   - No reading. When no format reads the text at all, the problem is pattern, and mismatch says where
+//     the format that read the furthest (the first of those that read as far) stopped and why.
+//   - ISO 8601 (iso8601, ISO 8601-1:2019): a calendar date YYYY-MM-DD or YYYYMMDD, an ordinal date
+//     YYYY-DDD or YYYYDDD, or a week date YYYY-Www-D or YYYYWwwD; then optionally T (or a space, as RFC
+//     3339 section 5.6 allows) and a time hh:mm, hh:mm:ss or hh:mm:ss.f (hhmm, hhmmss, hhmmss.f in the
+//     basic form; the date and the time both basic or both extended), the fraction of up to nine digits
+//     after a full stop or comma, and Z, +hh, +hh:mm or +hhmm (- for west of UTC). A time alone is
+//     hh:mm[:ss[.f]], or T and a time in either form. Years 0001 to 9999, ASCII digits; 24:00 and a
+//     60th second are not read (range). A year alone, a year and month or a year and week (2026,
+//     2026-12, 2026-W49) are incomplete.
+//
+// POST /date-text/parse
+func (s *Server) handleParseDateTextRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/date-text/parse"
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseDateText"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/date-text/parse"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), ParseDateTextOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: ParseDateTextOperation,
+			ID:   "parseDateText",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeParseDateTextRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, span); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *ParseDateTextOK
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    ParseDateTextOperation,
+			OperationSummary: "Gregorian date and time text read by patterns, date formats of a locale or ISO 8601",
+			OperationID:      "parseDateText",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
+			Raw:              r,
+		}
+
+		type (
+			Request  = *ParseDateTextRequest
+			Params   = struct{}
+			Response = *ParseDateTextOK
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.ParseDateText(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.ParseDateText(ctx, request)
+	}
+	if err != nil {
+		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
+			if err := encodeErrorResponse(errRes, w, span); err != nil {
+				defer recordError("Internal", err)
+			}
+			return
+		}
+		if errors.Is(err, ht.ErrNotImplemented) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+			return
+		}
+		if err := encodeErrorResponse(s.h.NewError(ctx, err), w, span); err != nil {
+			defer recordError("Internal", err)
+		}
+		return
+	}
+
+	if err := encodeParseDateTextResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
 		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
 			s.cfg.ErrorHandler(ctx, w, r, err)

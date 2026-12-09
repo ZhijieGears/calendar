@@ -106,3 +106,46 @@ func Parse(v any) any {
 	t, _ := v.(textIn)
 	return ops.ParseCalendarDate(t.x, t.value).Date.Value.Format(time.DateOnly)
 }
+
+type dateTextIn struct {
+	x     ops.DateTextFormats
+	start int
+	value string
+}
+
+func prepareDateText(k map[string]any, formats []string, reading bool) any {
+	locale, ok := in.Params(k)["locale"].(string)
+	x, err := packs.Texts().DateTextFormats(locale, ok, formats, reading)
+	if err != nil {
+		panic(err)
+	}
+	return dateTextIn{x, in.Int(in.Params(k)["two_digit_year_start"]), in.Value(k)}
+}
+
+func PrepareFormatText(k map[string]any) any {
+	return prepareDateText(k, []string{in.Param(k, "format")}, false)
+}
+
+func FormatText(v any) any {
+	t, _ := v.(dateTextIn)
+	return ops.FormatDateText(t.x, t.value).Text.Value
+}
+
+func PrepareParseText(k map[string]any) any {
+	formats, _ := in.Params(k)["formats"].([]any)
+	fs := make([]string, len(formats))
+	for i, f := range formats {
+		fs[i] = in.Str(f)
+	}
+	return prepareDateText(k, fs, true)
+}
+
+func ParseText(v any) any {
+	t, _ := v.(dateTextIn)
+	r := ops.ParseDateText(t.x, t.start, t.value)
+	date := ""
+	if r.Date.Set {
+		date = r.Date.Value.Format(time.DateOnly)
+	}
+	return date + "|" + r.Time.Value + "|" + r.Offset.Value
+}

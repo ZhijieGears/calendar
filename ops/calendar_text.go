@@ -20,9 +20,10 @@ import (
 // decoding a locale's calendar when a request first asks for it. get opens a package by name, as gearkit v0.4.5
 // datapack.Set.Get does.
 type CalendarTexts struct {
-	get   func(name string) (*datapack.Pack, error)
-	mu    sync.Mutex
-	cache map[string]*textCalendar
+	get        func(name string) (*datapack.Pack, error)
+	mu         sync.Mutex
+	cache      map[string]*textCalendar
+	gregorians map[string]*gregorianText
 }
 
 type textCalendar struct {
@@ -52,7 +53,7 @@ type nameMatch struct {
 }
 
 func NewCalendarTexts(get func(name string) (*datapack.Pack, error)) *CalendarTexts {
-	return &CalendarTexts{get: get, cache: map[string]*textCalendar{}}
+	return &CalendarTexts{get: get, cache: map[string]*textCalendar{}, gregorians: map[string]*gregorianText{}}
 }
 
 func row(p *datapack.Pack, prefix, k string) string {

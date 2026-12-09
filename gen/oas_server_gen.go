@@ -83,6 +83,20 @@ type Handler interface {
 	//
 	// POST /calendar-text/format
 	FormatCalendarDate(ctx context.Context, req *FormatCalendarDateRequest) (*FormatCalendarDateOK, error)
+	// FormatDateText implements formatDateText operation.
+	//
+	// Writes each value in the format given (DateTextFormat), with the names, digits, week rules and
+	// localized GMT format of the locale from the calendar-text data package (CLDR); the locale resolves
+	// as in formatCalendarDate. The text is what ICU 78 SimpleDateFormat writes with the same CLDR release
+	// for the locale's Gregorian calendar, but for S beyond three letters, which writes the digits the
+	// value has where ICU writes zeros past the millisecond. A value is a date (YYYY-MM-DD), a date and
+	// time (YYYY-MM-DDThh:mm, :ss and a fraction of up to nine digits after a full stop optional) or a
+	// time alone (hh:mm[:ss[.f]]); a time may be followed by Z or a UTC offset +hh:mm or +hh:mm:ss (- for
+	// west of UTC). Years 0001 to 9999. A format that writes a field the value does not have (a time of a
+	// date, a month of a time, an offset of a time without one) gives the problem incomplete.
+	//
+	// POST /date-text/format
+	FormatDateText(ctx context.Context, req *FormatDateTextRequest) (*FormatDateTextOK, error)
 	// FromCalendarDate implements fromCalendarDate operation.
 	//
 	// The calendars and ranges of toCalendarDate.
@@ -114,6 +128,58 @@ type Handler interface {
 	//
 	// POST /calendar-text/parse
 	ParseCalendarDate(ctx context.Context, req *ParseCalendarDateRequest) (*ParseCalendarDateOK, error)
+	// ParseDateText implements parseDateText operation.
+	//
+	// Reads each value with every format given (DateTextFormat) and answers the date, time and UTC offset
+	// the text gives, in ISO 8601. The rules:
+	//
+	//  - Text. A format reads the whole value; white space before and after it is left out. Letters match
+	//    without regard to case, any white space is the same as any other, and a run of white space in the
+	//    format matches a run of white space in the text or none; marks of text direction (Unicode
+	//    category Cf) are left out anywhere.
+	//  - Numbers. Digits are the locale's (its default numbering system, as formatDateText writes) or
+	//    ASCII. A numeric field directly followed by another numeric field (yyyyMMdd, HHmm) reads exactly
+	//    as many digits as it has letters, but for the first field of such a run, which reads what the
+	//    others leave; every other numeric field reads all the digits there are, so dd reads 5 as well as
+	//    05. Of the UTC offset fields, X, x and Z (but ZZZZ) read Z where the letter writes it, or a sign
+	//    (+, -, U+2212 or U+2013) and hh, hhmm, hh:mm, hhmmss or hh:mm:ss in ASCII digits, whatever their
+	//    count; O and ZZZZ read the locale's localized GMT format with hours of one or two digits and
+	//    minutes and seconds optional, or its gmtFormat or gmtZeroFormat alone for 0.
+	//  - Names. A month, day of week, quarter, era or AM/PM field of up to four letters (six for a day of
+	//    week) reads the locale's abbreviated, wide and short names, in the format and stand-alone forms;
+	//    five letters read the narrow names. When more than one name fits, every reading is tried.
+	//  - Two-digit years. A year field of two letters (yy, YY) that reads exactly two digits is the year
+	//    from two_digit_year_start to 99 years after it ending in those digits; without
+	//    two_digit_year_start such a value is incomplete, as no year is guessed. Other counts of digits
+	//    are the year as written (yy reads 2026).
+	//  - What a reading gives. The date comes from the year (y, u or r, before Christ when G names that
+	//    era), month (M, L) and day (d); or the year and day of year (D); or the week year (Y), week of
+	//    year (w) and day of week (E, e, c); or the Julian day (g). The time comes from the hour (H, k, or
+	//    h or K with a), minute (m), second (s) and fraction (S), a missing minute or second being 0; or
+	//    the milliseconds in the day (A). Every other field read must agree with that date and time (the
+	//    day of week, quarter, week of month, day of week in month, a repeated field), or the reading
+	//    gives the problem conflict. A pattern that gives no date and no time, that has a date field but
+	//    no complete date, that has a time field but no hour, or h or K without a, is an invalid request.
+	//  - Several readings. Every format is tried, and within a format every reading the names and numbers
+	//    allow. When the readings that give a date or time do not all give the same answer, the value is
+	//    incomplete (03/04/2026 with dd/MM/yyyy and MM/dd/yyyy), and so is a value whose readings take
+	//    more than 10000 fields tried to go through (a pattern of many narrow names, each fitting
+	//    several); otherwise format is the first format of the request that gives it. When no reading
+	//    gives one, problems has what the readings found: day (2026-02-30, 31 April), conflict, range (a
+	//    year outside 0001 to 9999), incomplete (a two-digit year without two_digit_year_start).
+	//  - No reading. When no format reads the text at all, the problem is pattern, and mismatch says where
+	//    the format that read the furthest (the first of those that read as far) stopped and why.
+	//  - ISO 8601 (iso8601, ISO 8601-1:2019): a calendar date YYYY-MM-DD or YYYYMMDD, an ordinal date
+	//    YYYY-DDD or YYYYDDD, or a week date YYYY-Www-D or YYYYWwwD; then optionally T (or a space, as RFC
+	//    3339 section 5.6 allows) and a time hh:mm, hh:mm:ss or hh:mm:ss.f (hhmm, hhmmss, hhmmss.f in the
+	//    basic form; the date and the time both basic or both extended), the fraction of up to nine digits
+	//    after a full stop or comma, and Z, +hh, +hh:mm or +hhmm (- for west of UTC). A time alone is
+	//    hh:mm[:ss[.f]], or T and a time in either form. Years 0001 to 9999, ASCII digits; 24:00 and a
+	//    60th second are not read (range). A year alone, a year and month or a year and week (2026,
+	//    2026-12, 2026-W49) are incomplete.
+	//
+	// POST /date-text/parse
+	ParseDateText(ctx context.Context, req *ParseDateTextRequest) (*ParseDateTextOK, error)
 	// ParseICalendar implements parseICalendar operation.
 	//
 	// Each value is an iCalendar stream: one or more VCALENDAR objects, with folded lines and CRLF or LF

@@ -11,6 +11,7 @@ import (
 	"reflect"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -63,10 +64,23 @@ func vectorsOfCases(t *testing.T, file string, values []any) []map[string]any {
 	return cases
 }
 
+// contractLimits keeps the paths and batch limits of the contract, which askAll would otherwise read for every
+// request (about 50 ms each: thousands of requests in TestDateTextLocalesAgainstICU4J).
+var contractLimits struct {
+	sync.Mutex
+	paths map[string]string
+	max   map[string]int
+}
+
 func askAll(t *testing.T, s *httptest.Server, op string, params map[string]any, values []any) []map[string]any {
 	t.Helper()
-	ps := paths(t)
-	limit := limits(t, ps)[op]
+	contractLimits.Lock()
+	if contractLimits.paths == nil {
+		contractLimits.paths = paths(t)
+		contractLimits.max = limits(t, contractLimits.paths)
+	}
+	ps, limit := contractLimits.paths, contractLimits.max[op]
+	contractLimits.Unlock()
 	var out []map[string]any
 	for chunk := range slices.Chunk(values, limit) {
 		req := maps.Clone(params)

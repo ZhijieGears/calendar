@@ -9,25 +9,30 @@ require (
 	github.com/6tail/lunar-go v1.4.7
 	github.com/Lofanmi/chinese-calendar-golang v0.0.0-20250312143717-353343ff62ba
 	github.com/ZhijieGears/calendar v0.0.0
-	github.com/ZhijieGears/devkit/go v0.15.0
+	github.com/ZhijieGears/devkit/go v0.16.2
 	github.com/ZhijieGears/gearkit/go v0.5.1
 	github.com/arran4/golang-ical v0.3.8
 	github.com/chunghha/go-klc v0.1.3
 	github.com/dromara/carbon/v2 v2.7.2
 	github.com/emersion/go-ical v0.0.0-20261112170022-46c5b53a1723
 	github.com/emersion/go-vcard v0.1.0
+	github.com/goodsign/monday v1.0.3
 	github.com/hablullah/go-hijri v1.0.2
 	github.com/ijt/go-anytime v1.9.2
+	github.com/itchyny/timefmt-go v0.1.9
 	github.com/jalaali/go-jalaali v0.1.0
 	github.com/jinzhu/now v1.1.5
+	github.com/lestrrat-go/strftime v1.2.3
 	github.com/lgirma/ethiopian-calendar v1.0.2
 	github.com/markusmobius/go-dateparser v1.4.8
 	github.com/mshafiee/jalali v1.1.0
 	github.com/olebedev/when v1.1.0
+	github.com/relvacode/iso8601 v1.8.3
 	github.com/rickar/cal/v2 v2.1.35
 	github.com/stephens2424/rrule v1.2.0
 	github.com/teambition/rrule-go v1.8.2
 	github.com/tj/go-naturaldate v1.3.0
+	github.com/vjeantet/jodaTime v1.0.0
 	github.com/yaa110/go-persian-calendar v1.3.0
 )
 

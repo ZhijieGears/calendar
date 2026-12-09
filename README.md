@@ -11,6 +11,8 @@
   - [`icalendar/parse-icalendar.json`](tests/sources/icalendar/parse-icalendar.json)：icalendar 7.3.2 的 jCal。
   - [`python-zoneinfo/convert-time-zone.json`](tests/sources/python-zoneinfo/convert-time-zone.json)：Python zoneinfo（tzdata 2026.3）的时区换算。
   - [`python-dateutil/expand-recurrence.json`](tests/sources/python-dateutil/expand-recurrence.json)：python-dateutil 4.0.0 的重复规则展开。
+  - [`icu4j/`](tests/sources/icu4j/)：ICU4J 78.3（OpenJDK 25）按模式与格式写的公历文本（每个写的用例，与 642 个语言区域的全量比对）和严格模式读的结果；生成它们的程序是同一目录的 `Reference.java`。
+  - [`cpython/parse-date-text-iso.json`](tests/sources/cpython/parse-date-text-iso.json)：CPython 3.14.4 `datetime.fromisoformat` 读的 ISO 8601（`iso.py` 生成）。
 - Go：`github.com/ZhijieGears/calendar`；`calendar.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`calendar.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-calendar serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
@@ -42,7 +44,7 @@
 
 香港天文台与按天文算法现算的库只在少数几天上不同（2057 年九月初一；1912、1913、1917、1927、1928、1979 年各一个节气），都是朔或交节的时刻在午夜前后；这里一律照香港天文台的表；紫金山天文台（GB/T 33661-2017 的起草单位）的《中国天文年历》每年只载当年，网上找不到这些年份的数据，这几天还没有与它核对。
 
-不用模型、基础服务或别的 Gear。数据包有四张表，每张一个包，整张发布（都不到 8 MB，读时映射，用到哪几行才读哪几行）：下面的时区库 `tzdb`、日期文本 `calendar-text`（约 1.2 MB）、假日 `holidays`（约 3.3 MB）与交易所休市日 `trading`（约 0.3 MB）；装了哪几个包由部署决定，没装的只让用到它的操作报 `data_missing`（503）。来源按周期发布的包在元数据与清单里带发布周期（`updates`），版本日期过了这个周期就可能过期，健康检查把它列在 `stale` 里（仍回 200）：`calendar-text` 是 `P6M`（CLDR 每年两个版本），`holidays` 与 `trading` 是 `P2W`（vacanza/holidays 每月第 1、3 个星期二发版，比国务院每年一次的通知、ISO 10383 每月一次的 MIC 表都勤）；IANA 时区库没有固定周期，`tzdb` 不带。`holidays` 另带 `covers`：国务院最后一份通知安排到的那年年底（现在是 2027-12-31）。这个 Gear 的回答不带数据版本，所以也不带 `stale`。表、正则与名字表都不在包初始化时建，而是分成加载单位（`ops/load_units.go`：历法、日期文本、工作日、时区、iCalendar、vCard、三种语言的相对时间，加上四个数据包），默认在启动时加载，gearkit 的 `Config` 设成懒加载时第一次用到才加载；测试在两种方式下都跑。农历、朝鲜历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
+不用模型、基础服务或别的 Gear。数据包有四张表，每张一个包，整张发布（都不到 8 MB，读时映射，用到哪几行才读哪几行）：下面的时区库 `tzdb`、日期文本 `calendar-text`（约 2.2 MB）、假日 `holidays`（约 3.3 MB）与交易所休市日 `trading`（约 0.3 MB）；装了哪几个包由部署决定，没装的只让用到它的操作报 `data_missing`（503）。来源按周期发布的包在元数据与清单里带发布周期（`updates`），版本日期过了这个周期就可能过期，健康检查把它列在 `stale` 里（仍回 200）：`calendar-text` 是 `P6M`（CLDR 每年两个版本），`holidays` 与 `trading` 是 `P2W`（vacanza/holidays 每月第 1、3 个星期二发版，比国务院每年一次的通知、ISO 10383 每月一次的 MIC 表都勤）；IANA 时区库没有固定周期，`tzdb` 不带。`holidays` 另带 `covers`：国务院最后一份通知安排到的那年年底（现在是 2027-12-31）。这个 Gear 的回答不带数据版本，所以也不带 `stale`。表、正则与名字表都不在包初始化时建，而是分成加载单位（`ops/load_units.go`：历法、日期文本、工作日、时区、iCalendar、vCard、三种语言的相对时间，加上四个数据包），默认在启动时加载，gearkit 的 `Config` 设成懒加载时第一次用到才加载；测试在两种方式下都跑。农历、朝鲜历、节气、乌姆库拉历与波斯历的表由 `bench/tables` 从 `tests/sources/` 生成（`ops/*_data.go`），`tests/sources/` 又由它从各家公布的原表生成，原表的网址写在 `bench/tables` 与每个文件的开头；测试按这些原表逐月核对。
 
 ## 账期与周期
 
@@ -69,14 +71,18 @@
 
 - `formatCalendarDate`：公历日期按一个语言区域（BCP 47）的 full、long、medium 或 short 格式写成某个历法的日期文本，如 `2026丙午年十月廿七`、`令和元年5月1日`、`כ״ה בכסלו תשפ״ז`。
 - `parseCalendarDate`：读回这样的文本，给出历法的年、纪元、月份代码、日与公历日期，并注明是哪种格式。名字不分大小写，任何空白相当，文字方向标记可有可无。年份定不下来的不猜，报 `incomplete`：两位数的年、只有干支的农历年，以及两种格式读成不同日子的文本（ca 的 `5/5/16 AM` 在 medium 是 16 年，在 short 是不知世纪的两位年）。
+- `formatDateText`：公历的日期、日期时间或时间（可带 UTC 偏移）按一个格式写成文本：LDML 模式（UTS #35 第 4 部分的字段表，`dd/MM/yyyy`、`EEEE, d 'de' MMMM 'de' y`、`yyyy-MM-dd'T'HH:mm:ssXXX`）、语言区域的 `full`/`long`/`medium`/`short`，或 `iso8601`。支持的字段与每种长度写什么列在契约的 `DateTextFormat`；时区名（z、v、V）、灵活的时段（b、B）不做，是无效的请求。
+- `parseDateText`：按一组格式读文本，给出 ISO 8601 的 `date`、`time`、`offset` 与读出它的格式。读法（契约里逐条写明）：相邻的数字字段（`yyyyMMdd`）按字母数切位数，第一个读剩下的；别的数字字段有几位读几位（`dd` 也读 `5`）；名字不分大小写，缩写与全称都读；两位年按请求的 `two_digit_year_start` 定世纪，不给就报 `incomplete`；几种格式读成不同的答案报 `incomplete`（`03/04/2026` 配 `dd/MM/yyyy` 与 `MM/dd/yyyy`）；星期、季度这类与日期不符报 `conflict`，日期不存在报 `day`；都读不了报 `pattern`，`mismatch` 给出读得最远的格式停在第几个字符、缺的是文字、数字、名字、符号，还是数超出范围或多了文字。`iso8601` 读 ISO 8601-1:2019 的日历日期、序数日期与周日期，基本与扩展两种形式。
 
-格式、月名、星期、纪元、干支与数字都来自数据包 `calendar-text`。它由 `data/` 的配方从 cldr-json 48.0.0 的 npm 包（Unicode License v3）构建，只留格式用到的名字，766 个语言区域、14 种历法，整张一个包（约 1.2 MB）。没有装这个包时这两个操作报 `data_missing`（503）；CLDR 没有的语言回退到 root。`locale` 不合 BCP 47 的形状（2 至 8 个字母的语言子标签，之后是 `-` 或 `_` 隔开的 1 至 8 个字母或数字）是无效的请求（400）。语言区域照 UTS #35 第 1 部分第 4.4 节回退：先补全可能的子标签，再找父区域，最后是 root（`zh-TW` 用 `zh-Hant`，`xx` 用 root）；扩展与变体不读。算法数字照 CLDR RBNF 自己写，包括希伯来字母数字（5001–5999 年省去千位，与 ICU 一样）、农历的日（`初一`、`廿七`）、日本的元年与小写罗马数字。
+格式、月名、星期、纪元、干支与数字都来自数据包 `calendar-text`。它由 `data/` 的配方从 cldr-json 48.0.0 的 npm 包（Unicode License v3）构建：非公历的 14 种历法只留格式用到的名字；公历（`cldr-dates-full`）留全部名字、季度、上下午、周规则与本地化 GMT 格式，因为模式可以写任何字段；766 个语言区域，整张一个包（约 2.2 MB）。没有装这个包时这两个操作报 `data_missing`（503）；CLDR 没有的语言回退到 root。`locale` 不合 BCP 47 的形状（2 至 8 个字母的语言子标签，之后是 `-` 或 `_` 隔开的 1 至 8 个字母或数字）是无效的请求（400）。语言区域照 UTS #35 第 1 部分第 4.4 节回退：先补全可能的子标签，再找父区域，最后是 root（`zh-TW` 用 `zh-Hant`，`xx` 用 root）；扩展与变体不读。算法数字照 CLDR RBNF 自己写，包括希伯来字母数字（5001–5999 年省去千位，与 ICU 一样）、农历的日（`初一`、`廿七`）、日本的元年与小写罗马数字。
 
 与 ICU 78.3 比对过：641 个 ICU 也有的语言区域 × 14 种历法 × 4 种格式 × 12 或 13 个日期，写出的文字全部相同；ICU 写的文字，除了年份定不下来的，都能读回原来的日子。只有两处不同：
 - 乌姆库拉历在 ICU 的表与这里不同的日子，文字也不同。
 - zh-Hans-HK、zh-Hans-MO、zh-Hans-SG 的科普特历与埃塞俄比亚历 short：CLDR 自己按该语言区域的 generic 格式解析，ICU 取 zh 的；这里照 CLDR。
 
 日本历从 1873 年起写，与日本年号的范围一样。
+
+公历的文本与 ICU4J 78.3 比对过：用例里每个字段的每种长度（16 个语言区域）、60 个语言区域的四种格式与带字面文字的模式全部相同；642 个 ICU4J 也有的语言区域的四种格式、全部月名、星期、季度、纪元、上下午与 GMT 格式，只有 ko、ps 的 `a` 与 `aaaaa` 不同：cldr-json 把这两种语言没有的缩写与窄写的上下午解析成 root 的 AM、PM，ICU4J 用它们的全称（오전），这里照 CLDR。本地化 GMT 格式的 0 照 ICU 写成 `GMT+0`，不用 gmtZeroFormat。ICU4J 写的四种格式都能读回原来的日子；严格模式的 ICU4J 读不了而这里读的有四处，都是契约有意放宽的（相邻字段的第一个读剩下的位数、格式里的空格、窄写的名字、纪元的全称）。ISO 8601 与 CPython 的 `fromisoformat` 比对，不同的写在 `sources_date_text_test.go`。
 
 ## 时区
 
@@ -153,12 +159,13 @@
   - 提交 ad2c435：写每个值 0.41 µs、79 B；读 3.25–3.56 µs、302 B，超过 2 µs 的目标。剖析显示多出的部分不是读本身必需的：每个可能的读法都要写一遍原文来核对，每次都新建字符串；每个字段每次都要查数字体系、拼键找名字表。
   - 提交 bf83c45 把每个语言区域与历法的格式字段在第一次用到时编译一次（数字体系、各位数字、名字表、闰月前后的文字），写改为追加到复用的缓冲区：写 0.21 µs、29 B，读 1.84 µs、45 B，都达到目标。行为不变：用例与对 ICU 78.3 的全量比对结果都与改之前相同。
   - 常驻内存比基线多 410–416 KB，超过 384 KiB（393 KB）的目标。`bench/footprint/own` 这时还调 5 个语言区域与历法的写和读，每个用到的组合常驻约 13 KB（名字表与编好的格式字段）。放宽目标还是压缩，待维护者决定。
+- 公历的日期文本（按模式写、读）与 ISO 8601：自己写，适配已定，不测。Go 的候选都只有英语或少数语言区域的月名与星期：写的用例 `goodsign/monday` 过 16/896、`jodaTime` 8、`timefmt-go` 与 `lestrrat-go/strftime` 7、标准库 11；读的用例最多 24/296；ISO 8601 的 17 个读的用例 `relvacode/iso8601` 过 4、标准库 3。完整的实现（ICU4J、ICU4C、java.time）要 JVM 或 cgo，ICU4X 不收任意的模式也不读，babel、date-fns 要单独的 Python 或 Node.js 服务；ICU4J 与 CPython 当参照。有了用例全过的别的候选再计时。
 - 相对时间：自己写；`olebedev/when` 读中文时崩溃，`markusmobius/go-dateparser` 三种语言都读不了大部分用例（约 100 µs，常驻多约 4 MiB），另外两个库只有英语。
 
 自己写的部分跟随的上游，与多久对照一次：
 - 农历与节气：香港天文台的公历与农历日期对照表；每年看一次有没有修订。朝鲜历：ICU 的 `dangical.cpp`，ICU 出新版本时重新算 `tests/sources/icu-dangi-months.txt` 比对；韩国天文研究院（KASI）的历表找到可以下载的版本时拿来核对。
 - 乌姆库拉历：沙特官方的乌姆库拉历表（经 van Gent 的整理）；波斯历：伊朗历法委员会的闰年表（`kabise.txt`）。每年看一次有没有延长或修订。希伯来历、伊斯兰表格历与其余几种是固定的算法，不用跟。
-- 纪元与月份代码：TC39 Intl Era and Month Code 提案；日期文本：CLDR（每年两个版本）与 ICU。CLDR 出新版本时重新构建 `calendar-text`、与新的 ICU 重新全量比对，发新的数据版本。
+- 纪元与月份代码：TC39 Intl Era and Month Code 提案；日期文本：CLDR（每年两个版本）与 ICU。CLDR 出新版本时重新构建 `calendar-text`、与新的 ICU 重新全量比对（公历用 `tests/sources/icu4j/Reference.java` 重新生成参照），发新的数据版本。ISO 8601 与 RFC 3339：每年看一次勘误。
 - 时区：IANA 时区库，每出一版（一年几次）就重新构建 `tzdb`、发新的数据版本。
 - 假日：国务院每年的放假通知（通常在年底前公布），公布后转录进 `data/holidays_cn.go`、发新的数据版本；vacanza/holidays（各国的临时假日，每月两版）与 ISO 10383 的 MIC 表（每月一版）每季度看一次新版本（其间包在健康检查里显示可能过期），有变化就更新存档的来源、重新构建 `holidays` 与 `trading`。
 - 重复规则、iCalendar 与 vCard：RFC 5545、7265、6350、7095 及其勘误，参照 python-dateutil 与 icalendar；每年看一次勘误与参照的新版本，有变化就补用例。

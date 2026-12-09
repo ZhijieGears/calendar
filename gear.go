@@ -311,6 +311,47 @@ func (g *Gear) ParseCalendarDate(_ context.Context, req *gen.ParseCalendarDateRe
 	return out, nil
 }
 
+func (g *Gear) dateTextFormats(locale gen.OptTextLocale, formats []gen.DateTextFormat, reading bool) (ops.DateTextFormats, error) {
+	if locale.Set && !ops.ValidLocale(string(locale.Value)) {
+		return ops.DateTextFormats{}, invalid(fmt.Errorf("locale %q is not a BCP 47 language tag", locale.Value))
+	}
+	texts := make([]string, len(formats))
+	for i, f := range formats {
+		texts[i] = string(f)
+	}
+	x, err := g.texts.DateTextFormats(string(locale.Value), locale.Set, texts, reading)
+	if ops.IsFormatError(err) {
+		return x, invalid(err)
+	}
+	return x, err
+}
+
+func (g *Gear) FormatDateText(_ context.Context, req *gen.FormatDateTextRequest) (*gen.FormatDateTextOK, error) {
+	x, err := g.dateTextFormats(req.Locale, []gen.DateTextFormat{req.Format}, false)
+	if err != nil {
+		return nil, err
+	}
+	out := &gen.FormatDateTextOK{Results: each(req.Values, func(v string) gen.DateTextResult { return ops.FormatDateText(x, v) })}
+	if l := x.Locale(); l != "" {
+		out.Locale = gen.NewOptString(l)
+	}
+	return out, nil
+}
+
+func (g *Gear) ParseDateText(_ context.Context, req *gen.ParseDateTextRequest) (*gen.ParseDateTextOK, error) {
+	x, err := g.dateTextFormats(req.Locale, req.Formats, true)
+	if err != nil {
+		return nil, err
+	}
+	out := &gen.ParseDateTextOK{Results: each(req.Values, func(v string) gen.ParsedDateText {
+		return ops.ParseDateText(x, req.TwoDigitYearStart.Value, v)
+	})}
+	if l := x.Locale(); l != "" {
+		out.Locale = gen.NewOptString(l)
+	}
+	return out, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

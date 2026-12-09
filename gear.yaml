@@ -20,6 +20,8 @@ operations:
   convertTimeZone: {call: request}
   formatCalendarDate: {call: request}
   parseCalendarDate: {call: request}
+  formatDateText: {call: request}
+  parseDateText: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

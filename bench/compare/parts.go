@@ -18,19 +18,24 @@ import (
 	"github.com/ZhijieGears/calendar/bench/adapt/govcard"
 	"github.com/ZhijieGears/calendar/bench/adapt/in"
 	"github.com/ZhijieGears/calendar/bench/adapt/jalaali"
+	"github.com/ZhijieGears/calendar/bench/adapt/jodatime"
+	"github.com/ZhijieGears/calendar/bench/adapt/lestrrat"
 	"github.com/ZhijieGears/calendar/bench/adapt/lgirma"
 	"github.com/ZhijieGears/calendar/bench/adapt/lofanmi"
 	"github.com/ZhijieGears/calendar/bench/adapt/lunargo"
+	"github.com/ZhijieGears/calendar/bench/adapt/monday"
 	"github.com/ZhijieGears/calendar/bench/adapt/mshafiee"
 	"github.com/ZhijieGears/calendar/bench/adapt/naturaldate"
 	"github.com/ZhijieGears/calendar/bench/adapt/now"
 	"github.com/ZhijieGears/calendar/bench/adapt/own"
 	"github.com/ZhijieGears/calendar/bench/adapt/owndata"
 	"github.com/ZhijieGears/calendar/bench/adapt/ptime"
+	"github.com/ZhijieGears/calendar/bench/adapt/relvacode"
 	"github.com/ZhijieGears/calendar/bench/adapt/rickar"
 	"github.com/ZhijieGears/calendar/bench/adapt/rrulego"
 	"github.com/ZhijieGears/calendar/bench/adapt/stdtime"
 	"github.com/ZhijieGears/calendar/bench/adapt/stephens"
+	"github.com/ZhijieGears/calendar/bench/adapt/timefmt"
 	"github.com/ZhijieGears/calendar/bench/adapt/when"
 	"github.com/ZhijieGears/calendar/bench/cases"
 	"github.com/ZhijieGears/calendar/internal/casejson"
@@ -265,5 +270,25 @@ var Parts = []Part{
 	}},
 	{Name: "非公历的日期文本（读）", Check: Want(field("date")), Candidates: []Candidate{
 		{Name: Own, Prepare: owndata.PrepareDateText, Run: owndata.Parse},
+	}},
+	{Name: "公历日期文本（写）", Check: Want(field("text")), Candidates: []Candidate{
+		{Name: Own, Prepare: owndata.PrepareFormatText, Run: owndata.FormatText},
+		{Name: "goodsign/monday", Prepare: monday.PrepareFormat, Run: monday.Format},
+		{Name: "vjeantet/jodaTime", Prepare: jodatime.PrepareFormat, Run: jodatime.Format},
+		{Name: "itchyny/timefmt-go", Prepare: timefmt.PrepareFormat, Run: timefmt.Format},
+		{Name: "lestrrat-go/strftime", Prepare: lestrrat.PrepareFormat, Run: lestrrat.Format},
+		{Name: "Go 标准库 time", Prepare: stdtime.PrepareFormat, Run: stdtime.Format},
+	}},
+	{Name: "公历日期文本（读）", Check: Want(in.Expected), Candidates: []Candidate{
+		{Name: Own, Prepare: owndata.PrepareParseText, Run: owndata.ParseText},
+		{Name: "goodsign/monday", Prepare: monday.PrepareParse, Run: monday.Parse},
+		{Name: "vjeantet/jodaTime", Prepare: jodatime.PrepareParse, Run: jodatime.Parse},
+		{Name: "itchyny/timefmt-go", Prepare: timefmt.PrepareParse, Run: timefmt.Parse},
+		{Name: "Go 标准库 time", Prepare: stdtime.PrepareParse, Run: stdtime.Parse},
+	}},
+	{Name: "ISO 8601 日期与时间（读）", Check: Want(in.Expected), Candidates: []Candidate{
+		{Name: Own, Prepare: owndata.PrepareParseText, Run: owndata.ParseText},
+		{Name: "relvacode/iso8601", Prepare: relvacode.Prepare, Run: relvacode.ISO},
+		{Name: "Go 标准库 time", Prepare: stdtime.PrepareISO, Run: stdtime.ISO},
 	}},
 }

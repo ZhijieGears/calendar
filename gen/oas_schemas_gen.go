@@ -1170,6 +1170,113 @@ func (s *DateResult) SetDate(val OptDate) {
 	s.Date = val
 }
 
+type DateTextFormat string
+
+// Where the format that read the furthest stopped, when no format reads the text (problem pattern).
+// Ref: #/components/schemas/DateTextMismatch
+type DateTextMismatch struct {
+	Format string `json:"format"`
+	// The character (Unicode code point) of the value where reading stopped, from 0; the length of the
+	// value when the text ends early.
+	Position int `json:"position"`
+	// Text: the literal text in expected is missing. digits: a number for the field in expected is
+	// missing. name: a name for the field in expected is missing. sign: the sign of a UTC offset is
+	// missing. value: the number read for the field in expected is outside its range (month 13, hour 25,
+	// minute 60). end: the text goes on after the format ends. The set grows: clients treat a reason they
+	// do not know as "does not match".
+	Reason string `json:"reason"`
+	// The literal text or the pattern field (MM, EEEE, yyyy), empty for end.
+	Expected string `json:"expected"`
+}
+
+// GetFormat returns the value of Format.
+func (s *DateTextMismatch) GetFormat() string {
+	return s.Format
+}
+
+// GetPosition returns the value of Position.
+func (s *DateTextMismatch) GetPosition() int {
+	return s.Position
+}
+
+// GetReason returns the value of Reason.
+func (s *DateTextMismatch) GetReason() string {
+	return s.Reason
+}
+
+// GetExpected returns the value of Expected.
+func (s *DateTextMismatch) GetExpected() string {
+	return s.Expected
+}
+
+// SetFormat sets the value of Format.
+func (s *DateTextMismatch) SetFormat(val string) {
+	s.Format = val
+}
+
+// SetPosition sets the value of Position.
+func (s *DateTextMismatch) SetPosition(val int) {
+	s.Position = val
+}
+
+// SetReason sets the value of Reason.
+func (s *DateTextMismatch) SetReason(val string) {
+	s.Reason = val
+}
+
+// SetExpected sets the value of Expected.
+func (s *DateTextMismatch) SetExpected(val string) {
+	s.Expected = val
+}
+
+// Ref: #/components/schemas/DateTextResult
+type DateTextResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	Text     OptString      `json:"text"`
+}
+
+// GetValue returns the value of Value.
+func (s *DateTextResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *DateTextResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *DateTextResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetText returns the value of Text.
+func (s *DateTextResult) GetText() OptString {
+	return s.Text
+}
+
+// SetValue sets the value of Value.
+func (s *DateTextResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *DateTextResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *DateTextResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetText sets the value of Text.
+func (s *DateTextResult) SetText(val OptString) {
+	s.Text = val
+}
+
 type ExpandRecurrenceOK struct {
 	Results []RecurrenceResult `json:"results"`
 }
@@ -1325,6 +1432,70 @@ func (s *FormatCalendarDateRequestStyle) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+type FormatDateTextOK struct {
+	// The CLDR locale whose data was used; absent for iso8601.
+	Locale  OptString        `json:"locale"`
+	Results []DateTextResult `json:"results"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *FormatDateTextOK) GetLocale() OptString {
+	return s.Locale
+}
+
+// GetResults returns the value of Results.
+func (s *FormatDateTextOK) GetResults() []DateTextResult {
+	return s.Results
+}
+
+// SetLocale sets the value of Locale.
+func (s *FormatDateTextOK) SetLocale(val OptString) {
+	s.Locale = val
+}
+
+// SetResults sets the value of Results.
+func (s *FormatDateTextOK) SetResults(val []DateTextResult) {
+	s.Results = val
+}
+
+// Locale is required unless format is iso8601.
+// Ref: #/components/schemas/FormatDateTextRequest
+type FormatDateTextRequest struct {
+	Locale OptTextLocale  `json:"locale"`
+	Format DateTextFormat `json:"format"`
+	Values []string       `json:"values"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *FormatDateTextRequest) GetLocale() OptTextLocale {
+	return s.Locale
+}
+
+// GetFormat returns the value of Format.
+func (s *FormatDateTextRequest) GetFormat() DateTextFormat {
+	return s.Format
+}
+
+// GetValues returns the value of Values.
+func (s *FormatDateTextRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetLocale sets the value of Locale.
+func (s *FormatDateTextRequest) SetLocale(val OptTextLocale) {
+	s.Locale = val
+}
+
+// SetFormat sets the value of Format.
+func (s *FormatDateTextRequest) SetFormat(val DateTextFormat) {
+	s.Format = val
+}
+
+// SetValues sets the value of Values.
+func (s *FormatDateTextRequest) SetValues(val []string) {
+	s.Values = val
 }
 
 type FromCalendarDateOK struct {
@@ -1787,6 +1958,52 @@ func (o OptDate) Or(d time.Time) time.Time {
 	return d
 }
 
+// NewOptDateTextMismatch returns new OptDateTextMismatch with value set to v.
+func NewOptDateTextMismatch(v DateTextMismatch) OptDateTextMismatch {
+	return OptDateTextMismatch{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDateTextMismatch is optional DateTextMismatch.
+type OptDateTextMismatch struct {
+	Value DateTextMismatch
+	Set   bool
+}
+
+// IsSet returns true if OptDateTextMismatch was set.
+func (o OptDateTextMismatch) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDateTextMismatch) Reset() {
+	var v DateTextMismatch
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDateTextMismatch) SetTo(v DateTextMismatch) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDateTextMismatch) Get() (v DateTextMismatch, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDateTextMismatch) Or(d DateTextMismatch) DateTextMismatch {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptInt returns new OptInt with value set to v.
 func NewOptInt(v int) OptInt {
 	return OptInt{
@@ -2017,6 +2234,52 @@ func (o OptString) Or(d string) string {
 	return d
 }
 
+// NewOptTextLocale returns new OptTextLocale with value set to v.
+func NewOptTextLocale(v TextLocale) OptTextLocale {
+	return OptTextLocale{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptTextLocale is optional TextLocale.
+type OptTextLocale struct {
+	Value TextLocale
+	Set   bool
+}
+
+// IsSet returns true if OptTextLocale was set.
+func (o OptTextLocale) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptTextLocale) Reset() {
+	var v TextLocale
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptTextLocale) SetTo(v TextLocale) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptTextLocale) Get() (v TextLocale, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptTextLocale) Or(d TextLocale) TextLocale {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptWeekday returns new OptWeekday with value set to v.
 func NewOptWeekday(v Weekday) OptWeekday {
 	return OptWeekday{
@@ -2169,6 +2432,85 @@ func (s *ParseCalendarDateRequest) SetLocale(val TextLocale) {
 
 // SetValues sets the value of Values.
 func (s *ParseCalendarDateRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+type ParseDateTextOK struct {
+	// The CLDR locale whose data was used; absent when every format is iso8601.
+	Locale  OptString        `json:"locale"`
+	Results []ParsedDateText `json:"results"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *ParseDateTextOK) GetLocale() OptString {
+	return s.Locale
+}
+
+// GetResults returns the value of Results.
+func (s *ParseDateTextOK) GetResults() []ParsedDateText {
+	return s.Results
+}
+
+// SetLocale sets the value of Locale.
+func (s *ParseDateTextOK) SetLocale(val OptString) {
+	s.Locale = val
+}
+
+// SetResults sets the value of Results.
+func (s *ParseDateTextOK) SetResults(val []ParsedDateText) {
+	s.Results = val
+}
+
+// Locale is required unless every format is iso8601.
+// Ref: #/components/schemas/ParseDateTextRequest
+type ParseDateTextRequest struct {
+	Locale  OptTextLocale    `json:"locale"`
+	Formats []DateTextFormat `json:"formats"`
+	// The first year of the hundred years a two-digit year is read in: 1969 reads 69 to 99 as 1969 to 1999
+	// and 00 to 68 as 2000 to 2068 (POSIX strptime %y); 2000 reads every two-digit year in 2000 to 2099
+	// (Java's DateTimeFormatter yy); 1930 reads 30 to 99 as 1930 to 1999 (Microsoft Excel). Without it a
+	// two-digit year is incomplete.
+	TwoDigitYearStart OptInt   `json:"two_digit_year_start"`
+	Values            []string `json:"values"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *ParseDateTextRequest) GetLocale() OptTextLocale {
+	return s.Locale
+}
+
+// GetFormats returns the value of Formats.
+func (s *ParseDateTextRequest) GetFormats() []DateTextFormat {
+	return s.Formats
+}
+
+// GetTwoDigitYearStart returns the value of TwoDigitYearStart.
+func (s *ParseDateTextRequest) GetTwoDigitYearStart() OptInt {
+	return s.TwoDigitYearStart
+}
+
+// GetValues returns the value of Values.
+func (s *ParseDateTextRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetLocale sets the value of Locale.
+func (s *ParseDateTextRequest) SetLocale(val OptTextLocale) {
+	s.Locale = val
+}
+
+// SetFormats sets the value of Formats.
+func (s *ParseDateTextRequest) SetFormats(val []DateTextFormat) {
+	s.Formats = val
+}
+
+// SetTwoDigitYearStart sets the value of TwoDigitYearStart.
+func (s *ParseDateTextRequest) SetTwoDigitYearStart(val OptInt) {
+	s.TwoDigitYearStart = val
+}
+
+// SetValues sets the value of Values.
+func (s *ParseDateTextRequest) SetValues(val []string) {
 	s.Values = val
 }
 
@@ -2370,6 +2712,102 @@ func (s *ParsedCalendarDateStyle) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// Ref: #/components/schemas/ParsedDateText
+type ParsedDateText struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// The first format of the request that reads the text as this answer.
+	Format OptString `json:"format"`
+	// YYYY-MM-DD.
+	Date OptDate `json:"date"`
+	// Hh:mm:ss, with the fraction the text gives (up to nine digits), when it gives a time.
+	Time OptString `json:"time"`
+	// The UTC offset the text gives, +hh:mm or +hh:mm:ss (+00:00 for Z).
+	Offset   OptString           `json:"offset"`
+	Mismatch OptDateTextMismatch `json:"mismatch"`
+}
+
+// GetValue returns the value of Value.
+func (s *ParsedDateText) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *ParsedDateText) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *ParsedDateText) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetFormat returns the value of Format.
+func (s *ParsedDateText) GetFormat() OptString {
+	return s.Format
+}
+
+// GetDate returns the value of Date.
+func (s *ParsedDateText) GetDate() OptDate {
+	return s.Date
+}
+
+// GetTime returns the value of Time.
+func (s *ParsedDateText) GetTime() OptString {
+	return s.Time
+}
+
+// GetOffset returns the value of Offset.
+func (s *ParsedDateText) GetOffset() OptString {
+	return s.Offset
+}
+
+// GetMismatch returns the value of Mismatch.
+func (s *ParsedDateText) GetMismatch() OptDateTextMismatch {
+	return s.Mismatch
+}
+
+// SetValue sets the value of Value.
+func (s *ParsedDateText) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *ParsedDateText) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *ParsedDateText) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetFormat sets the value of Format.
+func (s *ParsedDateText) SetFormat(val OptString) {
+	s.Format = val
+}
+
+// SetDate sets the value of Date.
+func (s *ParsedDateText) SetDate(val OptDate) {
+	s.Date = val
+}
+
+// SetTime sets the value of Time.
+func (s *ParsedDateText) SetTime(val OptString) {
+	s.Time = val
+}
+
+// SetOffset sets the value of Offset.
+func (s *ParsedDateText) SetOffset(val OptString) {
+	s.Offset = val
+}
+
+// SetMismatch sets the value of Mismatch.
+func (s *ParsedDateText) SetMismatch(val OptDateTextMismatch) {
+	s.Mismatch = val
 }
 
 type PeriodOfOK struct {

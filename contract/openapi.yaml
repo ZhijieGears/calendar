@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: calendar
-  version: 0.13.1
+  version: 0.14.0
   description: |
     Calendars, periods, recurrence and date expressions. Every operation takes a batch of values and returns one
     result per value, in the same order. A value that cannot be used is a normal result (valid: false with the
@@ -504,6 +504,104 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/ParsedCalendarDate'}
         default: {$ref: '#/components/responses/Problem'}
+  /date-text/format:
+    post:
+      operationId: formatDateText
+      summary: Gregorian dates and times as text by a pattern, a date format of a locale or ISO 8601
+      description: |
+        Writes each value in the format given (DateTextFormat), with the names, digits, week rules and localized GMT
+        format of the locale from the calendar-text data package (CLDR); the locale resolves as in
+        formatCalendarDate. The text is what ICU 78 SimpleDateFormat writes with the same CLDR release for the
+        locale's Gregorian calendar, but for S beyond three letters, which writes the digits the value has where ICU
+        writes zeros past the millisecond.
+        A value is a date (YYYY-MM-DD), a date and time (YYYY-MM-DDThh:mm, :ss and a fraction of up to nine digits
+        after a full stop optional) or a time alone (hh:mm[:ss[.f]]); a time may be followed by Z or a UTC offset
+        +hh:mm or +hh:mm:ss (- for west of UTC). Years 0001 to 9999. A format that writes a field the value does not
+        have (a time of a date, a month of a time, an offset of a time without one) gives the problem incomplete.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FormatDateTextRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  locale: {type: string, description: The CLDR locale whose data was used; absent for iso8601}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DateTextResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /date-text/parse:
+    post:
+      operationId: parseDateText
+      summary: Gregorian date and time text read by patterns, date formats of a locale or ISO 8601
+      description: |
+        Reads each value with every format given (DateTextFormat) and answers the date, time and UTC offset the text
+        gives, in ISO 8601. The rules:
+        - Text. A format reads the whole value; white space before and after it is left out. Letters match without
+        regard to case, any white space is the same as any other, and a run of white space in the format matches a
+        run of white space in the text or none; marks of text direction (Unicode category Cf) are left out anywhere.
+        - Numbers. Digits are the locale's (its default numbering system, as formatDateText writes) or ASCII. A
+        numeric field directly followed by another numeric field (yyyyMMdd, HHmm) reads exactly as many digits as it
+        has letters, but for the first field of such a run, which reads what the others leave; every other numeric
+        field reads all the digits there are, so dd reads 5 as well as 05. Of the UTC offset fields, X, x and Z
+        (but ZZZZ) read Z where the letter writes it, or a sign (+, -, U+2212 or U+2013) and hh, hhmm, hh:mm,
+        hhmmss or hh:mm:ss in ASCII digits, whatever their count; O and ZZZZ read the locale's localized GMT format with hours of one or two
+        digits and minutes and seconds optional, or its gmtFormat or gmtZeroFormat alone for 0.
+        - Names. A month, day of week, quarter, era or AM/PM field of up to four letters (six for a day of week)
+        reads the locale's abbreviated, wide and short names, in the format and stand-alone forms; five letters read
+        the narrow names. When more than one name fits, every reading is tried.
+        - Two-digit years. A year field of two letters (yy, YY) that reads exactly two digits is the year from
+        two_digit_year_start to 99 years after it ending in those digits; without two_digit_year_start such a value
+        is incomplete, as no year is guessed. Other counts of digits are the year as written (yy reads 2026).
+        - What a reading gives. The date comes from the year (y, u or r, before Christ when G names that era), month
+        (M, L) and day (d); or the year and day of year (D); or the week year (Y), week of year (w) and day of week
+        (E, e, c); or the Julian day (g). The time comes from the hour (H, k, or h or K with a), minute (m), second
+        (s) and fraction (S), a missing minute or second being 0; or the milliseconds in the day (A). Every other
+        field read must agree with that date and time (the day of week, quarter, week of month, day of week in
+        month, a repeated field), or the reading gives the problem conflict. A pattern that gives no date and no time,
+        that has a date field but no complete date, that has a time field but no hour, or h or K without a, is an
+        invalid request.
+        - Several readings. Every format is tried, and within a format every reading the names and numbers allow.
+        When the readings that give a date or time do not all give the same answer, the value is incomplete
+        (03/04/2026 with dd/MM/yyyy and MM/dd/yyyy), and so is a value whose readings take more than 10000 fields
+        tried to go through (a pattern of many narrow names, each fitting several); otherwise format is the first format of the request that gives
+        it. When no reading gives one, problems has what the readings found: day (2026-02-30, 31 April), conflict,
+        range (a year outside 0001 to 9999), incomplete (a two-digit year without two_digit_year_start).
+        - No reading. When no format reads the text at all, the problem is pattern, and mismatch says where the
+        format that read the furthest (the first of those that read as far) stopped and why.
+        - ISO 8601 (iso8601, ISO 8601-1:2019): a calendar date YYYY-MM-DD or YYYYMMDD, an ordinal date YYYY-DDD or
+        YYYYDDD, or a week date YYYY-Www-D or YYYYWwwD; then optionally T (or a space, as RFC 3339 section 5.6
+        allows) and a time hh:mm, hh:mm:ss or hh:mm:ss.f (hhmm, hhmmss, hhmmss.f in the basic form; the date and the
+        time both basic or both extended), the fraction of up to nine digits after a full stop or comma, and Z,
+        +hh, +hh:mm or +hhmm (- for west of UTC). A time alone is hh:mm[:ss[.f]], or T and a time in either form.
+        Years 0001 to 9999, ASCII digits; 24:00 and a 60th second are not read (range). A year alone, a year and
+        month or a year and week (2026, 2026-12, 2026-W49) are incomplete.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ParseDateTextRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  locale: {type: string, description: The CLDR locale whose data was used; absent when every format is iso8601}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ParsedDateText'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -535,7 +633,7 @@ components:
         range: outside the range the operation covers (dates: 0001-01-01 to 9999-12-31; business days with a
         country: the years the holidays package covers for it).
         month: the month code does not exist in that year of that calendar.
-        day: the day does not exist in that month.
+        day: the day does not exist in that month (2026-02-30, 31 April).
         rule: a recurrence set that RFC 5545 does not allow or this Gear does not read (a missing DTSTART, two
         RRULEs, an RDATE of PERIOD values).
         time_zone: a TZID or time zone that is not an IANA time zone name, or a wall clock without a time zone.
@@ -545,11 +643,14 @@ components:
         iCalendar or vCard value that is not of its type is read as type unknown with its text, as RFC 7265 and
         RFC 7095 section 5.1 do for a type that is not known.
         expression: not a relative time expression this operation reads in that language.
-        incomplete: the text does not fix the date (a two-digit year, a place in the 60-year cycle only, or formats that read it differently).
+        incomplete: the text does not fix the date (a two-digit year, a place in the 60-year cycle only, or formats that
+        read it differently); for formatDateText, the format writes a field the value does not have.
+        pattern: the text does not match any of the formats given; mismatch says where and why.
+        conflict: a field of the text disagrees with the date or time the other fields give (Tuesday on a Monday).
         era: an era the calendar does not have, an era year that does not fall in the era on the date given, a year
         and an era year that disagree, or neither a year nor an era.
         date_time: not a date-time in a form the operation reads, or not a moment of the Gregorian calendar.
-      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression, date_time, era, incomplete]
+      x-extensible-enum: [empty, date, range, month, day, rule, time_zone, syntax, value, expression, date_time, era, incomplete, pattern, conflict]
     Calendar:
       type: string
       enum: [chinese, dangi, hebrew, islamic-umalqura, islamic-civil, islamic-tbla, persian, buddhist, roc, japanese, coptic, ethiopic, ethioaa, indian]
@@ -1025,3 +1126,111 @@ components:
         month_code: {type: string}
         day: {type: integer}
         date: {type: string, format: date, description: The Gregorian date}
+    DateTextFormat:
+      type: string
+      minLength: 1
+      maxLength: 200
+      description: |
+        iso8601; full, long, medium or short, the locale's Gregorian date format of that length (CLDR dateFormats);
+        or an LDML date pattern (UTS #35 part 4 section 8, https://www.unicode.org/reports/tr35/tr35-dates.html):
+        letters A to Z and a to z are fields, a letter repeated is one field, text in apostrophes is literal ('' is an
+        apostrophe), anything else literal. Fields, and the text the counts of letters give:
+        G era (1 to 3 abbreviated AD, 4 wide Anno Domini, 5 narrow A);
+        y year of the era (yy its last two digits, otherwise padded to the count: y 2026, yyy 2026, yyyyy 02026);
+        u year, r related Gregorian year (padded to the count; the same number as y in years 0001 to 9999);
+        Y week year (as y), w week of year, W week of month (the locale's first day of week and minimal days in a
+        first week, CLDR weekData of its region);
+        Q, q quarter (1 to 2 numeric padded to the count, 3 abbreviated, 4 wide, 5 narrow; q stand-alone);
+        M, L month (1 to 2 numeric, 3 abbreviated, 4 wide, 5 narrow; L stand-alone);
+        d day of month, D day of year, F day of week in month, g Julian day (numeric, padded to the count);
+        E day of week (1 to 3 abbreviated, 4 wide, 5 narrow, 6 short); e, c day of week (1 to 2 its number in the
+        locale's week, 1 for its first day, e padded to the count, c not; 3 to 6 as E; c stand-alone);
+        a AM or PM (1 to 3 abbreviated, 4 wide, 5 narrow);
+        h hour 1 to 12, H 0 to 23, K 0 to 11, k 1 to 24; m minute; s second (each padded to the count);
+        S fraction of the second (as many digits as letters, cut, not rounded); A milliseconds in the day;
+        X, x UTC offset in ISO 8601 (1 +hh or +hhmm, 2 +hhmm, 3 +hh:mm, 4 +hhmm or +hhmmss, 5 +hh:mm or +hh:mm:ss;
+        X writes Z for 0);
+        Z UTC offset (1 to 3 as xxxx, 4 as OOOO, 5 as XXXXX);
+        O localized GMT format (1 short GMT+8 or GMT+5:30, 4 long GMT+08:00, from the locale's gmtFormat and
+        hourFormat; 0 is GMT+0 and GMT+00:00, as ICU 78 writes it).
+        A count beyond a field's longest form gives that form. Other letters (time zone names z, v and V, flexible
+        day periods b and B, cyclic years U, and the letters of no field) make an invalid request; so does an
+        apostrophe left open. The names keywords are not patterns: write a literal word in apostrophes.
+    FormatDateTextRequest:
+      type: object
+      required: [format, values]
+      properties:
+        locale: {$ref: '#/components/schemas/TextLocale'}
+        format: {$ref: '#/components/schemas/DateTextFormat'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 64}
+      description: locale is required unless format is iso8601.
+    DateTextResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        text: {type: string}
+    ParseDateTextRequest:
+      type: object
+      required: [formats, values]
+      properties:
+        locale: {$ref: '#/components/schemas/TextLocale'}
+        formats:
+          type: array
+          minItems: 1
+          maxItems: 16
+          items: {$ref: '#/components/schemas/DateTextFormat'}
+        two_digit_year_start:
+          type: integer
+          minimum: 1
+          maximum: 9900
+          description: |
+            The first year of the hundred years a two-digit year is read in: 1969 reads 69 to 99 as 1969 to 1999 and
+            00 to 68 as 2000 to 2068 (POSIX strptime %y); 2000 reads every two-digit year in 2000 to 2099 (Java's
+            DateTimeFormatter yy); 1930 reads 30 to 99 as 1930 to 1999 (Microsoft Excel). Without it a two-digit
+            year is incomplete.
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 200}
+      description: locale is required unless every format is iso8601.
+    ParsedDateText:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        format: {type: string, description: The first format of the request that reads the text as this answer}
+        date: {type: string, format: date, description: YYYY-MM-DD, when the text gives a date}
+        time: {type: string, description: "hh:mm:ss, with the fraction the text gives (up to nine digits), when it gives a time"}
+        offset: {type: string, description: "The UTC offset the text gives, +hh:mm or +hh:mm:ss (+00:00 for Z)"}
+        mismatch: {$ref: '#/components/schemas/DateTextMismatch'}
+    DateTextMismatch:
+      type: object
+      required: [format, position, reason, expected]
+      description: Where the format that read the furthest stopped, when no format reads the text (problem pattern)
+      properties:
+        format: {type: string}
+        position: {type: integer, description: "The character (Unicode code point) of the value where reading stopped, from 0; the length of the value when the text ends early"}
+        reason:
+          type: string
+          description: |
+            text: the literal text in expected is missing. digits: a number for the field in expected is missing.
+            name: a name for the field in expected is missing. sign: the sign of a UTC offset is missing. value: the
+            number read for the field in expected is outside its range (month 13, hour 25, minute 60). end: the text
+            goes on after the format ends. The set grows: clients treat a reason they do not know as "does not
+            match".
+          x-extensible-enum: [text, digits, name, sign, value, end]
+        expected: {type: string, description: "The literal text or the pattern field (MM, EEEE, yyyy), empty for end"}

@@ -147,6 +147,8 @@ var batch = map[string]struct {
 	"convertTimeZone":     {"values", []string{"value"}},
 	"formatCalendarDate":  {"values", []string{"value"}},
 	"parseCalendarDate":   {"values", []string{"value"}},
+	"formatDateText":      {"values", []string{"value"}},
+	"parseDateText":       {"values", []string{"value"}},
 }
 
 func item(c map[string]any, keys []string) any {
@@ -585,6 +587,19 @@ var rejected = []struct {
 	{"no reference", "/relative-time/resolve", map[string]any{"language": "zh", "time_zone": "Asia/Shanghai", "values": []string{"明天"}}},
 	{"unknown language", "/relative-time/resolve", map[string]any{"language": "fr", "reference": "2026-12-02T10:15:00", "time_zone": "Europe/Paris", "values": []string{"demain"}}},
 	{"no target time zone", "/time-zones/convert", map[string]any{"from": "Europe/Madrid", "values": []string{"2026-01-01T10:00:00"}}},
+	{"time zone name in a pattern", "/date-text/format", map[string]any{"locale": "en", "format": "HH:mm z", "values": []string{"10:00"}}},
+	{"flexible day period", "/date-text/parse", map[string]any{"locale": "en", "formats": []string{"h:mm B"}, "values": []string{"x"}}},
+	{"letter of no field", "/date-text/format", map[string]any{"locale": "en", "format": "dd/MM/yyyy i", "values": []string{"2026-01-01"}}},
+	{"apostrophe left open", "/date-text/format", map[string]any{"locale": "en", "format": "d 'of MMMM", "values": []string{"2026-01-01"}}},
+	{"pattern without locale", "/date-text/parse", map[string]any{"formats": []string{"iso8601", "dd/MM/yyyy"}, "values": []string{"x"}}},
+	{"style without locale", "/date-text/format", map[string]any{"format": "short", "values": []string{"2026-01-01"}}},
+	{"no complete date", "/date-text/parse", map[string]any{"locale": "en", "formats": []string{"MMM d"}, "values": []string{"Dec 5"}}},
+	{"h without a", "/date-text/parse", map[string]any{"locale": "en", "formats": []string{"yyyy-MM-dd h:mm"}, "values": []string{"x"}}},
+	{"minutes without an hour", "/date-text/parse", map[string]any{"locale": "en", "formats": []string{"mm:ss"}, "values": []string{"x"}}},
+	{"neither date nor time", "/date-text/parse", map[string]any{"locale": "en", "formats": []string{"XXX"}, "values": []string{"x"}}},
+	{"no formats", "/date-text/parse", map[string]any{"locale": "en", "formats": []string{}, "values": []string{"x"}}},
+	{"two-digit year start out of range", "/date-text/parse", map[string]any{"locale": "en", "formats": []string{"yy-MM-dd"}, "two_digit_year_start": 0, "values": []string{"x"}}},
+	{"date text locale not a tag", "/date-text/format", map[string]any{"locale": "e", "format": "short", "values": []string{"2026-01-01"}}},
 	{"empty pattern", "/shifts/expand", map[string]any{"values": []any{map[string]any{"pattern": []string{}, "anchor": "2026-01-01", "from": "2026-01-01", "to": "2026-01-02"}}}},
 }
 
@@ -629,6 +644,8 @@ func TestWithoutData(t *testing.T) {
 		"/relative-time/resolve": map[string]any{"language": "zh", "reference": "2026-12-02T10:15:00", "time_zone": "Asia/Shanghai", "values": []string{"明天"}},
 		"/calendar-text/format":  map[string]any{"calendar": "hebrew", "locale": "he", "style": "long", "values": []string{"2026-12-05"}},
 		"/calendar-text/parse":   map[string]any{"calendar": "hebrew", "locale": "he", "values": []string{"ה׳ בכסלו תשפ״ז"}},
+		"/date-text/format":      map[string]any{"locale": "en", "format": "short", "values": []string{"2026-12-05"}},
+		"/date-text/parse":       map[string]any{"locale": "en", "formats": []string{"dd/MM/yyyy"}, "values": []string{"05/12/2026"}},
 		"/dates/add": map[string]any{
 			"unit": "business_day", "amount": 1, "values": []string{"2026-01-01"}, "working_days": map[string]any{"country": "CN"},
 		},

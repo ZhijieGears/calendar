@@ -39,3 +39,9 @@ func TestProblemsMatchContract(t *testing.T) {
 		t.Errorf("Problems = %v, contract lists %v", got, want)
 	}
 }
+
+func TestMismatchReasonsMatchContract(t *testing.T) {
+	if want := extensibleEnum(t, "DateTextMismatch"); !slices.Equal(MismatchReasons, want) {
+		t.Errorf("MismatchReasons = %v, contract lists %v", MismatchReasons, want)
+	}
+}

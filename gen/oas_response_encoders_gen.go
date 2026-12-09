@@ -90,6 +90,19 @@ func encodeFormatCalendarDateResponse(response *FormatCalendarDateOK, w http.Res
 	return nil
 }
 
+func encodeFormatDateTextResponse(response *FormatDateTextOK, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeFromCalendarDateResponse(response *FromCalendarDateOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -130,6 +143,19 @@ func encodeGenerateVCardResponse(response *GenerateVCardOK, w http.ResponseWrite
 }
 
 func encodeParseCalendarDateResponse(response *ParseCalendarDateOK, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeParseDateTextResponse(response *ParseDateTextOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

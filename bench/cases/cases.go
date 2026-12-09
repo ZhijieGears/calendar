@@ -250,18 +250,27 @@ var Sources = map[string]Source{
 	"埃塞俄比亚历":     {File: "to-calendar-date.json", Select: valid(calendarIn("ethiopic", "ethioaa"))},
 	"印度国定历":      {File: "to-calendar-date.json", Select: valid(calendarIn("indian"))},
 	"伊斯兰历（天文纪元表格历）": {File: "to-calendar-date.json", Select: valid(calendarIn("islamic-tbla"))},
-	"自然周期":        {File: "period-of.json", Select: valid(unitIn("week", "month", "quarter", "half_year", "year"))},
-	"财务期":         {File: "period-of.json", Select: valid(unitIn("fiscal_month", "fiscal_quarter", "fiscal_half_year", "fiscal_year"))},
-	"按月与年加减":      {File: "add-to-date.json", Select: valid(unitIn("month", "year"))},
-	"工作日":         {File: "add-to-date.json", Select: valid(unitIn("business_day"), callerDays)},
-	"公共假日":        {File: "add-to-date.json", Select: valid(unitIn("business_day"), byCountry(false))},
-	"交易日":         {File: "add-to-date.json", Select: valid(unitIn("business_day"), byCountry(true))},
-	"时区换算":        {File: "convert-time-zone.json", Select: valid()},
-	"重复规则展开":      {File: "expand-recurrence.json", Select: valid(noWindow)},
-	"班次日历":        {File: "expand-shifts.json", Select: valid()},
-	"iCalendar":   {File: "parse-icalendar.json", Select: valid()},
-	"vCard":       {File: "parse-vcard.json", Select: valid()},
-	"相对时间":        {File: "resolve-relative-time.json", Select: valid()},
-	"非公历的日期文本（写）": {File: "format-calendar-date.json", Select: valid()},
-	"非公历的日期文本（读）": {File: "parse-calendar-date.json", Select: valid()},
+	"自然周期":              {File: "period-of.json", Select: valid(unitIn("week", "month", "quarter", "half_year", "year"))},
+	"财务期":               {File: "period-of.json", Select: valid(unitIn("fiscal_month", "fiscal_quarter", "fiscal_half_year", "fiscal_year"))},
+	"按月与年加减":            {File: "add-to-date.json", Select: valid(unitIn("month", "year"))},
+	"工作日":               {File: "add-to-date.json", Select: valid(unitIn("business_day"), callerDays)},
+	"公共假日":              {File: "add-to-date.json", Select: valid(unitIn("business_day"), byCountry(false))},
+	"交易日":               {File: "add-to-date.json", Select: valid(unitIn("business_day"), byCountry(true))},
+	"时区换算":              {File: "convert-time-zone.json", Select: valid()},
+	"重复规则展开":            {File: "expand-recurrence.json", Select: valid(noWindow)},
+	"班次日历":              {File: "expand-shifts.json", Select: valid()},
+	"iCalendar":         {File: "parse-icalendar.json", Select: valid()},
+	"vCard":             {File: "parse-vcard.json", Select: valid()},
+	"相对时间":              {File: "resolve-relative-time.json", Select: valid()},
+	"非公历的日期文本（写）":       {File: "format-calendar-date.json", Select: valid()},
+	"非公历的日期文本（读）":       {File: "parse-calendar-date.json", Select: valid()},
+	"公历日期文本（写）":         {File: "format-date-text.json", Select: valid(func(c map[string]any) bool { return param(c, "format") != "iso8601" })},
+	"公历日期文本（读）":         {File: "parse-date-text.json", Select: valid(func(c map[string]any) bool { return !isoOnly(c) })},
+	"ISO 8601 日期与时间（读）": {File: "parse-date-text.json", Select: valid(isoOnly)},
+}
+
+// isoOnly marks a case of tests/cases/parse-date-text.json whose only format is iso8601.
+func isoOnly(c map[string]any) bool {
+	f, _ := param(c, "formats").([]any)
+	return len(f) == 1 && f[0] == "iso8601"
 }

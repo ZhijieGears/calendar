@@ -1,0 +1,5294 @@
+{
+ "operation": "parseDateText",
+ "echo": [
+  "value"
+ ],
+ "note": "Texts ICU4J 78.3 writes (tests/sources/icu4j/format-date-text.json) read back with the format that wrote them (source reference: the value it was written for), the four date formats of 60 locales and the patterns of the format cases; the rest by the contract, RFC 3339 section 5.8 and the ISO 8601 examples of Wikipedia: every rule of parseDateText (numbers, abutting fields, names in any case and width, two-digit years by two_digit_year_start, white space, several formats, conflicts, the date and time from other fields, offsets) and each problem with its mismatch. ICU4J strict parsing of every case with one pattern or date format is stored in tests/sources/icu4j/parse-date-text.json and compared, its differences listed in sources_date_text_test.go.",
+ "cases": [
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Wednesday, December 9, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en full"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "December 9, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en long"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "Dec 9, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en medium"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "12/9/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en short"
+  },
+  {
+   "params": {
+    "locale": "en-GB",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Wednesday, 9 December 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en-GB full"
+  },
+  {
+   "params": {
+    "locale": "en-GB",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 December 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en-GB long"
+  },
+  {
+   "params": {
+    "locale": "en-GB",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 Dec 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en-GB medium"
+  },
+  {
+   "params": {
+    "locale": "en-GB",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en-GB short"
+  },
+  {
+   "params": {
+    "locale": "en-AU",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Wednesday, 9 December 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en-AU full"
+  },
+  {
+   "params": {
+    "locale": "en-AU",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 December 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en-AU long"
+  },
+  {
+   "params": {
+    "locale": "en-AU",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 Dec 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en-AU medium"
+  },
+  {
+   "params": {
+    "locale": "en-AU",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back en-AU short"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Mittwoch, 9. Dezember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back de full"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. Dezember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back de long"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "09.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back de medium"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back de short"
+  },
+  {
+   "params": {
+    "locale": "de-CH",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Mittwoch, 9. Dezember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back de-CH full"
+  },
+  {
+   "params": {
+    "locale": "de-CH",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. Dezember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back de-CH long"
+  },
+  {
+   "params": {
+    "locale": "de-CH",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "09.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back de-CH medium"
+  },
+  {
+   "params": {
+    "locale": "de-CH",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back de-CH short"
+  },
+  {
+   "params": {
+    "locale": "fr",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "mercredi 9 décembre 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fr full"
+  },
+  {
+   "params": {
+    "locale": "fr",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 décembre 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fr long"
+  },
+  {
+   "params": {
+    "locale": "fr",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 déc. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fr medium"
+  },
+  {
+   "params": {
+    "locale": "fr",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fr short"
+  },
+  {
+   "params": {
+    "locale": "fr-CA",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "mercredi 9 décembre 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fr-CA full"
+  },
+  {
+   "params": {
+    "locale": "fr-CA",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 décembre 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fr-CA long"
+  },
+  {
+   "params": {
+    "locale": "fr-CA",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 déc. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fr-CA medium"
+  },
+  {
+   "params": {
+    "locale": "fr-CA",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "2026-12-09",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fr-CA short"
+  },
+  {
+   "params": {
+    "locale": "es",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "miércoles, 9 de diciembre de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back es full"
+  },
+  {
+   "params": {
+    "locale": "es",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 de diciembre de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back es long"
+  },
+  {
+   "params": {
+    "locale": "es",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 dic 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back es medium"
+  },
+  {
+   "params": {
+    "locale": "es",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back es short"
+  },
+  {
+   "params": {
+    "locale": "es-419",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "miércoles, 9 de diciembre de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back es-419 full"
+  },
+  {
+   "params": {
+    "locale": "es-419",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 de diciembre de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back es-419 long"
+  },
+  {
+   "params": {
+    "locale": "es-419",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 dic 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back es-419 medium"
+  },
+  {
+   "params": {
+    "locale": "es-419",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back es-419 short"
+  },
+  {
+   "params": {
+    "locale": "it",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "mercoledì 9 dicembre 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back it full"
+  },
+  {
+   "params": {
+    "locale": "it",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 dicembre 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back it long"
+  },
+  {
+   "params": {
+    "locale": "it",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 dic 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back it medium"
+  },
+  {
+   "params": {
+    "locale": "it",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back it short"
+  },
+  {
+   "params": {
+    "locale": "nl",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "woensdag 9 december 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back nl full"
+  },
+  {
+   "params": {
+    "locale": "nl",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 december 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back nl long"
+  },
+  {
+   "params": {
+    "locale": "nl",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 dec 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back nl medium"
+  },
+  {
+   "params": {
+    "locale": "nl",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09-12-2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back nl short"
+  },
+  {
+   "params": {
+    "locale": "pt",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "quarta-feira, 9 de dezembro de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pt full"
+  },
+  {
+   "params": {
+    "locale": "pt",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 de dezembro de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pt long"
+  },
+  {
+   "params": {
+    "locale": "pt",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 de dez. de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pt medium"
+  },
+  {
+   "params": {
+    "locale": "pt",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pt short"
+  },
+  {
+   "params": {
+    "locale": "pt-BR",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "quarta-feira, 9 de dezembro de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pt-BR full"
+  },
+  {
+   "params": {
+    "locale": "pt-BR",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 de dezembro de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pt-BR long"
+  },
+  {
+   "params": {
+    "locale": "pt-BR",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 de dez. de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pt-BR medium"
+  },
+  {
+   "params": {
+    "locale": "pt-BR",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pt-BR short"
+  },
+  {
+   "params": {
+    "locale": "ru",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "среда, 9 декабря 2026 г.",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ru full"
+  },
+  {
+   "params": {
+    "locale": "ru",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 декабря 2026 г.",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ru long"
+  },
+  {
+   "params": {
+    "locale": "ru",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 дек. 2026 г.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ru medium"
+  },
+  {
+   "params": {
+    "locale": "ru",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ru short"
+  },
+  {
+   "params": {
+    "locale": "pl",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "środa, 9 grudnia 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pl full"
+  },
+  {
+   "params": {
+    "locale": "pl",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 grudnia 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pl long"
+  },
+  {
+   "params": {
+    "locale": "pl",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 gru 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pl medium"
+  },
+  {
+   "params": {
+    "locale": "pl",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back pl short"
+  },
+  {
+   "params": {
+    "locale": "uk",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "середа, 9 грудня 2026 р.",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back uk full"
+  },
+  {
+   "params": {
+    "locale": "uk",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 грудня 2026 р.",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back uk long"
+  },
+  {
+   "params": {
+    "locale": "uk",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 груд. 2026 р.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back uk medium"
+  },
+  {
+   "params": {
+    "locale": "uk",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back uk short"
+  },
+  {
+   "params": {
+    "locale": "cs",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "středa 9. prosince 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back cs full"
+  },
+  {
+   "params": {
+    "locale": "cs",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. prosince 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back cs long"
+  },
+  {
+   "params": {
+    "locale": "cs",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9. 12. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back cs medium"
+  },
+  {
+   "params": {
+    "locale": "cs",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back cs short"
+  },
+  {
+   "params": {
+    "locale": "sv",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "onsdag 9 december 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sv full"
+  },
+  {
+   "params": {
+    "locale": "sv",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 december 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sv long"
+  },
+  {
+   "params": {
+    "locale": "sv",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 dec. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sv medium"
+  },
+  {
+   "params": {
+    "locale": "sv",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "2026-12-09",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sv short"
+  },
+  {
+   "params": {
+    "locale": "fi",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "keskiviikko 9. joulukuuta 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fi full"
+  },
+  {
+   "params": {
+    "locale": "fi",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. joulukuuta 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fi long"
+  },
+  {
+   "params": {
+    "locale": "fi",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fi medium"
+  },
+  {
+   "params": {
+    "locale": "fi",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fi short"
+  },
+  {
+   "params": {
+    "locale": "da",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "onsdag den 9. december 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back da full"
+  },
+  {
+   "params": {
+    "locale": "da",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. december 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back da long"
+  },
+  {
+   "params": {
+    "locale": "da",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9. dec. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back da medium"
+  },
+  {
+   "params": {
+    "locale": "da",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back da short"
+  },
+  {
+   "params": {
+    "locale": "nb",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "onsdag 9. desember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back nb full"
+  },
+  {
+   "params": {
+    "locale": "nb",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. desember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back nb long"
+  },
+  {
+   "params": {
+    "locale": "nb",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9. des. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back nb medium"
+  },
+  {
+   "params": {
+    "locale": "nb",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back nb short"
+  },
+  {
+   "params": {
+    "locale": "tr",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "9 Aralık 2026 Çarşamba",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back tr full"
+  },
+  {
+   "params": {
+    "locale": "tr",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 Aralık 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back tr long"
+  },
+  {
+   "params": {
+    "locale": "tr",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 Ara 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back tr medium"
+  },
+  {
+   "params": {
+    "locale": "tr",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back tr short"
+  },
+  {
+   "params": {
+    "locale": "el",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Τετάρτη 9 Δεκεμβρίου 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back el full"
+  },
+  {
+   "params": {
+    "locale": "el",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 Δεκεμβρίου 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back el long"
+  },
+  {
+   "params": {
+    "locale": "el",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 Δεκ 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back el medium"
+  },
+  {
+   "params": {
+    "locale": "el",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back el short"
+  },
+  {
+   "params": {
+    "locale": "zh",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026年12月9日星期三",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh full"
+  },
+  {
+   "params": {
+    "locale": "zh",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026年12月9日",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh long"
+  },
+  {
+   "params": {
+    "locale": "zh",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026年12月9日",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh medium"
+  },
+  {
+   "params": {
+    "locale": "zh",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "2026/12/9",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh short"
+  },
+  {
+   "params": {
+    "locale": "zh-TW",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026年12月9日 星期三",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh-TW full"
+  },
+  {
+   "params": {
+    "locale": "zh-TW",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026年12月9日",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh-TW long"
+  },
+  {
+   "params": {
+    "locale": "zh-TW",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026年12月9日",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh-TW medium"
+  },
+  {
+   "params": {
+    "locale": "zh-TW",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "2026/12/9",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh-TW short"
+  },
+  {
+   "params": {
+    "locale": "zh-HK",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026年12月9日星期三",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh-HK full"
+  },
+  {
+   "params": {
+    "locale": "zh-HK",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026年12月9日",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh-HK long"
+  },
+  {
+   "params": {
+    "locale": "zh-HK",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026年12月9日",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh-HK medium"
+  },
+  {
+   "params": {
+    "locale": "zh-HK",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zh-HK short"
+  },
+  {
+   "params": {
+    "locale": "ja",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026年12月9日水曜日",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ja full"
+  },
+  {
+   "params": {
+    "locale": "ja",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026年12月9日",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ja long"
+  },
+  {
+   "params": {
+    "locale": "ja",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026/12/09",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ja medium"
+  },
+  {
+   "params": {
+    "locale": "ja",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "2026/12/09",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ja short"
+  },
+  {
+   "params": {
+    "locale": "ko",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026년 12월 9일 수요일",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ko full"
+  },
+  {
+   "params": {
+    "locale": "ko",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026년 12월 9일",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ko long"
+  },
+  {
+   "params": {
+    "locale": "ko",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026. 12. 9.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ko medium"
+  },
+  {
+   "params": {
+    "locale": "ko",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "26. 12. 9.",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ko short"
+  },
+  {
+   "params": {
+    "locale": "ar",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "الأربعاء، 9 ديسمبر 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ar full"
+  },
+  {
+   "params": {
+    "locale": "ar",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 ديسمبر 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ar long"
+  },
+  {
+   "params": {
+    "locale": "ar",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "09‏/12‏/2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ar medium"
+  },
+  {
+   "params": {
+    "locale": "ar",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9‏/12‏/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ar short"
+  },
+  {
+   "params": {
+    "locale": "ar-MA",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "الأربعاء، 9 دجنبر 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ar-MA full"
+  },
+  {
+   "params": {
+    "locale": "ar-MA",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 دجنبر 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ar-MA long"
+  },
+  {
+   "params": {
+    "locale": "ar-MA",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "09‏/12‏/2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ar-MA medium"
+  },
+  {
+   "params": {
+    "locale": "ar-MA",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9‏/12‏/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ar-MA short"
+  },
+  {
+   "params": {
+    "locale": "fa",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "چهارشنبه ۹ دسامبر ۲۰۲۶",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fa full"
+  },
+  {
+   "params": {
+    "locale": "fa",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "۹ دسامبر ۲۰۲۶",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fa long"
+  },
+  {
+   "params": {
+    "locale": "fa",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "۹ دسامبر ۲۰۲۶",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fa medium"
+  },
+  {
+   "params": {
+    "locale": "fa",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "۲۰۲۶/۱۲/۹",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back fa short"
+  },
+  {
+   "params": {
+    "locale": "he",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "יום רביעי, 9 בדצמבר 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back he full"
+  },
+  {
+   "params": {
+    "locale": "he",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 בדצמבר 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back he long"
+  },
+  {
+   "params": {
+    "locale": "he",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 בדצמ׳ 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back he medium"
+  },
+  {
+   "params": {
+    "locale": "he",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back he short"
+  },
+  {
+   "params": {
+    "locale": "hi",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "बुधवार, 9 दिसंबर 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hi full"
+  },
+  {
+   "params": {
+    "locale": "hi",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 दिसंबर 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hi long"
+  },
+  {
+   "params": {
+    "locale": "hi",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 दिस॰ 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hi medium"
+  },
+  {
+   "params": {
+    "locale": "hi",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hi short"
+  },
+  {
+   "params": {
+    "locale": "bn",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "বুধবার, ৯ ডিসেম্বর, ২০২৬",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back bn full"
+  },
+  {
+   "params": {
+    "locale": "bn",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "৯ ডিসেম্বর, ২০২৬",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back bn long"
+  },
+  {
+   "params": {
+    "locale": "bn",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "৯ ডিসে, ২০২৬",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back bn medium"
+  },
+  {
+   "params": {
+    "locale": "bn",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "৯/১২/২৬",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back bn short"
+  },
+  {
+   "params": {
+    "locale": "th",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "วันพุธที่ 9 ธันวาคม ค.ศ. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back th full"
+  },
+  {
+   "params": {
+    "locale": "th",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 ธันวาคม ค.ศ. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back th long"
+  },
+  {
+   "params": {
+    "locale": "th",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 ธ.ค. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back th medium"
+  },
+  {
+   "params": {
+    "locale": "th",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back th short"
+  },
+  {
+   "params": {
+    "locale": "vi",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Thứ Tư, 9 tháng 12, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back vi full"
+  },
+  {
+   "params": {
+    "locale": "vi",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 tháng 12, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back vi long"
+  },
+  {
+   "params": {
+    "locale": "vi",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 thg 12, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back vi medium"
+  },
+  {
+   "params": {
+    "locale": "vi",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back vi short"
+  },
+  {
+   "params": {
+    "locale": "id",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Rabu, 09 Desember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back id full"
+  },
+  {
+   "params": {
+    "locale": "id",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 Desember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back id long"
+  },
+  {
+   "params": {
+    "locale": "id",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 Des 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back id medium"
+  },
+  {
+   "params": {
+    "locale": "id",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back id short"
+  },
+  {
+   "params": {
+    "locale": "ms",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Rabu, 9 Disember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ms full"
+  },
+  {
+   "params": {
+    "locale": "ms",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 Disember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ms long"
+  },
+  {
+   "params": {
+    "locale": "ms",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 Dis 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ms medium"
+  },
+  {
+   "params": {
+    "locale": "ms",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ms short"
+  },
+  {
+   "params": {
+    "locale": "haw",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Poʻakolu, 9 Kekemapa 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back haw full"
+  },
+  {
+   "params": {
+    "locale": "haw",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 Kekemapa 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back haw long"
+  },
+  {
+   "params": {
+    "locale": "haw",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 Kek. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back haw medium"
+  },
+  {
+   "params": {
+    "locale": "haw",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/xii/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back haw short"
+  },
+  {
+   "params": {
+    "locale": "hu",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026. december 9., szerda",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hu full"
+  },
+  {
+   "params": {
+    "locale": "hu",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026. december 9.",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hu long"
+  },
+  {
+   "params": {
+    "locale": "hu",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026. dec. 9.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hu medium"
+  },
+  {
+   "params": {
+    "locale": "hu",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "2026. 12. 09.",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hu short"
+  },
+  {
+   "params": {
+    "locale": "ro",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "miercuri, 9 decembrie 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ro full"
+  },
+  {
+   "params": {
+    "locale": "ro",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 decembrie 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ro long"
+  },
+  {
+   "params": {
+    "locale": "ro",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 dec. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ro medium"
+  },
+  {
+   "params": {
+    "locale": "ro",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ro short"
+  },
+  {
+   "params": {
+    "locale": "ca",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "dimecres, 9 de desembre del 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ca full"
+  },
+  {
+   "params": {
+    "locale": "ca",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 de desembre del 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ca long"
+  },
+  {
+   "params": {
+    "locale": "ca",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 de des. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ca medium"
+  },
+  {
+   "params": {
+    "locale": "ca",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ca short"
+  },
+  {
+   "params": {
+    "locale": "gl",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "mércores, 9 de decembro de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back gl full"
+  },
+  {
+   "params": {
+    "locale": "gl",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 de decembro de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back gl long"
+  },
+  {
+   "params": {
+    "locale": "gl",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 de dec. de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back gl medium"
+  },
+  {
+   "params": {
+    "locale": "gl",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back gl short"
+  },
+  {
+   "params": {
+    "locale": "eu",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026(e)ko abenduaren 9(a), asteazkena",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back eu full"
+  },
+  {
+   "params": {
+    "locale": "eu",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026(e)ko abenduaren 9(a)",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back eu long"
+  },
+  {
+   "params": {
+    "locale": "eu",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026(e)ko abe. 9(a)",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back eu medium"
+  },
+  {
+   "params": {
+    "locale": "eu",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "26/12/9",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back eu short"
+  },
+  {
+   "params": {
+    "locale": "sr",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "среда, 9. децембар 2026.",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sr full"
+  },
+  {
+   "params": {
+    "locale": "sr",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. децембар 2026.",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sr long"
+  },
+  {
+   "params": {
+    "locale": "sr",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9. 12. 2026.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sr medium"
+  },
+  {
+   "params": {
+    "locale": "sr",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9. 12. 2026.",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sr short"
+  },
+  {
+   "params": {
+    "locale": "sr-Latn",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "sreda, 9. decembar 2026.",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sr-Latn full"
+  },
+  {
+   "params": {
+    "locale": "sr-Latn",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. decembar 2026.",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sr-Latn long"
+  },
+  {
+   "params": {
+    "locale": "sr-Latn",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9. 12. 2026.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sr-Latn medium"
+  },
+  {
+   "params": {
+    "locale": "sr-Latn",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9. 12. 2026.",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sr-Latn short"
+  },
+  {
+   "params": {
+    "locale": "lt",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026 m. gruodžio 9 d., trečiadienis",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back lt full"
+  },
+  {
+   "params": {
+    "locale": "lt",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026 m. gruodžio 9 d.",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back lt long"
+  },
+  {
+   "params": {
+    "locale": "lt",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026-12-09",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back lt medium"
+  },
+  {
+   "params": {
+    "locale": "lt",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "2026-12-09",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back lt short"
+  },
+  {
+   "params": {
+    "locale": "lv",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "trešdiena, 2026. gada 9. decembris",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back lv full"
+  },
+  {
+   "params": {
+    "locale": "lv",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026. gada 9. decembris",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back lv long"
+  },
+  {
+   "params": {
+    "locale": "lv",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026. gada 9. dec.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back lv medium"
+  },
+  {
+   "params": {
+    "locale": "lv",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back lv short"
+  },
+  {
+   "params": {
+    "locale": "et",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "kolmapäev, 9. detsember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back et full"
+  },
+  {
+   "params": {
+    "locale": "et",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9. detsember 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back et long"
+  },
+  {
+   "params": {
+    "locale": "et",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9. dets 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back et medium"
+  },
+  {
+   "params": {
+    "locale": "et",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back et short"
+  },
+  {
+   "params": {
+    "locale": "hy",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026 թ. դեկտեմբերի 9, չորեքշաբթի",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hy full"
+  },
+  {
+   "params": {
+    "locale": "hy",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "09 դեկտեմբերի, 2026 թ.",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hy long"
+  },
+  {
+   "params": {
+    "locale": "hy",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "09 դեկ, 2026 թ.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hy medium"
+  },
+  {
+   "params": {
+    "locale": "hy",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back hy short"
+  },
+  {
+   "params": {
+    "locale": "ka",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "ოთხშაბათი, 09 დეკემბერი, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ka full"
+  },
+  {
+   "params": {
+    "locale": "ka",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 დეკემბერი, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ka long"
+  },
+  {
+   "params": {
+    "locale": "ka",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 დეკ. 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ka medium"
+  },
+  {
+   "params": {
+    "locale": "ka",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ka short"
+  },
+  {
+   "params": {
+    "locale": "kk",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026 ж. 9 желтоқсан, сәрсенбі",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back kk full"
+  },
+  {
+   "params": {
+    "locale": "kk",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026 ж. 9 желтоқсан",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back kk long"
+  },
+  {
+   "params": {
+    "locale": "kk",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026 ж. 09 жел.",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back kk medium"
+  },
+  {
+   "params": {
+    "locale": "kk",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09.12.26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back kk short"
+  },
+  {
+   "params": {
+    "locale": "mn",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "2026 оны арван хоёрдугаар сарын 9, лхагва гараг",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back mn full"
+  },
+  {
+   "params": {
+    "locale": "mn",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "2026 оны арван хоёрдугаар сарын 9",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back mn long"
+  },
+  {
+   "params": {
+    "locale": "mn",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "2026 оны 12-р сарын 9",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back mn medium"
+  },
+  {
+   "params": {
+    "locale": "mn",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "2026.12.09",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back mn short"
+  },
+  {
+   "params": {
+    "locale": "my",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "၂၀၂၆ ဒီဇင်ဘာ ၉ ဗုဒ္ဓဟူး",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back my full"
+  },
+  {
+   "params": {
+    "locale": "my",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "၂၀၂၆ ဒီဇင်ဘာ ၉",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back my long"
+  },
+  {
+   "params": {
+    "locale": "my",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "၂၀၂၆ ဒီ ၉",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back my medium"
+  },
+  {
+   "params": {
+    "locale": "my",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "၉/၁၂/၂၆",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back my short"
+  },
+  {
+   "params": {
+    "locale": "km",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "ពុធ 9 ធ្នូ 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back km full"
+  },
+  {
+   "params": {
+    "locale": "km",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 ធ្នូ 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back km long"
+  },
+  {
+   "params": {
+    "locale": "km",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 ធ្នូ 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back km medium"
+  },
+  {
+   "params": {
+    "locale": "km",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back km short"
+  },
+  {
+   "params": {
+    "locale": "am",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "ረቡዕ 9 ዲሴምበር 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back am full"
+  },
+  {
+   "params": {
+    "locale": "am",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 ዲሴምበር 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back am long"
+  },
+  {
+   "params": {
+    "locale": "am",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 ዲሴም 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back am medium"
+  },
+  {
+   "params": {
+    "locale": "am",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back am short"
+  },
+  {
+   "params": {
+    "locale": "sw",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "Jumatano, 9 Desemba 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sw full"
+  },
+  {
+   "params": {
+    "locale": "sw",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 Desemba 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sw long"
+  },
+  {
+   "params": {
+    "locale": "sw",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 Des 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sw medium"
+  },
+  {
+   "params": {
+    "locale": "sw",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "09/12/2026",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back sw short"
+  },
+  {
+   "params": {
+    "locale": "zu",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "ULwesithathu, Disemba 9, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zu full"
+  },
+  {
+   "params": {
+    "locale": "zu",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "Disemba 9, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zu long"
+  },
+  {
+   "params": {
+    "locale": "zu",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "Dis 9, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zu medium"
+  },
+  {
+   "params": {
+    "locale": "zu",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "12/9/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back zu short"
+  },
+  {
+   "params": {
+    "locale": "ur",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "بدھ، 9 دسمبر، 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ur full"
+  },
+  {
+   "params": {
+    "locale": "ur",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 دسمبر، 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ur long"
+  },
+  {
+   "params": {
+    "locale": "ur",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 دسمبر، 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ur medium"
+  },
+  {
+   "params": {
+    "locale": "ur",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ur short"
+  },
+  {
+   "params": {
+    "locale": "ta",
+    "formats": [
+     "full"
+    ]
+   },
+   "value": "புதன், 9 டிசம்பர், 2026",
+   "valid": true,
+   "problems": [],
+   "format": "full",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ta full"
+  },
+  {
+   "params": {
+    "locale": "ta",
+    "formats": [
+     "long"
+    ]
+   },
+   "value": "9 டிசம்பர், 2026",
+   "valid": true,
+   "problems": [],
+   "format": "long",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ta long"
+  },
+  {
+   "params": {
+    "locale": "ta",
+    "formats": [
+     "medium"
+    ]
+   },
+   "value": "9 டிச., 2026",
+   "valid": true,
+   "problems": [],
+   "format": "medium",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ta medium"
+  },
+  {
+   "params": {
+    "locale": "ta",
+    "formats": [
+     "short"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "9/12/26",
+   "valid": true,
+   "problems": [],
+   "format": "short",
+   "source": "reference",
+   "date": "2026-12-09",
+   "note": "read back ta short"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy"
+    ]
+   },
+   "value": "05/03/2026",
+   "valid": true,
+   "problems": [],
+   "format": "dd/MM/yyyy",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back en dd/MM/yyyy"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "MM/dd/yyyy"
+    ]
+   },
+   "value": "03/05/2026",
+   "valid": true,
+   "problems": [],
+   "format": "MM/dd/yyyy",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back en MM/dd/yyyy"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "MMM d, y"
+    ]
+   },
+   "value": "Mar 5, 2026",
+   "valid": true,
+   "problems": [],
+   "format": "MMM d, y",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back en MMM d, y"
+  },
+  {
+   "params": {
+    "locale": "es",
+    "formats": [
+     "EEEE, d 'de' MMMM 'de' y"
+    ]
+   },
+   "value": "jueves, 5 de marzo de 2026",
+   "valid": true,
+   "problems": [],
+   "format": "EEEE, d 'de' MMMM 'de' y",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back es EEEE, d 'de' MMMM 'de' y"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+    ]
+   },
+   "value": "2026-03-05T07:08:09.010+01:00",
+   "valid": true,
+   "problems": [],
+   "format": "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+   "source": "reference",
+   "date": "2026-03-05",
+   "time": "07:08:09.010",
+   "offset": "+01:00",
+   "note": "read back en yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyyMMdd"
+    ]
+   },
+   "value": "20260305",
+   "valid": true,
+   "problems": [],
+   "format": "yyyyMMdd",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back en yyyyMMdd"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyyMMddHHmmss"
+    ]
+   },
+   "value": "20260305070809",
+   "valid": true,
+   "problems": [],
+   "format": "yyyyMMddHHmmss",
+   "source": "reference",
+   "date": "2026-03-05",
+   "time": "07:08:09",
+   "note": "read back en yyyyMMddHHmmss"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "dd.MM.yy"
+    ],
+    "two_digit_year_start": 1950
+   },
+   "value": "05.03.26",
+   "valid": true,
+   "problems": [],
+   "format": "dd.MM.yy",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back de dd.MM.yy"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "d. MMMM yyyy, HH:mm 'Uhr'"
+    ]
+   },
+   "value": "5. März 2026, 07:08 Uhr",
+   "valid": true,
+   "problems": [],
+   "format": "d. MMMM yyyy, HH:mm 'Uhr'",
+   "source": "reference",
+   "date": "2026-03-05",
+   "time": "07:08:00",
+   "note": "read back de d. MMMM yyyy, HH:mm 'Uhr'"
+  },
+  {
+   "params": {
+    "locale": "fr",
+    "formats": [
+     "EEEE d MMMM y 'à' HH'h'mm"
+    ]
+   },
+   "value": "jeudi 5 mars 2026 à 07h08",
+   "valid": true,
+   "problems": [],
+   "format": "EEEE d MMMM y 'à' HH'h'mm",
+   "source": "reference",
+   "date": "2026-03-05",
+   "time": "07:08:00",
+   "note": "read back fr EEEE d MMMM y 'à' HH'h'mm"
+  },
+  {
+   "params": {
+    "locale": "zh",
+    "formats": [
+     "y年M月d日 EEEE ah:mm"
+    ]
+   },
+   "value": "2026年3月5日 星期四 下午7:08",
+   "valid": true,
+   "problems": [],
+   "format": "y年M月d日 EEEE ah:mm",
+   "source": "reference",
+   "date": "2026-03-05",
+   "time": "19:08:00",
+   "note": "read back zh y年M月d日 EEEE ah:mm"
+  },
+  {
+   "params": {
+    "locale": "ja",
+    "formats": [
+     "Gy年M月d日(E)"
+    ]
+   },
+   "value": "西暦2026年3月5日(木)",
+   "valid": true,
+   "problems": [],
+   "format": "Gy年M月d日(E)",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back ja Gy年M月d日(E)"
+  },
+  {
+   "params": {
+    "locale": "ru",
+    "formats": [
+     "d MMMM y 'г.'"
+    ]
+   },
+   "value": "5 марта 2026 г.",
+   "valid": true,
+   "problems": [],
+   "format": "d MMMM y 'г.'",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back ru d MMMM y 'г.'"
+  },
+  {
+   "params": {
+    "locale": "ar",
+    "formats": [
+     "EEEE، d MMMM y"
+    ]
+   },
+   "value": "الخميس، 5 مارس 2026",
+   "valid": true,
+   "problems": [],
+   "format": "EEEE، d MMMM y",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back ar EEEE، d MMMM y"
+  },
+  {
+   "params": {
+    "locale": "fa",
+    "formats": [
+     "d MMMM y"
+    ]
+   },
+   "value": "۵ مارس ۲۰۲۶",
+   "valid": true,
+   "problems": [],
+   "format": "d MMMM y",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back fa d MMMM y"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "YYYY-'W'ww-e"
+    ]
+   },
+   "value": "2027-W01-6",
+   "valid": true,
+   "problems": [],
+   "format": "YYYY-'W'ww-e",
+   "source": "reference",
+   "date": "2027-01-01",
+   "note": "read back en YYYY-'W'ww-e"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "YYYY-'W'ww-e"
+    ]
+   },
+   "value": "2026-W53-5",
+   "valid": true,
+   "problems": [],
+   "format": "YYYY-'W'ww-e",
+   "source": "reference",
+   "date": "2027-01-01",
+   "note": "read back de YYYY-'W'ww-e"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyy-DDD"
+    ]
+   },
+   "value": "2024-366",
+   "valid": true,
+   "problems": [],
+   "format": "yyyy-DDD",
+   "source": "reference",
+   "date": "2024-12-31",
+   "note": "read back en yyyy-DDD"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "g"
+    ]
+   },
+   "value": "2461105",
+   "valid": true,
+   "problems": [],
+   "format": "g",
+   "source": "reference",
+   "date": "2026-03-05",
+   "note": "read back en g"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "EEE, dd MMM yyyy HH:mm:ss Z"
+    ]
+   },
+   "value": "Thu, 05 Mar 2026 07:08:09 +0100",
+   "valid": true,
+   "problems": [],
+   "format": "EEE, dd MMM yyyy HH:mm:ss Z",
+   "source": "reference",
+   "date": "2026-03-05",
+   "time": "07:08:09",
+   "offset": "+01:00",
+   "note": "read back en EEE, dd MMM yyyy HH:mm:ss Z"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "1985-04-12T23:20:50.52Z",
+   "format": "iso8601",
+   "date": "1985-04-12",
+   "time": "23:20:50.52",
+   "offset": "+00:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://www.rfc-editor.org/rfc/rfc3339#section-5.8"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "1996-12-19T16:39:57-08:00",
+   "format": "iso8601",
+   "date": "1996-12-19",
+   "time": "16:39:57",
+   "offset": "-08:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://www.rfc-editor.org/rfc/rfc3339#section-5.8"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "1937-01-01T12:00:27.87+00:20",
+   "format": "iso8601",
+   "date": "1937-01-01",
+   "time": "12:00:27.87",
+   "offset": "+00:20",
+   "valid": true,
+   "problems": [],
+   "source": "https://www.rfc-editor.org/rfc/rfc3339#section-5.8"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "1990-12-31T23:59:60Z",
+   "problems": [
+    "range"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a 60th second is not read"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2009-W01-1",
+   "format": "iso8601",
+   "date": "2008-12-29",
+   "valid": true,
+   "problems": [],
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2004-W53-6",
+   "format": "iso8601",
+   "date": "2005-01-01",
+   "valid": true,
+   "problems": [],
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2009-W53-7",
+   "format": "iso8601",
+   "date": "2010-01-03",
+   "valid": true,
+   "problems": [],
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2009W537",
+   "format": "iso8601",
+   "date": "2010-01-03",
+   "valid": true,
+   "problems": [],
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "1981-095",
+   "format": "iso8601",
+   "date": "1981-04-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://en.wikipedia.org/wiki/ISO_8601#Ordinal_dates"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "1981095",
+   "format": "iso8601",
+   "date": "1981-04-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://en.wikipedia.org/wiki/ISO_8601#Ordinal_dates"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "20260305T101530",
+   "format": "iso8601",
+   "date": "2026-03-05",
+   "time": "10:15:30",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "20260305T1015+0100",
+   "format": "iso8601",
+   "date": "2026-03-05",
+   "time": "10:15:00",
+   "offset": "+01:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026-03-05 10:15",
+   "format": "iso8601",
+   "date": "2026-03-05",
+   "time": "10:15:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a space for T (RFC 3339 section 5.6)"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "t10:15:30,25z",
+   "format": "iso8601",
+   "time": "10:15:30.25",
+   "offset": "+00:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "letters in either case, a comma before the fraction"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "10:15",
+   "format": "iso8601",
+   "time": "10:15:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "T1015",
+   "format": "iso8601",
+   "time": "10:15:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "  2026-03-05  ",
+   "format": "iso8601",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "white space around the value"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026",
+   "problems": [
+    "incomplete"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a reduced date"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026-03",
+   "problems": [
+    "incomplete"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a reduced date"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026-W10",
+   "problems": [
+    "incomplete"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a reduced date"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026-02-29",
+   "problems": [
+    "day"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026-W53-1",
+   "format": "iso8601",
+   "date": "2026-12-28",
+   "valid": true,
+   "problems": [],
+   "source": "https://en.wikipedia.org/wiki/ISO_week_date",
+   "note": "2026 has 53 ISO weeks"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2025-W53-1",
+   "problems": [
+    "day"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2025-366",
+   "problems": [
+    "day"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026-03-05T24:00",
+   "problems": [
+    "range"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "0000-03-05",
+   "problems": [
+    "range"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026-13-05",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "iso8601",
+    "position": 5,
+    "reason": "value",
+    "expected": "MM"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026/03/05",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "iso8601",
+    "position": 4,
+    "reason": "text",
+    "expected": "-"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "2026-03-05T10:15+0100",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "iso8601",
+    "position": 19,
+    "reason": "text",
+    "expected": ":"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "an extended time with a basic offset"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "20260305T10:15",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "iso8601",
+    "position": 11,
+    "reason": "digits",
+    "expected": "mm"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a basic date with an extended time"
+  },
+  {
+   "params": {
+    "formats": [
+     "iso8601"
+    ]
+   },
+   "value": "",
+   "problems": [
+    "empty"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy"
+    ]
+   },
+   "value": "5/3/2026",
+   "format": "dd/MM/yyyy",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "dd reads one digit"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy",
+     "MM/dd/yyyy"
+    ]
+   },
+   "value": "03/04/2026",
+   "problems": [
+    "incomplete"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "two formats, two dates"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy",
+     "MM/dd/yyyy"
+    ]
+   },
+   "value": "13/04/2026",
+   "format": "dd/MM/yyyy",
+   "date": "2026-04-13",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy",
+     "MM/dd/yyyy"
+    ]
+   },
+   "value": "04/13/2026",
+   "format": "MM/dd/yyyy",
+   "date": "2026-04-13",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy",
+     "MM/dd/yyyy"
+    ]
+   },
+   "value": "05/05/2026",
+   "format": "dd/MM/yyyy",
+   "date": "2026-05-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "two formats, one date"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "dd.MM.yy"
+    ],
+    "two_digit_year_start": 1969
+   },
+   "value": "05.12.69",
+   "format": "dd.MM.yy",
+   "date": "1969-12-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "dd.MM.yy"
+    ],
+    "two_digit_year_start": 1969
+   },
+   "value": "05.12.68",
+   "format": "dd.MM.yy",
+   "date": "2068-12-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "dd.MM.yy"
+    ],
+    "two_digit_year_start": 2000
+   },
+   "value": "05.12.69",
+   "format": "dd.MM.yy",
+   "date": "2069-12-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "dd.MM.yy"
+    ],
+    "two_digit_year_start": 1930
+   },
+   "value": "05.12.29",
+   "format": "dd.MM.yy",
+   "date": "2029-12-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "dd.MM.yy"
+    ]
+   },
+   "value": "05.12.69",
+   "problems": [
+    "incomplete"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a two-digit year without two_digit_year_start"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "dd.MM.yy"
+    ]
+   },
+   "value": "05.12.2026",
+   "format": "dd.MM.yy",
+   "date": "2026-12-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "yy reads four digits as the year"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyMMdd"
+    ],
+    "two_digit_year_start": 2000
+   },
+   "value": "260305",
+   "format": "yyMMdd",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyyMMdd"
+    ]
+   },
+   "value": "20260305",
+   "format": "yyyyMMdd",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yMMdd"
+    ]
+   },
+   "value": "20260305",
+   "format": "yMMdd",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "the first field of a run reads what the others leave"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "EEEE, MMMM d, y"
+    ]
+   },
+   "value": "THURSDAY,   march 5, 2026",
+   "format": "EEEE, MMMM d, y",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "case and white space"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "EEEE, MMMM d, y"
+    ]
+   },
+   "value": "Thu, Mar 5, 2026",
+   "format": "EEEE, MMMM d, y",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "abbreviated names for wide fields"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "d MMMM y"
+    ]
+   },
+   "value": "5March2026",
+   "format": "d MMMM y",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a space of the format matches none"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "EEEE, MMMM d, y"
+    ]
+   },
+   "value": "Friday, March 5, 2026",
+   "problems": [
+    "conflict"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "QQQ yyyy-MM-dd"
+    ]
+   },
+   "value": "Q2 2026-03-05",
+   "problems": [
+    "conflict"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "MMMMM d y"
+    ]
+   },
+   "value": "J 5 2026",
+   "problems": [
+    "incomplete"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "a narrow name of three months"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "MMMMM d y"
+    ]
+   },
+   "value": "F 5 2026",
+   "format": "MMMMM d y",
+   "date": "2026-02-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy"
+    ]
+   },
+   "value": "30/02/2026",
+   "problems": [
+    "day"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "d MMMM y G"
+    ]
+   },
+   "value": "5 March 2026 BC",
+   "problems": [
+    "range"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "d MMMM y G"
+    ]
+   },
+   "value": "5 March 2026 Anno Domini",
+   "format": "d MMMM y G",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "y-MM-dd"
+    ]
+   },
+   "value": "10000-01-01",
+   "problems": [
+    "range"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy"
+    ]
+   },
+   "value": "5 Mar 2026",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "dd/MM/yyyy",
+    "position": 1,
+    "reason": "text",
+    "expected": "/"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy"
+    ]
+   },
+   "value": "05/13/2026",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "dd/MM/yyyy",
+    "position": 3,
+    "reason": "value",
+    "expected": "MM"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "MMM d, y"
+    ]
+   },
+   "value": "Foo 5, 2026",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "MMM d, y",
+    "position": 0,
+    "reason": "name",
+    "expected": "MMM"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "MMM d, y"
+    ]
+   },
+   "value": "Mar 5 2026",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "MMM d, y",
+    "position": 5,
+    "reason": "text",
+    "expected": ", "
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy"
+    ]
+   },
+   "value": "05/03/",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "dd/MM/yyyy",
+    "position": 6,
+    "reason": "digits",
+    "expected": "yyyy"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy"
+    ]
+   },
+   "value": "05/03/2026 extra",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "dd/MM/yyyy",
+    "position": 11,
+    "reason": "end",
+    "expected": ""
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy",
+     "MMM d, y"
+    ]
+   },
+   "value": "Mar 5 2026",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "MMM d, y",
+    "position": 5,
+    "reason": "text",
+    "expected": ", "
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "the format that read the furthest"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "HH:mm XX"
+    ]
+   },
+   "value": "10:30 0100",
+   "problems": [
+    "pattern"
+   ],
+   "mismatch": {
+    "format": "HH:mm XX",
+    "position": 6,
+    "reason": "sign",
+    "expected": "XX"
+   },
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "hh:mm a"
+    ]
+   },
+   "value": "01:00 PM",
+   "format": "hh:mm a",
+   "time": "13:00:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "hh:mm a"
+    ]
+   },
+   "value": "12:00 AM",
+   "format": "hh:mm a",
+   "time": "00:00:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "hh:mm a"
+    ]
+   },
+   "value": "12:30 pm",
+   "format": "hh:mm a",
+   "time": "12:30:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "HH:mm a"
+    ]
+   },
+   "value": "13:00 AM",
+   "problems": [
+    "conflict"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "kk:mm"
+    ]
+   },
+   "value": "24:00",
+   "format": "kk:mm",
+   "time": "00:00:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "A"
+    ]
+   },
+   "value": "45000500",
+   "format": "A",
+   "time": "12:30:00.5",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "g"
+    ]
+   },
+   "value": "2461105",
+   "format": "g",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyy-DDD"
+    ]
+   },
+   "value": "2024-366",
+   "format": "yyyy-DDD",
+   "date": "2024-12-31",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyy-DDD"
+    ]
+   },
+   "value": "2026-366",
+   "problems": [
+    "day"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "YYYY-'W'ww-e"
+    ]
+   },
+   "value": "2027-W01-1",
+   "format": "YYYY-'W'ww-e",
+   "date": "2026-12-27",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "en weeks start on Sunday, week 1 holds 1 January"
+  },
+  {
+   "params": {
+    "locale": "de",
+    "formats": [
+     "YYYY-'W'ww-e"
+    ]
+   },
+   "value": "2027-W01-1",
+   "format": "YYYY-'W'ww-e",
+   "date": "2027-01-04",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "de weeks start on Monday, week 1 holds 4 days"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "HH:mm O"
+    ]
+   },
+   "value": "10:30 GMT+5:30",
+   "format": "HH:mm O",
+   "time": "10:30:00",
+   "offset": "+05:30",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "HH:mm O"
+    ]
+   },
+   "value": "10:30 GMT",
+   "format": "HH:mm O",
+   "time": "10:30:00",
+   "offset": "+00:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "gmtZeroFormat"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "HH:mm OOOO"
+    ]
+   },
+   "value": "10:30 GMT-08:00",
+   "format": "HH:mm OOOO",
+   "time": "10:30:00",
+   "offset": "-08:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "fr",
+    "formats": [
+     "HH:mm O"
+    ]
+   },
+   "value": "10:30 UTC+1",
+   "format": "HH:mm O",
+   "time": "10:30:00",
+   "offset": "+01:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyy-MM-dd'T'HH:mmXXX"
+    ]
+   },
+   "value": "2026-03-05T10:30+0100",
+   "format": "yyyy-MM-dd'T'HH:mmXXX",
+   "date": "2026-03-05",
+   "time": "10:30:00",
+   "offset": "+01:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "X reads either form"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "yyyy-MM-dd'T'HH:mmXXX"
+    ]
+   },
+   "value": "2026-03-05T10:30z",
+   "format": "yyyy-MM-dd'T'HH:mmXXX",
+   "date": "2026-03-05",
+   "time": "10:30:00",
+   "offset": "+00:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "HH:mm"
+    ]
+   },
+   "value": "07:08",
+   "format": "HH:mm",
+   "time": "07:08:00",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "HH:mm:ss.S"
+    ]
+   },
+   "value": "07:08:09.123456789",
+   "format": "HH:mm:ss.S",
+   "time": "07:08:09.123456789",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "S not in a run reads every digit"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "HH:mm:ssSSS"
+    ]
+   },
+   "value": "07:08:09123",
+   "format": "HH:mm:ssSSS",
+   "time": "07:08:09.123",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "dd/MM/yyyy"
+    ]
+   },
+   "value": "   ",
+   "problems": [
+    "empty"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "formats": [
+     "MMMMM MMMMM MMMMM MMMMM MMMMM MMMMM MMMMM MMMMM MMMMM MMMMM MMMMM MMMMM d y"
+    ]
+   },
+   "value": "J J J J J J J J J J J J 5 2026",
+   "problems": [
+    "incomplete"
+   ],
+   "valid": false,
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "more readings than the Gear tries"
+  },
+  {
+   "params": {
+    "locale": "fa",
+    "formats": [
+     "d MMMM y"
+    ]
+   },
+   "value": "5 مارس 2026",
+   "format": "d MMMM y",
+   "date": "2026-03-05",
+   "valid": true,
+   "problems": [],
+   "source": "https://github.com/ZhijieGears/calendar/blob/main/contract/openapi.yaml",
+   "note": "ASCII digits for the locale's"
+  }
+ ]
+}
