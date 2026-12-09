@@ -34,10 +34,10 @@ data:
     attribution: ""
   - name: calendar-text
     format: 1
-    version: "2026.12.05.3"
-    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.05.3/calendar-text.gpk
-    size: 1175604
-    sha256: e758fa88821688d6ee7f938911869fba7ca544274da87168b6b4dacce143c936
+    version: "2026.12.09"
+    release: https://github.com/ZhijieGears/calendar/releases/download/data/calendar-text/2026.12.09/calendar-text.gpk
+    size: 2231041
+    sha256: 6170a8f45ef67a0af63fb21642669e93253a3152a1114681b44e22ca3b961191
     license: Unicode-3.0
     attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
     updates: P6M

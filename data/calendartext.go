@@ -21,11 +21,13 @@ import (
 )
 
 // cldr-json (https://github.com/unicode-org/cldr-json, Unicode License v3) publishes CLDR resolved per locale: the
-// npm packages cldr-cal-<calendar>-full hold main/<locale>/ca-<calendar>.json, cldr-numbers-full each locale's default numbering system and cldr-core the supplemental data.
+// npm packages cldr-cal-<calendar>-full hold main/<locale>/ca-<calendar>.json, cldr-dates-full the Gregorian
+// calendar (ca-gregorian.json) and the time zone formats (timeZoneNames.json), cldr-numbers-full each locale's
+// default numbering system and cldr-core the supplemental data.
 const cldrVersion = "48.0.0"
 
 func calendarTextPackages() []string {
-	out := []string{"cldr-numbers-full", "cldr-core"}
+	out := []string{"cldr-numbers-full", "cldr-core", "cldr-dates-full"}
 	for _, p := range cldrCalendarPackages {
 		out = append(out, "cldr-cal-"+p+"-full")
 	}
@@ -59,9 +61,11 @@ var calendarText = build.Recipe{
 // the full, long, medium and short date formats ([4]cldrtext.TextPattern); months, leap, eras, days and cyclic
 // the JSON of the name sets they use and the week rules of the locale's region when a pattern has a week year (the
 // fields of CalendarText); digits the ten digits of the locale's default numbering system followed by its minus
-// sign. Rows "likely/<language or language-region>" have the likely subtags (CLDR likelySubtags) in patterns, rows
+// sign. The rows of the Gregorian calendar ("zh/gregorian") keep every name set, whatever a pattern may write, the
+// week rules always, and quarters, periods and zone (the fields of GregorianText); the other rows leave these three
+// empty. Rows "likely/<language or language-region>" have the likely subtags (CLDR likelySubtags) in patterns, rows
 // "parent/<locale>" the parent locale (CLDR parentLocales).
-var CalendarTextColumns = []string{"key", "patterns", "months", "leap", "eras", "days", "cyclic", "week", "digits"}
+var CalendarTextColumns = []string{"key", "patterns", "months", "leap", "eras", "days", "cyclic", "week", "digits", "quarters", "periods", "zone"}
 
 // japaneseEraNames keeps the eras from Meiji (CLDR 48.0.0 japanese era 232) on, the ones the Gear counts years in.
 func japaneseEraNames(eras map[string]map[string]string) map[string]map[string]string {
@@ -135,6 +139,8 @@ type cldrCalendar struct {
 		Leap string `json:"leap"`
 	} `json:"monthPatterns"`
 	Days           map[string]map[string]map[string]string `json:"days"`
+	Quarters       map[string]map[string]map[string]string `json:"quarters"`
+	DayPeriods     map[string]map[string]map[string]string `json:"dayPeriods"`
 	Eras           map[string]map[string]string            `json:"eras"`
 	CyclicNameSets struct {
 		Years struct {
@@ -269,24 +275,8 @@ func buildCalendarText(sources *os.Root, _ []datapack.Source) (datapack.Meta, []
 				}
 			}
 			for i, cp := range []cldrPattern{c.DateFormats.Full, c.DateFormats.Long, c.DateFormats.Medium, c.DateFormats.Short} {
-				t.Patterns[i].Pattern = cp.Value
-				// UTS #35 part 4 section 4: numbers="hebr" applies to every numeric field, "d=hanidays" to one.
-				for _, part := range strings.Split(cp.Numbers, ";") {
-					if part == "" {
-						continue
-					}
-					field, name, found := strings.Cut(part, "=")
-					if !found {
-						field, name = "", part
-					}
-					s, err := system(name)
-					if err != nil {
-						return fail(fmt.Errorf("%s %s: %w", locale, cal, err))
-					}
-					if t.Patterns[i].Numbers == nil {
-						t.Patterns[i].Numbers = map[string]string{}
-					}
-					t.Patterns[i].Numbers[field] = s
+				if t.Patterns[i], err = textPattern(cp, system); err != nil {
+					return fail(fmt.Errorf("%s %s: %w", locale, cal, err))
 				}
 			}
 			patterns, err := json.Marshal(t.Patterns)
@@ -297,7 +287,7 @@ func buildCalendarText(sources *os.Root, _ []datapack.Source) (datapack.Meta, []
 				t.Eras = japaneseEraNames(t.Eras)
 			}
 			if t.UsesField('Y') {
-				w := week(locale, likely)
+				w := week(locale)
 				t.Week = &w
 			}
 			u := t.Used()
@@ -312,6 +302,11 @@ func buildCalendarText(sources *os.Root, _ []datapack.Source) (datapack.Meta, []
 			rows = append(rows, datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: values})
 		}
 	}
+	gregorian, err := gregorianRows(sources, digits, system, week)
+	if err != nil {
+		return fail(err)
+	}
+	rows = append(rows, gregorian...)
 	for _, m := range []struct {
 		prefix string
 		values map[string]string
@@ -358,9 +353,19 @@ func calendarTextLocales(core map[string][]byte, digits map[string]string) (like
 }
 
 // weekRules gives, for a locale, the first day of the week (0 for Sunday) and the minimal days of a first week of
-// its region (CLDR 48.0.0 weekData, 001 when the region has none); the region comes from the locale or its likely
-// subtags.
-func weekRules(core map[string][]byte) (func(locale string, likely map[string]string) [2]int, error) {
+// its region (CLDR 48.0.0 weekData, 001 when the region has none); the region comes from the locale, or from the
+// likely subtags of its language and script, then of its language (UTS #35 part 1 section 4.3: zh-Hant is
+// zh-Hant-TW, uz-Arab uz-Arab-AF, as ICU4J 78.3 takes them).
+func weekRules(core map[string][]byte) (func(locale string) [2]int, error) {
+	var l struct {
+		Supplemental struct {
+			LikelySubtags map[string]string `json:"likelySubtags"`
+		} `json:"supplemental"`
+	}
+	if err := json.Unmarshal(core["package/supplemental/likelySubtags.json"], &l); err != nil {
+		return nil, fmt.Errorf("likelySubtags.json: %w", err)
+	}
+	likely := l.Supplemental.LikelySubtags
 	var w struct {
 		Supplemental struct {
 			WeekData struct {
@@ -373,16 +378,19 @@ func weekRules(core map[string][]byte) (func(locale string, likely map[string]st
 		return nil, fmt.Errorf("weekData.json: %w", err)
 	}
 	days := map[string]int{"sun": 0, "mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6}
-	return func(locale string, likely map[string]string) [2]int {
-		region := ""
+	return func(locale string) [2]int {
+		region, script := "", ""
 		parts := strings.Split(locale, "-")
 		for _, p := range parts[1:] {
-			if len(p) == 2 || len(p) == 3 {
+			switch len(p) {
+			case 2, 3:
 				region = p
+			case 4:
+				script = p
 			}
 		}
-		if region == "" {
-			if m := strings.Split(likely[parts[0]], "-"); len(m) == 3 {
+		for _, k := range []string{parts[0] + "-" + script, parts[0]} {
+			if m := strings.Split(likely[k], "-"); region == "" && len(m) == 3 {
 				region = m[2]
 			}
 		}
@@ -398,4 +406,122 @@ func weekRules(core map[string][]byte) (func(locale string, likely map[string]st
 		_, _ = fmt.Sscan(minDays, &n)
 		return [2]int{days[first], n}
 	}, nil
+}
+
+// gregorianRows gives a row per locale of cldr-dates-full 48.0.0: the four date formats, every name set without
+// the alternative variants ("1-alt-variant", "am-alt-variant": UTS #35 part 4 section 4 lets a pattern write only
+// the default ones), the AM and PM marks of the day periods, the week rules and the localized GMT format.
+func gregorianRows(sources *os.Root, digits map[string]string, system func(string) (string, error), week func(locale string) [2]int) ([]datapack.Row, error) {
+	const file = "cldr-dates-full.tgz"
+	files, err := readTgz(sources, file, func(n string) bool {
+		return path.Base(n) == "ca-gregorian.json" || path.Base(n) == "timeZoneNames.json"
+	})
+	if err != nil {
+		return nil, err
+	}
+	gregorianOf := func(n string) (cldrCalendar, error) {
+		locale := path.Base(path.Dir(n))
+		var f struct {
+			Main map[string]struct {
+				Dates struct {
+					Calendars map[string]cldrCalendar `json:"calendars"`
+				} `json:"dates"`
+			} `json:"main"`
+		}
+		if err := json.Unmarshal(files[n], &f); err != nil {
+			return cldrCalendar{}, fmt.Errorf("%s %s: %w", file, n, err)
+		}
+		c, ok := f.Main[locale].Dates.Calendars["gregorian"]
+		if !ok {
+			return cldrCalendar{}, fmt.Errorf("%s %s: no gregorian calendar", file, n)
+		}
+		return c, nil
+	}
+	var rows []datapack.Row
+	for _, n := range slices.Sorted(maps.Keys(files)) {
+		if path.Base(n) != "ca-gregorian.json" {
+			continue
+		}
+		locale := path.Base(path.Dir(n))
+		c, err := gregorianOf(n)
+		if err != nil {
+			return nil, err
+		}
+		var z struct {
+			Main map[string]struct {
+				Dates struct {
+					TimeZoneNames struct {
+						HourFormat    string `json:"hourFormat"`
+						GMTFormat     string `json:"gmtFormat"`
+						GMTZeroFormat string `json:"gmtZeroFormat"`
+					} `json:"timeZoneNames"`
+				} `json:"dates"`
+			} `json:"main"`
+		}
+		zn := path.Join(path.Dir(n), "timeZoneNames.json")
+		if err := json.Unmarshal(files[zn], &z); err != nil {
+			return nil, fmt.Errorf("%s %s: %w", file, zn, err)
+		}
+		names := z.Main[locale].Dates.TimeZoneNames
+		if names.HourFormat == "" || names.GMTFormat == "" {
+			return nil, fmt.Errorf("%s %s: no localized GMT format", file, zn)
+		}
+		d, ok := digits[locale]
+		if !ok {
+			return nil, fmt.Errorf("%s: no default numbering system", locale)
+		}
+		var patterns [4]cldrtext.TextPattern
+		for i, cp := range []cldrPattern{c.DateFormats.Full, c.DateFormats.Long, c.DateFormats.Medium, c.DateFormats.Short} {
+			if patterns[i], err = textPattern(cp, system); err != nil {
+				return nil, fmt.Errorf("%s gregorian: %w", locale, err)
+			}
+		}
+		w := week(locale)
+		periods := flatten(c.DayPeriods)
+		for k, set := range periods {
+			periods[k] = map[string]string{"am": set["am"], "pm": set["pm"]}
+		}
+		eras := map[string]map[string]string{}
+		for width, set := range c.Eras {
+			eras[width] = map[string]string{"0": set["0"], "1": set["1"]}
+		}
+		zone := cldrtext.ZoneFormat{GMT: names.GMTFormat, GMTZero: names.GMTZeroFormat, Hour: names.HourFormat}
+		values := map[string]string{"key": locale + "/gregorian", "digits": d}
+		for col, v := range map[string]any{
+			"patterns": patterns, "months": flatten(c.Months), "eras": eras, "days": flatten(c.Days), "week": w,
+			"quarters": flatten(c.Quarters), "periods": periods, "zone": zone,
+		} {
+			b, err := json.Marshal(v)
+			if err != nil {
+				return nil, err
+			}
+			values[col] = string(b)
+		}
+		rows = append(rows, datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: values})
+	}
+	return rows, nil
+}
+
+// textPattern reads a date format with its numbering systems: UTS #35 part 4 section 4, numbers="hebr" applies to
+// every numeric field, "d=hanidays" to one.
+func textPattern(cp cldrPattern, system func(string) (string, error)) (cldrtext.TextPattern, error) {
+	t := cldrtext.TextPattern{Pattern: cp.Value}
+	for _, part := range strings.Split(cp.Numbers, ";") {
+		if part == "" {
+			continue
+		}
+		field, name, found := strings.Cut(part, "=")
+		if !found {
+			field, name = "", part
+		}
+		s, err := system(name)
+		if err != nil {
+			return t, err
+		}
+		if t.Numbers == nil {
+			t.Numbers = map[string]string{}
+		}
+		t.Numbers[field] = s
+	}
+	return t, nil
 }

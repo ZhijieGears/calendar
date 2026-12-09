@@ -18,6 +18,22 @@ type CalendarText struct {
 	Week     *[2]int                      `json:"w,omitempty"`
 }
 
+// GregorianText holds what patterns of the Gregorian calendar may write for one locale, from cldr-json 48.0.0's
+// ca-gregorian.json and timeZoneNames.json (https://github.com/unicode-org/cldr-json): every name set, keyed by
+// context and width ("format-wide", "stand-alone-narrow"), Quarters "1" to "4", Periods "am" and "pm" (dayPeriods),
+// and Zone, the localized GMT format (UTS #35 part 4 section 7.3: gmtFormat, gmtZeroFormat and hourFormat).
+type GregorianText struct {
+	Quarters map[string]map[string]string
+	Periods  map[string]map[string]string
+	Zone     ZoneFormat
+}
+
+type ZoneFormat struct {
+	GMT     string `json:"g"`
+	GMTZero string `json:"z"`
+	Hour    string `json:"h"`
+}
+
 func (t CalendarText) UsesField(letter byte) bool {
 	for _, p := range t.Patterns {
 		for _, f := range PatternFields(p.Pattern) {
