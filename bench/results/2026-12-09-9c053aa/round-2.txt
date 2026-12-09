@@ -1,0 +1,21 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 9c053aa; 2026-12-09T23:40:19Z
+# parts: ISO 8601 日期与时间（读）; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/calendar/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/ISO_8601_日期与时间（读）/c0-12                      	  187656	       142.6 B/value	         6.471 allocs/value	       472.1 cpu-ns/value	       386.4 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c0-12                      	  153412	       142.6 B/value	         6.471 allocs/value	       486.6 cpu-ns/value	       395.5 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c0-12                      	  164536	       142.6 B/value	         6.471 allocs/value	       493.2 cpu-ns/value	       402.0 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c0-12                      	  163795	       142.6 B/value	         6.471 allocs/value	       502.3 cpu-ns/value	       411.7 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c0-12                      	  169863	       142.6 B/value	         6.471 allocs/value	       519.3 cpu-ns/value	       427.1 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c3-12                      	  144223	       148.8 B/value	         8.059 allocs/value	       606.5 cpu-ns/value	       508.7 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c3-12                      	  122919	       148.8 B/value	         8.059 allocs/value	       686.3 cpu-ns/value	       586.8 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c3-12                      	  134690	       148.8 B/value	         8.059 allocs/value	       662.6 cpu-ns/value	       563.4 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c3-12                      	  139576	       148.8 B/value	         8.059 allocs/value	       633.9 cpu-ns/value	       535.4 ns/value
+BenchmarkParts/ISO_8601_日期与时间（读）/c3-12                      	  123594	       148.8 B/value	         8.059 allocs/value	       687.2 cpu-ns/value	       588.6 ns/value
+PASS
+ok  	github.com/ZhijieGears/calendar/bench/compare	12.084s
+# other programs used 2.87 cores during the round
