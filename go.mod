@@ -1,6 +1,6 @@
 module github.com/ZhijieGears/calendar
 
-go 1.27.4
+go 1.27.5
 
 tool github.com/ogen-go/ogen/cmd/ogen
 
@@ -36,7 +36,7 @@ require (
 	go.uber.org/zap v1.28.0 // indirect
 	golang.org/x/exp v0.0.0-20230725093048-515e97ebf090 // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/tools v0.53.0 // indirect
